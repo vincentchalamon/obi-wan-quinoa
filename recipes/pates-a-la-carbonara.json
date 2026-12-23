@@ -24,6 +24,8 @@
     "viande"
   ],
   "allergenes": [
+    "gluten",
+    "lait",
     "oeuf"
   ],
   "kcal": 795,

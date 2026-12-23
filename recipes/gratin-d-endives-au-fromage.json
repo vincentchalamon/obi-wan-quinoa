@@ -23,7 +23,9 @@
     "repas",
     "sans-gluten"
   ],
-  "allergenes": [],
+  "allergenes": [
+    "lait"
+  ],
   "kcal": 240,
   "prot": 11,
   "image": "recipes/images/gratin-d-endives-au-fromage.jpg"

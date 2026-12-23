@@ -38,6 +38,7 @@
     "repas"
   ],
   "allergenes": [
+    "gluten",
     "lait",
     "oeuf",
     "soja"

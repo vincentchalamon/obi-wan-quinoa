@@ -1,5 +1,5 @@
 {
-  "version": "7f4308b3518ec6cc",
+  "version": "6bcd962641236c5b",
   "recipes": [
     {
       "id": "banana-bread-au-pepites-de-chocolat",
@@ -52,6 +52,7 @@
       "id": "brownie-citron-framboise",
       "titre": "Brownie Citron Framboise",
       "labels": [
+        "végétarien",
         "dessert"
       ],
       "allergenes": [
@@ -60,7 +61,7 @@
         "oeuf"
       ],
       "search": "brownie citron framboise 120 gramme sucre 160 gramme beurre 50 millilitre jus de citron zeste citron 250 gramme farine 1 sachet levure 2 oeuf 80 gramme framboise 120 gramme sucre glace",
-      "hash": "5fe57393c1d08d24"
+      "hash": "8af2017af834463f"
     },
     {
       "id": "buddha-bowl-quinoa-tofu-grille-sauce-tahini",
@@ -69,15 +70,15 @@
         "végétarien",
         "repas",
         "sans-lactose",
-        "sans-gluten",
         "vegan"
       ],
       "allergenes": [
+        "gluten",
         "soja",
         "sesame"
       ],
       "search": "buddha bowl quinoa & tofu grille, sauce tahini 80 g quinoa (sec) 150 g tofu ferme 150 g haricots verts 1 petite betterave cuite 30 g jeunes pousses sauce soja huile d'olive tahini 1/2 citron 1 gousse ail graines de courge (option)",
-      "hash": "fe3b7363ff496b19"
+      "hash": "49e6a1601aa2623f"
     },
     {
       "id": "cake-tropical-kiwi-noix-de-coco",
@@ -180,17 +181,17 @@
       "labels": [
         "végétarien",
         "sans-lactose",
-        "sans-gluten",
         "accompagnement",
         "vegan"
       ],
       "allergenes": [
+        "gluten",
         "soja",
         "sesame",
         "celeri"
       ],
       "search": "chou vert mijote aux petits legumes 1/4 chou vert 1/4 carotte 1/4 branche celeri 1/4 oignon 1/4 gousse ail 1/2 cuillere a soupe sauce soja 1 cuillere a cafe huile de sesame toaste 1 cuillere a cafe graines de sesame (ou gomasio) huile d'olive",
-      "hash": "8f0bf221a45039ed"
+      "hash": "de856ac6ae220729"
     },
     {
       "id": "cookies-aux-pepites-de-chocolat",
@@ -478,9 +479,11 @@
         "repas",
         "sans-gluten"
       ],
-      "allergenes": [],
+      "allergenes": [
+        "lait"
+      ],
       "search": "gratin d'endives au fromage 167 g endives 33 g vieux-lille 83 g pommes de terre 5 g margarine sel poivre",
-      "hash": "f181df4d5675bc6f"
+      "hash": "279af8c973ad46ea"
     },
     {
       "id": "gratin-de-blettes-a-la-ricotta-salade-et-pain",
@@ -564,12 +567,13 @@
         "repas"
       ],
       "allergenes": [
+        "gluten",
         "lait",
         "oeuf",
         "soja"
       ],
       "search": "lasagnes d'ete aux legumes du soleil 6 feuilles de lasagne aux oeufs frais 3 courgettes 1 aubergine 1 poivron 600 g tomates 80 g eminces de soja deshydrates 1 oignon 2 gousses ail 250 g ricotta 1 oeuf 60 g parmesan 3 cuilleres a soupe huile d'olive 10 feuilles basilic frais 1 cuillere a cafe herbes de provence 1/2 cuillere a cafe sel 1 pincee poivre",
-      "hash": "e1c0b31cd4735e5a"
+      "hash": "c3266c3fcee60834"
     },
     {
       "id": "madeleines-legeres-au-citron",
@@ -623,6 +627,7 @@
       "id": "moelleux-amande-framboise",
       "titre": "Moelleux amande-framboise",
       "labels": [
+        "végétarien",
         "dessert"
       ],
       "allergenes": [
@@ -631,7 +636,7 @@
         "fruits-a-coque"
       ],
       "search": "moelleux amande-framboise 150 g poudre d'amandes 3 oeufs (moyens) 80 g beurre doux 40 g sucre de canne blond (ou 30 g de miel) 6 g levure chimique 1 pincee sel fin 1 zeste de citron jaune non traite (facultatif) 250 g framboises surgelees",
-      "hash": "8a486a9a68e9d0e3"
+      "hash": "1d1f43557e68b26e"
     },
     {
       "id": "moelleux-aux-abricots",
@@ -683,6 +688,7 @@
       "id": "muffins-aux-peches-blanches-coeur-de-compote-croute-d-amandes",
       "titre": "Muffins aux pêches blanches, cœur de compote & croûte d'amandes",
       "labels": [
+        "végétarien",
         "dessert"
       ],
       "allergenes": [
@@ -692,7 +698,7 @@
         "fruits-a-coque"
       ],
       "search": "muffins aux peches blanches, coeur de compote & croute d'amandes 240 grammes farine t55 60 grammes poudre d'amandes 1.5 cuillere a cafe levure chimique 0.3 cuillere a cafe bicarbonate de soude 0.3 cuillere a cafe sel fin 2 gros oeufs 80 grammes sucre de canne blond 1 cuillere a soupe sucre (pour faire degorger les peches) 1 cuillere a soupe miel liquide 130 grammes yaourt grec ou fromage blanc epais 65 grammes huile neutre (tournesol, pepins de raisin) 1 cuillere a cafe extrait de vanille 1 citron jaune non traite (zeste + jus) 5 peches blanches bien mures 3 cuilleres a soupe amandes effilees 2 cuilleres a soupe eclats d'amandes 3 cuilleres a soupe pralin",
-      "hash": "9490a67e1fccc2b2"
+      "hash": "f478c8fcc242371d"
     },
     {
       "id": "muffins-groseilles-chocolat-blanc",
@@ -760,8 +766,7 @@
       "labels": [
         "végétarien",
         "repas",
-        "sans-lactose",
-        "sans-gluten"
+        "sans-lactose"
       ],
       "allergenes": [
         "gluten",
@@ -770,7 +775,7 @@
         "fruits-a-coque"
       ],
       "search": "pad thai vegetarien aux feves et tofu fume 50 g nouilles de riz 1/2 oignon tige 1/2 gousse ail 5 g gingembre 50 g tofu fume 50 g feves 1 oeuf 1 cuillere a cafe pate de tamarin 1 cuillere a soupe sauce soja 1/4 citron vert 5 g coriandre 20 g noix de cajou 1 cuillere a cafe huile d'olive sauce sriracha (facultatif)",
-      "hash": "e6bcdd60541aa842"
+      "hash": "7ff1c3f9c25d5e37"
     },
     {
       "id": "pancakes-lettons",
@@ -813,10 +818,12 @@
         "viande"
       ],
       "allergenes": [
+        "gluten",
+        "lait",
         "oeuf"
       ],
       "search": "pates a la carbonara 400 g de linguines 4 oeufs 200 g de pecorino 150 g de guanciale sel poivre huile vegetale",
-      "hash": "b98f13a681d75434"
+      "hash": "b3ce6f3472bbe5ed"
     },
     {
       "id": "pates-alla-norma-aubergine-ricotta-parmesan-pois-chiches",
@@ -1138,6 +1145,7 @@
       "id": "tartelettes-aux-framboises",
       "titre": "Tartelettes Aux Framboises",
       "labels": [
+        "végétarien",
         "dessert"
       ],
       "allergenes": [
@@ -1146,7 +1154,7 @@
         "oeuf"
       ],
       "search": "tartelettes aux framboises 1 pate sablee 25 cl de lait 1 gousse de vanille 2 jaunes d'oeuf 60 gr de sucre 20 gr de maizena 250 gr de framboises sucre glace",
-      "hash": "16d26b46843af9d4"
+      "hash": "52840d9757583550"
     },
     {
       "id": "tartelettes-normandes",
@@ -1189,11 +1197,12 @@
         "repas"
       ],
       "allergenes": [
+        "gluten",
         "lait",
         "soja"
       ],
       "search": "tian de courgettes, tomates & tofu marine, lit de lentilles vertes, feta 80 g lentille verte 150 g tofu ferme 200 g courgette 200 g tomate 50 g oignon 1 gousse ail 40 g feta 15 g graine de courge 1 cuillere a soupe huile d'olive 1 cuillere a cafe sauce soja 1/2 citron 1 cuillere a cafe origan seche 1 feuille laurier 5 g basilic frais 1 pincee poivre",
-      "hash": "568417ecc55da15a"
+      "hash": "6ecddc1ac08bc3fe"
     },
     {
       "id": "tofu-brouille-aux-courgettes-tomates-pain-complet",
@@ -1216,7 +1225,6 @@
       "labels": [
         "végétarien",
         "repas",
-        "sans-lactose",
         "sans-gluten"
       ],
       "allergenes": [
@@ -1224,7 +1232,7 @@
         "oeuf"
       ],
       "search": "tortilla pommes de terre & oignons, feta, salade 2 oeufs 150 g pommes de terre 1/2 oignon 30 g feta huile d'olive 30 g salade verte sel poivre",
-      "hash": "3313015672ba2d96"
+      "hash": "8c73416f73bbdb58"
     },
     {
       "id": "veloute-de-lentilles-corail-tomates-au-lait-de-soja-courgettes-roties",
