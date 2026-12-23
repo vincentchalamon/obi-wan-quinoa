@@ -26,10 +26,10 @@
     "végétarien",
     "repas",
     "sans-lactose",
-    "sans-gluten",
     "vegan"
   ],
   "allergenes": [
+    "gluten",
     "soja",
     "sesame"
   ],

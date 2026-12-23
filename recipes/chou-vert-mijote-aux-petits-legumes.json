@@ -23,11 +23,11 @@
   "labels": [
     "végétarien",
     "sans-lactose",
-    "sans-gluten",
     "accompagnement",
     "vegan"
   ],
   "allergenes": [
+    "gluten",
     "soja",
     "sesame",
     "celeri"

@@ -1,7 +1,7 @@
 {
   "id": "tartelettes-aux-framboises",
   "titre": "Tartelettes Aux Framboises",
-  "portions": 1,
+  "portions": 4,
   "ingredients": [
     "1 pâte sablée",
     "25 cl de lait",
@@ -22,6 +22,7 @@
     "Disposez joliment des framboises sur chaque tartelette, puis saupoudrez de sucre glace."
   ],
   "labels": [
+    "végétarien",
     "dessert"
   ],
   "allergenes": [
