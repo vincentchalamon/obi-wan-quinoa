@@ -1,5 +1,5 @@
 {
-  "version": "aab4782dc5151219",
+  "version": "7f4308b3518ec6cc",
   "recipes": [
     {
       "id": "banana-bread-au-pepites-de-chocolat",
@@ -14,8 +14,8 @@
         "oeuf",
         "fruits-a-coque"
       ],
-      "search": "banana bread au pepites de chocolat 4 bananes bien mures (+ 1 pour le decor) 80 g de yaourt a la grecque (0-3% pour la legerete) 50 g de cassonade 50 g de sucre en poudre 110 g de beurre mou 1 c. a cafe d'extrait de vanille 3 oeufs moyen 320 g de farine (t45 ou t55) 1 c. a cafe bombee de levure chimique 1 c. a cafe de bicarbonate de soude 1 pincee de sel 100 g de pepites de chocolat noir (70% de cacao) 80g de cerneaux de noix (optionnel) confiture d'abricot ou miel liquide (pour le \"sirop brillance\")",
-      "hash": "e349898273d63122"
+      "search": "banana bread au pepites de chocolat 4 bananes bien mures (+ 1 pour le decor) 80 g de yaourt a la grecque (0-3% pour la legerete) 50 g de cassonade 50 g de sucre en poudre 110 g de beurre mou 1 c. a cafe d'extrait de vanille 3 oeufs moyen 320 g de farine (t45 ou t55) 1 c. a cafe bombee de levure chimique 1 c. a cafe de bicarbonate de soude 1 pincee de sel 100 g de pepites de chocolat noir (70% de cacao) 80g de cerneaux de noix (optionnel) 2 c. a soupe de confiture d'abricot (ou miel liquide, pour le sirop de brillance)",
+      "hash": "1ae167cb3ea645a3"
     },
     {
       "id": "bouchees-moelleuses-aux-pommes",
@@ -30,8 +30,8 @@
         "lait",
         "oeuf"
       ],
-      "search": "bouchees moelleuses aux pommes 190 g farine 150 g sucre 3 unite oeuf 1/2 paquet levure 15 cl creme liquide 75 g beurre 2 pommes",
-      "hash": "fc57e5bc56305635"
+      "search": "bouchees moelleuses aux pommes 190 g farine 150 g sucre 3 unite oeuf 1/2 paquet levure 15 cl creme liquide 75 g beurre 2 pommes 2 cuilleres a soupe calvados sucre vanille",
+      "hash": "090516406b849ee5"
     },
     {
       "id": "boulgour-aux-legumes-d-ete-rotis",
@@ -126,7 +126,7 @@
         "fruits-a-coque"
       ],
       "search": "carotte cake 4 oeufs 250g de farine 200g de sucre brun 300g de carottes rapees 200ml d'huile vegetale 2 cuilleres a cafe de levure chimique 1 cuillere a cafe de bicarbonate de soude 1 pincee de sel 2 cuilleres a cafe de cannelle en poudre 100g de noix concassees (optionnel) 1 cuillere a cafe d'extrait de vanille 100g de beurre mou 300g de fromage a la creme (type philadelphia) 150g de sucre glace 1 cuillere a cafe d'extrait de vanille carottes en sucre",
-      "hash": "59bfc15d97ee9b0f"
+      "hash": "d7730f24143dce89"
     },
     {
       "id": "cheesecake-a-la-banane-et-beurre-de-cacahuete",
@@ -205,7 +205,7 @@
         "oeuf"
       ],
       "search": "cookies aux pepites de chocolat 300 g de farine t55 15 g de maizena (fecule de mais) 105 g de beurre demi-sel (mou, pommade) 90 g de cassonade 45 g de sucre blanc 2 oeufs (1 oeuf entier + 1 jaune) 1 sachet de levure chimique 1 cuillere a soupe d'extrait de vanille liquide 1 pincee de bicarbonate alimentaire 150g de pepites de chocolat",
-      "hash": "d182c7efab768432"
+      "hash": "98b20326b08316ab"
     },
     {
       "id": "courge-eight-ball-farcie-aux-eminces-de-soja-et-riz-salade-de-radis",
@@ -452,7 +452,7 @@
         "fruits-a-coque"
       ],
       "search": "gateau poire amande 8 poires 90 g amande en poudre 180 g farine 4 oeuf(s) 150 ml lait 120 g beurre 90 g sucre 30 g amandes effilees 15 g sucre vanille 1.5 sachet levure chimique 7 gouttes essence d'amande amere",
-      "hash": "af2c2dc91f33cce0"
+      "hash": "ca85f55027b1b3ed"
     },
     {
       "id": "gateau-pomme-mascarpone",
@@ -646,8 +646,8 @@
         "lait",
         "oeuf"
       ],
-      "search": "moelleux aux abricots 20 abricots 150 g de beurre 100 g de sucre 4 oeufs 200 g de farine 1 sachet de levure chimique 1 zeste de citron 1 sachet de sucre vanille",
-      "hash": "c7b4f1e219f167fe"
+      "search": "moelleux aux abricots 20 abricots 150 g de beurre 100 g de sucre 4 oeufs 200 g de farine 1 sachet de levure chimique 1 zeste de citron 1 sachet de sucre vanille sucre glace",
+      "hash": "edc976930478dcf2"
     },
     {
       "id": "moussaka-bulgare",
@@ -691,8 +691,8 @@
         "oeuf",
         "fruits-a-coque"
       ],
-      "search": "muffins aux peches blanches, coeur de compote & croute d'amandes 240 grammes farine t55 60 grammes poudre d'amandes 1.5 cuillere a cafe levure chimique 0.3 cuillere a cafe bicarbonate de soude 0.3 cuillere a cafe sel fin 2 gros oeufs 80 grammes sucre de canne blond 1 cuillere a cafe sucre pour faire degorger les peches 1 cuillere a cafe miel liquide 130 grammes yaourt grec ou fromage blanc epais 65 grammes huile neutre (tournesol, pepins de raisin) 1 cuillere a cafe extrait de vanille 1 citron jaune non traite (zeste + jus) 5 peches blanches bien mures 3 cuillere a cafe amandes effilees 2 cuillere a cafe eclats d'amandes 3 cuillere a cafe pralin",
-      "hash": "053a85dd3ef5aac9"
+      "search": "muffins aux peches blanches, coeur de compote & croute d'amandes 240 grammes farine t55 60 grammes poudre d'amandes 1.5 cuillere a cafe levure chimique 0.3 cuillere a cafe bicarbonate de soude 0.3 cuillere a cafe sel fin 2 gros oeufs 80 grammes sucre de canne blond 1 cuillere a soupe sucre (pour faire degorger les peches) 1 cuillere a soupe miel liquide 130 grammes yaourt grec ou fromage blanc epais 65 grammes huile neutre (tournesol, pepins de raisin) 1 cuillere a cafe extrait de vanille 1 citron jaune non traite (zeste + jus) 5 peches blanches bien mures 3 cuilleres a soupe amandes effilees 2 cuilleres a soupe eclats d'amandes 3 cuilleres a soupe pralin",
+      "hash": "9490a67e1fccc2b2"
     },
     {
       "id": "muffins-groseilles-chocolat-blanc",
@@ -722,8 +722,8 @@
         "oeuf",
         "fruits-a-coque"
       ],
-      "search": "muffins moelleux \"coeur de pomme\" et zeste de citron 3 pommes jus de citron jaune 200g de farine t55 50g de sucre en poudre 1 sachet de levure chimique 1/2 cuillere a cafe de bicarbonate de soude 1 pincee de sel 2 oeufs 125g fromage blanc (3% pour une onctuosite sans gras) 2 a 4 cuilleres a soupe de miel (ou sirop d'agave, ou 1 cuillere a soupe de cassonade) 1 cuillere a cafe d'extrait de vanille 12 moules a muffins (6x3cm) zeste de citron (optionnel) 1 pincee de cannelle (ou cardamome, optionnel, pour sublimer la pomme ou le citron) amandes effilees (ou eclats, optionnel, a poser dessus avant cuisson) sucre glace (optionnel, pour la deco post-cuisson)",
-      "hash": "b134a84bc5ce506a"
+      "search": "muffins moelleux \"coeur de pomme\" et zeste de citron 3 pommes jus de citron jaune 200g de farine t55 50g de sucre en poudre 1 sachet de levure chimique 1/2 cuillere a cafe de bicarbonate de soude 1 pincee de sel 2 oeufs 125g fromage blanc (3% pour une onctuosite sans gras) 2 a 4 cuilleres a soupe de miel (ou sirop d'agave, ou 1 cuillere a soupe de cassonade) 1 cuillere a cafe d'extrait de vanille zeste de citron (optionnel) 1 pincee de cannelle (ou cardamome, optionnel, pour sublimer la pomme ou le citron) amandes effilees (ou eclats, optionnel, a poser dessus avant cuisson) sucre glace (optionnel, pour la deco post-cuisson)",
+      "hash": "30551a093171af49"
     },
     {
       "id": "omelette-aux-blettes-feta-salade-et-pain",
@@ -1146,7 +1146,7 @@
         "oeuf"
       ],
       "search": "tartelettes aux framboises 1 pate sablee 25 cl de lait 1 gousse de vanille 2 jaunes d'oeuf 60 gr de sucre 20 gr de maizena 250 gr de framboises sucre glace",
-      "hash": "aad4c9062925f131"
+      "hash": "16d26b46843af9d4"
     },
     {
       "id": "tartelettes-normandes",
@@ -1163,7 +1163,7 @@
         "fruits-a-coque"
       ],
       "search": "tartelettes normandes 150 g beurre doux 100 g sucre glace 1 piece(s) oeuf(s) 250 g farine de ble t55 50 g poudre d'amande 4 piece(s) pomme(s) 100 g sucre en poudre 25 cl creme liquide entiere 4 piece(s) oeuf(s) 50 g sucre glace 10 g beurre doux",
-      "hash": "bac565a3df2a5099"
+      "hash": "e29c958c637a377f"
     },
     {
       "id": "tempeh-teriyaki-nouilles-courgette-edamame-skyr",
