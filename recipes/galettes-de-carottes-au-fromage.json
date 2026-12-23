@@ -7,12 +7,16 @@
     "2,5 cl crème liquide",
     "13 g farine",
     "63 g carottes râpées",
-    "25 g gruyère râpé"
+    "25 g gruyère râpé",
+    "5 g beurre",
+    "1/4 cuillère à soupe huile végétale",
+    "sel",
+    "poivre"
   ],
   "etapes": [
-    "Fouettez 3 oeufs avec 10 cl de crème liquide et 50 g de farine.",
-    "Ajoutez 250 g de carottes râpées et 100 g de gruyère râpé. Salez et poivrez, mélangez.",
-    "Laissez reposer 15 min. Faites chauffer 20 g de beurre et 1 cuillère à soupe d'huile dans une poêle. Formez des galettes.",
+    "Fouettez l'oeuf avec la crème liquide et la farine.",
+    "Ajoutez les carottes râpées et le gruyère râpé. Salez et poivrez, mélangez.",
+    "Laissez reposer 15 min. Faites chauffer le beurre et l'huile dans une poêle. Formez des galettes.",
     "Faites dorer à feu doux 5 min de chaque côté.",
     "Egouttez sur du papier absorbant et servez."
   ],
@@ -25,7 +29,7 @@
     "lait",
     "oeuf"
   ],
-  "kcal": 300,
+  "kcal": 370,
   "prot": 14,
   "image": "recipes/images/galettes-de-carottes-au-fromage.jpg"
 }

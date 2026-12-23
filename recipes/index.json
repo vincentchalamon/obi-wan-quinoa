@@ -1,5 +1,5 @@
 {
-  "version": "ebffcdaa9931ac9b",
+  "version": "aab4782dc5151219",
   "recipes": [
     {
       "id": "banana-bread-au-pepites-de-chocolat",
@@ -156,8 +156,8 @@
         "gluten",
         "lait"
       ],
-      "search": "chicon gratin 6 endives 50 g de beurre 50 g de farine 50 cl de lait 6 tranches de jambon 1 vieux lille (optionnel)",
-      "hash": "0a91bf3f8094acc2"
+      "search": "chicon gratin 6 endives 50 g de beurre 50 g de farine 50 cl de lait 6 tranches de jambon 1 vieux lille (optionnel) fromage rape muscade sel poivre",
+      "hash": "9529cecf19227762"
     },
     {
       "id": "chili-sin-carne-haricots-rouges-soja-riz",
@@ -236,7 +236,7 @@
         "lait"
       ],
       "search": "courge shiatsu farcie au riz et chorizo 1/4 courge shiatsu (~500 g) 40 g riz basmati (sec) 1/4 oignon 1 cuillere a cafe huile d'olive 1/2 cuillere a cafe melange d'epices guacamole 1/4 cuillere a cafe paprika 50 g chorizo 100 g tomate concassee (en boite) 25 g cheddar rape persil plat",
-      "hash": "7b1ebd530160b8b8"
+      "hash": "9653292eafe98185"
     },
     {
       "id": "creme-de-courgettes",
@@ -249,8 +249,8 @@
         "gluten",
         "lait"
       ],
-      "search": "creme de courgettes ! 3/4 courgette 38 g creme fraiche epaisse 20 g gruyere 1/4 oignon 88 g pates sel poivre",
-      "hash": "39d52f1897749b59"
+      "search": "creme de courgettes ! 3/4 courgette 38 g creme fraiche epaisse 20 g gruyere 1/4 oignon 88 g pates sel poivre huile d'olive",
+      "hash": "f33d8fa760e37189"
     },
     {
       "id": "crepes",
@@ -294,8 +294,8 @@
         "lait",
         "soja"
       ],
-      "search": "curry de lentilles corail & tofu, epinards, riz & yaourt 80 g lentilles corail (seches) 130 g tofu ferme 150 g epinards frais 60 ml lait de coco 70 g riz basmati (sec) 1/2 oignon 1 gousse ail 5 g gingembre 1 cuillere a cafe curcuma 1 cuillere a cafe cumin huile d'olive 100 g yaourt grec 1/2 citron",
-      "hash": "13290ed06bc03d03"
+      "search": "curry de lentilles corail & tofu, epinards, riz & yaourt 80 g lentilles corail (seches) 130 g tofu ferme 150 g epinards frais 60 ml lait de coco 70 g riz basmati (sec) 1/2 oignon 1 gousse ail 5 g gingembre 1 cuillere a cafe curry 1 cuillere a cafe curcuma 1 cuillere a cafe cumin huile d'olive 100 g yaourt grec 1/2 citron",
+      "hash": "8e359c068545e34d"
     },
     {
       "id": "falafels-au-four-taboule-de-boulgour-tzatziki",
@@ -323,8 +323,8 @@
         "lait",
         "oeuf"
       ],
-      "search": "galettes de carottes au fromage 3/4 oeuf 2,5 cl creme liquide 13 g farine 63 g carottes rapees 25 g gruyere rape",
-      "hash": "5ce7982ae3765ea5"
+      "search": "galettes de carottes au fromage 3/4 oeuf 2,5 cl creme liquide 13 g farine 63 g carottes rapees 25 g gruyere rape 5 g beurre 1/4 cuillere a soupe huile vegetale sel poivre",
+      "hash": "f4816b31e05ec7e1"
     },
     {
       "id": "galettes-de-chou-romanesco",
@@ -340,7 +340,7 @@
         "fruits-a-coque"
       ],
       "search": "galettes de chou romanesco 200 g chou romanesco 20 g farine 1/4 oeuf 1 cuillere a soupe lait 1/2 cuillere a soupe creme 13 g fromage rape huile d'olive sel poivre noix de muscade",
-      "hash": "9c73191e98d764e3"
+      "hash": "57d149dbb31e5bec"
     },
     {
       "id": "gaspacho-de-legumes-d-ete-pois-chiches-tofu-fume-croustillants-pommes-de-terre-roties",
@@ -538,8 +538,8 @@
         "gluten",
         "lait"
       ],
-      "search": "lasagne a la ricotta et aux epinards 2 pates a lasagne 55 g ricotta 30 g mozzarella 9 g parmesan rape 50 g bebes epinards 1/8 oignon 1/2 gousse ail 1/2 cuillere a soupe huile d'olive 200 g tomates concassees (en boite) 8 ml creme liquide (35%) origan muscade",
-      "hash": "0a0eb3189ee8b400"
+      "search": "lasagne a la ricotta et aux epinards 2 pates a lasagne 55 g ricotta 30 g mozzarella 9 g parmesan rape 50 g bebes epinards 1/8 oignon 1/2 gousse ail 1/2 cuillere a soupe huile d'olive 200 g tomates concassees (en boite) 8 ml creme liquide (35%) origan muscade sel poivre",
+      "hash": "9867ad8ba1b3a34d"
     },
     {
       "id": "lasagnes-au-potimarron-chevre-et-noisette",
@@ -770,7 +770,7 @@
         "fruits-a-coque"
       ],
       "search": "pad thai vegetarien aux feves et tofu fume 50 g nouilles de riz 1/2 oignon tige 1/2 gousse ail 5 g gingembre 50 g tofu fume 50 g feves 1 oeuf 1 cuillere a cafe pate de tamarin 1 cuillere a soupe sauce soja 1/4 citron vert 5 g coriandre 20 g noix de cajou 1 cuillere a cafe huile d'olive sauce sriracha (facultatif)",
-      "hash": "ab836bbcac9311d2"
+      "hash": "e6bcdd60541aa842"
     },
     {
       "id": "pancakes-lettons",
@@ -786,7 +786,7 @@
         "oeuf"
       ],
       "search": "pancakes lettons 10 pommes de terre 2 oeufs 1 oignon 1 gousse d'ail poivre huile sel epices",
-      "hash": "a778e6dc6fc55c37"
+      "hash": "cec67fdd9bd5a805"
     },
     {
       "id": "pancakes-vegan",
@@ -816,7 +816,7 @@
         "oeuf"
       ],
       "search": "pates a la carbonara 400 g de linguines 4 oeufs 200 g de pecorino 150 g de guanciale sel poivre huile vegetale",
-      "hash": "1109421af35af787"
+      "hash": "b98f13a681d75434"
     },
     {
       "id": "pates-alla-norma-aubergine-ricotta-parmesan-pois-chiches",
@@ -844,8 +844,8 @@
         "lait",
         "fruits-a-coque"
       ],
-      "search": "pates au pesto 80 g pates (seches) 17 g roquette (ou basilic) 5 g coriandre 1/2 gousse ail 8 g parmesan rape 8 g pignons de pin (ou amandes) 10 g tomates sechees huile d'olive sel",
-      "hash": "1352a1eb22d6afc4"
+      "search": "pates au pesto 80 g pates (seches) 17 g roquette (ou basilic) 5 g coriandre 1/2 gousse ail 8 g parmesan rape 8 g pignons de pin (ou amandes) 10 g tomates sechees 1 cuillere a cafe huile d'olive sel",
+      "hash": "b3620f8c078d2cdc"
     },
     {
       "id": "pates-aux-oeufs-frais",
@@ -860,7 +860,7 @@
         "oeuf"
       ],
       "search": "pates aux oeufs frais 75 g farine 1/4 oeuf extra-frais 1 jaune d'oeuf 8 ml huile d'olive eau",
-      "hash": "89b4f6946fce655a"
+      "hash": "43dac6c3ce42c87a"
     },
     {
       "id": "pates-courgette-faux-lardons",
@@ -905,8 +905,8 @@
       "allergenes": [
         "celeri"
       ],
-      "search": "poivrons farcis a la russe 2 oignons 400 g de boeuf 6 poivons 1 kg de tomates 2 celeris 1 oignon rouge 3 carottes 400 g de riz huile sel herbes aromatiques epices",
-      "hash": "d088952f73781615"
+      "search": "poivrons farcis a la russe 2 oignons 400 g de boeuf hache 6 poivrons 1 kg de tomates 2 celeris 1 oignon rouge 3 carottes 400 g de riz huile sel herbes aromatiques epices",
+      "hash": "9f7f3670a53f1822"
     },
     {
       "id": "quiche-aux-epinards-et-chevre",
@@ -949,8 +949,8 @@
       "allergenes": [
         "lait"
       ],
-      "search": "risotto aux champignons et safran 100 g riz a risotto (arborio, sec) 1 cuillere a cafe huile d'olive 1 pincee safran 25 g parmesan 2 cl vin blanc sec 15 cl bouillon de legumes 50 g champignons",
-      "hash": "0b1f1ce0598e4db7"
+      "search": "risotto aux champignons et safran 100 g riz a risotto (arborio, sec) 1 cuillere a cafe huile d'olive 1 pincee safran 25 g parmesan 2 cl vin blanc sec 35 cl bouillon de legumes 50 g champignons",
+      "hash": "76455ba830da073d"
     },
     {
       "id": "risotto-de-coquillettes-courgette-petits-pois-pois-chiches-parmesan",
@@ -964,7 +964,7 @@
         "lait"
       ],
       "search": "risotto de coquillettes, courgette, petits pois, pois chiches & parmesan 90 g coquillettes (seches) 1/2 courgette 100 g petits pois 150 g pois chiches egouttes 40 g parmesan vegetarien 1/2 oignon 1 gousse ail bouillon de legumes huile d'olive 150 g fromage blanc sel poivre",
-      "hash": "8c96835ab89db0e7"
+      "hash": "9349ca41f5940d4b"
     },
     {
       "id": "risotto-milanais",
@@ -1179,7 +1179,7 @@
         "sesame"
       ],
       "search": "tempeh teriyaki, nouilles, courgette & edamame, skyr 120 g tempeh 80 g nouilles (ble/soba) (seches) 1 courgette 80 g petits pois 90 g edamame ecosses sauce soja sirop d'erable 1 gousse ail 5 g gingembre huile de sesame graines de sesame 100 g skyr",
-      "hash": "ee7d8ce51649ffb4"
+      "hash": "38b29fe7e8235c99"
     },
     {
       "id": "tian-de-courgettes-tomates-tofu-marine-lit-de-lentilles-vertes-feta",
@@ -1224,7 +1224,7 @@
         "oeuf"
       ],
       "search": "tortilla pommes de terre & oignons, feta, salade 2 oeufs 150 g pommes de terre 1/2 oignon 30 g feta huile d'olive 30 g salade verte sel poivre",
-      "hash": "0bdc4a18dec614e9"
+      "hash": "3313015672ba2d96"
     },
     {
       "id": "veloute-de-lentilles-corail-tomates-au-lait-de-soja-courgettes-roties",
