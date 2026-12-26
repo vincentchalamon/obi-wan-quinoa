@@ -10,10 +10,13 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
       document.documentElement.style.fontSize = '200%'
     })
   })
+  await page.goto('/recipes/risotto-aux-champignons?servings=50')
+  await page.getByRole('button', { name: 'Ajouter aux courses' }).click()
   for (const path of [
     '/?type=SIDE_DISH&diet=LOW_FAT&without=NUTS&maxDuration=90&rest=excluded&maxCalories=300',
     '/recipes/risotto-aux-champignons?servings=50',
     '/recipes/risotto-aux-champignons/cook',
+    '/shopping',
     '/settings',
     '/nulle-part',
   ]) {

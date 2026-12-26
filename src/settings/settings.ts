@@ -4,7 +4,12 @@ import type { UnitSystem } from '../recipe/quantity'
 export type Theme = 'system' | 'light' | 'dark'
 
 /** `index.html` lit aussi cette clé, pour poser le thème avant le premier affichage. */
-export const settings = createStore('settings', { units: 'metric' as UnitSystem, theme: 'system' as Theme })
+export const settings = createStore('settings', {
+  units: 'metric' as UnitSystem,
+  theme: 'system' as Theme,
+  /** Fonctionnalité "Liste de courses". Désactivée, elle n'apparaît nulle part, et la liste est gardée. */
+  shopping: true,
+})
 
 export function followTheme() {
   const apply = () => {

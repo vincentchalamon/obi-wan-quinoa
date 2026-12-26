@@ -9,7 +9,8 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
-- Favoris et réglages (unités, thème), gardés sur l'appareil.
+- Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
+- Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Désactivable.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -18,13 +19,21 @@ Règles d'affichage :
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
 - L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
 
+Liste de courses :
+
+- Une ligne par produit, toutes recettes confondues. Des grammes et des pièces ne s'additionnent pas : "2 + 300 g". Ce qui se compte s'arrondit à l'unité supérieure, une fois additionné.
+- Cocher veut dire "pris" ou "déjà à la maison" : un seul geste. Un article coché reste à sa place, barré, tant que la page est ouverte : rien ne bouge sous le doigt. À la visite suivante, il est replié en bas.
+- Ce qui se trouve souvent dans un placard (sel, huile, farine) est à part, en dernier : "Déjà chez vous ?".
+- Eau et glaçons n'y vont jamais. Une précision qui ne sert qu'en cuisine ("fondu, pour la pâte") ne s'affiche pas.
+- Un geste qui touche plusieurs articles s'annule, sans délai ni confirmation.
+
 ## Principes
 
 - **Sans API.** L'application vit seule : ne rien prévoir pour une future API.
 - **Un seul code, deux builds** : l'APK (Capacitor) et la PWA (`--mode pwa`, GitHub Pages, sous `/obi-wan-quinoa/`). Le natif se limite à ce que la WebView ne sait pas faire.
 - Les recettes et les photos sont embarquées (`recipes/` : un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
 - Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
-- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil, dans `localStorage`.
+- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression, courses) reste sur l'appareil, dans `localStorage`.
 - Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
 
 ## Stack
@@ -40,6 +49,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - `restDuration` : l'attente finale, quand il ne reste qu'à démouler, garnir ou servir. Un gâteau entier en a une, le temps de refroidir, même sans minuteur ni étape. Les petits gâteaux en ont une si la recette dit de les laisser refroidir. Moins de 15 min : la compter dans `duration`. Le total n'est écrit nulle part, l'application le calcule.
 - `allergens` : parmi les 14 à déclaration obligatoire, tous ceux des ingrédients, même facultatifs ou au choix. Un produit du commerce compte pour ce que l'étiquette des grandes marques annonce souvent : céleri et blé d'un bouillon, blé de la levure chimique, soja du chocolat, moutarde du curry, œufs des lasagnes, sulfites du vin, du vinaigre, de la moutarde, des tomates séchées et de la coco râpée. Dans le doute, le déclarer. Une simple trace ne compte pas. Sans allergène : `[]`, et la fiche le dit. Un ingrédient que le test ne reconnaît pas s'ajoute à `CONTAINS` (`contract.test.ts`).
 - `seasons` : d'après les ingrédients frais principaux et un calendrier de saison français. Oignon, ail, carotte, pomme de terre, agrumes en petite quantité, conserves, surgelés et produits secs ne comptent pas. Deux ingrédients de saisons différentes : le plus abondant décide. Faisable toute l'année : les quatre saisons. Sert au filtre seulement, jamais affiché sur une recette.
+- Chaque ingrédient a un rayon dans la liste de courses : celui que le test ne reconnaît pas s'ajoute à `RULES` (`src/shopping/aisles.ts`). Un même produit écrit autrement s'ajoute à `SYNONYMS` (`shopping.ts`).
 - Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
@@ -81,7 +91,8 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Conventions
 
 - Code, identifiants et commits en anglais ; textes affichés et commentaires en français.
-- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/settings/`.
+- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`.
+- Fonctionnalité désactivable : un booléen dans `settings`, un `Feature` dans les réglages. Désactivée, son lien et ses boutons disparaissent, son adresse répond 404, ses données sont gardées.
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.

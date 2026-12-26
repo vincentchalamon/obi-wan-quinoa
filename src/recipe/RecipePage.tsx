@@ -17,6 +17,7 @@ import { formatClock } from '../cooking/formatClock'
 import { cooking, launchTimer, useStepTimer } from '../cooking/state'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
+import { AddToShopping } from '../shopping/AddToShopping'
 import { describeDuration, formatDuration, parseDuration } from './duration'
 import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
@@ -55,6 +56,8 @@ export function RecipePage() {
         <div className="print:hidden">
           {state?.fromFavorites ? (
             <BackLink to="/favorites">Favoris</BackLink>
+          ) : state?.fromShopping ? (
+            <BackLink to="/shopping">Courses</BackLink>
           ) : (
             <BackLink to="/">Toutes les recettes</BackLink>
           )}
@@ -139,6 +142,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
   const { state } = useLocation()
   const [, setParams] = useSearchParams()
   const { servings, initial } = useServings(recipe)
+  const { shopping } = settings.use()
 
   function change(next: number) {
     setParams(next === initial ? {} : { servings: String(next) }, {
@@ -176,6 +180,7 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
           +
         </ServingsButton>
       </div>
+      {shopping && <AddToShopping recipe={recipe} servings={servings} />}
       <ul className="text-lg print:columns-2 print:gap-12 print:[column-rule:1px_solid_var(--color-panel-line)]">
         {recipe.ingredients.map((ingredient, index) => (
           <IngredientRow
