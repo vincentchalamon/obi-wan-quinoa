@@ -1,0 +1,71 @@
+{
+  "title": "Cake marbré potimarron et chocolat",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 12,
+  "calories": 290,
+  "duration": "PT2H50M",
+  "restDuration": "PT1H",
+  "cookware": "moule à cake de 25 cm",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "potimarron",
+      "precision": "épépiné, avec la peau",
+      "quantity": { "value": 450, "unit": "GRAM" }
+    },
+    { "name": "œufs", "precision": "à température ambiante", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "cassonade", "quantity": { "value": 110, "unit": "GRAM" } },
+    { "name": "sirop d'érable", "quantity": { "value": 40, "unit": "GRAM" } },
+    {
+      "name": "beurre",
+      "precision": "fondu et tiédi, pour la pâte",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "sel fin", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "chocolat noir", "quantity": { "value": 130, "unit": "GRAM" } },
+    {
+      "name": "beurre",
+      "precision": "à fondre avec le chocolat",
+      "quantity": { "value": 30, "unit": "GRAM" }
+    },
+    { "name": "beurre", "precision": "mou, pour la fente" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C en chaleur tournante." },
+    { "text": "Couper le potimarron en gros cubes et l'étaler sur une plaque." },
+    { "text": "Rôtir à 200 °C, jusqu'à ce que le potimarron soit très tendre.", "duration": "PT30M" },
+    { "text": "Le mixer en purée lisse et laisser tiédir." },
+    { "text": "Faire fondre le chocolat et le beurre au bain-marie, puis mélanger." },
+    {
+      "text": "Fouetter les œufs, la cassonade et le sirop d'érable, jusqu'à ce que le mélange soit clair et ait doublé de volume.",
+      "duration": "PT5M"
+    },
+    { "text": "Incorporer la purée de potimarron, puis verser le beurre fondu en filet." },
+    {
+      "text": "Tamiser la farine, la levure et le sel, puis les incorporer à la maryse, juste assez pour que la farine disparaisse."
+    },
+    { "text": "Prélever un peu moins de la moitié de la pâte et la mélanger au chocolat fondu." },
+    { "text": "Verser les deux pâtes en grosses cuillerées alternées dans le moule beurré et chemisé." },
+    { "text": "Passer une lame en zigzag, une seule fois pour garder un marbrage net." },
+    { "text": "Couvrir et réserver au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Préchauffer le four à 160 °C en chaleur tournante." },
+    { "text": "Tracer une ligne de beurre mou sur la longueur du cake, pour une jolie fente." },
+    {
+      "text": "Enfourner à 160 °C dans le tiers inférieur, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT1H"
+    },
+    { "text": "Laisser reposer dans le moule.", "duration": "PT10M" },
+    { "text": "Démouler et envelopper le cake encore tiède de film alimentaire." }
+  ],
+  "tips": "Encore meilleur le lendemain.\nLe repos au réfrigérateur peut durer une nuit : le dôme est plus régulier et la mie plus fine.\nSi le dessus colore trop, le couvrir de papier d'aluminium après 30 min.\nVariante : 1 c. à café de cannelle et ½ c. à café de gingembre dans la farine, ou un peu de sirop d'érable sur le cake tiède.",
+  "photo": {
+    "author": "Salim Virji",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cortado_and_marble_cake_(6836431945)_(2).jpg"
+  }
+}

@@ -1,41 +1,62 @@
 {
-  "id": "madeleines-legeres-au-citron",
-  "titre": "Madeleines légères au citron",
-  "portions": 4,
+  "title": "Madeleines légères au citron",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 350,
+  "duration": "PT2H45M",
+  "restDuration": "PT15M",
+  "cookware": "moule à madeleines",
+  "ovenTemperature": 220,
+  "recommended": false,
   "ingredients": [
-    "2 œufs (gros)",
-    "50 g sucre",
-    "20 g miel",
-    "120 g farine",
-    "5 g levure chimique",
-    "65 g beurre",
-    "40 ml crème de soja",
-    "1 citron bio (zeste)",
-    "22 ml jus de citron (ou eau de fleur d'oranger)",
-    "1 g sel"
+    { "name": "œufs", "precision": "gros", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sucre en poudre", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "miel", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "beurre", "quantity": { "value": 65, "unit": "GRAM" } },
+    { "name": "crème de soja", "quantity": { "value": 40, "unit": "MILLILITER" } },
+    {
+      "name": "citron",
+      "precision": "non traité, pour le zeste",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    {
+      "name": "jus de citron",
+      "precision": "ou eau de fleur d'oranger",
+      "quantity": { "value": 22, "unit": "MILLILITER" }
+    },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Faire fondre le beurre, puis le laisser tiédir. Un beurre trop chaud ferait gonfler les œufs trop tôt.",
-    "Fouetter les œufs avec le sucre, le miel et le sel pendant 3 minutes, jusqu'à ce que le mélange pâlisse et devienne légèrement mousseux.",
-    "Incorporer les zestes de citron avec le jus de citron (ou eau de fleur d'oranger) et la crème de soja. Mélanger jusqu'à homogénéité.",
-    "Tamiser la farine avec la levure chimique par-dessus, puis incorporer délicatement à la maryse sans trop travailler la pâte.",
-    "Verser le beurre tiédi et mélanger juste assez pour obtenir une pâte lisse et brillante.",
-    "Couvrir et placer au réfrigérateur 2h (ou 1h au congélateur). Ce choc thermique est ce qui crée la fameuse bosse.",
-    "Préchauffer le four à 220°C. Beurrer-fariner le moule (ou utiliser un moule en silicone) et remplir chaque empreinte aux 3/4 seulement.",
-    "Enfourner 6 minutes à 220°C, puis baisser à 180°C et poursuivre 6-7 min, jusqu'à ce que les bords soient dorés et la bosse bien formée.",
-    "Démouler immédiatement et laisser refroidir sur une grille."
+  "steps": [
+    { "text": "Faire fondre le beurre, puis le laisser tiédir." },
+    {
+      "text": "Fouetter les œufs avec le sucre, le miel et le sel, jusqu'à ce que le mélange pâlisse et mousse.",
+      "duration": "PT3M"
+    },
+    { "text": "Ajouter le zeste de citron." },
+    { "text": "Incorporer le jus de citron et la crème de soja." },
+    { "text": "Tamiser la farine et la levure dessus, puis les incorporer délicatement à la maryse." },
+    { "text": "Verser le beurre tiède et mélanger juste assez pour obtenir une pâte lisse et brillante." },
+    {
+      "text": "Couvrir et réserver au réfrigérateur : c'est ce froid qui crée la bosse.",
+      "duration": "PT2H"
+    },
+    { "text": "Préchauffer le four à 220 °C." },
+    { "text": "Beurrer et fariner le moule, puis remplir les empreintes aux trois quarts." },
+    { "text": "Enfourner à 220 °C.", "duration": "PT6M" },
+    {
+      "text": "Baisser le four à 180 °C et poursuivre 6 à 7 min, jusqu'à ce que les bords soient dorés.",
+      "duration": "PT6M"
+    },
+    { "text": "Démouler aussitôt et laisser refroidir sur une grille." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "soja"
-  ],
-  "kcal": 350,
-  "prot": 7,
-  "image": "recipes/images/madeleines-legeres-au-citron.jpg"
+  "tips": "Pour aller plus vite, 1 h au congélateur remplace les 2 h de réfrigérateur.",
+  "photo": {
+    "author": "Un Chausson",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Madeleine_01.JPG"
+  }
 }

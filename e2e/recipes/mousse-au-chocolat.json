@@ -1,0 +1,69 @@
+{
+  "title": "Mousse au chocolat",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 310,
+  "duration": "PT30M",
+  "restDuration": "PT3H",
+  "cookware": "ramequins",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "chocolat noir",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 6,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Faire fondre le chocolat au bain-marie, puis le laisser tiédir.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Séparer les blancs des jaunes d'œufs."
+    },
+    {
+      "text": "Incorporer les jaunes au chocolat en mélangeant vivement."
+    },
+    {
+      "text": "Monter les blancs en neige ferme avec le sel, puis ajouter le sucre."
+    },
+    {
+      "text": "Incorporer les blancs au mélange en plusieurs fois, délicatement."
+    },
+    {
+      "text": "Répartir dans les ramequins et laisser prendre au frais.",
+      "duration": "PT3H"
+    }
+  ],
+  "photo": {
+    "author": "ElodiV",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mousse-chocolat-sans-oeuf-vegane-vegetalienne.jpg"
+  }
+}

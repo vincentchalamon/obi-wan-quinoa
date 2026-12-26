@@ -1,0 +1,96 @@
+{
+  "title": "Gaspacho",
+  "type": "STARTER",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 110,
+  "duration": "PT25M",
+  "restDuration": "PT2H",
+  "cookware": "mixeur",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "tomates",
+      "precision": "bien mûres",
+      "quantity": {
+        "value": 1000,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "concombre",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "poivron rouge",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 1,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "pain",
+      "precision": "rassis",
+      "quantity": {
+        "value": 2,
+        "unit": "SLICE"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "vinaigre de Xérès",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Faire tremper le pain dans un peu d'eau.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Couper les tomates, le concombre et le poivron en morceaux."
+    },
+    {
+      "text": "Mixer les légumes avec l'ail, le pain essoré, l'huile, le vinaigre et le sel."
+    },
+    {
+      "text": "Passer au tamis pour une texture plus fine."
+    },
+    {
+      "text": "Laisser refroidir au frais.",
+      "duration": "PT2H"
+    }
+  ],
+  "photo": {
+    "author": "IBM España.",
+    "license": "Domaine public",
+    "source": "https://www.flickr.com/photos/115281417@N03/25276197685"
+  }
+}

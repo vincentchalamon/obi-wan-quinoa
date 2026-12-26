@@ -1,0 +1,65 @@
+{
+  "title": "Citronnade à la menthe",
+  "type": "DRINK",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 70,
+  "duration": "PT30M",
+  "cookware": "carafe",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "citrons",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "bien fraîche",
+      "quantity": {
+        "value": 1000,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "menthe",
+      "quantity": {
+        "value": 10,
+        "unit": "LEAF"
+      }
+    },
+    {
+      "name": "glaçons",
+      "precision": "pour servir"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Prélever le zeste d'un citron, puis presser tous les citrons."
+    },
+    {
+      "text": "Chauffer le zeste et le sucre avec un verre d'eau, jusqu'à ce que le sucre soit dissous.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Ajouter la menthe hors du feu et laisser infuser.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Filtrer, puis ajouter le jus des citrons et le reste de l'eau."
+    },
+    {
+      "text": "Servir avec des glaçons."
+    }
+  ]
+}

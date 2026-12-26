@@ -1,0 +1,53 @@
+{
+  "title": "Lasagnes potimarron, chèvre et noisette",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 690,
+  "duration": "PT1H25M",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    { "name": "lasagnes sèches", "quantity": { "value": 8, "unit": "LEAF" } },
+    { "name": "potimarron", "quantity": { "value": 800, "unit": "GRAM" } },
+    { "name": "oignons", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "bûche de chèvre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "noisettes", "precision": "grillées", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "beurre", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 500, "unit": "MILLILITER" } },
+    { "name": "huile d'olive" },
+    { "name": "thym" },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Couper le potimarron en petits dés." },
+    { "text": "Émincer les oignons et écraser l'ail." },
+    { "text": "Faire revenir les oignons et l'ail dans un filet d'huile d'olive." },
+    {
+      "text": "Ajouter le potimarron, saler, poivrer et cuire à couvert sur feu moyen.",
+      "duration": "PT15M"
+    },
+    { "text": "Pendant ce temps, couper la bûche de chèvre en rondelles et concasser les noisettes." },
+    { "text": "Préchauffer le four à 200 °C." },
+    { "text": "Pour la béchamel, faire fondre le beurre, ajouter la farine et remuer." },
+    { "text": "Verser le lait en remuant à feu doux, jusqu'à ce que la béchamel épaississe." },
+    { "text": "Hors du feu, assaisonner la béchamel de sel, de poivre et de thym." },
+    { "text": "Couper les lasagnes aux dimensions du plat." },
+    { "text": "Étaler une fine couche de béchamel au fond du plat." },
+    {
+      "text": "Alterner les lasagnes, le potimarron, le chèvre et les noisettes, en gardant de la béchamel et des noisettes pour le dessus."
+    },
+    { "text": "Finir par la béchamel et parsemer des dernières noisettes." },
+    { "text": "Enfourner à 200 °C.", "duration": "PT30M" }
+  ],
+  "photo": {
+    "author": "Anna.Massini",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_lasagna.jpg"
+  }
+}

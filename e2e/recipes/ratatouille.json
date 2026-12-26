@@ -1,0 +1,105 @@
+{
+  "title": "Ratatouille",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 170,
+  "duration": "PT1H30M",
+  "cookware": "cocotte",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "aubergines",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "courgettes",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "poivrons",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "tomates",
+      "quantity": {
+        "value": 6,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "oignons",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 3,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 5,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "thym",
+      "quantity": {
+        "value": 2,
+        "unit": "BRANCH"
+      }
+    },
+    {
+      "name": "laurier",
+      "quantity": {
+        "value": 1,
+        "unit": "LEAF"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Couper tous les légumes en dés de même taille, en les gardant séparés."
+    },
+    {
+      "text": "Faire dorer les aubergines dans l'huile, puis les réserver.",
+      "duration": "PT8M"
+    },
+    {
+      "text": "Faire de même avec les courgettes.",
+      "duration": "PT6M"
+    },
+    {
+      "text": "Faire fondre les oignons et les poivrons.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Ajouter les tomates, l'ail, le thym et le laurier, puis tous les légumes."
+    },
+    {
+      "text": "Couvrir et laisser mijoter à feu doux.",
+      "duration": "PT45M"
+    }
+  ],
+  "photo": {
+    "author": "Ordercrazy",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_mit_H%C3%BCttenk%C3%A4se.jpg"
+  }
+}

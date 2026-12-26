@@ -1,0 +1,58 @@
+{
+  "title": "Tian de courgette, tomate et tofu",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 910,
+  "duration": "PT1H15M",
+  "cookware": "petit plat à gratin",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles vertes", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "tofu ferme", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "tomate", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "feta", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "graines de courge", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sauce soja", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "origan", "precision": "séché", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "laurier", "quantity": { "value": 1, "unit": "LEAF" } },
+    { "name": "basilic frais", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    {
+      "text": "Rincer les lentilles et les cuire dans l'eau frémissante avec le laurier.",
+      "duration": "PT20M"
+    },
+    { "text": "Les égoutter et retirer le laurier." },
+    { "text": "Couper le tofu en tranches de 5 mm." },
+    {
+      "text": "Le faire mariner avec la sauce soja, le jus du citron, l'origan et la moitié de l'huile.",
+      "duration": "PT10M"
+    },
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Émincer finement l'oignon et l'ail, les mélanger aux lentilles et étaler le tout au fond du plat."
+    },
+    { "text": "Couper la courgette et la tomate en rondelles de 3 mm." },
+    {
+      "text": "Ranger à la verticale sur les lentilles, bien serré, en alternant courgette, tomate et tofu."
+    },
+    { "text": "Arroser du reste de la marinade et de l'huile, puis poivrer." },
+    { "text": "Enfourner à 200 °C, jusqu'à ce que les légumes soient fondants.", "duration": "PT35M" },
+    { "text": "Émietter la feta, parsemer de graines de courge et remettre au four.", "duration": "PT5M" },
+    { "text": "Parsemer de basilic ciselé et servir tiède." }
+  ],
+  "photo": {
+    "author": "Jack145945",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_home_cooked.jpg"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Pancakes aux noix",
+  "type": "BREAKFAST",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 440,
+  "duration": "PT45M",
+  "cookware": "poêle antiadhésive",
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "farine de blé",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 300,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "fondu",
+      "quantity": {
+        "value": 40,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 1,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "cerneaux de noix",
+      "precision": "concassés"
+    },
+    {
+      "name": "sirop d'érable",
+      "precision": "pour servir"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Mélanger la farine, le sucre, la levure et le sel dans un saladier."
+    },
+    {
+      "text": "Creuser un puits, y casser les œufs, puis verser le lait petit à petit en fouettant."
+    },
+    {
+      "text": "Ajouter le beurre fondu et mélanger sans insister."
+    },
+    {
+      "text": "Laisser reposer la pâte.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Verser une petite louche de pâte dans la poêle chaude et cuire jusqu'à l'apparition de bulles.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Retourner le pancake et finir la cuisson.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Empiler, ajouter les noix et napper de sirop."
+    }
+  ],
+  "photo": {
+    "author": "Mae Mu",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg"
+  }
+}

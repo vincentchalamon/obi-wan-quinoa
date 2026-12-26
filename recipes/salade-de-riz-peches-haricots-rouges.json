@@ -1,0 +1,52 @@
+{
+  "title": "Salade de riz, pêches et haricots rouges",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 840,
+  "duration": "PT25M",
+  "cookware": "poêle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "riz basmati", "quantity": { "value": 70, "unit": "GRAM" } },
+    {
+      "name": "haricots rouges",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 180, "unit": "GRAM" }
+    },
+    { "name": "pêches", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "oignon rouge", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "radis", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "tomates cerises", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "vinaigre de vin", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "fromage blanc", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "ciboulette", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Cuire le riz dans l'eau bouillante salée, 10 à 12 min ou le temps indiqué sur le paquet.",
+      "duration": "PT10M"
+    },
+    { "text": "L'égoutter et le laisser tiédir." },
+    {
+      "text": "Couper les pêches en quartiers et les poêler 3 à 4 min à feu vif dans la moitié de l'huile, jusqu'à ce qu'elles caramélisent.",
+      "duration": "PT3M"
+    },
+    { "text": "Émincer l'oignon rouge, couper les radis en rondelles et les tomates cerises en deux." },
+    {
+      "text": "Mélanger le riz tiède, les haricots rouges, l'oignon, les radis et les tomates cerises avec le reste de l'huile et le vinaigre."
+    },
+    { "text": "Saler et poivrer." },
+    { "text": "Ciseler la ciboulette et la mélanger au fromage blanc." },
+    { "text": "Dresser la salade, disposer les pêches dessus et ajouter une quenelle de fromage blanc." }
+  ],
+  "photo": {
+    "author": "Steven Depolo",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bean_Rice_Salad.jpg"
+  }
+}

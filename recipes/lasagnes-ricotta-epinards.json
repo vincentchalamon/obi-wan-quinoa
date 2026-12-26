@@ -1,0 +1,74 @@
+{
+  "title": "Lasagnes ricotta et épinards",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "AUTUMN"],
+  "servings": 4,
+  "calories": 490,
+  "duration": "PT1H30M",
+  "restDuration": "PT15M",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 190,
+  "recommended": true,
+  "ingredients": [
+    { "name": "lasagnes sèches", "quantity": { "value": 8, "unit": "LEAF" } },
+    { "name": "ricotta", "quantity": { "value": 220, "unit": "GRAM" } },
+    { "name": "mozzarella", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 35, "unit": "GRAM" } },
+    { "name": "jeunes pousses d'épinards", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    {
+      "name": "tomates concassées",
+      "precision": "en conserve",
+      "quantity": { "value": 800, "unit": "GRAM" }
+    },
+    { "name": "crème liquide", "precision": "entière", "quantity": { "value": 30, "unit": "MILLILITER" } },
+    { "name": "origan" },
+    { "name": "muscade" },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Hacher finement l'oignon et l'ail." },
+    {
+      "text": "Dans une casserole, faire revenir l'oignon et la moitié de l'ail dans la moitié de l'huile, à feu moyen.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Ajouter les tomates et l'origan, porter à ébullition et laisser mijoter.",
+      "duration": "PT15M"
+    },
+    { "text": "Saler et poivrer la sauce, puis réserver." },
+    {
+      "text": "Dans une grande casserole, faire tomber les épinards à feu vif avec le reste de l'ail et de l'huile.",
+      "duration": "PT2M"
+    },
+    { "text": "Égoutter les épinards en les pressant, laisser tiédir, puis les hacher grossièrement." },
+    {
+      "text": "Mélanger les épinards, la ricotta, la crème, la muscade et les trois quarts du parmesan, puis saler et poivrer."
+    },
+    { "text": "Préchauffer le four à 190 °C, grille au centre." },
+    {
+      "text": "Cuire les lasagnes al dente à l'eau bouillante salée, les égoutter et les huiler légèrement."
+    },
+    { "text": "Les couper aux dimensions du plat." },
+    { "text": "Étaler un peu de sauce au fond du plat et couvrir d'un rang de lasagnes." },
+    {
+      "text": "Répartir de la sauce, un peu de mozzarella et de parmesan, un rang de lasagnes, puis une partie de la farce."
+    },
+    {
+      "text": "Recommencer jusqu'à épuisement de la farce, en gardant un rang de lasagnes, de la sauce et de la mozzarella."
+    },
+    { "text": "Finir par les lasagnes, la sauce, puis la mozzarella." },
+    { "text": "Enfourner à 190 °C, le plat posé sur une plaque.", "duration": "PT35M" },
+    { "text": "Laisser reposer avant de servir.", "duration": "PT15M" }
+  ],
+  "tips": "À l'avance : monter les lasagnes sans la mozzarella du dessus. Elles peuvent aussi être congelées à ce moment-là.\nMontées à l'avance, elles demandent 10 min de cuisson en plus.\nPour un dessus plus doré, finir sous le gril.",
+  "photo": {
+    "author": "bryan...",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%8F%A0%E8%8F%9C%26%E7%91%9E%E5%8F%AF%E9%81%94%E8%B5%B7%E5%8F%B8%E5%8D%83%E5%B1%A4%E9%BA%B5,_Spinach_%26_Ricotta_Lasagna,_LONGTABLE,_%E5%8F%B0%E5%8C%97_(15708119113).jpg"
+  }
+}

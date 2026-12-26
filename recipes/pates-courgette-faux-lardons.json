@@ -1,32 +1,46 @@
 {
-  "id": "pates-courgette-faux-lardons",
-  "titre": "Pâtes courgette & faux-lardons",
-  "portions": 1,
+  "title": "Pâtes à la courgette et aux lardons végétaux",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 790,
+  "duration": "PT25M",
+  "cookware": "poêle",
+  "recommended": false,
   "ingredients": [
-    "90 g pâtes (sèches)",
-    "120 g faux lardons de soja",
-    "1 courgette",
-    "1/2 oignon",
-    "1 gousse ail",
-    "huile d’olive",
-    "amandes effilées (option)"
+    { "name": "pâtes", "quantity": { "value": 90, "unit": "GRAM" } },
+    {
+      "name": "allumettes végétales",
+      "precision": "fumées, à base de soja",
+      "quantity": { "value": 120, "unit": "GRAM" }
+    },
+    { "name": "courgette", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    {
+      "name": "amandes effilées",
+      "precision": "facultatif",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    }
   ],
-  "etapes": [
-    "Cuire les pâtes à l’eau bouillante salée al dente, puis les égoutter en réservant une louche d’eau de cuisson.",
-    "Émincer l’oignon et couper la courgette en demi-rondelles, les faire revenir 6-8 min à feu moyen-vif dans l’huile jusqu’à ce qu’ils soient dorés.",
-    "Ajouter les faux lardons de soja et l’ail écrasé, poursuivre 4-5 min à feu vif jusqu’à ce que les lardons soient bien colorés.",
-    "Verser les pâtes avec un peu d’eau de cuisson, mélanger 1 min à feu vif pour lier et enrober.",
-    "Servir parsemé d’amandes effilées."
+  "steps": [
+    { "text": "Cuire les pâtes al dente dans l'eau bouillante salée, selon le paquet." },
+    { "text": "Les égoutter en gardant une louche d'eau de cuisson." },
+    { "text": "Émincer l'oignon et couper la courgette en demi-rondelles." },
+    { "text": "Les faire dorer dans l'huile 6 à 8 min, à feu moyen à vif.", "duration": "PT6M" },
+    { "text": "Écraser l'ail et l'ajouter avec les allumettes végétales." },
+    { "text": "Poursuivre 4 à 5 min à feu vif, jusqu'à ce que ce soit bien coloré.", "duration": "PT4M" },
+    {
+      "text": "Ajouter les pâtes et un peu d'eau de cuisson, puis mélanger à feu vif pour lier.",
+      "duration": "PT1M"
+    },
+    { "text": "Servir parsemé d'amandes effilées." }
   ],
-  "labels": [
-    "végétarien",
-    "repas"
-  ],
-  "allergenes": [
-    "gluten",
-    "soja",
-    "fruits-a-coque"
-  ],
-  "kcal": 900,
-  "prot": 56
+  "photo": {
+    "author": "Civa61",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fusilli_pomodorini_e_zucchine.jpg"
+  }
 }

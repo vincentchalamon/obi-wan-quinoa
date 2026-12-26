@@ -1,36 +1,49 @@
 {
-  "id": "gateau-au-yaourt",
-  "titre": "Gâteau Au Yaourt",
-  "portions": 6,
+  "title": "Gâteau au yaourt",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 300,
+  "duration": "PT45M",
+  "restDuration": "PT45M",
+  "cookware": "moule à manqué",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "1 Yaourt",
-    "3 Oeufs",
-    "2 Pots de sucre",
-    "3 Pots de farine",
-    "1 sachet Levure",
-    "1 sachet Sucre vanillé",
-    "1 Pot d’huile d’arachide",
-    "1 gousse Vanille",
-    "20 g Beurre pour le moule"
+    { "name": "yaourt nature", "quantity": { "value": 125, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "sucre en poudre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 220, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    {
+      "name": "huile végétale",
+      "precision": "tournesol ou arachide",
+      "quantity": { "value": 80, "unit": "MILLILITER" }
+    },
+    {
+      "name": "gousse de vanille",
+      "precision": "ou extrait de vanille",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "beurre", "precision": "pour le moule", "quantity": { "value": 10, "unit": "GRAM" } }
   ],
-  "etapes": [
-    "Préchauffez le four th. 6 (180 °C). Beurrez un moule à manqué.",
-    "Versez le yaourt dans un saladier. Lavez et essuyez le pot qui servira de doseur. Fendez la gousse de vanille dans la longueur et prélevez les graines en grattant à l’aide d’un couteau.",
-    "Fouettez les œufs entiers avec le sucre et ajoutez-les au yaourt et mélangez. Puis versez la farine, la levure, les graines de vanilles, le sucre vanillé, l’huile et mélangez bien pour obtenir une pâte lisse et homogène.",
-    "Versez la pâte dans le moule. Enfournez pour 30 minutes. Laissez refroidir sur la grille du four, puis démoulez. Servez froid."
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Graisser le moule avec le beurre." },
+    { "text": "Fendre la gousse de vanille et en gratter les graines." },
+    { "text": "Fouetter les œufs avec le sucre jusqu'à ce que le mélange blanchisse." },
+    { "text": "Ajouter le yaourt, les graines de vanille et l'huile, puis mélanger." },
+    { "text": "Tamiser la farine et la levure, puis les incorporer jusqu'à obtenir une pâte lisse." },
+    {
+      "text": "Verser dans le moule et enfourner à 180 °C pendant 30 à 35 min, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT30M"
+    },
+    { "text": "Laisser refroidir sur une grille, puis démouler." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "arachide"
-  ],
-  "kcal": 645,
-  "prot": 9,
-  "image": "recipes/images/gateau-au-yaourt.jpg"
+  "photo": {
+    "author": "Antoine",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quatre-quarts.jpg"
+  }
 }

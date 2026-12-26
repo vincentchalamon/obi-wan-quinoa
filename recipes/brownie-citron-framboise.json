@@ -1,38 +1,59 @@
 {
-  "id": "brownie-citron-framboise",
-  "titre": "Brownie Citron Framboise",
-  "portions": 8,
+  "title": "Brownie citron et framboise",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 8,
+  "calories": 410,
+  "duration": "PT45M",
+  "restDuration": "PT1H",
+  "cookware": "moule carré",
+  "ovenTemperature": 175,
+  "recommended": false,
   "ingredients": [
-    "120 gramme sucre",
-    "160 gramme beurre",
-    "50 millilitre jus de citron",
-    "zeste citron",
-    "250 gramme farine",
-    "1 sachet levure",
-    "2 oeuf",
-    "80 gramme framboise",
-    "120 gramme sucre glace"
+    { "name": "sucre en poudre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "beurre", "quantity": { "value": 160, "unit": "GRAM" } },
+    {
+      "name": "citron",
+      "precision": "non traité, pour le zeste",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    {
+      "name": "jus de citron",
+      "precision": "pour la pâte",
+      "quantity": { "value": 50, "unit": "MILLILITER" }
+    },
+    {
+      "name": "jus de citron",
+      "precision": "pour le glaçage",
+      "quantity": { "value": 20, "unit": "MILLILITER" }
+    },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "framboises", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "sucre glace", "quantity": { "value": 120, "unit": "GRAM" } }
   ],
-  "etapes": [
-    "Faire fondre le beurre",
-    "Blanchir les oeufs avec le sucre. Ajouter le jus et le zeste d'un citron",
-    "Ajouter la farine et la levure à la préparation. Bien mélanger",
-    "Mettre une feuille de papier sulfurisé/papier parchemin au fond du moule. Remplir le moule avec la préparation",
-    "Laver les framboises, les incruster dans la prépation",
-    "Cuire a 175 degrés Celcius pendant 20-25 minutes selon la consistence souhaitée",
-    "Laisser refroidir.",
-    "Pendant ce temps préparer un glacage citron en mélangeant le sucre glacé et le jus d'un demi citron.",
-    "Recouvrir avec et laisser le glacage sécher"
+  "steps": [
+    { "text": "Préchauffer le four à 175 °C." },
+    { "text": "Faire fondre le beurre." },
+    { "text": "Fouetter les œufs avec le sucre en poudre jusqu'à ce que le mélange blanchisse." },
+    { "text": "Ajouter le beurre fondu et le zeste de citron." },
+    { "text": "Verser le jus de citron pour la pâte et mélanger." },
+    { "text": "Ajouter la farine et la levure, puis bien mélanger." },
+    { "text": "Garnir le moule de papier cuisson et y verser la pâte." },
+    { "text": "Laver les framboises et les enfoncer dans la pâte." },
+    {
+      "text": "Enfourner à 175 °C pendant 20 à 25 min, selon la consistance souhaitée.",
+      "duration": "PT20M"
+    },
+    { "text": "Laisser refroidir." },
+    { "text": "Mélanger le sucre glace et le jus de citron pour le glaçage." },
+    { "text": "Étaler le glaçage sur le brownie et laisser sécher." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 405,
-  "prot": 5
+  "photo": {
+    "author": "Montanabw",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lemon_bars_with_raspberries.jpg"
+  }
 }

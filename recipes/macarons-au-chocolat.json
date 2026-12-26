@@ -1,0 +1,50 @@
+{
+  "title": "Macarons au chocolat",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 20,
+  "calories": 50,
+  "duration": "PT1H30M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 160,
+  "recommended": false,
+  "ingredients": [
+    { "name": "chocolat noir", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "crème liquide", "quantity": { "value": 40, "unit": "MILLILITER" } },
+    { "name": "beurre", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "blancs d'œufs", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sucre", "precision": "en poudre", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 35, "unit": "GRAM" } },
+    { "name": "cacao", "precision": "non sucré", "quantity": { "value": 4, "unit": "GRAM" } },
+    { "name": "sucre glace", "quantity": { "value": 65, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Faire fondre le chocolat au bain-marie." },
+    { "text": "Chauffer la crème, puis la verser sur le chocolat avec le beurre en morceaux." },
+    {
+      "text": "Mélanger doucement cette ganache jusqu'à ce qu'elle soit homogène, puis la laisser refroidir."
+    },
+    { "text": "Préchauffer le four à 160 °C." },
+    { "text": "Mixer très finement la poudre d'amandes, le cacao et le sucre glace." },
+    { "text": "Monter les blancs d'œufs en neige pas trop ferme, en ajoutant le sucre petit à petit." },
+    {
+      "text": "Tamiser le mélange aux amandes sur les blancs et l'incorporer à la maryse, en soulevant bien la masse."
+    },
+    { "text": "Dresser les coques à la poche, en quinconce, sur du papier cuisson." },
+    {
+      "text": "Poser la plaque sur une lèchefrite et enfourner à 160 °C pendant 12 à 15 min : les coques résistent un peu quand on essaie de les bouger.",
+      "duration": "PT12M"
+    },
+    {
+      "text": "Faire glisser un peu d'eau froide entre le papier et la plaque, attendre un peu, puis décoller les coques."
+    },
+    { "text": "Garnir une coque de ganache et la recouvrir d'une autre." }
+  ],
+  "tips": "Encore meilleurs le lendemain, après une nuit au réfrigérateur dans une boîte hermétique.",
+  "photo": {
+    "author": "Michelle Naherny",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DarkChocolateMacarons.jpg"
+  }
+}

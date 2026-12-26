@@ -1,0 +1,68 @@
+{
+  "title": "Riz au lait",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 260,
+  "duration": "PT50M",
+  "restDuration": "PT1H",
+  "cookware": "casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "riz rond",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait",
+      "precision": "entier",
+      "quantity": {
+        "value": 1000,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 60,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "vanille",
+      "precision": "gousse fendue",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Porter le lait à frémissement avec la vanille et le sel."
+    },
+    {
+      "text": "Verser le riz en pluie et cuire à feu très doux, en remuant souvent.",
+      "duration": "PT35M"
+    },
+    {
+      "text": "Ajouter le sucre et poursuivre la cuisson.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Répartir dans des coupelles et laisser refroidir.",
+      "duration": "PT1H"
+    }
+  ]
+}

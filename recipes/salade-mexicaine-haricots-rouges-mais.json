@@ -1,0 +1,54 @@
+{
+  "title": "Salade mexicaine haricots rouges et maïs",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 750,
+  "duration": "PT20M",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "haricots rouges",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 250, "unit": "GRAM" }
+    },
+    { "name": "maïs", "precision": "en conserve, égoutté", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "poivron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "concombre", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "tomate", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "échalote", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "feta", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "citron vert", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    {
+      "name": "coriandre fraîche",
+      "precision": "ou persil, ciselée",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "paprika", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Cuire l'œuf dans l'eau bouillante, pour qu'il soit dur.", "duration": "PT9M" },
+    { "text": "Le rafraîchir et l'écaler." },
+    { "text": "Rincer et égoutter les haricots rouges et le maïs." },
+    { "text": "Couper le poivron et la tomate en petits dés, et le concombre en demi-lunes." },
+    { "text": "Émincer finement l'échalote et la rincer à l'eau froide pour l'adoucir." },
+    {
+      "text": "Réunir dans un saladier les haricots rouges, le maïs, le poivron, le concombre, la tomate et l'échalote."
+    },
+    { "text": "Assaisonner avec l'huile, le jus du citron vert, le cumin, le paprika, le sel et le poivre." },
+    { "text": "Ajouter la coriandre et mélanger." },
+    { "text": "Émietter la feta et poser l'œuf coupé en deux." }
+  ],
+  "photo": {
+    "author": "Daniel Sone",
+    "license": "Domaine public",
+    "source": "https://commons.wikimedia.org/wiki/File:Corn_and_black_bean_salad.jpg"
+  }
+}

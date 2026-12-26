@@ -1,0 +1,64 @@
+{
+  "title": "Curry de lentilles corail, tofu et épinards",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "AUTUMN"],
+  "servings": 1,
+  "calories": 1140,
+  "duration": "PT40M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles corail", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "tofu ferme", "quantity": { "value": 130, "unit": "GRAM" } },
+    { "name": "épinards frais", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "lait de coco", "quantity": { "value": 60, "unit": "MILLILITER" } },
+    { "name": "riz basmati", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "gingembre frais", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "curry", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "curcuma", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "eau", "quantity": { "value": 250, "unit": "MILLILITER" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "sel" }
+  ],
+  "steps": [
+    {
+      "text": "Rincer le riz et le cuire à l'eau bouillante salée, 10 à 12 min ou le temps indiqué sur le paquet.",
+      "duration": "PT10M"
+    },
+    { "text": "Égoutter le riz et le garder à couvert." },
+    {
+      "text": "Couper le tofu en cubes et les dorer à feu vif dans la moitié de l'huile, jusqu'à ce qu'ils soient croustillants.",
+      "duration": "PT8M"
+    },
+    { "text": "Réserver le tofu." },
+    {
+      "text": "Émincer l'oignon, l'ail et le gingembre, puis les faire revenir dans le reste de l'huile à feu moyen, jusqu'à ce qu'ils soient fondants.",
+      "duration": "PT4M"
+    },
+    {
+      "text": "Ajouter le curry, le curcuma et le cumin, puis remuer jusqu'à ce que les épices embaument.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Rincer les lentilles corail, les ajouter avec l'eau et laisser mijoter 12 à 15 min, jusqu'à ce qu'elles se défassent.",
+      "duration": "PT12M"
+    },
+    {
+      "text": "Ajouter le lait de coco, le tofu et les épinards, puis cuire 3 à 4 min, jusqu'à ce que la sauce nappe.",
+      "duration": "PT3M"
+    },
+    { "text": "Saler." },
+    { "text": "Servir sur le riz, avec un filet de citron et le yaourt à part." }
+  ],
+  "photo": {
+    "author": "Nithyasrm",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beetroot_leaves_dal.JPG"
+  }
+}

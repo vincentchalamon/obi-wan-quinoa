@@ -1,0 +1,110 @@
+{
+  "title": "Curry de légumes",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 420,
+  "duration": "PT45M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "chou-fleur",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "carottes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pois chiches",
+      "precision": "cuits",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 2,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "pâte de curry",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "lait de coco",
+      "quantity": {
+        "value": 400,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile de coco",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "riz basmati",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Séparer le chou-fleur en bouquets, couper les carottes en rondelles."
+    },
+    {
+      "text": "Faire revenir l'oignon et l'ail dans l'huile.",
+      "duration": "PT4M"
+    },
+    {
+      "text": "Ajouter la pâte de curry et mélanger pour libérer les arômes.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Ajouter le chou-fleur, les carottes et le lait de coco, puis laisser mijoter.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, cuire le riz.",
+      "duration": "PT11M"
+    },
+    {
+      "text": "Ajouter les pois chiches et réchauffer.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Servir le curry sur le riz."
+    }
+  ],
+  "photo": {
+    "author": "Miansari66",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mixed_Vegetable_Curry.JPG"
+  }
+}

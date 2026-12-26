@@ -1,40 +1,49 @@
 {
-  "id": "tarte-a-l-oignon",
-  "titre": "Tarte à l'oignon",
-  "portions": 4,
+  "title": "Tarte à l'oignon",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 560,
+  "duration": "PT1H20M",
+  "cookware": "moule à tarte",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "600 g d'oignons blancs",
-    "2 jaunes d'oeufs",
-    "15 cl de lait",
-    "15 cl de crème liquide entière",
-    "60 g de farine",
-    "Noix de muscade",
-    "Sel",
-    "Poivre",
-    "Beurre",
-    "1 pâte brisée"
+    { "name": "oignons blancs", "quantity": { "value": 600, "unit": "GRAM" } },
+    { "name": "jaunes d'œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 150, "unit": "MILLILITER" } },
+    { "name": "crème liquide", "precision": "entière", "quantity": { "value": 150, "unit": "MILLILITER" } },
+    { "name": "farine de blé", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "beurre", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "pâte brisée", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "Peler et émincer les oignons finement.",
-    "Faire fondre une noisette de beurre dans une poêle, y verser les oignons et les faire revenir pendant 10 minutes environ. Ils ne doivent pas colorer.",
-    "Laisser tiédir.",
-    "Préchausser le four à 180°C.",
-    "Disposer les oignons sur la pâte brisée en les répartissant bien.",
-    "Dans un bol, fouetter la crème, le lait, la farine et les jaunes d'oeufs avec le sel, le poivre et un peu de muscade.",
-    "Verser cet appareil sur les oignons",
-    "Enfourner 30 minutes à 180°C, puis 10 minutes à 200°C. La tarte doit être dorée.",
-    "Laisser reposer 10 minutes avant de servir."
+  "steps": [
+    { "text": "Peler les oignons et les émincer finement." },
+    {
+      "text": "Faire fondre le beurre et y faire revenir les oignons, sans les colorer.",
+      "duration": "PT10M"
+    },
+    { "text": "Laisser tiédir." },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Foncer le moule avec la pâte brisée et y répartir les oignons." },
+    {
+      "text": "Fouetter la crème, le lait, la farine et les jaunes d'œufs avec le sel, le poivre et la muscade."
+    },
+    { "text": "Verser sur les oignons." },
+    { "text": "Enfourner à 180 °C.", "duration": "PT30M" },
+    {
+      "text": "Monter le four à 200 °C et poursuivre, jusqu'à ce que la tarte soit dorée.",
+      "duration": "PT10M"
+    },
+    { "text": "Laisser reposer avant de servir.", "duration": "PT10M" }
   ],
-  "labels": [
-    "végétarien",
-    "repas"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "fruits-a-coque"
-  ],
-  "kcal": 275,
-  "prot": 8
+  "photo": {
+    "author": "Kirsten Loza",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarte_%C3%A0_l%27oignon_des_C%C3%A9vennes.jpg"
+  }
 }

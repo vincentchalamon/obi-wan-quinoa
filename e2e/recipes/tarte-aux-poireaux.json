@@ -1,0 +1,91 @@
+{
+  "title": "Tarte aux poireaux",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 390,
+  "duration": "PT1H15M",
+  "cookware": "moule à tarte",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pâte brisée",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "poireaux",
+      "quantity": {
+        "value": 5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "comté",
+      "precision": "végétarien, râpé",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 30,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "noix de muscade",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Émincer les poireaux et les laver soigneusement."
+    },
+    {
+      "text": "Les faire fondre dans le beurre à couvert, à feu doux.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Étaler la pâte dans le moule et la piquer à la fourchette."
+    },
+    {
+      "text": "Fouetter les œufs avec la crème et la muscade."
+    },
+    {
+      "text": "Répartir les poireaux sur la pâte, verser le mélange et couvrir de comté."
+    },
+    {
+      "text": "Enfourner à 180 °C.",
+      "duration": "PT35M"
+    }
+  ],
+  "photo": {
+    "author": "Andy Li",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quiche_-_Lily%27s_Cafe,_Brighton_2024-02-03.jpg"
+  }
+}

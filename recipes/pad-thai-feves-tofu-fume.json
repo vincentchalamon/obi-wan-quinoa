@@ -1,0 +1,55 @@
+{
+  "title": "Pad thaï aux fèves et tofu fumé",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 570,
+  "duration": "PT30M",
+  "cookware": "wok",
+  "recommended": true,
+  "ingredients": [
+    { "name": "nouilles de riz", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "tofu fumé", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "fèves", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon nouveau", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 0.5, "unit": "CLOVE" } },
+    { "name": "gingembre frais", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "pâte de tamarin", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sauce soja", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "eau", "quantity": { "value": 25, "unit": "MILLILITER" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "noix de cajou", "precision": "ou cacahuètes", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "coriandre fraîche", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "citron vert", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "sauce sriracha", "precision": "facultatif" }
+  ],
+  "steps": [
+    { "text": "Émincer l'oignon nouveau et l'ail, râper le gingembre." },
+    { "text": "Couper le tofu en dés et concasser les noix de cajou." },
+    { "text": "Mélanger la pâte de tamarin, la sauce soja et l'eau." },
+    { "text": "Cuire les fèves à l'eau bouillante, puis les égoutter.", "duration": "PT3M" },
+    {
+      "text": "Faire tremper les nouilles de riz dans un grand bol d'eau très chaude, puis les égoutter.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Chauffer l'huile dans le wok et y faire revenir l'oignon, l'ail et le gingembre.",
+      "duration": "PT1M"
+    },
+    { "text": "Ajouter le tofu et les fèves, puis cuire en remuant.", "duration": "PT1M" },
+    { "text": "Pousser le tout sur le côté, casser l'œuf dans le wok et le brouiller." },
+    { "text": "Tout mélanger, puis ajouter les nouilles et la sauce au tamarin." },
+    { "text": "Cuire en remuant, jusqu'à ce que la sauce soit absorbée.", "duration": "PT2M" },
+    {
+      "text": "Servir parsemé de noix de cajou et de coriandre ciselée, avec le citron vert et la sauce sriracha."
+    }
+  ],
+  "tips": "Pas de pâte de tamarin ? La sauce worcestershire convient, mais elle contient souvent de l'anchois.",
+  "photo": {
+    "author": "Mike Peel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:At_London_2026_0423.jpg"
+  }
+}

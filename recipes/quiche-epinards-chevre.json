@@ -1,0 +1,42 @@
+{
+  "title": "Quiche aux épinards et au chèvre",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 760,
+  "duration": "PT50M",
+  "cookware": "moule à tarte",
+  "ovenTemperature": 220,
+  "recommended": false,
+  "ingredients": [
+    { "name": "épinards", "precision": "surgelés, hachés", "quantity": { "value": 460, "unit": "GRAM" } },
+    { "name": "pâte brisée", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "crème fraîche", "quantity": { "value": 320, "unit": "MILLILITER" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 4, "unit": "TABLESPOON" } },
+    { "name": "bûche de chèvre", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 220 °C en chaleur tournante." },
+    {
+      "text": "Cuire les épinards à couvert dans une poêle chaude, jusqu'à ce qu'ils soient décongelés.",
+      "duration": "PT8M"
+    },
+    { "text": "Les égoutter en les pressant bien." },
+    { "text": "Battre les œufs en omelette dans un saladier." },
+    { "text": "Ajouter la crème, le parmesan, la muscade, le sel et le poivre, puis les épinards." },
+    { "text": "Foncer le moule avec la pâte brisée et y verser la préparation." },
+    { "text": "Couper la bûche de chèvre en rondelles et les disposer dessus." },
+    { "text": "Enfourner à 220 °C, jusqu'à ce que la pâte soit bien cuite.", "duration": "PT30M" }
+  ],
+  "tips": "Un oignon ou une gousse d'ail peuvent cuire avec les épinards.\nSi le dessus colore trop vite, le couvrir d'une feuille d'aluminium.",
+  "photo": {
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C3%A6rte_med_spinat_og_gedeost_(5155634302).jpg"
+  }
+}

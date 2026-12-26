@@ -1,0 +1,66 @@
+{
+  "title": "Carrot cake",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 16,
+  "calories": 410,
+  "duration": "PT1H30M",
+  "restDuration": "PT1H30M",
+  "cookware": "moule à gâteau rond",
+  "ovenTemperature": 180,
+  "recommended": true,
+  "ingredients": [
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre brun", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "carottes", "precision": "râpées", "quantity": { "value": 300, "unit": "GRAM" } },
+    { "name": "huile végétale", "quantity": { "value": 200, "unit": "MILLILITER" } },
+    { "name": "levure chimique", "quantity": { "value": 2, "unit": "TEASPOON" } },
+    { "name": "bicarbonate de soude", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "cannelle", "precision": "en poudre", "quantity": { "value": 2, "unit": "TEASPOON" } },
+    { "name": "noix", "precision": "concassées, facultatif", "quantity": { "value": 100, "unit": "GRAM" } },
+    {
+      "name": "extrait de vanille",
+      "precision": "pour la pâte",
+      "quantity": { "value": 1, "unit": "TEASPOON" }
+    },
+    { "name": "beurre", "precision": "mou, pour le glaçage", "quantity": { "value": 100, "unit": "GRAM" } },
+    {
+      "name": "fromage à la crème",
+      "precision": "pour le glaçage",
+      "quantity": { "value": 300, "unit": "GRAM" }
+    },
+    { "name": "sucre glace", "precision": "pour le glaçage", "quantity": { "value": 150, "unit": "GRAM" } },
+    {
+      "name": "extrait de vanille",
+      "precision": "pour le glaçage",
+      "quantity": { "value": 1, "unit": "TEASPOON" }
+    },
+    { "name": "carottes en sucre", "precision": "pour le décor" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Graisser et fariner le moule." },
+    { "text": "Tamiser la farine, la levure, le bicarbonate, le sel et la cannelle dans un grand bol." },
+    { "text": "Dans un autre bol, fouetter les œufs avec le sucre brun jusqu'à ce que le mélange mousse." },
+    { "text": "Y verser l'huile et la vanille, puis mélanger pour commencer la pâte." },
+    { "text": "Incorporer le mélange sec, jusqu'à obtenir une pâte homogène." },
+    { "text": "Ajouter délicatement les carottes râpées et les noix." },
+    {
+      "text": "Verser dans le moule et enfourner à 180 °C, jusqu'à ce qu'un couteau planté au centre ressorte propre.",
+      "duration": "PT45M"
+    },
+    { "text": "Laisser refroidir complètement, puis démouler." },
+    {
+      "text": "Pour le glaçage, fouetter le beurre mou, le fromage à la crème, le sucre glace et la vanille jusqu'à ce qu'il soit lisse."
+    },
+    { "text": "Étaler le glaçage sur le gâteau et décorer avec les carottes en sucre." }
+  ],
+  "photo": {
+    "author": "Stephanie Clifford",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrot_Cake_(25951520960).jpg"
+  }
+}

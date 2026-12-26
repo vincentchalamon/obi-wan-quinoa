@@ -1,0 +1,55 @@
+{
+  "title": "Salade de pâtes, pois chiches, œufs et feta",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 1080,
+  "duration": "PT25M",
+  "restDuration": "PT30M",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    { "name": "pâtes", "quantity": { "value": 80, "unit": "GRAM" } },
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 130, "unit": "GRAM" }
+    },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "feta", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "tomates cerises", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "concombre", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "carotte", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon rouge", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "noix", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "basilic frais", "quantity": { "value": 5, "unit": "LEAF" } },
+    { "name": "moutarde", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Cuire les pâtes al dente dans l'eau bouillante salée, selon le paquet." },
+    { "text": "Les égoutter et les rafraîchir sous l'eau froide." },
+    { "text": "Cuire les œufs dans l'eau bouillante, pour qu'ils soient durs.", "duration": "PT9M" },
+    { "text": "Les rafraîchir, les écaler et les couper en quartiers." },
+    {
+      "text": "Couper les tomates cerises en deux et le concombre en dés, râper la carotte et émincer finement l'oignon rouge."
+    },
+    {
+      "text": "Fouetter la moutarde avec le jus du citron, le sel et le poivre, puis verser l'huile en filet."
+    },
+    {
+      "text": "Mélanger dans le saladier les pâtes, les pois chiches, les tomates cerises, le concombre, la carotte, l'oignon et la vinaigrette."
+    },
+    { "text": "Émietter la feta, concasser les noix, ciseler le basilic et les ajouter avec les œufs." },
+    { "text": "Servir bien frais." }
+  ],
+  "photo": {
+    "author": "Whitney",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pesto_Pasta_Salad.jpg"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Pâtes alla norma aux pois chiches",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 1180,
+  "duration": "PT40M",
+  "cookware": "poêle",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pâtes", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "aubergine", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "tomates", "quantity": { "value": 300, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "oignon rouge", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ricotta", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 35, "unit": "GRAM" } },
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 130, "unit": "GRAM" }
+    },
+    { "name": "basilic frais", "quantity": { "value": 5, "unit": "LEAF" } },
+    { "name": "huile d'olive", "quantity": { "value": 1.5, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C." },
+    { "text": "Couper l'aubergine en dés et les mélanger avec les deux tiers de l'huile et le sel." },
+    {
+      "text": "Enfourner à 200 °C pendant 20 à 25 min, jusqu'à ce que les dés soient dorés et fondants.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Émincer l'oignon rouge et l'ail, puis les faire revenir à feu moyen dans le reste de l'huile.",
+      "duration": "PT3M"
+    },
+    { "text": "Couper les tomates en morceaux et les ajouter avec le sel et le poivre." },
+    {
+      "text": "Laisser mijoter 10 à 12 min à feu doux, jusqu'à ce que la sauce épaississe.",
+      "duration": "PT10M"
+    },
+    { "text": "Ajouter l'aubergine et les pois chiches, puis poursuivre 3 à 4 min.", "duration": "PT3M" },
+    { "text": "Cuire les pâtes al dente dans l'eau bouillante salée, selon le paquet." },
+    { "text": "Égoutter les pâtes et les mélanger à la sauce." },
+    { "text": "Servir avec la ricotta en quenelles, le parmesan et le basilic ciselé." }
+  ],
+  "photo": {
+    "author": "8w9d",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_alla_Norma_-_Wiki_Loves_Sicilia.jpg"
+  }
+}

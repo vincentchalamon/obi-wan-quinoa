@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { TopNav } from './Nav'
+import { PageTitle } from './PageTitle'
+
+type Props = { title: string; documentTitle?: string; children?: ReactNode }
+
+/** Bandeau vert en tête de page : marque, navigation (écran large), titre. */
+export function PageHeader({ title, documentTitle = title, children }: Props) {
+  return (
+    <header className="bg-brand pt-(--safe-top) text-white">
+      <PageTitle>{documentTitle}</PageTitle>
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pt-3 pb-6 md:gap-6 md:px-16 md:pb-9">
+        <div className="flex items-center justify-between gap-8">
+          <Link to="/" className="flex min-h-11 items-center font-semibold text-sun">
+            Obi-Wan Quinoa
+          </Link>
+          <TopNav />
+        </div>
+        <h1
+          tabIndex={-1}
+          className="outline-none font-extrabold font-title text-[2.625rem] leading-none tracking-tight md:text-[clamp(3rem,6.2vw,5rem)]"
+        >
+          {title}
+        </h1>
+        {children}
+      </div>
+    </header>
+  )
+}

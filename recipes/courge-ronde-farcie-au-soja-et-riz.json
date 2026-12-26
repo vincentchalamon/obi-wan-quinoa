@@ -1,0 +1,63 @@
+{
+  "title": "Courge ronde farcie au soja et au riz",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 690,
+  "duration": "PT1H5M",
+  "cookware": "plat à four",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "courge ronde",
+      "precision": "eight ball, ou courgette ronde",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "émincés de soja", "precision": "déshydratés", "quantity": { "value": 35, "unit": "GRAM" } },
+    { "name": "riz", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "tomate", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "échalote", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "radis", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "salade verte", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "noix", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "vinaigre de vin", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "herbes de Provence", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C." },
+    { "text": "Cuire le riz dans l'eau bouillante salée, le temps indiqué sur le paquet, puis l'égoutter." },
+    { "text": "Réhydrater les émincés de soja dans de l'eau bouillante.", "duration": "PT10M" },
+    { "text": "Les égoutter et bien les presser." },
+    {
+      "text": "Couper un chapeau sur la courge et l'évider en laissant 1 cm de paroi, puis hacher la chair prélevée."
+    },
+    { "text": "Émincer l'échalote, hacher l'ail et concasser la tomate." },
+    { "text": "Faire revenir l'échalote et l'ail dans un tiers de l'huile.", "duration": "PT3M" },
+    {
+      "text": "Ajouter la chair de courge et les émincés de soja, puis cuire en remuant.",
+      "duration": "PT5M"
+    },
+    { "text": "Ajouter la tomate et les herbes de Provence, puis laisser compoter.", "duration": "PT8M" },
+    { "text": "Saler, poivrer et incorporer le riz." },
+    { "text": "Garnir la courge de cette farce, la poser dans le plat et remettre son chapeau." },
+    {
+      "text": "Enfourner à 200 °C pendant 25 à 30 min, jusqu'à ce que la courge soit tendre.",
+      "duration": "PT25M"
+    },
+    {
+      "text": "Émincer les radis et concasser les noix, puis les mélanger à la salade avec le reste de l'huile et le vinaigre."
+    },
+    { "text": "Servir la courge avec la salade." }
+  ],
+  "photo": {
+    "author": "Luca Nebuloni",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stuffed_zucchini_(12854173545).jpg"
+  }
+}

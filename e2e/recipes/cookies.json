@@ -1,0 +1,102 @@
+{
+  "title": "Cookies aux pépites de chocolat",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 16,
+  "calories": 190,
+  "duration": "PT1H10M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 180,
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "farine de blé",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "mou",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre roux",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre blanc",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œuf",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pépites de chocolat",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 0.5,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Battre le beurre avec le sucre roux et le sucre blanc jusqu'à obtenir une crème."
+    },
+    {
+      "text": "Ajouter l'œuf, puis la farine, la levure et le sel."
+    },
+    {
+      "text": "Incorporer les pépites de chocolat."
+    },
+    {
+      "text": "Laisser durcir la pâte au frais.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Former des boules et les espacer sur la plaque."
+    },
+    {
+      "text": "Enfourner à 180 °C : le centre doit rester mou.",
+      "duration": "PT11M"
+    },
+    {
+      "text": "Laisser refroidir sur la plaque avant de les déplacer.",
+      "duration": "PT10M"
+    }
+  ],
+  "photo": {
+    "author": "Lisa Fotios",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cookie_stack.jpg"
+  }
+}

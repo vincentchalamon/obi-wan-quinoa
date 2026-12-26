@@ -1,0 +1,33 @@
+import type { Diet, RecipeType, Season } from '../api/types'
+
+export const TYPE_LABELS: Record<RecipeType, string> = {
+  STARTER: 'Entrée',
+  MAIN_COURSE: 'Plat',
+  SIDE_DISH: 'Accompagnement',
+  DESSERT: 'Dessert',
+  BREAKFAST: 'Petit-déjeuner',
+  SNACK: 'Goûter',
+  DRINK: 'Boisson',
+  SAUCE: 'Sauce',
+}
+
+export const DIET_LABELS: Record<Diet, string> = {
+  VEGETARIAN: 'Végétarien',
+  VEGAN: 'Vegan',
+  GLUTEN_FREE: 'Sans gluten',
+  LACTOSE_FREE: 'Sans lactose',
+  LOW_FAT: 'Pauvre en graisses',
+}
+
+export const SEASON_LABELS: Record<Season, string> = {
+  SPRING: 'Printemps',
+  SUMMER: 'Été',
+  AUTUMN: 'Automne',
+  WINTER: 'Hiver',
+}
+
+/** Un plat vegan est forcément végétarien et sans lactose : inutile de le répéter. */
+export function describeDiets(diets: Diet[]): string[] {
+  const implied: Diet[] = diets.includes('VEGAN') ? ['VEGETARIAN', 'LACTOSE_FREE'] : []
+  return diets.filter((diet) => !implied.includes(diet)).map((diet) => DIET_LABELS[diet].toLowerCase())
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Pennes poireaux, moutarde et parmesan",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 690,
+  "duration": "PT30M",
+  "cookware": "grande poêle",
+  "recommended": true,
+  "ingredients": [
+    { "name": "pennes", "precision": "sèches", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "poireau", "precision": "gros, sans le vert", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "crème de soja", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "moutarde", "quantity": { "value": 0.5, "unit": "TABLESPOON" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "huile d'olive" },
+    { "name": "pignons de pin" },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Émincer finement l'oignon et le poireau." },
+    { "text": "Les faire revenir à feu doux dans un bon filet d'huile d'olive.", "duration": "PT5M" },
+    {
+      "text": "Couvrir et cuire encore 10 à 15 min en remuant de temps en temps, jusqu'à ce que les poireaux soient fondants.",
+      "duration": "PT10M"
+    },
+    { "text": "Pendant ce temps, cuire les pennes al dente à l'eau bouillante salée." },
+    { "text": "Ajouter la moutarde et la crème de soja aux poireaux, puis laisser mijoter." },
+    { "text": "Ajouter les pennes égouttées et une louche de leur eau de cuisson." },
+    { "text": "Saler, poivrer et ajouter le parmesan." },
+    { "text": "Laisser réduire jusqu'à ce que la sauce soit bien crémeuse." },
+    { "text": "Servir chaud, parsemé de pignons." }
+  ],
+  "tips": "Se garde 4 jours au réfrigérateur.\nLe vert du poireau fait un bon bouillon maison.",
+  "photo": {
+    "author": "naotakem",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Penne_with_Savoy_cabbage_and_Gorgonzola,_recipe_by_@mariobatali_%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%BB%E3%83%90%E3%82%BF%E3%83%BC%E3%83%AA%E3%81%AE%E3%83%AC%E3%82%B7%E3%83%94%E3%81%A7%E4%BD%9C%E3%81%A3%E3%81%9F%E7%B8%AE%E7%B7%AC%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%81%A8%E3%82%B4%E3%83%AB%E3%82%B4%E3%83%B3%E3%82%BE%E3%83%BC%E3%83%A9%E3%81%AE%E3%83%9A%E3%83%B3%E3%83%8D.jpg"
+  }
+}

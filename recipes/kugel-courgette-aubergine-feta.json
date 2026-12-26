@@ -1,0 +1,83 @@
+{
+  "title": "Kugel de courgette, aubergine et feta",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 1090,
+  "duration": "PT1H40M",
+  "cookware": "plat à gratin de 20 cm",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "aubergine", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "paprika fumé", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "courgette", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    {
+      "name": "yaourt à la grecque",
+      "precision": "pour le kugel",
+      "quantity": { "value": 50, "unit": "GRAM" }
+    },
+    {
+      "name": "yaourt à la grecque",
+      "precision": "pour la sauce",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "farine de blé", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "ail", "precision": "pour le kugel", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "ail", "precision": "pour la sauce", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "oignon", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "oignon nouveau", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "feta", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "persil", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "menthe", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "graines de courge", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "oignon rouge", "quantity": { "value": 40, "unit": "GRAM" } },
+    {
+      "name": "citron",
+      "precision": "non traité, zeste et jus",
+      "quantity": { "value": 0.5, "unit": "PIECE" }
+    },
+    { "name": "sel", "quantity": { "value": 3, "unit": "PINCH" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Couper l'aubergine en cubes de 2 cm et les mélanger sur une plaque avec les deux tiers de l'huile, le paprika fumé et un peu de sel."
+    },
+    { "text": "Enfourner l'aubergine à 200 °C.", "duration": "PT25M" },
+    {
+      "text": "Râper la courgette, la mélanger avec un peu de sel et la laisser dégorger.",
+      "duration": "PT10M"
+    },
+    { "text": "La presser fortement entre les mains pour en retirer l'eau." },
+    {
+      "text": "Fouetter les œufs avec la farine, le poivre, le yaourt et l'ail râpé pour le kugel, jusqu'à ce que ce soit lisse."
+    },
+    { "text": "Râper l'oignon." },
+    { "text": "Émincer l'oignon nouveau." },
+    {
+      "text": "Ajouter au mélange la courgette, l'aubergine, l'oignon, l'oignon nouveau, la feta émiettée, le persil et la menthe ciselés."
+    },
+    { "text": "Verser dans le plat huilé avec le reste de l'huile et parsemer de graines de courge." },
+    {
+      "text": "Baisser le four à 190 °C et enfourner 40 à 45 min, jusqu'à ce que le centre soit pris et le dessus doré.",
+      "duration": "PT40M"
+    },
+    {
+      "text": "Émincer finement l'oignon rouge et le laisser mariner avec le jus du citron et le reste du sel."
+    },
+    { "text": "Mélanger le yaourt et l'ail râpé pour la sauce avec le zeste du citron." },
+    { "text": "Laisser reposer le kugel hors du four.", "duration": "PT10M" },
+    { "text": "Le couper en carrés et servir avec la sauce au yaourt et l'oignon rouge mariné." }
+  ],
+  "tips": "Les parts refroidies se congèlent jusqu'à 2 mois et se réchauffent 20 min à 180 °C, sans décongeler.",
+  "photo": {
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Omelette_aux_courgettes_(ao%C3%BBt_2020).jpg"
+  }
+}

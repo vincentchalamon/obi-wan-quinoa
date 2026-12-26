@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La version de développement s'installe à côté de celle des releases. -->
+<resources>
+    <string name="app_name">Quinoa dev</string>
+    <string name="title_activity_main">Quinoa dev</string>
+</resources>

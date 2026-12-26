@@ -1,0 +1,88 @@
+{
+  "title": "Sauce tomate",
+  "type": "SAUCE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 80,
+  "duration": "PT45M",
+  "cookware": "casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "tomates",
+      "precision": "pelées",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 2,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "basilic",
+      "quantity": {
+        "value": 4,
+        "unit": "LEAF"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Faire fondre l'oignon émincé dans l'huile.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Ajouter l'ail haché et le laisser parfumer.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Ajouter les tomates, le sucre et le sel, puis écraser grossièrement."
+    },
+    {
+      "text": "Laisser mijoter à feu doux, sans couvrir.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Ajouter le basilic au moment de servir."
+    }
+  ],
+  "photo": {
+    "author": "Dennis Klein klein2",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg"
+  }
+}

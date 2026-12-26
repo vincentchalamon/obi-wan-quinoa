@@ -1,0 +1,84 @@
+{
+  "title": "Crêpes",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 210,
+  "duration": "PT1H45M",
+  "cookware": "poêle à crêpes",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "farine de blé",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 500,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "fondu",
+      "quantity": {
+        "value": 30,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Mélanger la farine, le sucre et le sel, puis ajouter les œufs au centre."
+    },
+    {
+      "text": "Verser le lait petit à petit en fouettant pour éviter les grumeaux."
+    },
+    {
+      "text": "Ajouter le beurre fondu."
+    },
+    {
+      "text": "Laisser reposer la pâte.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Verser une louche de pâte dans la poêle chaude et graissée.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Retourner la crêpe et finir la cuisson.",
+      "duration": "PT1M"
+    }
+  ],
+  "photo": {
+    "author": "Syced",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cr%C3%AApes_%C3%A0_Lannion.jpg"
+  }
+}

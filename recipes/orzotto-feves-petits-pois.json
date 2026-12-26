@@ -1,0 +1,40 @@
+{
+  "title": "Orzotto aux fèves et petits pois",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 710,
+  "duration": "PT40M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    { "name": "orge perlé", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "fèves", "precision": "écossées", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "petits pois", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    {
+      "name": "bouillon de légumes",
+      "precision": "chaud",
+      "quantity": { "value": 500, "unit": "MILLILITER" }
+    },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Émincer l'oignon et le faire revenir dans les deux tiers de l'huile.", "duration": "PT3M" },
+    { "text": "Ajouter l'orge et remuer pour la nacrer.", "duration": "PT1M" },
+    { "text": "Verser le bouillon louche par louche, en remuant.", "duration": "PT15M" },
+    { "text": "Couper la courgette en dés et l'ajouter avec les fèves et les petits pois." },
+    { "text": "Continuer à verser le bouillon, jusqu'à ce que l'orge soit tendre.", "duration": "PT15M" },
+    { "text": "Hors du feu, ajouter le parmesan et poivrer." },
+    { "text": "Servir crémeux, avec le reste de l'huile en filet." }
+  ],
+  "photo": {
+    "author": "Chidetone",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orzotto_%3D_Gerstotto.jpg"
+  }
+}

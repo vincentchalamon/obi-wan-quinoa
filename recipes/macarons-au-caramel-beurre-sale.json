@@ -1,0 +1,50 @@
+{
+  "title": "Macarons au caramel au beurre salé",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 15,
+  "calories": 80,
+  "duration": "PT1H30M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 160,
+  "recommended": false,
+  "ingredients": [
+    { "name": "sucre", "precision": "en poudre", "quantity": { "value": 75, "unit": "GRAM" } },
+    { "name": "crème liquide", "quantity": { "value": 50, "unit": "MILLILITER" } },
+    { "name": "beurre salé", "quantity": { "value": 25, "unit": "GRAM" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour les amandes", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "blanc d'œuf", "precision": "pour les amandes", "quantity": { "value": 16, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour la meringue", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "blanc d'œuf", "precision": "pour la meringue", "quantity": { "value": 16, "unit": "GRAM" } }
+  ],
+  "steps": [
+    {
+      "text": "Cuire le sucre à sec dans une casserole, en la remuant de temps en temps par la queue, jusqu'à ce qu'il soit bien coloré."
+    },
+    { "text": "Ajouter la crème petit à petit, en faisant attention aux projections." },
+    { "text": "Incorporer le beurre salé et laisser tiédir." },
+    { "text": "Préchauffer le four à 160 °C." },
+    {
+      "text": "Mélanger la poudre d'amandes avec le sucre glace et le blanc d'œuf pour les amandes, jusqu'à obtenir une pâte."
+    },
+    { "text": "Fouetter le blanc d'œuf pour la meringue, en ajoutant peu à peu le sucre glace prévu." },
+    { "text": "Incorporer le premier mélange à la meringue, à la spatule, en soulevant bien la masse." },
+    { "text": "Dresser les coques à la poche, en quinconce, sur du papier cuisson." },
+    {
+      "text": "Enfourner à 160 °C pendant 12 à 13 min : les coques résistent un peu quand on essaie de les bouger.",
+      "duration": "PT12M"
+    },
+    {
+      "text": "Faire glisser un peu d'eau froide entre le papier et la plaque, attendre un peu, puis décoller les coques."
+    },
+    { "text": "Garnir une coque de caramel et la recouvrir d'une autre." }
+  ],
+  "tips": "Se gardent au frais, dans une boîte hermétique.\nAutre garniture : une ganache de chocolat blanc et de crème, parfumée à la pistache, au café ou à la noix de coco.",
+  "photo": {
+    "author": "saaleha bamjee",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salted_caramel_macaron_on_plate,_profile,_February_2011.jpg"
+  }
+}

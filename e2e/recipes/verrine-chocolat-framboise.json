@@ -1,0 +1,68 @@
+{
+  "title": "Verrine chocolat framboise",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 290,
+  "duration": "PT25M",
+  "restDuration": "PT1H",
+  "cookware": "verrines",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "chocolat noir",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "entière et bien froide",
+      "quantity": {
+        "value": 300,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "framboises",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre glace",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "noisettes",
+      "precision": "concassées"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Faire fondre le chocolat avec la moitié de la crème, à feu doux.",
+      "duration": "PT4M"
+    },
+    {
+      "text": "Verser dans les verrines et laisser figer au frais.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Fouetter le reste de la crème avec le sucre jusqu'à ce qu'elle soit ferme."
+    },
+    {
+      "text": "Répartir les framboises, puis la crème fouettée, et finir avec les noisettes."
+    }
+  ],
+  "photo": {
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mousse_au_chocolat_-_Ici_comme_chez_m%C3%A9m%C3%A9_(Bourg-en-Bresse).JPG"
+  }
+}

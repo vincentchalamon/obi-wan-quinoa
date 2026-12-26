@@ -1,33 +1,38 @@
 {
-  "id": "pates-a-la-carbonara",
-  "titre": "Pâtes à la carbonara",
-  "portions": 4,
+  "title": "Pâtes à la carbonara",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 890,
+  "duration": "PT20M",
+  "cookware": "grand saladier",
+  "recommended": false,
   "ingredients": [
-    "400 g de linguines",
-    "4 oeufs",
-    "200 g de pecorino",
-    "150 g de guanciale",
-    "Sel",
-    "Poivre",
-    "Huile végétale"
+    { "name": "linguines", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "pecorino", "precision": "râpé", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "guanciale", "precision": "en lardons", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "huile végétale", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "Cuire les linguines dans de l'eau bouillante salée. Réserver 1 louche d'eau de cuisson.",
-    "Faire chauffer une cuillère à soupe d'huile dans une poêle, y verser le guanciale et laisser cuire quelques minutes.",
-    "Casser les oeufs dans un grand saladier. Ajouter du sel et poivre, et mélanger à l'aide d'un fouet.",
-    "Ajouter le pecorino râpé puis battre à nouveau.",
-    "Verser les linguines égouttées dans le saladier puis y ajouter le guanciale.",
-    "Bien remuer. Ajouter l'eau de cuisson réservée pour délayer la sauce. Celle-ci doit être crémeuse."
+  "steps": [
+    { "text": "Cuire les linguines dans l'eau bouillante salée, le temps indiqué sur le paquet." },
+    {
+      "text": "Dorer le guanciale à la poêle dans l'huile, jusqu'à ce qu'il soit croustillant.",
+      "duration": "PT5M"
+    },
+    { "text": "Battre les œufs au fouet dans le saladier, avec le sel et le poivre." },
+    { "text": "Ajouter le pecorino et fouetter à nouveau." },
+    { "text": "Réserver une louche d'eau de cuisson, puis égoutter les linguines." },
+    { "text": "Verser les linguines dans le saladier, puis ajouter le guanciale." },
+    { "text": "Bien remuer en ajoutant l'eau de cuisson peu à peu, jusqu'à ce que la sauce soit crémeuse." }
   ],
-  "labels": [
-    "repas",
-    "viande"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 795,
-  "prot": 37
+  "tips": "Tout se passe hors du feu : la chaleur des pâtes suffit à cuire les œufs sans les brouiller.",
+  "photo": {
+    "author": "Popo le Chien",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_carbonara.jpg"
+  }
 }

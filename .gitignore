@@ -1,5 +1,8 @@
-__pycache__/
-*.pyc
+node_modules/
+dist/
+dist-e2e/
+test-results/
+playwright-report/
 
-# Sauvegardes locales brutes RecipeSage (obsoletes : le catalogue vit dans recipes/)
-.rs_backups/
+# Clé de signature Android : jamais dans le dépôt.
+*.p12

@@ -1,0 +1,101 @@
+{
+  "title": "Soupe de lentilles corail",
+  "type": "STARTER",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 240,
+  "duration": "PT35M",
+  "cookware": "casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "lentilles corail",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "carottes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 2,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "gingembre",
+      "precision": "frais, râpé",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "curcuma",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "lait de coco",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "bouillon de légumes",
+      "quantity": {
+        "value": 800,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Émincer l'oignon et l'ail, couper les carottes en rondelles."
+    },
+    {
+      "text": "Faire revenir l'oignon, l'ail, le gingembre et le curcuma dans l'huile.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Ajouter les carottes et les lentilles, puis verser le bouillon."
+    },
+    {
+      "text": "Laisser mijoter à couvert.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Verser le lait de coco et mixer."
+    }
+  ],
+  "photo": {
+    "author": "roland",
+    "license": "CC0",
+    "source": "https://www.flickr.com/photos/35034347371@N01/830708"
+  }
+}

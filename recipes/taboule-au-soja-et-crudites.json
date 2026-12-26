@@ -1,0 +1,73 @@
+{
+  "title": "Taboulé au soja et crudités",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 960,
+  "duration": "PT35M",
+  "restDuration": "PT30M",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    { "name": "semoule", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "protéines de soja", "precision": "texturées", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "concombre", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "carottes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "petits pois", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "noix", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "salade verte", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "moutarde", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    {
+      "name": "huile d'olive",
+      "precision": "pour la vinaigrette",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    {
+      "name": "huile d'olive",
+      "precision": "pour la poêle",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "vinaigre de vin", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "paprika", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Réhydrater les protéines de soja 10 à 15 min dans un grand volume d'eau bouillante salée.",
+      "duration": "PT10M"
+    },
+    { "text": "Les égoutter et bien les presser." },
+    {
+      "text": "Couvrir la semoule d'eau bouillante à hauteur et la laisser gonfler à couvert.",
+      "duration": "PT5M"
+    },
+    { "text": "L'égrener à la fourchette." },
+    {
+      "text": "Émincer finement l'oignon et le faire revenir à feu moyen dans l'huile pour la poêle.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Ajouter les protéines de soja, le cumin et le paprika, puis faire dorer à feu vif.",
+      "duration": "PT5M"
+    },
+    { "text": "Couper le concombre en dés et râper les carottes." },
+    { "text": "Plonger les petits pois dans l'eau bouillante, puis les rafraîchir.", "duration": "PT2M" },
+    {
+      "text": "Mélanger la moutarde, le vinaigre, le sel et le poivre, puis verser en filet l'huile pour la vinaigrette, en fouettant."
+    },
+    {
+      "text": "Mélanger la semoule, le soja, le concombre, les carottes et les petits pois avec la vinaigrette."
+    },
+    { "text": "Concasser les noix et les parsemer." },
+    { "text": "Servir frais, sur un lit de salade verte." }
+  ],
+  "photo": {
+    "author": "Katrin Gilger",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tabouleh_oriental_(4018478199).jpg"
+  }
+}

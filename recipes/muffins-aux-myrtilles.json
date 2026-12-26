@@ -1,39 +1,54 @@
 {
-  "id": "muffins-aux-myrtilles",
-  "titre": "Muffins Aux Myrtilles",
-  "portions": 12,
+  "title": "Muffins aux myrtilles",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 12,
+  "calories": 230,
+  "duration": "PT45M",
+  "restDuration": "PT30M",
+  "cookware": "moules à muffins",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "2  œufs",
-    "150 g myrtilles (fraîches ou surgelées)",
-    "150 g sucre",
-    "75 g beurre fondu",
-    "2 c. à café levure chimique",
-    "25  cl lait (entier)",
-    "1 sachet sucre vanillé",
-    "350 g farine (tamisée)",
-    "1 pincée sel"
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    {
+      "name": "myrtilles",
+      "precision": "fraîches ou surgelées",
+      "quantity": { "value": 150, "unit": "GRAM" }
+    },
+    { "name": "sucre en poudre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "sucre vanillé", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "beurre", "quantity": { "value": 75, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 2, "unit": "TEASPOON" } },
+    { "name": "lait", "precision": "entier", "quantity": { "value": 250, "unit": "MILLILITER" } },
+    { "name": "farine de blé", "quantity": { "value": 350, "unit": "GRAM" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Préchauffez votre four à 180°.",
-    "Mélangez dans un bol les ingrédients secs : farine, sucres, levure, sel.",
-    "Faites fondre le beurre.",
-    "Mélangez dans un autre bol le beurre fondu, le lait et les œufs jusqu'à ce que le mélange soit bien lisse.",
-    "Ajoutez progressivement à la préparation beurre/lait/œuf le mélange des ingrédients secs et remuez \"grossièrement\" ; la farine doit être intégrée, mais le mélange doit demeurer grumeleux",
-    "Ajoutez précautionneusement les myrtilles, surtout si elles sont fraiches, pour qu’elles ne s’écrasent pas.",
-    "Dans vos moules à muffins préalablement beurrés, versez la préparation.",
-    "Faites cuire 25 à 30 minutes suivant votre four, en surveillant en fin de cuisson : vos muffins doivent avoir levé et être colorés !",
-    "Laissez vos muffins refroidir sur une grille et dégustez avec gourmandise !"
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    {
+      "text": "Tamiser la farine et la mélanger avec le sucre en poudre, le sucre vanillé, la levure et le sel."
+    },
+    { "text": "Faire fondre le beurre." },
+    {
+      "text": "Dans un autre bol, fouetter le beurre fondu, le lait et les œufs jusqu'à ce que le mélange soit lisse."
+    },
+    {
+      "text": "Y ajouter peu à peu le mélange sec, en remuant grossièrement : la pâte doit rester grumeleuse."
+    },
+    { "text": "Ajouter les myrtilles avec précaution, pour ne pas les écraser." },
+    { "text": "Répartir la pâte dans les moules beurrés." },
+    {
+      "text": "Enfourner à 180 °C pendant 25 à 30 min, jusqu'à ce que les muffins soient gonflés et dorés.",
+      "duration": "PT25M"
+    },
+    { "text": "Laisser refroidir sur une grille." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 235,
-  "prot": 5,
-  "image": "recipes/images/muffins-aux-myrtilles.jpg"
+  "tips": "Avec des myrtilles surgelées, ne pas les décongeler : elles coloreraient la pâte.",
+  "photo": {
+    "author": "N i c o l a",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins_-_ND0_3639_(8694455448).jpg"
+  }
 }

@@ -1,0 +1,89 @@
+{
+  "title": "Cake choco banane",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 330,
+  "duration": "PT1H15M",
+  "restDuration": "PT30M",
+  "cookware": "moule à cake",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "bananes",
+      "precision": "bien mûres",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "quantity": {
+        "value": 220,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "huile de tournesol",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "pépites de chocolat",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 1,
+        "unit": "SACHET"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Écraser les bananes, puis ajouter les œufs, le sucre et l'huile."
+    },
+    {
+      "text": "Incorporer la farine et la levure."
+    },
+    {
+      "text": "Ajouter les pépites de chocolat, en garder quelques-unes pour le dessus."
+    },
+    {
+      "text": "Verser dans le moule, parsemer des dernières pépites et enfourner à 180 °C.",
+      "duration": "PT55M"
+    },
+    {
+      "text": "Laisser refroidir avant de couper.",
+      "duration": "PT30M"
+    }
+  ],
+  "photo": {
+    "author": "Ajwren",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Banana_Bread.jpg"
+  }
+}

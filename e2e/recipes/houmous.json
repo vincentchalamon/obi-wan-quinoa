@@ -1,0 +1,91 @@
+{
+  "title": "Houmous",
+  "type": "STARTER",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 180,
+  "duration": "PT15M",
+  "restDuration": "PT30M",
+  "cookware": "mixeur",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pois chiches",
+      "precision": "cuits et égouttés",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "purée de sésame",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "jus de citron",
+      "quantity": {
+        "value": 45,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 1,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "cumin",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "paprika",
+      "precision": "pour servir"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Rincer les pois chiches et en garder une poignée pour la décoration."
+    },
+    {
+      "text": "Mixer les pois chiches avec l'ail, la purée de sésame, le jus de citron, le cumin et le sel."
+    },
+    {
+      "text": "Verser l'huile en filet sans arrêter de mixer, jusqu'à obtenir une crème lisse."
+    },
+    {
+      "text": "Laisser reposer au frais pour que les goûts se mélangent.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Servir avec les pois chiches réservés et une pincée de paprika."
+    }
+  ],
+  "photo": {
+    "author": "Bykim2012",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hummus_dish_on_a_plate.jpg"
+  }
+}

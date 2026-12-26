@@ -1,46 +1,47 @@
 {
-  "id": "tartelettes-normandes",
-  "titre": "Tartelettes Normandes",
-  "portions": 6,
+  "title": "Tartelettes normandes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 530,
+  "duration": "PT1H45M",
+  "restDuration": "PT30M",
+  "cookware": "moules à tartelettes de 10 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "150 g Beurre doux",
-    "100 g Sucre glace",
-    "1 pièce(s) Oeuf(s)",
-    "250 g Farine de blé T55",
-    "50 g Poudre d'amande",
-    "4 pièce(s) Pomme(s)",
-    "100 g Sucre en poudre",
-    "25 cl Crème liquide entière",
-    "4 pièce(s) Oeuf(s)",
-    "50 g Sucre glace",
-    "10 g Beurre doux"
+    { "name": "beurre doux", "precision": "mou", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour la pâte", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "œuf", "precision": "pour la pâte", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "pommes", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "œufs", "precision": "pour la garniture", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "sucre", "precision": "en poudre", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "crème liquide", "precision": "entière", "quantity": { "value": 200, "unit": "MILLILITER" } }
   ],
-  "etapes": [
-    "Dans un bol, mélanger le beurre mou avec le sucre glace et la poudre d'amande, ajouter l'oeuf puis la farine. Ne pas trop travailler la pâte. Réserver au frais 30 min.",
-    "Préchauffer le four à 210 °C (th. 7).",
-    "Beurrer les moules.",
-    "Étaler ensuite la pâte, découper dedans des cercles de 12 cm de diamètre et les foncer dans des moules à tartetelle individuels. Bien appuyer à l'intérieur pour faire adhérer la pâte aux moules.",
-    "Précuire les fonds 10 min dans le four à 210 °C.",
-    "Réserver.",
-    "À l'aide d'un fouet, mélanger énergiquement les œufs avec le sucre semoule, puis incorporer la crème.",
-    "Éplucher les pommes et les couper en dés, les répartir sur les tartelettes",
-    "Verser le liquide sur les pommes, et cuire l'ensemble au four durant 15 min.",
-    "La crème sur le dessus doit être prise et colorée et les pommes fondantes.",
-    "Laisser refroidir et démouler les tartelettes sur une grille.",
-    "Au moment de déguster, les saupoudrer de sucre glace."
+  "steps": [
+    { "text": "Mélanger le beurre mou, le sucre glace et la poudre d'amandes pour la pâte." },
+    { "text": "Ajouter l'œuf pour la pâte, puis la farine, sans trop travailler." },
+    { "text": "Réserver la pâte au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Étaler la pâte, y découper des disques de 12 cm et en foncer les moules beurrés." },
+    { "text": "Piquer les fonds et les précuire à 180 °C.", "duration": "PT10M" },
+    { "text": "Fouetter les œufs pour la garniture avec le sucre, puis ajouter la crème." },
+    { "text": "Peler les pommes, les couper en dés et les répartir sur les fonds." },
+    { "text": "Verser la crème sur les pommes." },
+    {
+      "text": "Enfourner à 180 °C pendant 25 à 30 min, jusqu'à ce que la crème soit prise et colorée.",
+      "duration": "PT25M"
+    },
+    { "text": "Laisser refroidir, puis démouler sur une grille." },
+    { "text": "Au moment de servir, saupoudrer de sucre glace pour le décor." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "fruits-a-coque"
-  ],
-  "kcal": 805,
-  "prot": 13,
-  "image": "recipes/images/tartelettes-normandes.jpg"
+  "photo": {
+    "author": "Renhour48",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tartelettes_aux_pommes_6.jpg"
+  }
 }

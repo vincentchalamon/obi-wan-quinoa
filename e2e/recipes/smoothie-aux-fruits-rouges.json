@@ -1,0 +1,53 @@
+{
+  "title": "Smoothie aux fruits rouges",
+  "type": "DRINK",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE", "LOW_FAT"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 2,
+  "calories": 160,
+  "duration": "PT5M",
+  "cookware": "blender",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "fruits rouges",
+      "precision": "surgelés",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "banane",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "miel",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Couper la banane en rondelles."
+    },
+    {
+      "text": "Mixer la banane, les fruits rouges, le lait et le miel jusqu'à obtenir une texture lisse."
+    },
+    {
+      "text": "Servir aussitôt."
+    }
+  ]
+}

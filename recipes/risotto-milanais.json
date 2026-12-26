@@ -1,39 +1,55 @@
 {
-  "id": "risotto-milanais",
-  "titre": "Risotto Milanais",
-  "portions": 1,
+  "title": "Risotto milanais",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 680,
+  "duration": "PT30M",
+  "cookware": "grande poêle",
+  "recommended": false,
   "ingredients": [
-    "1/4 oignon",
-    "100 g riz à risotto (arborio, sec)",
-    "3 cl vin blanc",
-    "40 cl bouillon de légumes",
-    "huile d'olive",
-    "1 pincée safran",
-    "10 g beurre",
-    "40 g parmesan"
+    {
+      "name": "riz à risotto",
+      "precision": "arborio ou carnaroli",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "oignon", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "vin blanc sec", "quantity": { "value": 30, "unit": "MILLILITER" } },
+    {
+      "name": "bouillon de légumes",
+      "precision": "chaud",
+      "quantity": { "value": 400, "unit": "MILLILITER" }
+    },
+    { "name": "safran", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "beurre", "precision": "froid", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } }
   ],
-  "etapes": [
-    "Couper grossièrement en morceaux l'oignon et le faire frémir dans une grande poêle avec de l'huile.",
-    "Égrainer et faire revenir le riz dans la poêle.",
-    "Ajouter le vin blanc à niveau sur le riz.",
-    "Ajouter 3 louches d'eau chaude pour ne pas laisser le riz s'assécher.",
-    "Ajouter les bouillons pour parfumer.",
-    "Laisser mijoter.",
-    "Ajouter le safran, et laisser cuire 15/20 minutes selon le goût.",
-    "Ajouter les croûtes de parmesan brutes.",
-    "Ajouter le beurre après avoir retiré les plus gros morceaux d'oignons.",
-    "L'eau doit être épaisse, le riz crémeux : ne pas retirer l'eau.",
-    "Ajouter 1/3 du parmesan rapé et bien mélanger.",
-    "Déguster chaud avec le reste de parmesan, accompagné de vin blanc."
+  "steps": [
+    { "text": "Faire infuser le safran dans une louche du bouillon chaud." },
+    {
+      "text": "Hacher finement l'oignon et le faire revenir dans l'huile à feu doux, sans le colorer.",
+      "duration": "PT3M"
+    },
+    { "text": "Ajouter le riz et remuer jusqu'à ce qu'il soit nacré.", "duration": "PT2M" },
+    { "text": "Verser le vin blanc et le laisser s'évaporer." },
+    {
+      "text": "Verser le bouillon louche par louche, en remuant : ajouter la suivante quand la précédente est presque absorbée.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Ajouter l'infusion de safran et poursuivre, jusqu'à ce que le riz soit crémeux et encore ferme au centre.",
+      "duration": "PT3M"
+    },
+    { "text": "Hors du feu, ajouter le beurre et les deux tiers du parmesan, puis remuer vivement." },
+    { "text": "Couvrir et laisser reposer.", "duration": "PT1M" },
+    { "text": "Servir aussitôt, avec le reste du parmesan." }
   ],
-  "labels": [
-    "végétarien",
-    "repas",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "lait"
-  ],
-  "kcal": 640,
-  "prot": 23
+  "tips": "Une croûte de parmesan végétarien, cuite avec le riz puis retirée, donne plus de goût.",
+  "photo": {
+    "author": "cyclonebill",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Risotto_med_safran_(6977872494).jpg"
+  }
 }

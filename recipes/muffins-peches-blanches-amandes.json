@@ -1,0 +1,89 @@
+{
+  "title": "Muffins aux pêches blanches et amandes",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 15,
+  "calories": 220,
+  "duration": "PT2H10M",
+  "restDuration": "PT30M",
+  "cookware": "moule à muffins en silicone",
+  "ovenTemperature": 190,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pêches", "precision": "blanches, bien mûres", "quantity": { "value": 5, "unit": "PIECE" } },
+    { "name": "miel", "precision": "liquide", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    {
+      "name": "citron",
+      "precision": "non traité, zeste et jus",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    {
+      "name": "sucre en poudre",
+      "precision": "pour les pêches",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "farine de blé", "precision": "T55", "quantity": { "value": 240, "unit": "GRAM" } },
+    { "name": "poudre d'amandes", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1.5, "unit": "TEASPOON" } },
+    { "name": "bicarbonate de soude", "quantity": { "value": 0.25, "unit": "TEASPOON" } },
+    { "name": "sel fin", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "œufs", "precision": "gros", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sucre de canne", "precision": "blond", "quantity": { "value": 80, "unit": "GRAM" } },
+    {
+      "name": "yaourt à la grecque",
+      "precision": "ou fromage blanc épais",
+      "quantity": { "value": 130, "unit": "GRAM" }
+    },
+    {
+      "name": "huile végétale",
+      "precision": "tournesol ou pépins de raisin",
+      "quantity": { "value": 65, "unit": "GRAM" }
+    },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "amandes effilées", "quantity": { "value": 3, "unit": "TABLESPOON" } },
+    { "name": "éclats d'amandes", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "pralin", "quantity": { "value": 3, "unit": "TABLESPOON" } }
+  ],
+  "steps": [
+    {
+      "text": "Couper deux cinquièmes des pêches en dés et les cuire à découvert avec le miel et un peu de jus de citron, en remuant, jusqu'à obtenir une compote très épaisse."
+    },
+    { "text": "Écraser la compote à la fourchette et la laisser refroidir." },
+    {
+      "text": "Déposer un petit tas de compote par muffin sur du papier cuisson, l'aplatir en disque et congeler.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Couper les autres pêches en dés de 1 cm, les mélanger avec le sucre en poudre et un peu de jus de citron, puis les laisser dégorger dans une passoire au-dessus d'un bol.",
+      "duration": "PT30M"
+    },
+    { "text": "Égoutter les dés et garder le jus pour le sirop." },
+    { "text": "Préchauffer le four à 190 °C, ou 170 °C en chaleur tournante." },
+    {
+      "text": "Mélanger la farine, la poudre d'amandes, la levure, le bicarbonate, le sel et le zeste de citron."
+    },
+    { "text": "Dans un autre bol, fouetter les œufs avec le sucre de canne, environ 30 s." },
+    { "text": "Y ajouter le yaourt, l'huile et la vanille, jusqu'à ce que le mélange soit lisse." },
+    {
+      "text": "Verser sur le mélange sec et remuer à la maryse en une dizaine de mouvements : la pâte reste épaisse et grumeleuse."
+    },
+    { "text": "Incorporer les dés de pêches en quelques mouvements." },
+    {
+      "text": "Remplir les empreintes à moitié, poser un disque de compote congelé au centre, puis couvrir de pâte jusqu'aux trois quarts."
+    },
+    { "text": "Parsemer d'amandes effilées et d'éclats d'amandes, en appuyant légèrement." },
+    { "text": "Enfourner à 190 °C, sans ouvrir la porte.", "duration": "PT15M" },
+    { "text": "Pendant ce temps, faire réduire le jus des pêches à feu doux, jusqu'à obtenir un sirop." },
+    { "text": "Répartir le pralin sur les muffins et remettre au four 9 à 10 min.", "duration": "PT9M" },
+    { "text": "Badigeonner aussitôt les muffins de sirop." },
+    { "text": "Laisser tiédir dans le moule.", "duration": "PT10M" },
+    { "text": "Démouler et laisser refroidir sur une grille." }
+  ],
+  "tips": "Les disques doivent être enfournés congelés : le cœur de compote reste alors bien distinct.\nLe muffin est cuit quand un pic, planté en biais vers le bord, ressort sec : le centre reste fondant.\nLaisser refroidir complètement avant de congeler.",
+  "photo": {
+    "author": "Janet Hudson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Streusel_Mango_Macadamia_Muffins.jpg"
+  }
+}

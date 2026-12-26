@@ -1,37 +1,37 @@
 {
-  "id": "muffins-groseilles-chocolat-blanc",
-  "titre": "Muffins Groseilles Chocolat Blanc",
-  "portions": 10,
+  "title": "Muffins groseilles et chocolat blanc",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 10,
+  "calories": 330,
+  "duration": "PT35M",
+  "cookware": "moules à muffins",
+  "ovenTemperature": 180,
+  "recommended": true,
   "ingredients": [
-    "200g Groseilles",
-    "200g Chocolat blanc",
-    "250g Farine",
-    "80g Sucre",
-    "11g Levure",
-    "80g Huile",
-    "120g Lait",
-    "2 Oeufs",
-    "Sel"
+    { "name": "groseilles", "precision": "égrappées", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "chocolat blanc", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "huile végétale", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Préchauffer le four à 180 °C.",
-    "Dans un saladier, ajouter les ingrédients secs (farine tamisée, levure, sucre, sel) et mélanger.",
-    "Faire un puit et mettre les œufs, le lait, l'huile et mélanger.",
-    "Couper les carrés de chocolat en 4 et les incorporer au mélange.",
-    "Ajouter et mélanger délicatement les groseilles.",
-    "Mettre dans les moules.",
-    "Cuisson 20 à 30 minutes."
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Tamiser la farine dans un saladier, puis ajouter la levure, le sucre et le sel." },
+    { "text": "Creuser un puits, y verser les œufs, le lait et l'huile, puis mélanger." },
+    { "text": "Couper chaque carré de chocolat blanc en quatre et incorporer les morceaux." },
+    { "text": "Ajouter délicatement les groseilles." },
+    { "text": "Répartir la pâte dans les moules." },
+    { "text": "Enfourner à 180 °C, 20 à 30 min selon la taille des moules.", "duration": "PT20M" }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 330,
-  "prot": 6,
-  "image": "recipes/images/muffins-groseilles-chocolat-blanc.jpg"
+  "photo": {
+    "author": "Thriving Vegetarian",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cranberry_Corn_Muffins.jpg"
+  }
 }

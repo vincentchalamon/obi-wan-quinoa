@@ -1,0 +1,92 @@
+{
+  "title": "Poulet rôti au citron",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 480,
+  "duration": "PT2H10M",
+  "cookware": "plat à four",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "poulet fermier",
+      "precision": "environ un kilo et demi",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "citrons",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pommes de terre",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 6,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "thym",
+      "quantity": {
+        "value": 4,
+        "unit": "SPRIG"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 2,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Sortir le poulet du réfrigérateur pour qu'il soit à température ambiante.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Couper les citrons en deux et les pommes de terre en quartiers."
+    },
+    {
+      "text": "Glisser un citron, le thym et la moitié de l'ail dans le poulet."
+    },
+    {
+      "text": "Masser le poulet avec l'huile et le sel, disposer les pommes de terre et le reste de l'ail autour."
+    },
+    {
+      "text": "Enfourner à 200 °C, et arroser régulièrement avec le jus de cuisson.",
+      "duration": "PT1H15M"
+    },
+    {
+      "text": "Couvrir et laisser reposer avant de découper.",
+      "duration": "PT10M"
+    }
+  ],
+  "photo": {
+    "author": "roland",
+    "license": "CC0",
+    "source": "https://www.flickr.com/photos/35034347371@N01/515651"
+  }
+}

@@ -1,33 +1,38 @@
 {
-  "id": "sauce-tomate-au-basilic",
-  "titre": "Sauce tomate au basilic",
-  "portions": 3,
+  "title": "Sauce tomate au basilic",
+  "type": "SAUCE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 3,
+  "calories": 160,
+  "duration": "PT1H5M",
+  "cookware": "casserole",
+  "recommended": false,
   "ingredients": [
-    "1 kg tomates",
-    "1 oignon",
-    "1 gousse ail",
-    "2 cuillères à soupe huile d'olive",
-    "20 feuilles basilic frais",
-    "1/2 cuillère à café sel",
-    "1 pincée poivre"
+    { "name": "tomates", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "basilic frais", "quantity": { "value": 20, "unit": "LEAF" } },
+    { "name": "sel", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Ébouillanter les tomates 30 secondes, les rafraîchir à l'eau froide, les peler, les épépiner et les concasser.",
-    "Émincer l'oignon et hacher l'ail.",
-    "Faire suer l'oignon et l'ail dans 1 cuillère à soupe d'huile d'olive 5 minutes sans les colorer.",
-    "Ajouter les tomates et le sel.",
-    "Laisser mijoter à découvert 35 à 45 minutes en remuant, jusqu'à obtenir une sauce nappante.",
-    "Mixer la sauce jusqu'à une texture lisse.",
-    "Hors du feu, incorporer le basilic ciselé et l'huile d'olive restante, puis poivrer."
+  "steps": [
+    { "text": "Plonger les tomates 30 s dans l'eau bouillante, puis les rafraîchir à l'eau froide." },
+    { "text": "Peler, épépiner et concasser les tomates." },
+    { "text": "Émincer l'oignon et hacher l'ail." },
+    { "text": "Les faire suer dans la moitié de l'huile, sans les colorer.", "duration": "PT5M" },
+    { "text": "Ajouter les tomates et le sel." },
+    {
+      "text": "Laisser mijoter à découvert 35 à 45 min en remuant, jusqu'à ce que la sauce nappe la cuillère.",
+      "duration": "PT35M"
+    },
+    { "text": "Mixer jusqu'à obtenir une texture lisse." },
+    { "text": "Hors du feu, ajouter le basilic ciselé, le reste de l'huile et le poivre." }
   ],
-  "labels": [
-    "végétarien",
-    "sans-lactose",
-    "base",
-    "sans-gluten",
-    "vegan"
-  ],
-  "allergenes": [],
-  "kcal": 60,
-  "prot": 1
+  "photo": {
+    "author": "Dennis Klein klein2",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg"
+  }
 }

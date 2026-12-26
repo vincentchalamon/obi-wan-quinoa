@@ -1,0 +1,51 @@
+{
+  "title": "Tempeh teriyaki, nouilles et edamame",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 1000,
+  "duration": "PT25M",
+  "cookware": "wok",
+  "recommended": false,
+  "ingredients": [
+    { "name": "tempeh", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "nouilles", "precision": "de blé ou soba", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "petits pois", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "edamame", "precision": "écossés", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "sauce soja", "quantity": { "value": 1.5, "unit": "TABLESPOON" } },
+    { "name": "sirop d'érable", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "gingembre frais", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "huile de sésame", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "graines de sésame", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "skyr", "precision": "pour le dessert", "quantity": { "value": 100, "unit": "GRAM" } }
+  ],
+  "steps": [
+    {
+      "text": "Cuire les nouilles dans l'eau bouillante, le temps indiqué sur le paquet, puis les égoutter."
+    },
+    {
+      "text": "Couper le tempeh en bâtonnets et les dorer à feu vif dans l'huile de sésame, en les retournant, 5 à 6 min.",
+      "duration": "PT5M"
+    },
+    { "text": "Couper la courgette en demi-rondelles." },
+    {
+      "text": "Ajouter la courgette, les petits pois et les edamame, puis faire sauter à feu vif : les légumes restent croquants.",
+      "duration": "PT5M"
+    },
+    { "text": "Râper l'ail et le gingembre, puis les ajouter." },
+    {
+      "text": "Verser la sauce soja et le sirop d'érable, puis laisser caraméliser jusqu'à ce que la sauce enrobe le tout.",
+      "duration": "PT2M"
+    },
+    { "text": "Ajouter les nouilles et mélanger à feu vif.", "duration": "PT1M" },
+    { "text": "Servir parsemé de graines de sésame, avec le skyr en dessert." }
+  ],
+  "photo": {
+    "author": "tomatoes and friends",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tempeh_marinating_(5727295264).jpg"
+  }
+}

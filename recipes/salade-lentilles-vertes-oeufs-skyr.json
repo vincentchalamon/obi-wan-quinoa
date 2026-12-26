@@ -1,0 +1,46 @@
+{
+  "title": "Salade de lentilles vertes, œufs et skyr",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 930,
+  "duration": "PT30M",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles vertes", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "radis", "quantity": { "value": 0.5, "unit": "BUNCH" } },
+    { "name": "concombre", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "noix", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "échalote", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "persil", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "pain complet", "quantity": { "value": 1, "unit": "SLICE" } },
+    { "name": "skyr", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "moutarde", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "vinaigre de vin", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Rincer les lentilles et les cuire 18 à 20 min dans l'eau bouillante non salée : elles doivent rester fermes.",
+      "duration": "PT18M"
+    },
+    { "text": "Les égoutter et les laisser tiédir." },
+    { "text": "Cuire les œufs dans l'eau bouillante, pour qu'ils soient durs.", "duration": "PT9M" },
+    { "text": "Les rafraîchir, les écaler et les couper en deux." },
+    { "text": "Couper les radis en rondelles et le concombre en dés, puis ciseler finement l'échalote." },
+    { "text": "Fouetter la moutarde avec le vinaigre, le sel et le poivre, puis verser l'huile en filet." },
+    { "text": "Mélanger les lentilles tièdes, les radis, le concombre et l'échalote avec la vinaigrette." },
+    { "text": "Ajouter les œufs, les noix et le persil ciselé." },
+    { "text": "Servir avec le pain et le skyr à côté." }
+  ],
+  "photo": {
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salade_de_lentilles_au_Bouillon_de_Lyon_en_f%C3%A9vrier_2023.jpg"
+  }
+}

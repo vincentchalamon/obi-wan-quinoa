@@ -1,0 +1,44 @@
+{
+  "title": "Gratin de blettes à la ricotta",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER", "AUTUMN"],
+  "servings": 4,
+  "calories": 680,
+  "duration": "PT1H",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 190,
+  "recommended": false,
+  "ingredients": [
+    { "name": "blettes", "precision": "feuilles et côtes", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "ricotta", "quantity": { "value": 600, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 8, "unit": "PIECE" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 4, "unit": "CLOVE" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "pain complet", "quantity": { "value": 4, "unit": "SLICE" } },
+    { "name": "salade verte", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 190 °C." },
+    { "text": "Émincer les blettes, en séparant les côtes des feuilles, et hacher l'ail." },
+    { "text": "Faire revenir les côtes de blettes dans l'huile avec l'ail.", "duration": "PT5M" },
+    { "text": "Ajouter les feuilles de blettes et les laisser tomber 3 à 5 min.", "duration": "PT3M" },
+    { "text": "Bien égoutter les blettes." },
+    { "text": "Battre les œufs avec la ricotta, la muscade, le sel et le poivre." },
+    { "text": "Mélanger avec les blettes et verser dans le plat." },
+    {
+      "text": "Parsemer de parmesan et enfourner à 190 °C pendant 30 à 35 min, jusqu'à ce que le centre soit pris.",
+      "duration": "PT30M"
+    },
+    { "text": "Servir avec la salade et le pain." }
+  ],
+  "photo": {
+    "author": "jules:stonesoup",
+    "license": "CC BY 2.0",
+    "source": "https://www.flickr.com/photos/58367355@N00/15268076017"
+  }
+}

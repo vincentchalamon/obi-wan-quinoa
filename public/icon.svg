@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Obi-Wan Quinoa</title>
+  <rect width="512" height="512" rx="112" fill="#1f5138" />
+  <path d="M96 252h320a160 160 0 0 1-320 0z" fill="#ffd35c" />
+  <path d="M166 452h180" stroke="#ffd35c" stroke-width="28" stroke-linecap="round" />
+  <path d="M256 214c0-62 34-104 96-118 6 66-30 112-96 118zM240 214c-52-4-84-38-88-92 54 2 88 36 88 92z" fill="#8fd0ae" />
+</svg>

@@ -1,0 +1,72 @@
+{
+  "title": "Saumon au four",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 360,
+  "duration": "PT35M",
+  "cookware": "plat à four",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pavés de saumon",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "citron",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "courgettes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "aneth",
+      "quantity": {
+        "value": 4,
+        "unit": "SPRIG"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Couper les courgettes en fines rondelles et les étaler dans le plat."
+    },
+    {
+      "text": "Arroser de la moitié de l'huile, saler et enfourner les courgettes seules à 180 °C.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Déposer les pavés de saumon, puis le citron en tranches et l'aneth."
+    },
+    {
+      "text": "Arroser du reste de l'huile et poursuivre la cuisson.",
+      "duration": "PT12M"
+    }
+  ]
+}

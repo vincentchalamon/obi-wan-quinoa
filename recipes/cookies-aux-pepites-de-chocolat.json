@@ -1,39 +1,60 @@
 {
-  "id": "cookies-aux-pepites-de-chocolat",
-  "titre": "Cookies aux pépites de chocolat",
-  "portions": 8,
+  "title": "Cookies aux pépites de chocolat",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 420,
+  "duration": "PT1H45M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 190,
+  "recommended": true,
   "ingredients": [
-    "300 g de farine T55",
-    "15 g de Maïzena (Fécule de maïs)",
-    "105 g de beurre demi-sel (mou, pommade)",
-    "90 g de cassonade",
-    "45 g de sucre blanc",
-    "2 œufs (1 œuf entier + 1 jaune)",
-    "1 sachet de levure chimique",
-    "1 cuillère à soupe d'extrait de vanille liquide",
-    "1 pincée de bicarbonate alimentaire",
-    "150g de pépites de chocolat"
+    { "name": "farine de blé", "precision": "T55", "quantity": { "value": 300, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "beurre demi-sel", "precision": "mou", "quantity": { "value": 105, "unit": "GRAM" } },
+    { "name": "cassonade", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "œuf entier", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "jaune d'œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "bicarbonate de soude", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "pépites de chocolat", "quantity": { "value": 150, "unit": "GRAM" } }
   ],
-  "etapes": [
-    "Mélanger au robot (vitesse 4 pendant 2 minutes) le beurre pommade, le sucre roux, le sucre blanc et la vanille jusqu'à obtenir une pâte crémeuse homogêne (pas une mouse blanche sinon les cookies vont trop gonfler).",
-    "Ajouter l'œuf entier et le jaune supplémentaire et mélanger pendant 30 secondes.",
-    "Dans un cul de poule à part, mélanger et tamiser la farine, la Maïzena, la levure et le bicarbonate, puis ajouter à la préparation et mélanger doucement (vitesse 1) jusqu'à disparition de la farine (ne pas trop mélanger pour ne pas développer le gluten). Terminer de mélanger à la maryse.",
-    "Ajouter les pépites de chocolat et mélanger doucement (vitesse 1 ou à la maryse) pendant 10 secondes.",
-    "Filmer le bol et mettre au frigo pendant au moins 1h (idéalement 12 à 24h).",
-    "Préchauffer le four à 190°C (chaleur tournante).",
-    "Tear & Stack : former grossièrement des boules de 20g de pâte, déchirer chacune en deux et recoller les deux morceaux côté déchiré vers le haut sans trop appuyer.",
-    "Pan Banging : enfourner 1 plaque à la fois à mi-hauteur pendant 6-7 minutes (jusqu'à ce que les cookies commencent à gonfler au centre), puis soulever la plaque de 5-10 centimètres et la faire tomber sur une grille pour secouer la pâte. Renfourner pour 2 minutes."
+  "steps": [
+    {
+      "text": "Mélanger au robot le beurre, la cassonade, le sucre en poudre et la vanille, jusqu'à obtenir une crème homogène.",
+      "duration": "PT2M"
+    },
+    { "text": "Ajouter l'œuf entier et le jaune d'œuf, puis mélanger encore 30 s." },
+    { "text": "Tamiser à part la farine, la fécule, la levure et le bicarbonate." },
+    {
+      "text": "Incorporer ce mélange à vitesse lente, juste assez pour qu'il disparaisse, puis finir à la maryse."
+    },
+    { "text": "Ajouter les pépites de chocolat et mélanger brièvement." },
+    {
+      "text": "Filmer le bol et réserver au réfrigérateur, au moins 1 h et si possible une nuit.",
+      "duration": "PT1H"
+    },
+    { "text": "Préchauffer le four à 190 °C en chaleur tournante." },
+    { "text": "Former des boules de pâte d'environ vingt grammes." },
+    {
+      "text": "Déchirer chaque boule en deux et recoller les moitiés, côté déchiré vers le haut, sans trop appuyer."
+    },
+    {
+      "text": "Enfourner une plaque à la fois, à 190 °C et à mi-hauteur, jusqu'à ce que les cookies gonflent au centre.",
+      "duration": "PT6M"
+    },
+    {
+      "text": "Soulever la plaque de quelques centimètres et la laisser tomber sur une grille, pour tasser les cookies."
+    },
+    { "text": "Remettre au four pour finir la cuisson.", "duration": "PT2M" }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 425,
-  "prot": 7,
-  "image": "recipes/images/cookies-aux-pepites-de-chocolat.jpg"
+  "tips": "Donne environ 40 petits cookies, soit 5 par portion.\nLe mélange beurre et sucre doit rester une crème : s'il blanchit et mousse, les cookies gonflent trop.\nLe repos au réfrigérateur donne plus de goût : l'idéal est de 12 à 24 h.",
+  "photo": {
+    "author": "Mshuang2",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg"
+  }
 }

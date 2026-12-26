@@ -1,0 +1,49 @@
+{
+  "title": "Tofu brouillé aux courgettes et tomates",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 660,
+  "duration": "PT25M",
+  "cookware": "poêle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "tofu ferme", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "tomate", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "curcuma", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "pain complet", "quantity": { "value": 1, "unit": "SLICE" } },
+    {
+      "name": "yaourt à la grecque",
+      "precision": "facultatif",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "ciboulette", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Presser le tofu sous un poids pour l'égoutter.", "duration": "PT5M" },
+    { "text": "L'émietter grossièrement à la fourchette." },
+    {
+      "text": "Émincer l'oignon, couper la courgette en petits dés, puis les faire revenir dans l'huile à feu moyen, jusqu'à ce qu'ils soient tendres.",
+      "duration": "PT6M"
+    },
+    {
+      "text": "Ajouter le tofu et le curcuma, puis faire sauter 4 à 5 min à feu vif, jusqu'à ce que le tofu se colore légèrement.",
+      "duration": "PT4M"
+    },
+    { "text": "Couper la tomate en dés, l'ajouter et la faire compoter 2 à 3 min.", "duration": "PT2M" },
+    { "text": "Saler et poivrer." },
+    { "text": "Griller le pain." },
+    { "text": "Servir le tofu avec le pain et le yaourt, parsemé de ciboulette ciselée." }
+  ],
+  "photo": {
+    "author": "waferboard",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scrambled_tofu_(4974173542).jpg"
+  }
+}

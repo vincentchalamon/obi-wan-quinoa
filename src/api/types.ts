@@ -1,0 +1,93 @@
+/* Forme des recettes de `recipes/`. Après un changement ici, adapter aussi `contract.test.ts`. */
+
+export const RECIPE_TYPES = [
+  'STARTER',
+  'MAIN_COURSE',
+  'SIDE_DISH',
+  'DESSERT',
+  'BREAKFAST',
+  'SNACK',
+  'DRINK',
+  'SAUCE',
+] as const
+export type RecipeType = (typeof RECIPE_TYPES)[number]
+
+export const DIETS = ['VEGETARIAN', 'VEGAN', 'GLUTEN_FREE', 'LACTOSE_FREE', 'LOW_FAT'] as const
+export type Diet = (typeof DIETS)[number]
+
+export const SEASONS = ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER'] as const
+export type Season = (typeof SEASONS)[number]
+
+export const UNITS = [
+  'GRAM',
+  'MILLILITER',
+  'TEASPOON',
+  'TABLESPOON',
+  'PIECE',
+  'PINCH',
+  'CLOVE',
+  'SPRIG',
+  'BRANCH',
+  'LEAF',
+  'SLICE',
+  'BUNCH',
+  'SACHET',
+  'JAR',
+] as const
+export type Unit = (typeof UNITS)[number]
+
+export type Quantity = { value: number; unit: Unit }
+export type Ingredient = { name: string; precision?: string; quantity?: Quantity }
+
+/**
+ * `text` : sans quantité, elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'affichage
+ * la convertit. `duration` : durée ISO-8601 ("PT15M").
+ */
+export type Step = { text: string; duration?: string }
+
+/** `source` : page d'origine. `license` : "CC0", "Domaine public", "CC BY 4.0", "CC BY-SA 4.0"... */
+export type PhotoCredit = { author?: string; license: string; source: string }
+
+export type Recipe = {
+  id: string
+  title: string
+  type: RecipeType
+  diets: Diet[]
+  /** Pour le filtre seulement. Les quatre : faisable toute l'année. */
+  seasons: Season[]
+  servings: number
+  /** Par portion. */
+  calories: number
+  /** Jusqu'au dernier geste, repos en cours de recette compris. ISO-8601 ("PT1H30M"), comme les étapes. */
+  duration: string
+  /** Attente finale, quand il ne reste qu'à démouler, garnir ou servir. Le total se calcule. */
+  restDuration?: string
+  cookware?: string
+  /** En degrés Celsius. */
+  ovenTemperature?: number
+  ingredients: Ingredient[]
+  steps: Step[]
+  tips?: string
+  image?: string
+  photo?: PhotoCredit
+  recommended: boolean
+}
+
+export type RecipeSummary = Pick<Recipe, 'id' | 'title' | 'type' | 'calories' | 'image' | 'recommended'>
+
+export type RecipeQuery = {
+  search: string
+  recommended: boolean
+  /** L'un ou l'autre. */
+  types: RecipeType[]
+  /** Tous à la fois. */
+  diets: Diet[]
+  /** L'une ou l'autre. */
+  seasons: Season[]
+  /** En minutes. */
+  maxDuration?: number
+  restExcluded: boolean
+  maxCalories?: number
+}
+
+export type RecipePage = { items: RecipeSummary[]; hasNext: boolean }
