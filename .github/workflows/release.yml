@@ -82,7 +82,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          CERTIFICATE: d5a810da6ea5130ffe470452faffd90bac11c32a5964ecece40a26932e3079c8
+          CERTIFICATE: dd5d191ee8569db8212b52abd461de150422244b755b6de0dfbd84d5807075af
         run: |
           keystore="$RUNNER_TEMP/release.p12"
           trap 'rm -f "$keystore"' EXIT
