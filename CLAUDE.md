@@ -1,6 +1,6 @@
 # Obi-Wan Quinoa - instructions Claude
 
-Application Android de recettes végétariennes. **Claude écrit ce code**, Vincent relit et merge. La version 1 (application web, menus et liste de courses) est dans le tag `v1.0.0`.
+Application de recettes végétariennes : un APK Android et une PWA, avec le même code. **Claude écrit ce code**, Vincent relit et merge. La version 1 (application web, menus et liste de courses) est dans le tag `v1.0.0`.
 
 ## Périmètre
 
@@ -10,7 +10,7 @@ Application Android de recettes végétariennes. **Claude écrit ce code**, Vinc
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Favoris et réglages (unités, thème), gardés sur l'appareil.
-- Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, iOS.
+- Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
 
@@ -21,7 +21,7 @@ Règles d'affichage :
 ## Principes
 
 - **Sans API.** L'application vit seule : ne rien prévoir pour une future API.
-- **Android seulement.** Le code est du web emballé par Capacitor ; le navigateur ne sert qu'à développer et à tester. Le natif se limite à ce que la WebView ne sait pas faire.
+- **Un seul code, deux builds** : l'APK (Capacitor) et la PWA (`--mode pwa`, GitHub Pages, sous `/obi-wan-quinoa/`). Le natif se limite à ce que la WebView ne sait pas faire.
 - Les recettes et les photos sont embarquées (`recipes/` : un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
 - Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
 - Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression) reste sur l'appareil, dans `localStorage`.
@@ -52,6 +52,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - `npm run lint` : Biome, avec corrections.
 - `npm test` : tests unitaires.
 - `npm run e2e` : tests de bout en bout, sur un build à part.
+- `npm run build:pwa` : la PWA, dans `dist-pwa/`.
 - `npm run check` : tout, comme la CI (sauf l'APK).
 - `npm run android` : installe la version de développement ("Quinoa dev") sur le téléphone branché.
 - `npx cap sync android && (cd android && ./gradlew assembleRelease)` : APK de release, non signé.
@@ -67,6 +68,14 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - L'APK d'usage vient toujours des releases GitHub (`release.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris : le workflow refuse tout APK dont l'empreinte diffère.
 - Claude ne manipule jamais la clé ni son mot de passe : ils sont dans l'environnement GitHub `release`.
 - Tag d'une release : `vX.Y.Z`, ou `vX.Y.Z-beta.N` (N de 1 à 9) en pré-version. La version, affichée en bas des réglages, et `versionCode` en découlent.
+
+## PWA
+
+- Ce qui lui est propre passe par `src/app/pwa.ts` et reste sous `isPwa` : jamais dans l'APK.
+- `src/sw.js` garde toute l'application sur l'appareil. Une nouvelle version s'active après la fermeture de l'application.
+- Le nom `sw.js` ne change pas : c'est ce qui remplace la version précédente chez ceux qui l'ont installée.
+- Limite acceptée : pas de sonnerie si l'application est fermée ou le téléphone verrouillé. L'application le dit au premier minuteur.
+- Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions
 

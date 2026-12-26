@@ -1,6 +1,6 @@
 name: Release
 
-# Ajoute l'APK signé à la release publiée, bêtas comprises.
+# À chaque release publiée, bêtas comprises : APK signé ajouté à la release, PWA sur GitHub Pages.
 on:
   release:
     types: [published]
@@ -61,6 +61,28 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
           retention-days: 1
+
+      - run: npm run build:pwa
+        env:
+          VITE_VERSION: ${{ steps.version.outputs.version }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-pwa
+          retention-days: 1
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
 
   # Seul job qui voit la clé, et seul à pouvoir écrire sur la release.
   sign:

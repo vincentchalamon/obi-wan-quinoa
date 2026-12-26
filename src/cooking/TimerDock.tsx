@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router'
+import { hints, isPwa } from '../app/pwa'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { addMinute, type Cooking, isEnding, removeTimer, secondsLeft, type Timer } from './cooking'
 import { formatClock } from './formatClock'
@@ -17,6 +18,7 @@ type Props = {
 export function TimerDock({ recipeId, step }: Props) {
   const { timers, now } = useTimers()
   const denied = permission.use() === 'denied'
+  const { timerRead } = hints.use()
   const navigate = useNavigate()
   const location = useLocation()
   const open = (timer: Timer) => openStep(navigate, location, timer.recipeId, timer.step)
@@ -46,6 +48,20 @@ export function TimerDock({ recipeId, step }: Props) {
         <p className="px-4 pt-3 text-brand-muted">
           Notifications refusées : gardez l'application ouverte pour entendre la sonnerie.
         </p>
+      )}
+      {isPwa && !timerRead && (
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 px-4 pt-2 text-brand-muted">
+          <p className="flex-[1_1_14rem]">
+            Pour entendre la sonnerie, gardez l'application ouverte à l'écran.
+          </p>
+          <button
+            type="button"
+            onClick={() => hints.set({ timerRead: true })}
+            className="min-h-11 rounded-full px-3 font-bold text-white"
+          >
+            Compris
+          </button>
+        </div>
       )}
       {running.length > 0 && (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))] gap-1.5 p-2">

@@ -1,4 +1,5 @@
 import alarmUrl from '../../android/app/src/main/res/raw/alarm.mp3'
+import { isPwa } from '../app/pwa'
 import { clock } from './clock'
 import { secondsLeft } from './cooking'
 import { permission } from './notifications'
@@ -10,6 +11,8 @@ const RINGS_FOR = 30_000
 export function setUpAlarm() {
   const audio = new Audio(alarmUrl)
   audio.loop = true
+  // Safari n'autorise un son hors d'un geste que s'il a été chargé pendant un geste.
+  if (isPwa) document.addEventListener('click', () => audio.load(), { once: true })
   let stopClock: (() => void) | undefined
 
   function update() {

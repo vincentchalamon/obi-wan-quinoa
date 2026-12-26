@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:pwa": "tsc && vite build --mode pwa --outDir dist-pwa",
     "preview": "vite preview",
     "lint": "biome check --write .",
     "test": "vitest run",
