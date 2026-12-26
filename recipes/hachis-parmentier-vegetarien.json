@@ -2,6 +2,7 @@
   "title": "Hachis parmentier végétarien",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "CELERY"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 470,

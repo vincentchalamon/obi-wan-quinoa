@@ -2,6 +2,7 @@
   "title": "Gâteau renversé à l'ananas",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 10,
   "calories": 370,

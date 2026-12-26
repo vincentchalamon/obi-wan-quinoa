@@ -4,7 +4,7 @@ import type { RecipeQuery } from '../api/types'
 import { PageHeader } from '../app/PageHeader'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
-import { DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
+import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
 import { useRecipeList } from './list'
 import { describeMaxDuration, toggle, toSearchParams } from './query'
 import { RecipeCard } from './RecipeCard'
@@ -35,6 +35,14 @@ export function RecipeListPage() {
           {query.diets.map((diet) => (
             <ActiveFilter key={diet} onRemove={() => change({ diets: toggle(query.diets, diet) })}>
               {DIET_LABELS[diet]}
+            </ActiveFilter>
+          ))}
+          {query.excludedAllergens.map((allergen) => (
+            <ActiveFilter
+              key={allergen}
+              onRemove={() => change({ excludedAllergens: toggle(query.excludedAllergens, allergen) })}
+            >
+              Sans {ALLERGEN_LABELS[allergen].toLowerCase()}
             </ActiveFilter>
           ))}
           {query.seasons.map((season) => (

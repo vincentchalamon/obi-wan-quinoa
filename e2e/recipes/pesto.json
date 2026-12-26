@@ -2,6 +2,7 @@
   "title": "Pesto au basilic",
   "type": "SAUCE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK"],
   "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 250,

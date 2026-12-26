@@ -2,6 +2,7 @@
   "title": "Sauce tomate",
   "type": "SAUCE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "allergens": [],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 80,

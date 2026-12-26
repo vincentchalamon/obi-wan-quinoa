@@ -1,9 +1,9 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { countRecipes } from '../api/recipes'
-import { DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
+import { ALLERGENS, DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
-import { DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
+import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
 import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle } from './query'
 import { Scale } from './Scale'
 
@@ -13,7 +13,8 @@ type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClos
 export function FilterPanel({ query, onApply, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(query)
-  const { recommended, types, diets, seasons, maxDuration, restExcluded, maxCalories } = draft
+  const { recommended, types, diets, excludedAllergens, seasons, maxDuration, restExcluded, maxCalories } =
+    draft
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
@@ -78,6 +79,20 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
                 {DIET_LABELS[diet]}
               </Choice>
             ))}
+          </Group>
+          <Group title="Allergènes à éviter">
+            {ALLERGENS.map((allergen) => (
+              <Choice
+                key={allergen}
+                checked={excludedAllergens.includes(allergen)}
+                onChange={() => change({ excludedAllergens: toggle(excludedAllergens, allergen) })}
+              >
+                {ALLERGEN_LABELS[allergen]}
+              </Choice>
+            ))}
+            <p className="w-full text-[0.9375rem] text-muted">
+              D'après les ingrédients. Des traces restent possibles : vérifiez les étiquettes.
+            </p>
           </Group>
           <Group title="Saison">
             {SEASONS.map((season) => (

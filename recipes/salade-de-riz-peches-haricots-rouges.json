@@ -2,6 +2,7 @@
   "title": "Salade de riz, pêches et haricots rouges",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "SULPHITES"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 840,

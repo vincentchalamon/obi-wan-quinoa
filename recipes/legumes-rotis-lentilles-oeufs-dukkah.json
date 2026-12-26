@@ -2,6 +2,7 @@
   "title": "Légumes rôtis, lentilles, œufs et dukkah",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG", "NUTS", "SESAME", "SULPHITES"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 3,
   "calories": 1100,

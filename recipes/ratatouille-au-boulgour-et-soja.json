@@ -2,6 +2,7 @@
   "title": "Ratatouille au boulgour et au soja",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 790,

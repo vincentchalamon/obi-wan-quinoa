@@ -2,6 +2,7 @@
   "title": "Kugel de courgette, aubergine et feta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 1090,

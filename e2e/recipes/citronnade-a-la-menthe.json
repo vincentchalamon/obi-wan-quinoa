@@ -2,6 +2,7 @@
   "title": "Citronnade à la menthe",
   "type": "DRINK",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE", "LOW_FAT"],
+  "allergens": [],
   "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 70,

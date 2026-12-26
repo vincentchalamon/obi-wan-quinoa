@@ -2,6 +2,7 @@
   "title": "Taboulé",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+  "allergens": ["GLUTEN"],
   "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 210,

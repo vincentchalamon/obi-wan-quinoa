@@ -2,6 +2,7 @@
   "title": "Verrine chocolat framboise",
   "type": "DESSERT",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "NUTS", "SOY"],
   "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 290,

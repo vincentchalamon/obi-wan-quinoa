@@ -18,7 +18,7 @@ import { cooking, launchTimer, useStepTimer } from '../cooking/state'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
 import { describeDuration, formatDuration, parseDuration } from './duration'
-import { describeDiets, TYPE_LABELS } from './labels'
+import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
 import { formatQuantity, formatTemperature, formatText, scale, splitDurations } from './quantity'
 import { RecipePhoto } from './RecipePhoto'
@@ -41,7 +41,7 @@ export function RecipePage() {
   const { state } = useLocation()
   const { units } = settings.use()
   const { servings } = useServings(recipe)
-  const { title, type, diets, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
+  const { title, type, diets, allergens, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
 
   return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
@@ -74,6 +74,7 @@ export function RecipePage() {
             <li className="hidden print:list-item">{formatServings(servings)}</li>
             <li>Durée : {describeDuration(recipe)}</li>
             <li>{calories} kcal par portion</li>
+            <li>{describeAllergens(allergens)}</li>
             {cookware && <li>Contenant : {cookware}</li>}
             {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
           </ul>

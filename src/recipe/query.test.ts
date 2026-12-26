@@ -5,13 +5,15 @@ const roundTrip = (search: string) => toSearchParams(parseQuery(new URLSearchPar
 
 test("les filtres font l'aller-retour avec l'adresse", () => {
   const search =
-    'q=riz&recommended=true&type=DESSERT&type=SNACK&diet=VEGAN&season=SPRING&season=WINTER&maxDuration=60&rest=excluded&maxCalories=300'
+    'q=riz&recommended=true&type=DESSERT&type=SNACK&diet=VEGAN&without=MILK&without=NUTS&season=SPRING&season=WINTER&maxDuration=60&rest=excluded&maxCalories=300'
   expect(roundTrip(search)).toBe(search)
   expect(roundTrip('')).toBe('')
 })
 
 test('les valeurs inconnues ou vides sont ignorées', () => {
-  expect(roundTrip('q=+&type=PIZZA&diet=&season=ETE&maxDuration=50&maxCalories=350&recommended=1')).toBe('')
+  expect(
+    roundTrip('q=+&type=PIZZA&diet=&without=KIWI&season=ETE&maxDuration=50&maxCalories=350&recommended=1'),
+  ).toBe('')
 })
 
 test('le repos ne compte que si une durée est choisie', () => {

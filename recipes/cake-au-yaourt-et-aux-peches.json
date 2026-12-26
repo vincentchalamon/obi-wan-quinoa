@@ -2,6 +2,7 @@
   "title": "Cake au yaourt et aux pêches",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["SUMMER"],
   "servings": 9,
   "calories": 220,

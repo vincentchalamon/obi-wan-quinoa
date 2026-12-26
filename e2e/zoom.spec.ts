@@ -11,7 +11,7 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
     })
   })
   for (const path of [
-    '/?type=SIDE_DISH&diet=LOW_FAT&maxDuration=90&rest=excluded&maxCalories=300',
+    '/?type=SIDE_DISH&diet=LOW_FAT&without=NUTS&maxDuration=90&rest=excluded&maxCalories=300',
     '/recipes/risotto-aux-champignons?servings=50',
     '/recipes/risotto-aux-champignons/cook',
     '/settings',

@@ -1,7 +1,8 @@
 {
   "title": "Cake choco banane",
   "type": "SNACK",
-  "diets": ["VEGETARIAN"],
+  "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "EGG", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 330,

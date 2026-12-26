@@ -2,6 +2,7 @@
   "title": "Buddha bowl quinoa, tofu et tahini",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY", "SESAME"],
   "seasons": ["SUMMER", "AUTUMN"],
   "servings": 1,
   "calories": 960,

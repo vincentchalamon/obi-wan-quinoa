@@ -1,4 +1,4 @@
-import type { Diet, RecipeType, Season } from '../api/types'
+import type { Allergen, Diet, RecipeType, Season } from '../api/types'
 
 export const TYPE_LABELS: Record<RecipeType, string> = {
   STARTER: 'Entrée',
@@ -19,6 +19,23 @@ export const DIET_LABELS: Record<Diet, string> = {
   LOW_FAT: 'Pauvre en graisses',
 }
 
+export const ALLERGEN_LABELS: Record<Allergen, string> = {
+  GLUTEN: 'Gluten',
+  MILK: 'Lait',
+  EGG: 'Œufs',
+  NUTS: 'Fruits à coque',
+  PEANUT: 'Arachide',
+  SOY: 'Soja',
+  SESAME: 'Sésame',
+  MUSTARD: 'Moutarde',
+  CELERY: 'Céleri',
+  SULPHITES: 'Sulfites',
+  FISH: 'Poisson',
+  CRUSTACEANS: 'Crustacés',
+  MOLLUSCS: 'Mollusques',
+  LUPIN: 'Lupin',
+}
+
 export const SEASON_LABELS: Record<Season, string> = {
   SPRING: 'Printemps',
   SUMMER: 'Été',
@@ -30,4 +47,10 @@ export const SEASON_LABELS: Record<Season, string> = {
 export function describeDiets(diets: Diet[]): string[] {
   const implied: Diet[] = diets.includes('VEGAN') ? ['VEGETARIAN', 'LACTOSE_FREE'] : []
   return diets.filter((diet) => !implied.includes(diet)).map((diet) => DIET_LABELS[diet].toLowerCase())
+}
+
+/** Une recette sans allergène le dit : l'absence de la ligne se lirait comme un oubli. */
+export function describeAllergens(allergens: Allergen[]): string {
+  if (allergens.length === 0) return 'Aucun des 14 allergènes majeurs'
+  return `Allergènes : ${allergens.map((allergen) => ALLERGEN_LABELS[allergen].toLowerCase()).join(', ')}`
 }

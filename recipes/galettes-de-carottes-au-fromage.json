@@ -2,6 +2,7 @@
   "title": "Galettes de carottes au fromage",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 370,

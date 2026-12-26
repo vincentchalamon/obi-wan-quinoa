@@ -2,6 +2,7 @@
   "title": "Salade de pâtes, pois chiches, œufs et feta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS", "MUSTARD", "SULPHITES"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 1080,

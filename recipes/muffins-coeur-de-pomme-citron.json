@@ -2,6 +2,7 @@
   "title": "Muffins cœur de pomme et citron",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 12,
   "calories": 150,

@@ -2,6 +2,7 @@
   "title": "Cake marbré potimarron et chocolat",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 12,
   "calories": 290,

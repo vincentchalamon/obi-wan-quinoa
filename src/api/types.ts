@@ -15,6 +15,25 @@ export type RecipeType = (typeof RECIPE_TYPES)[number]
 export const DIETS = ['VEGETARIAN', 'VEGAN', 'GLUTEN_FREE', 'LACTOSE_FREE', 'LOW_FAT'] as const
 export type Diet = (typeof DIETS)[number]
 
+/** Les 14 à déclaration obligatoire dans l'Union européenne, les plus fréquents d'abord. */
+export const ALLERGENS = [
+  'GLUTEN',
+  'MILK',
+  'EGG',
+  'NUTS',
+  'PEANUT',
+  'SOY',
+  'SESAME',
+  'MUSTARD',
+  'CELERY',
+  'SULPHITES',
+  'FISH',
+  'CRUSTACEANS',
+  'MOLLUSCS',
+  'LUPIN',
+] as const
+export type Allergen = (typeof ALLERGENS)[number]
+
 export const SEASONS = ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER'] as const
 export type Season = (typeof SEASONS)[number]
 
@@ -53,6 +72,8 @@ export type Recipe = {
   title: string
   type: RecipeType
   diets: Diet[]
+  /** Ceux des ingrédients, même facultatifs ou au choix. */
+  allergens: Allergen[]
   /** Pour le filtre seulement. Les quatre : faisable toute l'année. */
   seasons: Season[]
   servings: number
@@ -82,6 +103,8 @@ export type RecipeQuery = {
   types: RecipeType[]
   /** Tous à la fois. */
   diets: Diet[]
+  /** Aucun d'eux. */
+  excludedAllergens: Allergen[]
   /** L'une ou l'autre. */
   seasons: Season[]
   /** En minutes. */

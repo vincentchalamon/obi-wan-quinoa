@@ -2,6 +2,7 @@
   "title": "Risotto milanais",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "CELERY", "SULPHITES"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 1,
   "calories": 680,

@@ -2,6 +2,7 @@
   "title": "Tajine de pois chiches, poivron et pomme",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": [],
   "seasons": ["AUTUMN"],
   "servings": 1,
   "calories": 870,

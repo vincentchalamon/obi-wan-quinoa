@@ -5,8 +5,8 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 ## Périmètre
 
 - Recettes et photos embarquées : tout fonctionne sans connexion.
-- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, saison, durée, calories).
-- Recette : toutes ses informations, dont sa durée, adaptation aux portions, PDF.
+- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
+- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Favoris et réglages (unités, thème), gardés sur l'appareil.
@@ -38,6 +38,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Une action par étape, avec sa durée si elle en a une. "30 à 35 min" : `PT30M`, et le reste dans le texte.
 - `duration` : temps de la recette, du premier au dernier geste, épluchage compris. Un repos en cours de recette compte dedans (pâte à crêpes). Ce qui se fait en parallèle ne compte qu'une fois. Une attente avant de commencer (beurre à ramollir) ne compte pas. Arrondie à 5 min.
 - `restDuration` : l'attente finale, quand il ne reste qu'à démouler, garnir ou servir. Un gâteau entier en a une, le temps de refroidir, même sans minuteur ni étape. Les petits gâteaux en ont une si la recette dit de les laisser refroidir. Moins de 15 min : la compter dans `duration`. Le total n'est écrit nulle part, l'application le calcule.
+- `allergens` : parmi les 14 à déclaration obligatoire, tous ceux des ingrédients, même facultatifs ou au choix. Un produit du commerce compte pour ce que l'étiquette des grandes marques annonce souvent : céleri et blé d'un bouillon, blé de la levure chimique, soja du chocolat, moutarde du curry, œufs des lasagnes, sulfites du vin, du vinaigre et de la moutarde. Dans le doute, le déclarer. Une simple trace ne compte pas. Sans allergène : `[]`, et la fiche le dit. Un ingrédient que le test ne reconnaît pas s'ajoute à `CONTAINS` (`contract.test.ts`).
 - `seasons` : d'après les ingrédients frais principaux et un calendrier de saison français. Oignon, ail, carotte, pomme de terre, agrumes en petite quantité, conserves, surgelés et produits secs ne comptent pas. Deux ingrédients de saisons différentes : le plus abondant décide. Faisable toute l'année : les quatre saisons. Sert au filtre seulement, jamais affiché sur une recette.
 - Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.

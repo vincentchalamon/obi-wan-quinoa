@@ -2,6 +2,7 @@
   "title": "Banana bread aux pépites de chocolat",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 14,
   "calories": 310,

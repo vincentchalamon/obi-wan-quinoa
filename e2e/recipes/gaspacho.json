@@ -2,6 +2,7 @@
   "title": "Gaspacho",
   "type": "STARTER",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+  "allergens": ["GLUTEN", "SULPHITES"],
   "seasons": ["SUMMER"],
   "servings": 4,
   "calories": 110,

@@ -2,6 +2,7 @@
   "title": "Houmous",
   "type": "STARTER",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["SESAME"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 180,

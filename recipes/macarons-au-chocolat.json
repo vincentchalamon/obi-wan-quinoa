@@ -2,6 +2,7 @@
   "title": "Macarons au chocolat",
   "type": "DESSERT",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG", "NUTS", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 20,
   "calories": 50,
