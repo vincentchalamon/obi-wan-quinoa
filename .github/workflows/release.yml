@@ -71,19 +71,6 @@ jobs:
           path: dist-pwa
           retention-days: 1
 
-  pages:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
-
   # Seul job qui voit la clé, et seul à pouvoir écrire sur la release.
   sign:
     needs: build
@@ -118,3 +105,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+
+  # Après la signature : l'APK et la PWA sortent ensemble, ou pas du tout. Les bêtas remplacent la version en ligne.
+  pages:
+    needs: sign
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
