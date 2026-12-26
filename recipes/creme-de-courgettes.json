@@ -1,36 +1,42 @@
 {
-  "id": "creme-de-courgettes",
-  "titre": "Crème De Courgettes !",
-  "portions": 1,
+  "title": "Pâtes à la crème de courgettes",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 600,
+  "duration": "PT35M",
+  "cookware": "poêle avec couvercle",
+  "recommended": false,
   "ingredients": [
-    "3/4 courgette",
-    "38 g crème fraîche épaisse",
-    "20 g gruyère",
-    "1/4 oignon",
-    "88 g pâtes",
-    "sel",
-    "poivre",
-    "huile d'olive"
+    { "name": "courgettes", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "crème fraîche", "precision": "épaisse", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "gruyère", "precision": "végétarien, râpé", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    {
+      "name": "pâtes",
+      "precision": "tagliatelles de préférence",
+      "quantity": { "value": 350, "unit": "GRAM" }
+    },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "épluchez et découpez finement l'oignon et les courgettes",
-    "faites-les dorer dans une poêle avec de l'huile puis laissez cuire avec un couvercle dessus pendant 15 minutes (pensez à remuer)",
-    "faites bouillir de l'eau salée dans une casserole",
-    "en attendant, dans un saladier mélangez la crème et le fromage, salez et poivrez",
-    "ajoutez ce mélange dans la poêle et laissez mijoter tout en mélangeant",
-    "ajoutez les pâtes dans la casserole et faites cuire le temps indiqué (on a pris les tagliatelles de Pasteole et c'était trop bon)",
-    "égouttez vos pâtes lorsque la cuisson est terminée",
-    "goûtez votre crème de courgette et ajuster l'assaisonnement"
+  "steps": [
+    { "text": "Éplucher les courgettes et l'oignon, puis les couper finement." },
+    { "text": "Les faire dorer dans l'huile.", "duration": "PT5M" },
+    { "text": "Couvrir et laisser cuire, en remuant de temps en temps.", "duration": "PT15M" },
+    { "text": "Cuire les pâtes dans l'eau bouillante salée, le temps indiqué sur le paquet." },
+    { "text": "Mélanger la crème et le gruyère, saler et poivrer." },
+    {
+      "text": "Ajouter ce mélange aux courgettes et laisser mijoter à feu doux, en remuant.",
+      "duration": "PT3M"
+    },
+    { "text": "Égoutter les pâtes et les servir avec la crème de courgettes." }
   ],
-  "labels": [
-    "végétarien",
-    "base"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait"
-  ],
-  "kcal": 555,
-  "prot": 20,
-  "image": "recipes/images/creme-de-courgettes.jpg"
+  "photo": {
+    "author": "Enzo Rippa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_alla_Nerano.jpg"
+  }
 }

@@ -1,0 +1,95 @@
+{
+  "title": "Taboulé",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "LOW_FAT"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 210,
+  "duration": "PT40M",
+  "restDuration": "PT30M",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "boulgour",
+      "precision": "fin",
+      "quantity": {
+        "value": 60,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "persil plat",
+      "quantity": {
+        "value": 2,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "menthe",
+      "quantity": {
+        "value": 1,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "tomates",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "oignons nouveaux",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "jus de citron",
+      "quantity": {
+        "value": 60,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 5,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Couvrir le boulgour d'eau froide et le laisser gonfler, puis l'égoutter.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Laver le persil et la menthe, bien les sécher, puis les hacher au couteau."
+    },
+    {
+      "text": "Couper les tomates en petits dés et émincer les oignons."
+    },
+    {
+      "text": "Tout mélanger avec le jus de citron, l'huile et le sel."
+    },
+    {
+      "text": "Laisser reposer au frais avant de servir.",
+      "duration": "PT30M"
+    }
+  ],
+  "photo": {
+    "author": "Miansari66",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tabouleh_1.JPG"
+  }
+}

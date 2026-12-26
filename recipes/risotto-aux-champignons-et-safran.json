@@ -1,35 +1,36 @@
 {
-  "id": "risotto-aux-champignons-et-safran",
-  "titre": "Risotto aux champignons et safran",
-  "portions": 1,
+  "title": "Risotto aux champignons et safran",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 540,
+  "duration": "PT35M",
+  "cookware": "grande poêle",
+  "recommended": true,
   "ingredients": [
-    "100 g riz à risotto (arborio, sec)",
-    "1 cuillère à café huile d'olive",
-    "1 pincée safran",
-    "25 g parmesan",
-    "2 cl vin blanc sec",
-    "35 cl bouillon de légumes",
-    "50 g champignons"
+    { "name": "riz à risotto", "precision": "arborio", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "champignons de Paris", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "bouillon de légumes", "quantity": { "value": 350, "unit": "MILLILITER" } },
+    { "name": "vin blanc sec", "quantity": { "value": 20, "unit": "MILLILITER" } },
+    { "name": "parmesan", "precision": "végétarien", "quantity": { "value": 25, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "safran", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Préparer le bouillon.",
-    "Diluer le safran dans un peu de bouillon.",
-    "Émincer les champignons et les cuire à la poêle.",
-    "Dans une autre poêle, faire revenir les grains de riz dans l'huile et remuer pendant 1 minute.",
-    "Ajouter le vin et remuer jusqu'à absorption.",
-    "Ajouter une louche de bouillon et remuer jusqu'à absorption.",
-    "Répéter jusqu'à ce que le riz soit cuit.",
-    "Ajouter le parmesan et les champignons émincés cuits, et mélanger.",
-    "Servir à l'emporte-pièce (ou à l'aide d'une tasse).",
-    "Garnir de parmesan et de champignons pour la décoration."
+  "steps": [
+    { "text": "Chauffer le bouillon et y diluer le safran." },
+    { "text": "Émincer les champignons et les cuire à la poêle." },
+    { "text": "Dans une autre poêle, faire revenir le riz dans l'huile en remuant.", "duration": "PT1M" },
+    { "text": "Verser le vin blanc et remuer jusqu'à ce qu'il soit absorbé." },
+    { "text": "Ajouter une louche de bouillon et remuer jusqu'à ce qu'elle soit absorbée." },
+    { "text": "Recommencer louche par louche, jusqu'à ce que le riz soit cuit.", "duration": "PT18M" },
+    { "text": "Incorporer le parmesan et les champignons, en gardant un peu des deux pour le décor." },
+    { "text": "Dresser à l'emporte-pièce ou à l'aide d'une tasse." },
+    { "text": "Garnir du parmesan et des champignons gardés." }
   ],
-  "labels": [
-    "végétarien",
-    "repas"
-  ],
-  "allergenes": [
-    "lait"
-  ],
-  "kcal": 530,
-  "prot": 18
+  "photo": {
+    "author": "Number55",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Risotto_ai_funghi_porcini.JPG"
+  }
 }

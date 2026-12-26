@@ -1,0 +1,57 @@
+{
+  "title": "Chili sin carne",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 830,
+  "duration": "PT45M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "haricots rouges",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 150, "unit": "GRAM" }
+    },
+    { "name": "protéines de soja", "precision": "texturées", "quantity": { "value": 25, "unit": "GRAM" } },
+    { "name": "tomates concassées", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "riz", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "poivron", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "paprika", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "origan", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "piment", "precision": "en poudre", "quantity": { "value": 1, "unit": "PINCH" } },
+    {
+      "name": "cheddar",
+      "precision": "végétarien, râpé, ou yaourt",
+      "quantity": { "value": 20, "unit": "GRAM" }
+    },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" }
+  ],
+  "steps": [
+    { "text": "Réhydrater les protéines de soja dans de l'eau bouillante.", "duration": "PT10M" },
+    { "text": "Les égoutter et bien les presser." },
+    { "text": "Rincer le riz et le cuire dans l'eau bouillante salée, le temps indiqué sur le paquet." },
+    { "text": "Égoutter le riz et le garder à couvert." },
+    {
+      "text": "Émincer l'oignon et le poivron, puis les faire revenir dans l'huile à feu moyen.",
+      "duration": "PT8M"
+    },
+    {
+      "text": "Écraser l'ail et l'ajouter avec le cumin, le paprika, l'origan et le piment, en remuant à feu doux.",
+      "duration": "PT1M"
+    },
+    { "text": "Ajouter les tomates concassées, les haricots rouges et les protéines de soja, puis saler." },
+    { "text": "Laisser mijoter à feu doux, jusqu'à ce que la sauce nappe.", "duration": "PT15M" },
+    { "text": "Servir sur le riz, parsemé de cheddar." }
+  ],
+  "photo": {
+    "author": "Miscellaneous contributor",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegan_chili.jpeg"
+  }
+}

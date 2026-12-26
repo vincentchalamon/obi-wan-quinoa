@@ -1,0 +1,92 @@
+{
+  "title": "Granola maison",
+  "type": "BREAKFAST",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 10,
+  "calories": 320,
+  "duration": "PT35M",
+  "restDuration": "PT40M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 150,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "flocons d'avoine",
+      "quantity": {
+        "value": 300,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "amandes",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "graines de courge",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sirop d'érable",
+      "quantity": {
+        "value": 80,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile de coco",
+      "precision": "fondue",
+      "quantity": {
+        "value": 60,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "cannelle",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "raisins secs",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Hacher grossièrement les amandes."
+    },
+    {
+      "text": "Mélanger les flocons, les amandes, les graines et la cannelle."
+    },
+    {
+      "text": "Ajouter le sirop et l'huile, bien enrober."
+    },
+    {
+      "text": "Étaler sur la plaque et enfourner à 150 °C, en remuant à mi-cuisson.",
+      "duration": "PT25M"
+    },
+    {
+      "text": "Laisser refroidir complètement : le granola devient croustillant.",
+      "duration": "PT40M"
+    },
+    {
+      "text": "Ajouter les raisins et conserver dans un bocal."
+    }
+  ],
+  "photo": {
+    "author": "Jannis Brandt _jannis",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamburg,_Germany_(Unsplash_mmsQUgMLqUo).jpg"
+  }
+}

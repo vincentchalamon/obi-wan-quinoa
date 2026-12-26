@@ -1,0 +1,57 @@
+{
+  "title": "Ratatouille au boulgour et au soja",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 790,
+  "duration": "PT50M",
+  "cookware": "sauteuse avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "aubergine", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "poivron", "quantity": { "value": 100, "unit": "GRAM" } },
+    {
+      "name": "tomates concassées",
+      "precision": "en conserve",
+      "quantity": { "value": 200, "unit": "GRAM" }
+    },
+    { "name": "tomate ronde", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "protéines de soja", "precision": "texturées", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "boulgour", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "herbes de Provence", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Réhydrater les protéines de soja 5 à 10 min dans de l'eau chaude ou du bouillon.",
+      "duration": "PT5M"
+    },
+    { "text": "Les égoutter et bien les presser." },
+    {
+      "text": "Couper l'aubergine, la courgette, le poivron et la tomate ronde en dés, puis émincer l'oignon et l'ail."
+    },
+    { "text": "Faire revenir l'oignon et l'ail dans l'huile.", "duration": "PT3M" },
+    { "text": "Ajouter l'aubergine et le poivron, puis cuire en remuant.", "duration": "PT5M" },
+    {
+      "text": "Ajouter la courgette, la tomate ronde, les tomates concassées, les herbes de Provence et les protéines de soja."
+    },
+    { "text": "Laisser mijoter à couvert 20 à 25 min, en remuant régulièrement.", "duration": "PT20M" },
+    {
+      "text": "Pendant ce temps, cuire le boulgour dans l'eau bouillante salée, 10 à 12 min ou le temps indiqué sur le paquet.",
+      "duration": "PT10M"
+    },
+    { "text": "Saler et poivrer la ratatouille." },
+    { "text": "La servir sur le boulgour." }
+  ],
+  "photo": {
+    "author": "Karen and Brad Emerson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_(3611347077).jpg"
+  }
+}

@@ -1,38 +1,51 @@
 {
-  "id": "poivrons-farcis-a-la-russe",
-  "titre": "Poivrons farcis à la russe",
-  "portions": 6,
+  "title": "Poivrons farcis à la russe",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 420,
+  "duration": "PT1H10M",
+  "cookware": "grande sauteuse",
+  "recommended": true,
   "ingredients": [
-    "2 oignons",
-    "400 g de boeuf haché",
-    "6 poivrons",
-    "1 kg de tomates",
-    "2 céleris",
-    "1 oignon rouge",
-    "3 carottes",
-    "400 g de riz",
-    "Huile",
-    "Sel",
-    "Herbes aromatiques",
-    "Épices"
+    { "name": "poivrons", "quantity": { "value": 6, "unit": "PIECE" } },
+    { "name": "bœuf haché", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "riz", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "tomates", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "oignons jaunes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "oignon rouge", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "carottes", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "céleri", "quantity": { "value": 2, "unit": "BRANCH" } },
+    { "name": "huile végétale" },
+    { "name": "herbes aromatiques" },
+    { "name": "épices" },
+    { "name": "sel" }
   ],
-  "etapes": [
-    "Vider les poivrons et hacher les légumes. Réserver les tomates, 1 carotte, 1 céleri et la moitié d'1 oignon pour la sauce.",
-    "Pendant ce temps, cuire le riz (à demi-cuit).",
-    "Mélanger le boeuf haché avec le riz et les légumes hachés non réservés. Ajouter le sel, les herbes aromatiques et les épices, puis farcir les poivrons.",
-    "Faire revenir à la poêle la carotte, le céleri et la moitié d'oignon réservés avec de l'huile.",
-    "Ajouter les poivrons et garnir de tomates avec leur jus et une louche d'eau. Les poivrons doivent être à moitié recouverts.",
-    "Faire revenir avec de l'eau, puis couvrir et faire cuire à feu moyen pendant 30-40 minutes environ, jusqu'à ce que la farce soit cuite à coeur."
+  "steps": [
+    { "text": "Couper le chapeau des poivrons et les vider." },
+    { "text": "Cuire le riz à moitié dans l'eau bouillante, puis l'égoutter.", "duration": "PT8M" },
+    { "text": "Hacher les oignons jaunes, l'oignon rouge, les carottes et le céleri." },
+    { "text": "Hacher les tomates en gardant leur jus." },
+    {
+      "text": "Pour la sauce, réserver un tiers des carottes, la moitié du céleri et un peu d'oignon rouge."
+    },
+    {
+      "text": "Mélanger le bœuf, le riz et les autres légumes hachés, puis ajouter le sel, les herbes et les épices."
+    },
+    { "text": "Farcir les poivrons." },
+    { "text": "Dans la sauteuse, faire revenir les légumes réservés dans l'huile." },
+    {
+      "text": "Ajouter les poivrons, les tomates avec leur jus et une louche d'eau : les poivrons doivent être à moitié couverts."
+    },
+    {
+      "text": "Couvrir et cuire à feu moyen 30 à 40 min, jusqu'à ce que la farce soit cuite à cœur.",
+      "duration": "PT30M"
+    }
   ],
-  "labels": [
-    "repas",
-    "sans-lactose",
-    "sans-gluten",
-    "viande"
-  ],
-  "allergenes": [
-    "celeri"
-  ],
-  "kcal": 505,
-  "prot": 26
+  "photo": {
+    "author": "Alice Wiegand",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gef%C3%BCllte_Paprika_Nahansicht_2026.jpg"
+  }
 }

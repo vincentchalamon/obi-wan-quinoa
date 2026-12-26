@@ -1,39 +1,44 @@
 {
-  "id": "galettes-de-chou-romanesco",
-  "titre": "Galettes De Chou Romanesco",
-  "portions": 1,
+  "title": "Galettes de chou romanesco",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN"],
+  "servings": 4,
+  "calories": 290,
+  "duration": "PT45M",
+  "cookware": "poêle antiadhésive",
+  "recommended": false,
   "ingredients": [
-    "200 g chou romanesco",
-    "20 g farine",
-    "1/4 oeuf",
-    "1 cuillère à soupe lait",
-    "1/2 cuillère à soupe crème",
-    "13 g fromage râpé",
-    "huile d'olive",
-    "sel",
-    "poivre",
-    "noix de muscade"
+    { "name": "chou romanesco", "quantity": { "value": 800, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 4, "unit": "TABLESPOON" } },
+    { "name": "crème liquide", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "fromage râpé", "precision": "végétarien", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "Détachez les fleurettes de chou et lavez les. Faites les cuire dans de l’eau bouillante salée jusqu’à ce qu’elles soient bien tendres (environ 10 minutes)",
-    "Égouttez les soigneusement, mettez les dans un saladier, puis écrasez les à la fourchette jusqu’à ne conserver que de petits grains de chou romanesco (Note : vous pouvez aussi les réduire en purée si vous préférez une texture plutôt lisse).",
-    "Ajoutez la farine et mélangez, puis l’œuf battus en omelette. Mélangez également pour bien enrober.",
-    "Ajoutez le lait et la crème jusqu’à disposer d’une texture « galette-able » puis le fromage, sel, poivre, noix de muscade, et homogénéisez. Rectifiez assaisonnement jusqu’à ce que le goût vous plaise.",
-    "Faites chauffer un peu d’huile dans une poêle antiadhésive (ou une crêpière). Formez des galettes que vous tassez bien, puis faites les cuire environ 5 minutes de chaque côté. Itérez jusqu’à épuisement de la « pâte ».",
-    "Dégustez ces galettes chou romanesco chaudes. Vous pourrez les réchauffer doucement à la poêle si besoin.",
-    "Astuce de dressage : pour de jolies galettes bien ronde, si comme moi vous n’êtes pas doués en façonnage, utilisez un emporte pièce rond. Déposez le sur la poêle, emplissez le de la « pâte », tassez bien, et retirez le."
+  "steps": [
+    { "text": "Détacher les fleurettes de chou et les laver." },
+    {
+      "text": "Les cuire dans l'eau bouillante salée, jusqu'à ce qu'elles soient bien tendres.",
+      "duration": "PT10M"
+    },
+    { "text": "Bien égoutter le chou, puis l'écraser à la fourchette en petits grains." },
+    { "text": "Ajouter la farine, puis l'œuf battu." },
+    { "text": "Ajouter le lait et la crème peu à peu, juste assez pour pouvoir former des galettes." },
+    { "text": "Ajouter le fromage râpé, la muscade, le sel et le poivre, puis goûter." },
+    { "text": "Chauffer un peu d'huile dans la poêle et y former des galettes bien tassées." },
+    { "text": "Cuire les galettes jusqu'à ce que le dessous soit doré.", "duration": "PT5M" },
+    { "text": "Les retourner et dorer l'autre face.", "duration": "PT5M" },
+    { "text": "Recommencer avec le reste de la préparation et servir chaud." }
   ],
-  "labels": [
-    "végétarien",
-    "accompagnement"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "fruits-a-coque"
-  ],
-  "kcal": 270,
-  "prot": 13,
-  "image": "recipes/images/galettes-de-chou-romanesco.jpg"
+  "tips": "Pour des galettes bien rondes, tasser la préparation dans un emporte-pièce posé dans la poêle.\nPour une texture plus lisse, réduire le chou en purée.\nSe réchauffent doucement à la poêle.",
+  "photo": {
+    "author": "Wolfgang Beyer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Romanesco.jpg"
+  }
 }

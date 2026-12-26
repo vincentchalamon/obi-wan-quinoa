@@ -1,0 +1,68 @@
+{
+  "title": "Falafels au four, taboulé et tzatziki",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 920,
+  "duration": "PT50M",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 250, "unit": "GRAM" }
+    },
+    { "name": "boulgour", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "concombre", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "tomate", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.25, "unit": "PIECE" } },
+    { "name": "ail", "precision": "pour les falafels", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "ail", "precision": "pour le tzatziki", "quantity": { "value": 0.5, "unit": "CLOVE" } },
+    { "name": "persil", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "menthe", "quantity": { "value": 10, "unit": "LEAF" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "coriandre moulue", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    {
+      "name": "huile d'olive",
+      "precision": "pour les falafels",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    {
+      "name": "huile d'olive",
+      "precision": "pour le taboulé",
+      "quantity": { "value": 1, "unit": "TEASPOON" }
+    },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Mixer les pois chiches avec l'oignon, le persil, le cumin, la coriandre moulue, le sel, l'ail et l'huile pour les falafels, jusqu'à obtenir une pâte grossière qui se tient."
+    },
+    { "text": "Façonner des boulettes de la taille d'une noix et les poser sur la plaque huilée." },
+    { "text": "Enfourner à 200 °C, en les retournant à mi-cuisson.", "duration": "PT25M" },
+    {
+      "text": "Couvrir le boulgour d'eau bouillante à hauteur et le laisser gonfler à couvert.",
+      "duration": "PT10M"
+    },
+    { "text": "L'égrener à la fourchette." },
+    {
+      "text": "Couper la tomate en dés et l'ajouter au boulgour avec le jus du citron, l'huile pour le taboulé, la moitié de la menthe ciselée, le sel et le poivre."
+    },
+    { "text": "Râper le concombre et bien l'essorer." },
+    { "text": "Le mélanger au yaourt avec l'ail écrasé pour le tzatziki, le reste de la menthe et le sel." },
+    { "text": "Dresser les falafels avec le taboulé et le tzatziki." }
+  ],
+  "tips": "Bien sécher les pois chiches avant de les mixer. Si la pâte colle, ajouter une cuillerée de farine.",
+  "photo": {
+    "author": "Sharvarism",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Falafel_with_Hummus.jpg"
+  }
+}

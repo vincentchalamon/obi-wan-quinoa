@@ -1,5 +1,5 @@
-__pycache__/
-*.pyc
-
-# Sauvegardes locales brutes RecipeSage (obsoletes : le catalogue vit dans recipes/)
-.rs_backups/
+node_modules/
+dist/
+dist-e2e/
+test-results/
+playwright-report/

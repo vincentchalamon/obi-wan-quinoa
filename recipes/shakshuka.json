@@ -1,0 +1,53 @@
+{
+  "title": "Shakshuka",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 820,
+  "duration": "PT35M",
+  "cookware": "poêle avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "tomates concassées", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "poivron", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "paprika", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "pain complet", "quantity": { "value": 2, "unit": "SLICE" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "salade verte", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Émincer l'oignon et le poivron en fines lanières, puis les faire revenir dans l'huile à feu moyen, jusqu'à ce qu'ils soient tendres.",
+      "duration": "PT8M"
+    },
+    {
+      "text": "Écraser l'ail et l'ajouter avec le cumin et le paprika, en remuant à feu doux.",
+      "duration": "PT1M"
+    },
+    { "text": "Verser les tomates concassées, saler et poivrer." },
+    {
+      "text": "Laisser mijoter 10 à 12 min à feu moyen, jusqu'à ce que la sauce épaississe.",
+      "duration": "PT10M"
+    },
+    { "text": "Creuser des puits dans la sauce et y casser délicatement les œufs." },
+    {
+      "text": "Couvrir et cuire 5 à 7 min à feu doux : les blancs sont pris, les jaunes encore coulants.",
+      "duration": "PT5M"
+    },
+    { "text": "Griller le pain." },
+    { "text": "Servir dans la poêle, avec le pain, le yaourt à part et la salade." }
+  ],
+  "photo": {
+    "author": "Jeremy Keith",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_(12149680454).jpg"
+  }
+}

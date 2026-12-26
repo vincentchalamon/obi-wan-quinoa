@@ -1,0 +1,74 @@
+{
+  "title": "Tarte aux pommes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 290,
+  "duration": "PT1H",
+  "cookware": "moule à tarte",
+  "ovenTemperature": 190,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pâte brisée",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pommes",
+      "quantity": {
+        "value": 6,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 30,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "cannelle",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "confiture d'abricot",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Étaler la pâte dans le moule et la piquer à la fourchette."
+    },
+    {
+      "text": "Éplucher les pommes et les couper en fines lamelles."
+    },
+    {
+      "text": "Disposer les pommes en rosace, puis parsemer de sucre, de cannelle et de noisettes de beurre."
+    },
+    {
+      "text": "Enfourner à 190 °C, jusqu'à ce que les bords soient dorés.",
+      "duration": "PT35M"
+    },
+    {
+      "text": "Faire tiédir la confiture et en badigeonner la tarte."
+    }
+  ]
+}

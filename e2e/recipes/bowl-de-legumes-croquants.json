@@ -1,0 +1,100 @@
+{
+  "title": "Bowl de légumes croquants",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SUMMER", "AUTUMN"],
+  "servings": 2,
+  "calories": 380,
+  "duration": "PT30M",
+  "cookware": "saladier",
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "nouilles de riz",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "brocoli",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "carottes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "courgette",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "chou rouge",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "oignons nouveaux",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sauce soja",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "huile de sésame",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "jus de citron vert",
+      "quantity": {
+        "value": 15,
+        "unit": "MILLILITER"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Plonger les nouilles dans de l'eau bouillante, hors du feu, puis les rincer à l'eau froide.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Séparer le brocoli en petits bouquets et les blanchir.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Râper les carottes et la courgette, émincer le chou et les oignons."
+    },
+    {
+      "text": "Mélanger la sauce soja, l'huile de sésame et le jus de citron."
+    },
+    {
+      "text": "Répartir les nouilles et les légumes dans les bols, puis napper de sauce."
+    }
+  ],
+  "photo": {
+    "author": "Mx._Granger",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tofu_and_vegetable_curry_at_Eatery_17.jpg"
+  }
+}

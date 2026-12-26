@@ -1,0 +1,103 @@
+{
+  "title": "Salade de quinoa",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 410,
+  "duration": "PT35M",
+  "cookware": "casserole",
+  "recommended": true,
+  "ingredients": [
+    {
+      "name": "quinoa",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "poivron rouge",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "concombre",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "tomates cerises",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "maïs",
+      "precision": "égoutté",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "coriandre",
+      "quantity": {
+        "value": 0.5,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "jus de citron vert",
+      "quantity": {
+        "value": 45,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Rincer le quinoa à l'eau froide jusqu'à ce que l'eau soit claire."
+    },
+    {
+      "text": "Le cuire à couvert dans deux fois son volume d'eau.",
+      "duration": "PT12M"
+    },
+    {
+      "text": "Laisser gonfler hors du feu, puis égrener à la fourchette.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Couper le poivron et le concombre en dés, les tomates en deux."
+    },
+    {
+      "text": "Fouetter le jus de citron avec l'huile et le sel."
+    },
+    {
+      "text": "Mélanger le quinoa refroidi, les légumes, le maïs, la coriandre et la sauce."
+    }
+  ],
+  "photo": {
+    "license": "CC0",
+    "source": "https://www.rawpixel.com/image/5921341/photo-image-flower-public-domain-plant"
+  }
+}

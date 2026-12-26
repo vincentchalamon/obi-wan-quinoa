@@ -1,39 +1,44 @@
 {
-  "id": "moussaka-bulgare",
-  "titre": "Moussaka Bulgare",
-  "portions": 4,
+  "title": "Moussaka bulgare",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 770,
+  "duration": "PT1H30M",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 220,
+  "recommended": true,
   "ingredients": [
-    "500 g de viande hachée (boeuf + porc)",
-    "2 oignons jaunes",
-    "3 cuillères à soupe d'huile végétale",
-    "1 kg de pommes de terre",
-    "2 tomates",
-    "2 oeufs",
-    "1 cuillère à soupe de farine",
-    "400 g de yaourt à la grecque",
-    "Herbes aromatiques",
-    "Huile",
-    "Sel"
+    { "name": "viande hachée", "precision": "bœuf et porc", "quantity": { "value": 500, "unit": "GRAM" } },
+    { "name": "oignons jaunes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "pommes de terre", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "tomates", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "huile végétale", "quantity": { "value": 3, "unit": "TABLESPOON" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "herbes aromatiques" },
+    { "name": "sel" }
   ],
-  "etapes": [
-    "Émincer les oignons et les faire revenir avec la viance hachée et l'huile dans une grande casserole.",
-    "Hacher les tomates et les ajouter avec les herbes et le sel.",
-    "Couper les pommes de tere en dés et les ajouter au mélange, recouvrir d'eau à niveau.",
-    "Faire cuire en remuant jusqu'à ce que les pommes de rette deviennent douces et cuites.",
-    "Monter un plat à gratin et cuire au four à 220°C pendant 30 minutes environ.",
-    "Une fois le plat cuit, mélanger les oeufs avec le yaourt et la farine, puis verser sur le plat.",
-    "Remettre au four pendant 15 minutes jusqu'à dorure du gratin.",
-    "Saupoudrer d'herbes aromatiques avant de servir."
+  "steps": [
+    { "text": "Émincer les oignons, hacher les tomates et couper les pommes de terre en dés." },
+    { "text": "Dans une grande casserole, faire revenir les oignons et la viande hachée dans l'huile." },
+    { "text": "Ajouter les tomates, les herbes et le sel." },
+    { "text": "Ajouter les pommes de terre et couvrir d'eau à hauteur." },
+    { "text": "Cuire en remuant, jusqu'à ce que les pommes de terre soient tendres.", "duration": "PT20M" },
+    { "text": "Préchauffer le four à 220 °C." },
+    { "text": "Verser dans le plat à gratin et enfourner à 220 °C.", "duration": "PT30M" },
+    { "text": "Pendant ce temps, mélanger les œufs, le yaourt et la farine." },
+    {
+      "text": "Verser ce mélange sur le plat et remettre au four, jusqu'à ce que le dessus soit doré.",
+      "duration": "PT15M"
+    },
+    { "text": "Parsemer d'herbes avant de servir." }
   ],
-  "labels": [
-    "repas",
-    "viande"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 705,
-  "prot": 43
+  "photo": {
+    "author": "Kolforn",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:-2019-01-23_Potato_Musaka,_Cromer_(1).JPG"
+  }
 }

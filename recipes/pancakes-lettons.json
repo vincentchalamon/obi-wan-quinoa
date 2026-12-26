@@ -1,35 +1,38 @@
 {
-  "id": "pancakes-lettons",
-  "titre": "Pancakes Lettons",
-  "portions": 3,
+  "title": "Pancakes lettons aux pommes de terre",
+  "type": "SIDE_DISH",
+  "diets": ["VEGETARIAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 390,
+  "duration": "PT45M",
+  "cookware": "poêle",
+  "recommended": false,
   "ingredients": [
-    "10 pommes de terre",
-    "2 oeufs",
-    "1 oignon",
-    "1 gousse d'ail",
-    "Poivre",
-    "Huile",
-    "Sel",
-    "Épices"
+    { "name": "pommes de terre", "quantity": { "value": 1000, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "fécule de maïs", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "huile végétale", "quantity": { "value": 4, "unit": "TABLESPOON" } },
+    { "name": "paprika", "precision": "ou autre épice", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "Coucher / hacher les pommes de terre, l'oignon et l'ail.",
-    "Ajouter les oeufs, le sel, le poivre et les épices.",
-    "Mélanger vigoureusement dans un grand plat. Le mélange doit être légèrement liquide avec quelques grumeaux.",
-    "Ajouter de l'huile au mélange ou dans la poêle mise à chauffer à feu moyen.",
-    "Avec une grosse cuillère, créer les pancakes dans la poêle : faire une boule, puis l'écraser dans la poêle.",
-    "Après 2 minutes, retourner les pancakes. Ils doivent être légèrement grillés, selon préférence."
+  "steps": [
+    { "text": "Peler les pommes de terre et l'oignon, puis les râper avec l'ail." },
+    { "text": "Presser fortement le tout dans un torchon propre, pour retirer l'eau." },
+    { "text": "Ajouter les œufs, la fécule, le paprika, le sel et le poivre, puis bien mélanger." },
+    { "text": "Chauffer un peu d'huile dans une poêle, à feu moyen." },
+    { "text": "Y déposer des cuillerées du mélange et les aplatir." },
+    { "text": "Cuire jusqu'à ce que le dessous soit doré.", "duration": "PT4M" },
+    { "text": "Retourner les pancakes et dorer l'autre face.", "duration": "PT4M" },
+    { "text": "Recommencer avec le reste du mélange, en rajoutant de l'huile entre chaque poêlée." }
   ],
-  "labels": [
-    "végétarien",
-    "sans-lactose",
-    "sans-gluten",
-    "accompagnement",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "oeuf"
-  ],
-  "kcal": 325,
-  "prot": 6
+  "tips": "Bien presser les pommes de terre est le secret du croustillant.\nÀ servir avec de la crème fraîche ou une compote de pommes.",
+  "photo": {
+    "author": "Daniel Spils",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Potato_pancakes.jpg"
+  }
 }

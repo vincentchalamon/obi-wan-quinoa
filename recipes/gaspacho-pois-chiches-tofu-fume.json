@@ -1,0 +1,63 @@
+{
+  "title": "Gaspacho, pois chiches et tofu fumé",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 890,
+  "duration": "PT1H20M",
+  "cookware": "mixeur",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "concombre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "poivron rouge", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "tomate ronde", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "tomates cerises", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "échalote", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 0.5, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "vinaigre de vin", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 150, "unit": "GRAM" }
+    },
+    { "name": "tofu fumé", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "pommes de terre", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "radis", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "paprika fumé", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "ciboulette", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Éplucher et épépiner le concombre, puis le couper en morceaux avec le poivron, la tomate ronde, les tomates cerises, l'échalote et l'ail."
+    },
+    { "text": "Mixer ces légumes avec un tiers de l'huile et le vinaigre, jusqu'à ce que ce soit lisse." },
+    { "text": "Saler, poivrer et réserver au réfrigérateur, au moins 1 h.", "duration": "PT1H" },
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Couper les pommes de terre en dés et les mélanger avec un tiers de l'huile, le sel et le poivre."
+    },
+    {
+      "text": "Enfourner à 200 °C pendant 25 à 30 min, jusqu'à ce qu'elles soient dorées et croustillantes.",
+      "duration": "PT25M"
+    },
+    { "text": "Émietter le tofu fumé." },
+    {
+      "text": "Faire revenir à feu vif les pois chiches et le tofu dans le reste de l'huile, avec le paprika fumé, pendant 5 à 8 min.",
+      "duration": "PT5M"
+    },
+    { "text": "Émincer les radis." },
+    {
+      "text": "Servir le gaspacho bien frais, garni de pois chiches, de tofu, de pommes de terre, de radis et de ciboulette ciselée."
+    }
+  ],
+  "photo": {
+    "author": "Javier Lastras",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg"
+  }
+}

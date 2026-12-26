@@ -1,0 +1,71 @@
+{
+  "title": "Pesto au basilic",
+  "type": "SAUCE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 250,
+  "duration": "PT15M",
+  "cookware": "mixeur",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "basilic",
+      "quantity": {
+        "value": 2,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "pignons de pin",
+      "quantity": {
+        "value": 40,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "parmesan",
+      "precision": "végétarien, râpé",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 1,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Faire dorer les pignons à sec dans une poêle.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Effeuiller, laver et sécher le basilic."
+    },
+    {
+      "text": "Mixer le basilic, les pignons, l'ail, le parmesan et le sel par à-coups."
+    },
+    {
+      "text": "Ajouter l'huile en filet, sans trop mixer pour garder de la texture."
+    }
+  ]
+}

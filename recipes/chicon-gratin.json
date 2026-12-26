@@ -1,36 +1,48 @@
 {
-  "id": "chicon-gratin",
-  "titre": "Chicon gratin",
-  "portions": 6,
+  "title": "Chicon gratin",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 300,
+  "duration": "PT1H25M",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "6 endives",
-    "50 g de beurre",
-    "50 g de farine",
-    "50 cl de lait",
-    "6 tranches de jambon",
-    "1 Vieux Lille (optionnel)",
-    "fromage râpé",
-    "muscade",
-    "sel",
-    "poivre"
+    { "name": "endives", "quantity": { "value": 6, "unit": "PIECE" } },
+    { "name": "jambon", "quantity": { "value": 6, "unit": "SLICE" } },
+    { "name": "beurre", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 500, "unit": "MILLILITER" } },
+    { "name": "vieux-lille", "precision": "facultatif", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "fromage râpé", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
   ],
-  "etapes": [
-    "Mettre de l'eau à bouillir, puis y plonger les endives. Tester la cuisson avec un couteau : elles doivent être tendres.",
-    "À côté, préparer la béchamel : sur feu doux, faire fondre le beurre dans une casserole.",
-    "Verser aussitôt toute la farine et remuer vivement avec un fouet. Laisser sur feu doux pendant 2 minutes.",
-    "Retirer du feu et verser doucement le lait en continuant à fouetter pour éviter les grumeaux.",
-    "Remettre sur feu doux pendant 10-12 minutes et faire chauffer lentement jusqu'à épaississement. Saler, poivrer, muscader. Ajouter le Vieux Lille coupé en dés (optionnel).",
-    "Dans un plat à gratin, rouler les endives dans le jambon et les placer. Verser la béchamel et saupoudrer de fromage râpé.",
-    "Enfourner à 180°C pendant 40 minutes."
+  "steps": [
+    {
+      "text": "Cuire les endives dans l'eau bouillante, jusqu'à ce qu'une lame les traverse sans résistance.",
+      "duration": "PT20M"
+    },
+    { "text": "Bien les égoutter en les pressant." },
+    { "text": "Faire fondre le beurre à feu doux dans une casserole." },
+    {
+      "text": "Verser toute la farine d'un coup et remuer vivement au fouet, à feu doux.",
+      "duration": "PT2M"
+    },
+    { "text": "Retirer du feu et verser le lait doucement, en fouettant." },
+    { "text": "Remettre à feu doux et laisser épaissir 10 à 12 min, en remuant.", "duration": "PT10M" },
+    { "text": "Ajouter le vieux-lille en dés, la muscade, le poivre et un peu de sel." },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Rouler chaque endive dans une tranche de jambon et la placer dans le plat." },
+    { "text": "Verser la béchamel et parsemer de fromage râpé." },
+    { "text": "Enfourner à 180 °C.", "duration": "PT40M" }
   ],
-  "labels": [
-    "repas",
-    "viande"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait"
-  ],
-  "kcal": 180,
-  "prot": 8
+  "photo": {
+    "author": "Vincent van Zeijst",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicory_(witlof),_oven_dish_with_ham_and_cheese.jpg"
+  }
 }

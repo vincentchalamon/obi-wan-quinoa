@@ -1,48 +1,68 @@
 {
-  "id": "lasagnes-d-ete-aux-legumes-du-soleil",
-  "titre": "Lasagnes d'été aux légumes du soleil",
-  "portions": 4,
+  "title": "Lasagnes d'été aux légumes du soleil",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 580,
+  "duration": "PT1H50M",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 200,
+  "recommended": false,
   "ingredients": [
-    "6 feuilles de lasagne aux oeufs frais",
-    "3 courgettes",
-    "1 aubergine",
-    "1 poivron",
-    "600 g tomates",
-    "80 g émincés de soja déshydratés",
-    "1 oignon",
-    "2 gousses ail",
-    "250 g ricotta",
-    "1 oeuf",
-    "60 g parmesan",
-    "3 cuillères à soupe huile d'olive",
-    "10 feuilles basilic frais",
-    "1 cuillère à café herbes de Provence",
-    "1/2 cuillère à café sel",
-    "1 pincée poivre"
+    {
+      "name": "feuilles de lasagnes",
+      "precision": "aux œufs frais",
+      "quantity": { "value": 6, "unit": "PIECE" }
+    },
+    { "name": "courgettes", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "aubergine", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "poivron", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "tomates", "quantity": { "value": 600, "unit": "GRAM" } },
+    { "name": "émincés de soja", "precision": "déshydratés", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "ricotta", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 3, "unit": "TABLESPOON" } },
+    { "name": "basilic frais", "quantity": { "value": 10, "unit": "LEAF" } },
+    { "name": "herbes de Provence", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
   ],
-  "etapes": [
-    "Préchauffer le four à 200 C.",
-    "Réhydrater les émincés de soja 10 minutes dans de l'eau bouillante, égoutter et presser.",
-    "Ébouillanter les tomates 30 secondes, les peler et les concasser.",
-    "Émincer l'oignon et hacher l'ail, les faire revenir dans 1 cuillère à soupe d'huile d'olive 3 minutes, puis ajouter les émincés de soja, les tomates et les herbes de Provence, saler et laisser mijoter 15 minutes jusqu'à obtenir une sauce.",
-    "Couper les courgettes et l'aubergine en fines tranches et le poivron en lanières.",
-    "Faire dorer les légumes dans 2 cuillères à soupe d'huile d'olive à la poêle jusqu'à ce qu'ils soient tendres.",
-    "Mélanger la ricotta avec l'oeuf, la moitié du parmesan, le basilic ciselé, du sel et du poivre.",
-    "Dans un plat, alterner une louche de sauce, des feuilles de lasagne, des légumes et de l'appareil à la ricotta, en répétant sur 3 couches.",
-    "Terminer par une couche de sauce et le reste de parmesan.",
-    "Enfourner 35 à 40 minutes jusqu'à ce que le dessus soit doré.",
-    "Laisser tiédir, découper en 4 portions, puis mettre en boîte et congeler les portions non consommées."
+  "steps": [
+    { "text": "Réhydrater les émincés de soja dans de l'eau bouillante.", "duration": "PT10M" },
+    { "text": "Les égoutter et bien les presser." },
+    { "text": "Plonger les tomates 30 s dans l'eau bouillante, puis les peler et les concasser." },
+    {
+      "text": "Émincer l'oignon et hacher l'ail, puis les faire revenir dans un tiers de l'huile.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Ajouter les émincés de soja, les tomates, les herbes de Provence et le sel, puis laisser mijoter jusqu'à obtenir une sauce.",
+      "duration": "PT15M"
+    },
+    { "text": "Couper les courgettes et l'aubergine en fines tranches et le poivron en lanières." },
+    { "text": "Les dorer à la poêle dans le reste de l'huile, jusqu'à ce qu'ils soient tendres." },
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Mélanger la ricotta avec l'œuf, la moitié du parmesan, le basilic ciselé, le sel et le poivre."
+    },
+    {
+      "text": "Dans le plat, alterner la sauce, les feuilles de lasagnes, les légumes et la ricotta, sur trois couches."
+    },
+    { "text": "Terminer par de la sauce et le reste du parmesan." },
+    {
+      "text": "Enfourner à 200 °C pendant 35 à 40 min, jusqu'à ce que le dessus soit doré.",
+      "duration": "PT35M"
+    },
+    { "text": "Laisser tiédir avant de découper.", "duration": "PT10M" }
   ],
-  "labels": [
-    "végétarien",
-    "repas"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "soja"
-  ],
-  "kcal": 520,
-  "prot": 26
+  "tips": "Les portions restantes se congèlent très bien, en boîte.",
+  "photo": {
+    "author": "Gerda Arendt",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable_lasagne,_Hahn.jpg"
+  }
 }

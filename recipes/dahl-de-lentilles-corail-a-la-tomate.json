@@ -1,0 +1,45 @@
+{
+  "title": "Dahl de lentilles corail à la tomate",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 2,
+  "calories": 360,
+  "duration": "PT40M",
+  "cookware": "casserole",
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles corail", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "oignon", "precision": "jaune", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "tomates rondes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sauce tomate", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "curcuma", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "eau", "quantity": { "value": 500, "unit": "MILLILITER" } },
+    { "name": "pousses d'épinards", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sel", "quantity": { "value": 0.5, "unit": "TEASPOON" } }
+  ],
+  "steps": [
+    { "text": "Rincer les lentilles plusieurs fois." },
+    { "text": "Émincer l'oignon, hacher l'ail et couper les tomates rondes en dés." },
+    { "text": "Faire fondre l'oignon dans l'huile à feu moyen, 3 à 4 min.", "duration": "PT3M" },
+    { "text": "Ajouter l'ail, le curcuma et le cumin, puis remuer.", "duration": "PT1M" },
+    {
+      "text": "Ajouter les lentilles, les tomates rondes, la sauce tomate, l'eau et le sel, puis porter à ébullition."
+    },
+    {
+      "text": "Laisser mijoter à couvert, en remuant de temps en temps, jusqu'à ce que les lentilles soient fondantes.",
+      "duration": "PT20M"
+    },
+    { "text": "Hors du feu, ajouter les pousses d'épinards et les laisser tomber.", "duration": "PT1M30S" },
+    { "text": "Rectifier l'assaisonnement et allonger le dahl s'il est trop épais." }
+  ],
+  "tips": "Un trait de jus de citron à la fin réveille les saveurs.\nSe réchauffe très bien le lendemain.",
+  "photo": {
+    "author": "RekhaY07",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_tadka_with_hot_chilli.jpg"
+  }
+}

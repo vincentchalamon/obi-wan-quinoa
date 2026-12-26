@@ -1,0 +1,98 @@
+name: Release
+
+# Ajoute l'APK signé à la release publiée, bêtas comprises.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  # `npm ci` et Gradle exécutent du code tiers : ce job n'a accès à aucun secret.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      # Bornes imposées par `versionCode` (android/app/build.gradle) : Y et Z sur deux chiffres, N de 1 à 9.
+      - id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(-beta\.[1-9])?$ ]]; then
+            echo "::error::Tag $TAG refusé, forme attendue : vX.Y.Z ou vX.Y.Z-beta.N"
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Pas de cache : une release ne dépend pas de ce qu'un autre workflow a pu y écrire.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version-file: .sdkmanrc
+
+      - run: npm ci
+
+      # Version affichée en bas des réglages.
+      - run: npm run build
+        env:
+          VITE_VERSION: ${{ steps.version.outputs.version }}
+
+      - run: npx cap sync android
+
+      - run: ./gradlew assembleRelease -PappVersion="$VERSION" --console=plain
+        working-directory: android
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  # Seul job qui voit la clé, et seul à pouvoir écrire sur la release.
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      APK: obi-wan-quinoa-${{ needs.build.outputs.version }}.apk
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk-unsigned
+
+      # Empreinte publique de la clé. Un APK signé avec une autre clé ne s'installerait pas par-dessus
+      # l'application : il ne doit pas être publié.
+      - name: Signer
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CERTIFICATE: d5a810da6ea5130ffe470452faffd90bac11c32a5964ecece40a26932e3079c8
+        run: |
+          keystore="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$keystore"' EXIT
+          base64 --decode <<< "$KEYSTORE_BASE64" > "$keystore"
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$apksigner" sign --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD --out "$APK" app-release-unsigned.apk
+          "$apksigner" verify --print-certs "$APK" | grep "SHA-256 digest: $CERTIFICATE"
+
+      - name: Ajouter à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber

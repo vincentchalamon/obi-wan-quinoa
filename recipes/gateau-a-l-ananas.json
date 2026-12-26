@@ -1,41 +1,60 @@
 {
-  "id": "gateau-a-l-ananas",
-  "titre": "Gâteau à l’ananas",
-  "portions": 10,
+  "title": "Gâteau renversé à l'ananas",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 10,
+  "calories": 370,
+  "duration": "PT1H10M",
+  "cookware": "moule à manqué",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "200 gr beurre",
-    "230 gr sucre",
-    "5  oeufs",
-    "250 gr farine à gâteaux Francine",
-    "1 boîte ananas en tranches",
-    "1 c. à café amande amère liquide",
-    "1 c. à café vanille liquide",
-    "30 gr sucre de canne"
+    { "name": "beurre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "precision": "pour la pâte", "quantity": { "value": 180, "unit": "GRAM" } },
+    {
+      "name": "sucre en poudre",
+      "precision": "pour le caramel",
+      "quantity": { "value": 80, "unit": "GRAM" }
+    },
+    { "name": "œufs", "quantity": { "value": 5, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    {
+      "name": "ananas en tranches",
+      "precision": "au sirop, égoutté",
+      "quantity": { "value": 10, "unit": "SLICE" }
+    },
+    { "name": "jus d'ananas", "precision": "de la boîte", "quantity": { "value": 3, "unit": "TABLESPOON" } },
+    { "name": "extrait d'amande amère", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } }
   ],
-  "etapes": [
-    "Préchauffez le four à 180°C (Th.5).",
-    "Faites fondre le beurre et l’incorporer à 230g de sucre.",
-    "Ajoutez les œufs en fouettant bien jusqu’à ce que le mélange soit bien mousseux.",
-    "Ajoutez la farine à gâteaux Francine à la préparation liquide.",
-    "Ajoutez un peu de jus d'ananas de la boîte, l’amande amère et la vanille liquide.",
-    "Dans le moule au four, faites chauffer de l'eau et le sucre de canne pour faire le caramel.",
-    "Une fois le sucre de canne bien dissout et le caramel bien formé, disposez les tranches d'ananas dans le fond et sur le bord du moule latéralement.",
-    "Versez délicatement la pâte dans le moule afin qu’elle reste au-dessus des ananas.",
-    "Mettez au four pendant environ 35 minutes à 180°C (Th.5).",
-    "Démoulez dans un plat ou sur une grille afin que les tranches d’ananas se retrouvent sur le dessus du gâteau."
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    {
+      "text": "Faire fondre à sec le sucre en poudre pour le caramel dans une casserole, jusqu'à ce qu'il soit ambré."
+    },
+    { "text": "Verser aussitôt le caramel dans le moule beurré." },
+    { "text": "Disposer les tranches d'ananas dans le fond et sur le bord du moule." },
+    { "text": "Faire fondre le beurre, puis le mélanger avec le sucre en poudre pour la pâte." },
+    { "text": "Ajouter les œufs en fouettant, jusqu'à ce que le mélange mousse." },
+    { "text": "Incorporer la farine et la levure." },
+    { "text": "Ajouter le jus d'ananas, l'amande amère et la vanille." },
+    { "text": "Verser délicatement la pâte sur les tranches d'ananas." },
+    {
+      "text": "Enfourner à 180 °C pendant 40 à 45 min, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT40M"
+    },
+    {
+      "text": "Laisser tiédir quelques minutes, pas plus : le caramel collerait au moule.",
+      "duration": "PT5M"
+    },
+    { "text": "Démouler sur un plat, les tranches d'ananas vers le haut." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf",
-    "fruits-a-coque"
-  ],
-  "kcal": 385,
-  "prot": 6,
-  "image": "recipes/images/gateau-a-l-ananas.jpg"
+  "tips": "Avec un moule à charnière, le caramel peut couler : poser une plaque dessous.",
+  "photo": {
+    "author": "Mark Pellegrini",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_upsidedown_cake_9.jpg"
+  }
 }

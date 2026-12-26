@@ -1,36 +1,48 @@
 {
-  "id": "tartelettes-aux-framboises",
-  "titre": "Tartelettes Aux Framboises",
-  "portions": 4,
+  "title": "Tartelettes aux framboises",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 440,
+  "duration": "PT1H35M",
+  "restDuration": "PT30M",
+  "cookware": "moules à tartelettes",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "1 pâte sablée",
-    "25 cl de lait",
-    "1 gousse de vanille",
-    "2 jaunes d'oeuf",
-    "60 gr de sucre",
-    "20 gr de maïzena",
-    "250 gr de framboises",
-    "sucre glace"
+    { "name": "pâte sablée", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "lait", "quantity": { "value": 250, "unit": "MILLILITER" } },
+    { "name": "gousse de vanille", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "jaunes d'œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sucre en poudre", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "framboises", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 1, "unit": "TEASPOON" } }
   ],
-  "etapes": [
-    "La crème pâtissière : Mettez le lait à bouillir avec la gousse de vanille fendue. Pendant ce temps, mettez les jaunes d’œuf dans un bol et ajoutez le sucre. Fouettez énergiquement jusqu'à ce que le mélange blanchisse. Ajoutez la maïzena et mélangez bien.",
-    "Une fois que le lait a bouilli, ajoutez-le petit à petit au mélange œufs-sucre-maïzena. Puis, remettez le tout dans la casserole, et sur le feu ( à feu moyen).",
-    "Mélangez constamment avec une cuillère en bois, jusqu'à ce que le mélange atteigne la consistance souhaitée. Cette étape prend environ 10 minutes. Puis laissez-la refroidir, en la couvrant d'un film plastique directement contre la crème, pour éviter la formation d'une peau.",
-    "Etalez votre pâte sablée, et à l'aide d'un bol, découpez 4 cercles de pâte.",
-    "Foncez vos moules à tartelettes préalablement beurrés, et piquez le fond avec une fourchette. Mettez au frais pour 30 minutes, puis cuisez les 20 minutes à 180°C.",
-    "Une fois que les fonds de tartelettes et la crème pâtissière sont froids, appliquez une couche généreuse de crème dans chaque tartelette.",
-    "Disposez joliment des framboises sur chaque tartelette, puis saupoudrez de sucre glace."
+  "steps": [
+    { "text": "Fendre la gousse de vanille et la porter à ébullition avec le lait." },
+    { "text": "Fouetter les jaunes d'œufs avec le sucre en poudre jusqu'à ce que le mélange blanchisse." },
+    { "text": "Ajouter la fécule et bien mélanger." },
+    {
+      "text": "Retirer la vanille, puis verser le lait bouillant petit à petit sur le mélange, en fouettant."
+    },
+    {
+      "text": "Remettre dans la casserole et faire épaissir à feu moyen, sans cesser de remuer.",
+      "duration": "PT10M"
+    },
+    { "text": "Filmer la crème au contact et la laisser refroidir complètement." },
+    { "text": "Étaler la pâte sablée et y découper un disque par moule, à l'aide d'un bol." },
+    { "text": "Foncer les moules beurrés et piquer le fond à la fourchette." },
+    { "text": "Réserver les fonds au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Pendant ce temps, préchauffer le four à 180 °C." },
+    { "text": "Enfourner les fonds à 180 °C.", "duration": "PT20M" },
+    { "text": "Laisser refroidir, puis garnir généreusement de crème." },
+    { "text": "Disposer les framboises dessus et saupoudrer de sucre glace." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 471,
-  "prot": 8.9,
-  "image": "recipes/images/tartelettes-aux-framboises.jpg"
+  "photo": {
+    "author": "Ruth Hartnup",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry_tarts_(6994028151).jpg"
+  }
 }

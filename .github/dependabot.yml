@@ -1,8 +1,20 @@
 version: 2
+
 updates:
-  # Maintient a jour les versions des actions utilisees dans .github/workflows/
-  # (seule "surface de dependances" du projet : le site reste zero-dependance).
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+      include: scope

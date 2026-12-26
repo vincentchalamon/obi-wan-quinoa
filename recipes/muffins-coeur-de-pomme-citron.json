@@ -1,0 +1,64 @@
+{
+  "title": "Muffins cœur de pomme et citron",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 12,
+  "calories": 150,
+  "duration": "PT1H",
+  "cookware": "moules à muffins",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pommes", "quantity": { "value": 3, "unit": "PIECE" } },
+    {
+      "name": "citron",
+      "precision": "non traité, zeste et jus",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "farine de blé", "precision": "T55", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "bicarbonate de soude", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "fromage blanc", "precision": "3 %", "quantity": { "value": 125, "unit": "GRAM" } },
+    { "name": "miel", "precision": "ou sirop d'agave", "quantity": { "value": 3, "unit": "TABLESPOON" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    {
+      "name": "cannelle",
+      "precision": "ou cardamome, facultatif",
+      "quantity": { "value": 1, "unit": "PINCH" }
+    },
+    { "name": "amandes effilées", "precision": "facultatif", "quantity": { "value": 20, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Prélever le zeste et le jus du citron." },
+    { "text": "Peler les pommes, puis en râper finement un tiers avec un peu de jus de citron." },
+    { "text": "Couper les autres pommes en dés de 1 cm." },
+    { "text": "Cuire un quart des dés à feu doux, avec un peu d'eau, jusqu'à obtenir une compote." },
+    {
+      "text": "Fouetter les œufs avec le sucre, la vanille et presque tout le miel, jusqu'à ce que le mélange mousse légèrement."
+    },
+    { "text": "Ajouter le fromage blanc, la pomme râpée, le zeste et un peu de jus de citron." },
+    {
+      "text": "Tamiser la farine, la levure, le bicarbonate, le sel et la cannelle, puis les incorporer sans trop mélanger."
+    },
+    { "text": "Incorporer le reste des dés de pommes." },
+    {
+      "text": "Remplir les moules à moitié, déposer un peu de compote au centre, puis couvrir de pâte jusqu'aux trois quarts."
+    },
+    { "text": "Parsemer d'amandes effilées." },
+    { "text": "Enfourner à 180 °C.", "duration": "PT20M" },
+    {
+      "text": "Mélanger le reste du miel avec un peu de jus de citron, et en badigeonner les muffins dès la sortie du four."
+    }
+  ],
+  "tips": "Se conservent dans une boîte hermétique, avec une feuille de papier absorbant.\nPour le décor, un peu de sucre glace une fois les muffins froids.",
+  "photo": {
+    "author": "Roozitaa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnamon_Apple_Muffins_(1).jpg"
+  }
+}

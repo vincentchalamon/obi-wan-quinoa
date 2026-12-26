@@ -1,0 +1,35 @@
+{
+  "title": "Omelette aux blettes et feta",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER", "AUTUMN"],
+  "servings": 1,
+  "calories": 630,
+  "duration": "PT20M",
+  "cookware": "poêle avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "blettes", "precision": "feuilles et côtes", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "feta", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "pain complet", "quantity": { "value": 1, "unit": "SLICE" } },
+    { "name": "salade verte", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Séparer les feuilles des côtes de blettes, puis émincer les côtes et l'oignon." },
+    { "text": "Faire revenir les côtes et l'oignon dans l'huile pendant 6 à 7 min.", "duration": "PT6M" },
+    { "text": "Ajouter les feuilles de blettes et les laisser tomber 2 à 3 min.", "duration": "PT2M" },
+    { "text": "Battre les œufs, saler, poivrer et verser dans la poêle." },
+    { "text": "Émietter la feta dessus et cuire à couvert 4 à 5 min.", "duration": "PT4M" },
+    { "text": "Servir avec le pain et la salade." }
+  ],
+  "photo": {
+    "author": "Dedda 71",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frittata2.jpg"
+  }
+}

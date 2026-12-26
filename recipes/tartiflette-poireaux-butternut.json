@@ -1,0 +1,73 @@
+{
+  "title": "Tartiflette poireaux et butternut",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 600,
+  "duration": "PT1H35M",
+  "cookware": "grand plat à gratin",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "courge butternut",
+      "precision": "épluchée et épépinée",
+      "quantity": { "value": 875, "unit": "GRAM" }
+    },
+    { "name": "poireaux", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "pommes de terre", "precision": "à chair ferme", "quantity": { "value": 700, "unit": "GRAM" } },
+    { "name": "oignon", "precision": "jaune", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "reblochon", "precision": "végétarien, entier", "quantity": { "value": 450, "unit": "GRAM" } },
+    { "name": "crème fraîche", "precision": "épaisse", "quantity": { "value": 200, "unit": "MILLILITER" } },
+    { "name": "vin blanc sec", "precision": "de Savoie", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "beurre", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "paprika fumé", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "thym", "precision": "séché", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "poivre", "quantity": { "value": 0.5, "unit": "TEASPOON" } }
+  ],
+  "steps": [
+    {
+      "text": "Mettre les pommes de terre avec leur peau dans l'eau froide salée, porter à ébullition et cuire, jusqu'à ce qu'une lame s'enfonce avec une légère résistance.",
+      "duration": "PT20M"
+    },
+    { "text": "Les égoutter, les laisser tiédir, puis les peler et les couper en rondelles épaisses." },
+    { "text": "Préchauffer le four à 200 °C." },
+    {
+      "text": "Couper la courge butternut en cubes de 2 cm et les mélanger avec l'huile, le paprika fumé, le thym et une partie du sel."
+    },
+    {
+      "text": "Étaler les cubes de courge sur une plaque et les rôtir à 200 °C, jusqu'à ce qu'ils soient tendres et légèrement dorés.",
+      "duration": "PT25M"
+    },
+    { "text": "Pendant ce temps, émincer l'oignon et les poireaux, et hacher l'ail." },
+    {
+      "text": "Faire fondre l'oignon, l'ail et les poireaux dans le beurre, à feu moyen, en remuant.",
+      "duration": "PT10M"
+    },
+    { "text": "Verser le vin blanc et le laisser réduire presque complètement.", "duration": "PT3M" },
+    { "text": "Ajouter la crème, la muscade, le poivre et le reste du sel." },
+    { "text": "Baisser le four à 190 °C." },
+    {
+      "text": "Dans le plat beurré, étaler la moitié des pommes de terre, puis la moitié de la courge et de la crème aux poireaux. Recommencer avec le reste."
+    },
+    {
+      "text": "Couper le reblochon en deux dans l'épaisseur, puis chaque moitié en deux, et poser les morceaux dessus, croûte vers le haut."
+    },
+    {
+      "text": "Enfourner à 190 °C, jusqu'à ce que le reblochon soit fondu et bien doré.",
+      "duration": "PT25M"
+    },
+    { "text": "Laisser reposer avant de servir.", "duration": "PT5M" }
+  ],
+  "tips": "Pour un plat plus copieux, monter à 900 g de pommes de terre.\nÀ servir avec une salade verte vinaigrée.\nSans reblochon végétarien, prendre une raclette ou une tomme à présure végétale.",
+  "photo": {
+    "author": "Arnaud 25",
+    "license": "Domaine public",
+    "source": "https://commons.wikimedia.org/wiki/File:Tartiflette_2.jpg"
+  }
+}

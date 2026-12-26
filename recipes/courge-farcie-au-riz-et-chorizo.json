@@ -1,0 +1,57 @@
+{
+  "title": "Courge farcie au riz et au chorizo",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 670,
+  "duration": "PT1H",
+  "cookware": "plat à four",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "courge shiatsu",
+      "precision": "ou potimarron, environ 2 kg",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "riz basmati", "quantity": { "value": 160, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "huile d'olive", "quantity": { "value": 4, "unit": "TEASPOON" } },
+    { "name": "épices à guacamole", "quantity": { "value": 2, "unit": "TEASPOON" } },
+    { "name": "paprika", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "chorizo", "quantity": { "value": 200, "unit": "GRAM" } },
+    {
+      "name": "tomates concassées",
+      "precision": "en conserve",
+      "quantity": { "value": 400, "unit": "GRAM" }
+    },
+    { "name": "cheddar", "precision": "râpé", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "persil", "precision": "plat", "quantity": { "value": 2, "unit": "TABLESPOON" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Laver la courge, la couper au tiers de la hauteur et l'épépiner à la cuillère." },
+    {
+      "text": "Poser les deux morceaux de courge dans le plat, côté bombé en dessous, et enfourner à 180 °C pendant 30 à 40 min.",
+      "duration": "PT30M"
+    },
+    { "text": "Cuire le riz dans l'eau bouillante salée, le temps indiqué sur le paquet, puis l'égoutter." },
+    {
+      "text": "Émincer finement l'oignon et le faire revenir dans l'huile avec les épices à guacamole et le paprika.",
+      "duration": "PT3M"
+    },
+    { "text": "Couper le chorizo en dés et le faire revenir avec l'oignon 3 à 4 min.", "duration": "PT3M" },
+    { "text": "Ajouter les tomates concassées et le riz." },
+    { "text": "Creuser légèrement la courge cuite et mélanger la chair prélevée à la farce." },
+    { "text": "Garnir la grande moitié de la courge et la parsemer de cheddar." },
+    { "text": "Remettre au four.", "duration": "PT10M" },
+    { "text": "Parsemer de persil ciselé." }
+  ],
+  "tips": "Les graines de la courge se gardent : à griller, ou à planter.",
+  "photo": {
+    "author": "AndyHM",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ghapama.jpg"
+  }
+}

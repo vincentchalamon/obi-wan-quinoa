@@ -1,0 +1,93 @@
+{
+  "title": "Tarte aux pommes, érable et caramel",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 9,
+  "calories": 390,
+  "duration": "PT2H30M",
+  "restDuration": "PT1H30M",
+  "cookware": "moule carré de 20 cm",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    {
+      "name": "beurre doux",
+      "precision": "très froid, en dés, pour la pâte",
+      "quantity": { "value": 170, "unit": "GRAM" }
+    },
+    { "name": "cassonade", "precision": "pour la pâte", "quantity": { "value": 12, "unit": "GRAM" } },
+    { "name": "sel", "precision": "pour la pâte", "quantity": { "value": 4, "unit": "GRAM" } },
+    { "name": "eau glacée", "quantity": { "value": 90, "unit": "MILLILITER" } },
+    {
+      "name": "pommes",
+      "precision": "moitié Reinette ou Boskoop, moitié Golden",
+      "quantity": { "value": 1000, "unit": "GRAM" }
+    },
+    { "name": "beurre doux", "precision": "pour le caramel", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "cassonade", "precision": "pour le caramel", "quantity": { "value": 55, "unit": "GRAM" } },
+    { "name": "sirop d'érable", "quantity": { "value": 60, "unit": "MILLILITER" } },
+    { "name": "jus de citron", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "cannelle", "quantity": { "value": 3, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 12, "unit": "GRAM" } },
+    { "name": "œuf", "precision": "pour la dorure", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "eau", "precision": "pour la dorure", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel", "precision": "pour la dorure", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "cassonade", "precision": "pour saupoudrer", "quantity": { "value": 12, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Pour la pâte, mélanger la farine, le sel et la cassonade dans un grand bol." },
+    {
+      "text": "Ajouter le beurre très froid et l'écraser du bout des doigts, jusqu'à ce qu'il en reste des morceaux gros comme un petit pois."
+    },
+    { "text": "Verser l'eau glacée petit à petit, juste assez pour que la pâte se tienne." },
+    {
+      "text": "Former deux disques : un gros pour le fond, avec un peu plus de la moitié de la pâte, et un petit pour le dessus."
+    },
+    { "text": "Les emballer et les réserver au réfrigérateur.", "duration": "PT30M" },
+    { "text": "Pendant ce temps, peler les pommes et les trancher en lamelles de 5 mm." },
+    {
+      "text": "Pour le caramel, faire fondre le beurre et la cassonade à feu moyen dans une grande poêle, en remuant jusqu'à ce qu'ils bouillonnent.",
+      "duration": "PT3M"
+    },
+    { "text": "Ajouter le sirop d'érable et laisser frémir.", "duration": "PT1M" },
+    {
+      "text": "Ajouter les pommes, la cannelle et le jus de citron, puis cuire en remuant jusqu'à ce que les pommes ramollissent un peu.",
+      "duration": "PT8M"
+    },
+    {
+      "text": "Saupoudrer de fécule, mélanger et laisser bouillonner, jusqu'à ce que le caramel soit sirupeux et translucide.",
+      "duration": "PT2M"
+    },
+    { "text": "Retirer du feu et laisser tiédir.", "duration": "PT15M" },
+    { "text": "Préchauffer le four à 200 °C, grille dans le tiers inférieur." },
+    { "text": "Tapisser le moule de papier cuisson, en le laissant dépasser pour démouler facilement." },
+    {
+      "text": "Étaler le gros disque en un carré d'environ 30 cm et en garnir le moule jusqu'en haut des bords."
+    },
+    { "text": "Verser les pommes tièdes et leur caramel." },
+    {
+      "text": "Étaler le petit disque et le poser dessus, puis rabattre le bord du fond et le pincer pour souder."
+    },
+    { "text": "Découper quelques fentes dans le dessus." },
+    { "text": "Battre l'œuf avec l'eau et le sel de la dorure, puis badigeonner le dessus en couche fine." },
+    { "text": "Saupoudrer de cassonade." },
+    { "text": "Poser le moule sur une plaque et enfourner à 200 °C.", "duration": "PT20M" },
+    {
+      "text": "Baisser le four à 190 °C et cuire jusqu'à ce que la croûte soit bien dorée et que le caramel bouillonne sur les bords.",
+      "duration": "PT40M"
+    },
+    {
+      "text": "Laisser refroidir dans le moule, sur une grille, pour que le caramel prenne.",
+      "duration": "PT1H30M"
+    },
+    { "text": "Démouler en tirant sur le papier." }
+  ],
+  "tips": "Pour un moule rond de 23 cm, garder les mêmes quantités.\nLa Reinette et la Boskoop se tiennent à la cuisson, la Golden fond : le mélange des deux fait la texture.\nPour le décor, une feuille d'érable découpée dans le dessus remplace les fentes. Les chutes de pâte font de bons pets de sœur.",
+  "photo": {
+    "author": "Steve Rainwater",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Pie_(52520178865).jpg"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Tarte à la citrouille",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 400,
+  "duration": "PT2H40M",
+  "restDuration": "PT2H",
+  "cookware": "moule rond en céramique de 23 cm",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    { "name": "farine de blé", "quantity": { "value": 160, "unit": "GRAM" } },
+    {
+      "name": "beurre doux",
+      "precision": "très froid, en dés",
+      "quantity": { "value": 113, "unit": "GRAM" }
+    },
+    { "name": "sel", "precision": "pour la pâte", "quantity": { "value": 3, "unit": "GRAM" } },
+    { "name": "eau glacée", "quantity": { "value": 60, "unit": "MILLILITER" } },
+    { "name": "purée de citrouille", "quantity": { "value": 400, "unit": "GRAM" } },
+    { "name": "cassonade", "quantity": { "value": 140, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    {
+      "name": "crème liquide",
+      "precision": "entière, 35 %",
+      "quantity": { "value": 250, "unit": "MILLILITER" }
+    },
+    {
+      "name": "sirop d'érable",
+      "precision": "facultatif",
+      "quantity": { "value": 30, "unit": "MILLILITER" }
+    },
+    { "name": "cannelle", "quantity": { "value": 4, "unit": "GRAM" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "GRAM" } },
+    { "name": "sel", "precision": "pour la garniture", "quantity": { "value": 3, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Pour la pâte, mélanger la farine et le sel dans un bol." },
+    {
+      "text": "Ajouter le beurre très froid et l'écraser du bout des doigts, jusqu'à obtenir une texture sableuse."
+    },
+    { "text": "Verser l'eau glacée petit à petit, juste assez pour que la pâte se tienne." },
+    { "text": "Former un disque, l'emballer et le réserver au réfrigérateur.", "duration": "PT30M" },
+    {
+      "text": "Placer une plaque de cuisson sur la grille du bas et préchauffer le four à 200 °C.",
+      "duration": "PT15M"
+    },
+    { "text": "Étaler la pâte en un disque d'environ 30 cm et en garnir le moule, sans le graisser." },
+    { "text": "Pincer le bord, couper l'excédent et piquer le fond à la fourchette." },
+    { "text": "Remettre le moule au réfrigérateur.", "duration": "PT10M" },
+    { "text": "Couvrir la pâte de papier cuisson et la remplir de riz ou de légumes secs." },
+    { "text": "Enfourner à 200 °C sur la plaque chaude.", "duration": "PT20M" },
+    {
+      "text": "Retirer le papier et les poids, puis cuire encore, jusqu'à ce que le fond soit sec et à peine doré.",
+      "duration": "PT8M"
+    },
+    { "text": "Baisser le four à 190 °C." },
+    {
+      "text": "Fouetter la purée de citrouille, la cassonade et les œufs jusqu'à ce que le mélange soit lisse."
+    },
+    { "text": "Finir la garniture avec la crème, le sirop d'érable, la cannelle, la muscade et le sel." },
+    { "text": "La verser dans la pâte précuite, sans dépasser le bord." },
+    {
+      "text": "Enfourner à 190 °C sur la plaque, jusqu'à ce que les bords soient pris et que le centre tremble encore un peu.",
+      "duration": "PT50M"
+    },
+    { "text": "Laisser refroidir sur une grille.", "duration": "PT2H" },
+    { "text": "Couvrir et garder au réfrigérateur jusqu'au service." }
+  ],
+  "tips": "À préparer la veille. Sortir la tarte du réfrigérateur 30 min avant de la servir.\nSi le bord brunit trop vite, le couvrir d'une couronne de papier d'aluminium.\nSans balance précise : 4 g de cannelle font 1 ½ c. à café, 1 g de muscade ou 3 g de sel ½ c. à café.\nUn mélange d'épices pour tarte à la citrouille (5 g) remplace la cannelle et la muscade.",
+  "photo": {
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021-01-01_16_57_28_A_pumpkin_pie_with_a_slice_removed_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Cheesecake banane et beurre de cacahuète",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 16,
+  "calories": 360,
+  "duration": "PT1H35M",
+  "restDuration": "PT14H",
+  "cookware": "moule à charnière",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "biscuits sablés",
+      "precision": "Digestive ou petits-beurre",
+      "quantity": { "value": 250, "unit": "GRAM" }
+    },
+    { "name": "beurre doux", "quantity": { "value": 90, "unit": "GRAM" } },
+    {
+      "name": "fromage à la crème",
+      "precision": "à température ambiante",
+      "quantity": { "value": 700, "unit": "GRAM" }
+    },
+    { "name": "ricotta", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "jaune d'œuf", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "fécule de maïs", "quantity": { "value": 25, "unit": "GRAM" } },
+    { "name": "bananes", "precision": "très mûres", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "beurre de cacahuète", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "jus de citron", "quantity": { "value": 1, "unit": "TABLESPOON" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Mixer les biscuits, puis les mélanger avec le beurre doux fondu." },
+    { "text": "Tasser fermement ce mélange au fond du moule." },
+    { "text": "Enfourner la base à 180 °C.", "duration": "PT10M" },
+    { "text": "Sortir le moule et baisser le four à 150 °C." },
+    { "text": "Écraser les bananes en purée avec le jus de citron." },
+    {
+      "text": "Mélanger à vitesse lente le fromage à la crème, la ricotta et le sucre, sans incorporer d'air."
+    },
+    {
+      "text": "Ajouter le beurre de cacahuète et la purée de bananes, puis mélanger jusqu'à ce que ce soit homogène."
+    },
+    { "text": "Ajouter la fécule, puis les œufs un à un." },
+    { "text": "Ajouter le jaune d'œuf et arrêter dès que le mélange est lisse." },
+    { "text": "Verser sur la base cuite." },
+    { "text": "Poser un petit récipient d'eau bouillante dans le bas du four, pour éviter les fissures." },
+    {
+      "text": "Enfourner à 150 °C pendant 50 à 60 min : les bords sont pris, le centre tremble encore comme un flan.",
+      "duration": "PT50M"
+    },
+    { "text": "Éteindre le four, entrouvrir la porte et y laisser le cheesecake.", "duration": "PT1H" },
+    { "text": "Laisser refroidir complètement à température ambiante." },
+    { "text": "Réserver au réfrigérateur, au moins 12 h.", "duration": "PT12H" }
+  ],
+  "tips": "À préparer la veille.",
+  "photo": {
+    "author": "FitTasteTic",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Healthy_Banana_Cheesecake_-_49859926777.jpg"
+  }
+}

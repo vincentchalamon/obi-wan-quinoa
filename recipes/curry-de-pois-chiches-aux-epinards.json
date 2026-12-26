@@ -1,0 +1,50 @@
+{
+  "title": "Curry de pois chiches aux épinards",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 2,
+  "calories": 250,
+  "duration": "PT40M",
+  "cookware": "sauteuse avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "pois chiches", "precision": "cuits, égouttés", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "oignon", "precision": "jaune", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 2, "unit": "CLOVE" } },
+    { "name": "tomates rondes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "sauce tomate", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    {
+      "name": "curry",
+      "precision": "en poudre, ou garam masala",
+      "quantity": { "value": 2, "unit": "TEASPOON" }
+    },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "curcuma", "quantity": { "value": 0.5, "unit": "TEASPOON" } },
+    { "name": "eau", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "pousses d'épinards", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sel", "quantity": { "value": 0.5, "unit": "TEASPOON" } }
+  ],
+  "steps": [
+    { "text": "Émincer l'oignon, hacher l'ail et couper les tomates rondes en dés." },
+    { "text": "Rincer et égoutter les pois chiches." },
+    { "text": "Faire fondre l'oignon dans l'huile, à feu moyen.", "duration": "PT5M" },
+    {
+      "text": "Ajouter l'ail, le curry, le cumin et le curcuma, puis remuer pour torréfier les épices.",
+      "duration": "PT1M"
+    },
+    { "text": "Ajouter les tomates rondes et les laisser compoter en remuant.", "duration": "PT5M" },
+    { "text": "Ajouter les pois chiches, la sauce tomate, l'eau et le sel." },
+    { "text": "Laisser mijoter à couvert.", "duration": "PT15M" },
+    { "text": "Écraser quelques pois chiches à la fourchette pour épaissir la sauce." },
+    { "text": "Hors du feu, ajouter les pousses d'épinards et les laisser tomber.", "duration": "PT1M30S" },
+    { "text": "Goûter et rectifier l'assaisonnement." }
+  ],
+  "tips": "Si les épices accrochent, ajouter une cuillerée d'eau plutôt que de l'huile.\nSe mange seul ou avec du riz.\nAvec des pois chiches secs, compter environ 100 g avant trempage et cuisson.",
+  "photo": {
+    "author": "Kari Sullivan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinach-Chickpea_Curry_(3117324894).jpg"
+  }
+}

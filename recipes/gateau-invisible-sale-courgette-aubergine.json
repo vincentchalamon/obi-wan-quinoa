@@ -1,0 +1,72 @@
+{
+  "title": "Gâteau invisible courgette et aubergine",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 980,
+  "duration": "PT1H45M",
+  "cookware": "petit moule à cake ou rond de 14 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles vertes", "quantity": { "value": 65, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "aubergine", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "oignon nouveau", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 35, "unit": "GRAM" } },
+    { "name": "lait", "quantity": { "value": 100, "unit": "MILLILITER" } },
+    { "name": "feta", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "origan", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "basilic frais", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "tomate", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "poivre", "quantity": { "value": 1, "unit": "PINCH" } }
+  ],
+  "steps": [
+    {
+      "text": "Rincer les lentilles et les cuire 20 à 25 min dans l'eau bouillante non salée : elles doivent être tendres mais entières.",
+      "duration": "PT20M"
+    },
+    { "text": "Les égoutter." },
+    { "text": "Préchauffer le four à 180 °C en chaleur tournante." },
+    {
+      "text": "Couper la courgette et l'aubergine, sans les peler, en rondelles de 1 à 2 mm, si possible à la mandoline."
+    },
+    { "text": "Émincer l'oignon nouveau en séparant le blanc du vert, puis hacher l'ail et le basilic." },
+    {
+      "text": "Mixer la moitié des lentilles avec le lait, l'ail, l'origan, le sel et le poivre, jusqu'à obtenir une crème lisse."
+    },
+    { "text": "Ajouter les œufs et fouetter." },
+    { "text": "Incorporer la farine en pluie, jusqu'à ce qu'il n'y ait plus de grumeaux." },
+    { "text": "Incorporer le reste des lentilles, le blanc de l'oignon nouveau et le basilic." },
+    {
+      "text": "Verser sur les rondelles de courgette et d'aubergine, puis mélanger à la main pour bien les enrober."
+    },
+    { "text": "Huiler le moule avec la moitié de l'huile." },
+    {
+      "text": "Ranger les rondelles en couches serrées, en émiettant la feta entre les couches, et bien tasser."
+    },
+    { "text": "Verser la préparation restante, parsemer de parmesan et arroser du reste de l'huile." },
+    {
+      "text": "Enfourner à 180 °C pendant 45 à 55 min, jusqu'à ce que le dessus soit doré et qu'une lame ressorte sans liquide.",
+      "duration": "PT45M"
+    },
+    { "text": "Laisser reposer avant de démouler.", "duration": "PT10M" },
+    {
+      "text": "Couper la tomate en quartiers et l'assaisonner avec le jus du citron et le vert de l'oignon nouveau."
+    },
+    { "text": "Servir les tranches tièdes avec cette salade de tomate." }
+  ],
+  "tips": "Si le dessus colore trop vite, le couvrir d'une feuille d'aluminium.",
+  "photo": {
+    "author": "WhatamIdoing",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:G%C3%A2teau_invisible_aux_pommes_2020.png"
+  }
+}

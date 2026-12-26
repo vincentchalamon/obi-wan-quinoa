@@ -1,35 +1,36 @@
 {
-  "id": "pates-au-pesto",
-  "titre": "Pâtes au pesto",
-  "portions": 1,
+  "title": "Pâtes au pesto",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 450,
+  "duration": "PT20M",
+  "recommended": true,
   "ingredients": [
-    "80 g pâtes (sèches)",
-    "17 g roquette (ou basilic)",
-    "5 g coriandre",
-    "1/2 gousse ail",
-    "8 g parmesan râpé",
-    "8 g pignons de pin (ou amandes)",
-    "10 g tomates séchées",
-    "1 cuillère à café huile d'olive",
-    "sel"
+    { "name": "pâtes", "precision": "sèches", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "roquette", "precision": "ou basilic", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "coriandre fraîche", "quantity": { "value": 5, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 0.5, "unit": "CLOVE" } },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 8, "unit": "GRAM" } },
+    { "name": "pignons de pin", "precision": "ou amandes", "quantity": { "value": 8, "unit": "GRAM" } },
+    { "name": "tomates séchées", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" }
   ],
-  "etapes": [
-    "Cuire les pâtes.",
-    "Laver la roquette ou basilic, et la coriandre.",
-    "Faire dorer les pignons de pin (ou amandes) à sec dans une poêle bien chaude.",
-    "Dans un blender, mettre la roquette ou basilic, la coriandre, l'ail, le parmesan, les pignons de pin (ou amandes), les tomates séchées et l'huile, et mixer jusqu'à obtention d'une pâte.",
-    "Ajuster l'huile si nécessaire afin d'obtenir une pâte crémeuse.",
-    "Mélanger les pâtes avec le pesto."
+  "steps": [
+    { "text": "Cuire les pâtes à l'eau bouillante salée, puis les égoutter." },
+    { "text": "Pendant ce temps, laver la roquette et la coriandre." },
+    { "text": "Dorer les pignons à sec dans une poêle bien chaude." },
+    {
+      "text": "Mixer la roquette, la coriandre, l'ail, le parmesan, les pignons, les tomates séchées et l'huile."
+    },
+    { "text": "Saler, puis ajouter un peu d'huile si le pesto n'est pas assez crémeux." },
+    { "text": "Mélanger les pâtes et le pesto." }
   ],
-  "labels": [
-    "végétarien",
-    "repas"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "fruits-a-coque"
-  ],
-  "kcal": 430,
-  "prot": 14
+  "photo": {
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Linguine_al_Pesto_-_Dell%27Anima_(Beynost).jpg"
+  }
 }

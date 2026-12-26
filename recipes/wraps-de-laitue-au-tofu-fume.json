@@ -1,0 +1,45 @@
+{
+  "title": "Wraps de laitue au tofu fumé",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 590,
+  "duration": "PT20M",
+  "cookware": "poêle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "laitue", "precision": "feuilles entières", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "tofu fumé", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "concombre", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "radis", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "tomates cerises", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "oignon rouge", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "ciboulette", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "vinaigre de cidre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Couper le tofu fumé en lamelles et les dorer dans l'huile 4 à 5 min, jusqu'à ce qu'elles soient légèrement croustillantes.",
+      "duration": "PT4M"
+    },
+    { "text": "Laver et essorer les feuilles de laitue." },
+    {
+      "text": "Couper le concombre en bâtonnets, les radis et les tomates cerises en fines rondelles, et émincer l'oignon rouge."
+    },
+    { "text": "Ciseler la ciboulette et la mélanger au yaourt avec le vinaigre, le sel et le poivre." },
+    {
+      "text": "Garnir les feuilles de laitue de tofu, de concombre, de radis, de tomates cerises et d'oignon."
+    },
+    { "text": "Napper de sauce au yaourt, rouler les feuilles et servir aussitôt." }
+  ],
+  "photo": {
+    "author": "A Healthier Michigan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Slow_Cooker_Asian_Chicken_Lettuce_Wraps_(36167537862).jpg"
+  }
+}

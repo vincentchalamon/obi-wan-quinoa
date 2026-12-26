@@ -1,0 +1,91 @@
+{
+  "title": "Mini-tartes aux pommes, érable et caramel",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 9,
+  "calories": 370,
+  "duration": "PT2H5M",
+  "restDuration": "PT20M",
+  "cookware": "moule à muffins en silicone",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "farine de blé", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "sel", "quantity": { "value": 4, "unit": "GRAM" } },
+    { "name": "cassonade", "precision": "pour la pâte", "quantity": { "value": 12, "unit": "GRAM" } },
+    { "name": "cassonade", "precision": "pour le caramel", "quantity": { "value": 45, "unit": "GRAM" } },
+    { "name": "cassonade", "precision": "pour le décor", "quantity": { "value": 10, "unit": "GRAM" } },
+    {
+      "name": "beurre doux",
+      "precision": "très froid, pour la pâte",
+      "quantity": { "value": 170, "unit": "GRAM" }
+    },
+    { "name": "beurre doux", "precision": "pour le caramel", "quantity": { "value": 25, "unit": "GRAM" } },
+    { "name": "eau glacée", "quantity": { "value": 90, "unit": "MILLILITER" } },
+    { "name": "sirop d'érable", "quantity": { "value": 50, "unit": "MILLILITER" } },
+    {
+      "name": "pommes",
+      "precision": "moitié reinette ou boskoop, moitié golden",
+      "quantity": { "value": 800, "unit": "GRAM" }
+    },
+    { "name": "cannelle", "quantity": { "value": 2, "unit": "GRAM" } },
+    { "name": "jus de citron", "quantity": { "value": 12, "unit": "MILLILITER" } },
+    { "name": "fécule de maïs", "quantity": { "value": 10, "unit": "GRAM" } },
+    {
+      "name": "œuf",
+      "precision": "battu avec un peu d'eau, pour dorer",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    }
+  ],
+  "steps": [
+    { "text": "Mélanger la farine, le sel et la cassonade pour la pâte." },
+    {
+      "text": "Ajouter le beurre très froid en dés pour la pâte et l'écraser du bout des doigts, jusqu'à obtenir une texture sableuse."
+    },
+    { "text": "Verser l'eau glacée petit à petit, juste assez pour que la pâte se tienne." },
+    { "text": "Former un disque, l'emballer et le réserver au réfrigérateur.", "duration": "PT30M" },
+    {
+      "text": "Dans une grande poêle, faire fondre à feu moyen le beurre et la cassonade pour le caramel, en remuant, jusqu'à ce que le mélange bouillonne et soit lisse.",
+      "duration": "PT3M"
+    },
+    { "text": "Ajouter le sirop d'érable et laisser frémir.", "duration": "PT1M" },
+    { "text": "Peler les pommes et les couper en dés de 1 cm." },
+    {
+      "text": "Les ajouter au caramel avec la cannelle et le jus de citron, puis cuire en remuant : elles commencent juste à ramollir.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Saupoudrer de fécule, mélanger et laisser bouillonner jusqu'à ce que le caramel soit sirupeux et brillant.",
+      "duration": "PT2M"
+    },
+    { "text": "Retirer du feu et laisser tiédir.", "duration": "PT15M" },
+    {
+      "text": "Poser une plaque en métal sur la grille du bas et préchauffer le four à 200 °C.",
+      "duration": "PT15M"
+    },
+    { "text": "Abaisser la pâte sur 3 mm d'épaisseur." },
+    {
+      "text": "Y découper des disques d'environ 11 cm pour les fonds et d'environ 8 cm pour les couvercles, autant que de mini-tartes."
+    },
+    {
+      "text": "Placer les grands disques dans les alvéoles, en les faisant remonter jusqu'en haut des bords."
+    },
+    { "text": "Garnir de pommes tièdes et de caramel, en formant un petit dôme." },
+    { "text": "Poser les couvercles, pincer les bords pour les souder et faire une fente au centre." },
+    { "text": "Badigeonner d'œuf battu et saupoudrer de cassonade pour le décor." },
+    { "text": "Poser le moule sur la plaque chaude et enfourner à 200 °C.", "duration": "PT15M" },
+    {
+      "text": "Baisser le four à 190 °C et poursuivre, jusqu'à ce que les couvercles soient bien dorés et que le caramel bouillonne par les fentes.",
+      "duration": "PT20M"
+    },
+    { "text": "Laisser refroidir dans le moule, pour que le caramel prenne.", "duration": "PT20M" },
+    { "text": "Démouler en poussant délicatement chaque alvéole par-dessous." }
+  ],
+  "tips": "Le moule en silicone n'a pas besoin d'être beurré.\nAvec les chutes de pâte et de pommes : une ou deux mini-tartes de plus, en caissettes.\nSe réchauffent très bien, 5 min à 180 °C.",
+  "photo": {
+    "author": "Shisma",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_apple_pie.jpg"
+  }
+}

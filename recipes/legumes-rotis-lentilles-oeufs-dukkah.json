@@ -1,0 +1,104 @@
+{
+  "title": "Légumes rôtis, lentilles, œufs et dukkah",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 3,
+  "calories": 1100,
+  "duration": "PT1H20M",
+  "cookware": "grande plaque de cuisson",
+  "ovenTemperature": 210,
+  "recommended": true,
+  "ingredients": [
+    { "name": "courge butternut", "precision": "pelée", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "carottes", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "pommes de terre", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "betteraves crues", "precision": "moyennes", "quantity": { "value": 2, "unit": "PIECE" } },
+    {
+      "name": "ail",
+      "precision": "en chemise, pour les légumes et la sauce",
+      "quantity": { "value": 4, "unit": "CLOVE" }
+    },
+    {
+      "name": "huile d'olive",
+      "precision": "pour les légumes",
+      "quantity": { "value": 4, "unit": "TABLESPOON" }
+    },
+    { "name": "cumin", "precision": "pour les légumes", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "precision": "pour les légumes", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "miel", "precision": "ou sirop d'érable", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "lentilles vertes", "quantity": { "value": 180, "unit": "GRAM" } },
+    { "name": "laurier", "quantity": { "value": 1, "unit": "LEAF" } },
+    { "name": "ail", "precision": "pelé, pour les lentilles", "quantity": { "value": 2, "unit": "CLOVE" } },
+    {
+      "name": "huile d'olive",
+      "precision": "pour les lentilles",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "pousses d'épinards", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "œufs", "precision": "sortis à l'avance", "quantity": { "value": 6, "unit": "PIECE" } },
+    { "name": "yaourt à la grecque", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "tahini", "precision": "facultatif", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "citron", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon rouge", "quantity": { "value": 1, "unit": "PIECE" } },
+    {
+      "name": "vinaigre de cidre",
+      "precision": "ou de vin",
+      "quantity": { "value": 4, "unit": "TABLESPOON" }
+    },
+    { "name": "sucre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "noisettes", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "graines de sésame", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "cumin", "precision": "pour le dukkah", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "precision": "pour les pickles, le dukkah, les lentilles et la sauce" },
+    {
+      "name": "persil",
+      "precision": "ou coriandre, ciselé",
+      "quantity": { "value": 2, "unit": "TABLESPOON" }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pour les pickles, mettre l'oignon rouge en fines rondelles dans un bol avec le vinaigre, le sucre et une pincée de sel."
+    },
+    { "text": "Couvrir d'eau à peine chaude, remuer et laisser reposer jusqu'au service." },
+    { "text": "Préchauffer le four à 210 °C." },
+    {
+      "text": "Couper la butternut en cubes de 3 cm, les carottes en tronçons, les pommes de terre et l'oignon en quartiers."
+    },
+    { "text": "Sur la plaque, mélanger ces légumes avec l'ail en chemise, l'huile, le cumin et le sel." },
+    {
+      "text": "Couper les betteraves en petits quartiers et les poser sur un côté de la plaque, sans les mélanger."
+    },
+    { "text": "Enfourner à 210 °C, en remuant à mi-cuisson.", "duration": "PT35M" },
+    {
+      "text": "Pendant ce temps, cuire les lentilles dans un grand volume d'eau non salée, avec le laurier et l'ail pelé.",
+      "duration": "PT25M"
+    },
+    { "text": "Griller les noisettes et le sésame à sec dans une poêle.", "duration": "PT4M" },
+    { "text": "Pour le dukkah, les concasser grossièrement avec le cumin et une pincée de sel." },
+    {
+      "text": "Arroser les légumes de miel et les remettre au four, jusqu'à ce qu'ils soient tendres et dorés.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Égoutter les lentilles, les saler, puis les arroser de l'huile et du jus de la moitié du citron."
+    },
+    { "text": "Plonger les œufs dans l'eau bouillante.", "duration": "PT6M30S" },
+    { "text": "Les passer aussitôt dans l'eau glacée, puis les écaler délicatement." },
+    {
+      "text": "Pour la sauce, écraser la moitié de l'ail rôti et le mélanger au yaourt, au tahini, au reste du jus de citron et à une pincée de sel."
+    },
+    { "text": "Détendre la sauce avec un peu d'eau." },
+    { "text": "Mélanger les pousses d'épinards aux lentilles tièdes et les étaler sur un grand plat." },
+    { "text": "Disposer les légumes rôtis, napper de sauce et poser les œufs coupés en deux." },
+    { "text": "Parsemer de dukkah, de pickles égouttés et de persil." }
+  ],
+  "tips": "Œufs : 6 min 30 pour un jaune coulant, 7 min 30 pour un jaune fondant mais pris.\nLes pickles, le dukkah et la sauce se préparent la veille.\nLe dukkah en trop se garde deux semaines dans un bocal.",
+  "photo": {
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salade_de_lentilles,_potimarron_r%C3%B4ti_et_Feta.jpg"
+  }
+}

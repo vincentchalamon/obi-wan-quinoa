@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Obi-Wan Quinoa</string>
+    <string name="title_activity_main">Obi-Wan Quinoa</string>
+    <string name="package_name">io.github.vincentchalamon.obiwanquinoa</string>
+    <string name="custom_url_scheme">io.github.vincentchalamon.obiwanquinoa</string>
+    <string name="timer_channel">Minuteurs</string>
+</resources>

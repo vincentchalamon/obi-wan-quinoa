@@ -1,0 +1,44 @@
+{
+  "title": "Gratin d'endives au vieux-lille",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 230,
+  "duration": "PT1H",
+  "cookware": "plat à gratin",
+  "ovenTemperature": 200,
+  "recommended": true,
+  "ingredients": [
+    { "name": "endives", "quantity": { "value": 670, "unit": "GRAM" } },
+    { "name": "pommes de terre", "quantity": { "value": 330, "unit": "GRAM" } },
+    {
+      "name": "vieux-lille",
+      "precision": "végétarien, avec sa croûte",
+      "quantity": { "value": 130, "unit": "GRAM" }
+    },
+    { "name": "margarine", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Éplucher les pommes de terre et les couper en rondelles." },
+    { "text": "Les cuire à l'eau bouillante salée, puis les égoutter.", "duration": "PT10M" },
+    { "text": "Préchauffer le four à 200 °C." },
+    { "text": "Laver les endives et les émincer grossièrement." },
+    {
+      "text": "Faire fondre la margarine dans une poêle et y cuire les endives, jusqu'à ce qu'elles soient tendres et sans eau.",
+      "duration": "PT10M"
+    },
+    { "text": "Saler et poivrer." },
+    { "text": "Dans le plat beurré, alterner les couches d'endives et de pommes de terre." },
+    { "text": "Couper le vieux-lille en tranches épaisses, sans retirer la croûte, et les poser dessus." },
+    { "text": "Enfourner à 200 °C.", "duration": "PT30M" },
+    { "text": "Servir avec une salade verte." }
+  ],
+  "photo": {
+    "author": "Gaenor",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gratin_Dauphinoise.JPG"
+  }
+}

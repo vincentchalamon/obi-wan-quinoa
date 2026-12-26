@@ -1,0 +1,81 @@
+{
+  "title": "Guacamole",
+  "type": "STARTER",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 190,
+  "duration": "PT15M",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "avocats",
+      "precision": "bien mûrs",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "tomate",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "oignon rouge",
+      "quantity": {
+        "value": 0.5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "jus de citron vert",
+      "quantity": {
+        "value": 30,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "coriandre",
+      "quantity": {
+        "value": 4,
+        "unit": "SPRIG"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "piment",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Écraser les avocats à la fourchette, en gardant quelques morceaux."
+    },
+    {
+      "text": "Verser aussitôt le jus de citron pour éviter qu'ils noircissent."
+    },
+    {
+      "text": "Couper la tomate en petits dés, hacher l'oignon et la coriandre."
+    },
+    {
+      "text": "Tout mélanger, puis assaisonner avec le sel et le piment."
+    }
+  ],
+  "photo": {
+    "author": "roland",
+    "license": "CC0",
+    "source": "https://www.flickr.com/photos/35034347371@N01/232228756"
+  }
+}

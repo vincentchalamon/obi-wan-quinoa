@@ -1,0 +1,103 @@
+{
+  "title": "Risotto aux champignons",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 460,
+  "duration": "PT45M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "riz arborio",
+      "quantity": {
+        "value": 320,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "champignons de Paris",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "vin blanc sec",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "bouillon de légumes",
+      "precision": "bien chaud",
+      "quantity": {
+        "value": 1200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "parmesan",
+      "precision": "végétarien, râpé",
+      "quantity": {
+        "value": 60,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 40,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Émincer les champignons et les faire dorer à feu vif, puis les réserver.",
+      "duration": "PT8M"
+    },
+    {
+      "text": "Faire fondre l'oignon haché dans l'huile, sans coloration.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Ajouter le riz et le nacrer en remuant.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Verser le vin et laisser évaporer."
+    },
+    {
+      "text": "Ajouter le bouillon louche par louche, en attendant qu'il soit absorbé.",
+      "duration": "PT18M"
+    },
+    {
+      "text": "Hors du feu, incorporer le beurre, le parmesan et les champignons."
+    },
+    {
+      "text": "Couvrir et laisser reposer avant de servir.",
+      "duration": "PT2M"
+    }
+  ],
+  "photo": {
+    "license": "CC0",
+    "source": "https://www.rawpixel.com/image/5945697/free-public-domain-cc0-photo"
+  }
+}

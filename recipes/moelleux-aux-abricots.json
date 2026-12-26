@@ -1,47 +1,52 @@
 {
-  "id": "moelleux-aux-abricots",
-  "titre": "Moelleux Aux Abricots",
-  "portions": 6,
+  "title": "Moelleux aux abricots",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 8,
+  "calories": 350,
+  "duration": "PT1H10M",
+  "restDuration": "PT45M",
+  "cookware": "moule à manqué",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "20 abricots",
-    "150 g de beurre",
-    "100 g de sucre",
-    "4 oeufs",
-    "200 g de farine",
-    "1 sachet de levure chimique",
-    "1 zeste de citron",
-    "1 sachet de sucre vanillé",
-    "sucre glace"
+    { "name": "abricots", "quantity": { "value": 20, "unit": "PIECE" } },
+    { "name": "beurre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "sucre vanillé", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "farine de blé", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    {
+      "name": "citron",
+      "precision": "non traité, pour le zeste",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 1, "unit": "TABLESPOON" } }
   ],
-  "etapes": [
-    "Préchauffer le four à 180 °C.",
-    "Laver les abricots, les couper en deux pour retirer le noyau.",
-    "Détailler en dés 1/4 des abricots et réserver.",
-    "Détailler en quartiers le reste des abricots.",
-    "Beurrer et fariner le moule.",
-    "Disposer la moitié des quartiers d’abricots dans le fond.",
-    "Faire fondre le beurre et le verser dans un saladier.",
-    "Ajouter les sucres tant que le beurre est encore chaud et bien remuer pour les dissoudre.",
-    "Une fois le mélange beurre/sucre refroidi, ajouter les oeufs.",
-    "Tamiser ensemble la farine et la levure, et les incorporer au mélange.",
-    "Ajouter le zeste de citron finement râpé.",
-    "Ajouter les dés d'abricots.",
-    "Verser la pâte sur les abricots.",
-    "Déposer sur le dessus les quartiers d’abricot restants.",
-    "Enfourner pour 35 à 40 minutes.",
-    "Laisser refroidir avant de démouler, puis saupoudrer de sucre glace."
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Laver et dénoyauter les abricots." },
+    { "text": "Couper un quart des abricots en dés et les autres en quartiers." },
+    { "text": "Beurrer et fariner le moule, puis disposer la moitié des quartiers d'abricots dans le fond." },
+    {
+      "text": "Faire fondre le beurre et y dissoudre le sucre en poudre et le sucre vanillé, tant qu'il est chaud."
+    },
+    { "text": "Laisser refroidir ce mélange, puis ajouter les œufs en fouettant." },
+    { "text": "Tamiser la farine et la levure, puis les incorporer." },
+    { "text": "Ajouter le zeste de citron et les dés d'abricots." },
+    { "text": "Verser la pâte dans le moule et déposer les derniers quartiers d'abricots dessus." },
+    {
+      "text": "Enfourner à 180 °C pendant 40 à 45 min, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT40M"
+    },
+    { "text": "Laisser refroidir, puis démouler." },
+    { "text": "Saupoudrer de sucre glace." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 490,
-  "prot": 10,
-  "image": "recipes/images/moelleux-aux-abricots.jpg"
+  "photo": {
+    "author": "Tauralbus",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20260801_Marillenkuchen_04_(55509081338).jpg"
+  }
 }

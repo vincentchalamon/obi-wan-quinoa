@@ -1,0 +1,41 @@
+{
+  "title": "Tortilla pommes de terre, oignon et feta",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 490,
+  "duration": "PT35M",
+  "cookware": "petite poêle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "œufs", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "pommes de terre", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "feta", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "salade verte", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Peler les pommes de terre et les couper en fines rondelles, puis émincer l'oignon." },
+    {
+      "text": "Les cuire à couvert et à feu doux dans la moitié de l'huile, 12 à 15 min, en remuant : ils doivent être tendres sans colorer.",
+      "duration": "PT12M"
+    },
+    { "text": "Battre les œufs, puis saler et poivrer." },
+    { "text": "Ajouter les pommes de terre et l'oignon égouttés, puis la feta émiettée." },
+    {
+      "text": "Chauffer le reste de l'huile dans la poêle et y verser la préparation. Cuire à feu moyen à doux.",
+      "duration": "PT5M"
+    },
+    { "text": "Retourner la tortilla à l'aide d'une assiette et cuire l'autre face.", "duration": "PT5M" },
+    { "text": "Laisser tiédir quelques minutes et servir avec la salade." }
+  ],
+  "photo": {
+    "author": "Amasuela - Luis Lafuente Agudín",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patatas.jpg"
+  }
+}

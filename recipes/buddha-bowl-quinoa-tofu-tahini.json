@@ -1,0 +1,51 @@
+{
+  "title": "Buddha bowl quinoa, tofu et tahini",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SUMMER", "AUTUMN"],
+  "servings": 1,
+  "calories": 960,
+  "duration": "PT35M",
+  "cookware": "poêle",
+  "recommended": false,
+  "ingredients": [
+    { "name": "quinoa", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "tofu ferme", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "haricots verts", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "betterave cuite", "precision": "petite", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "jeunes pousses", "quantity": { "value": 30, "unit": "GRAM" } },
+    { "name": "sauce soja", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "tahini", "quantity": { "value": 1.5, "unit": "TABLESPOON" } },
+    { "name": "citron", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    {
+      "name": "graines de courge",
+      "precision": "facultatif",
+      "quantity": { "value": 1, "unit": "TABLESPOON" }
+    },
+    { "name": "sel" }
+  ],
+  "steps": [
+    {
+      "text": "Rincer le quinoa et le cuire 12 à 15 min dans deux fois son volume d'eau salée.",
+      "duration": "PT12M"
+    },
+    { "text": "Presser le tofu et le couper en cubes." },
+    { "text": "Le faire mariner dans la sauce soja.", "duration": "PT5M" },
+    { "text": "Dorer le tofu à la poêle dans l'huile, 8 à 10 min.", "duration": "PT8M" },
+    {
+      "text": "Cuire les haricots verts 6 à 8 min à l'eau bouillante salée : ils doivent rester croquants.",
+      "duration": "PT6M"
+    },
+    { "text": "Délayer le tahini avec le jus du citron, l'ail râpé, un peu d'eau et le sel." },
+    { "text": "Couper la betterave en dés." },
+    { "text": "Dresser le quinoa, le tofu, les haricots verts, la betterave et les jeunes pousses." },
+    { "text": "Napper de sauce au tahini et parsemer de graines de courge." }
+  ],
+  "photo": {
+    "author": "ccnull.de Bilddatenbank",
+    "license": "CC BY 2.0",
+    "source": "https://www.flickr.com/photos/115225894@N07/54336893457"
+  }
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/figtree/index.css";
+
+/*
+ * Couleurs : light-dark(clair, sombre). Le thème se choisit par `color-scheme` sur <html>.
+ * Aucune couleur en dur dans un composant.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Identiques dans les deux thèmes : bandeaux, mode cuisine, minuteurs */
+  --color-brand: #1f5138;
+  --color-brand-deep: #163d29;
+  --color-brand-raised: #2b6a4a;
+  --color-brand-line: #8fb39f;
+  --color-brand-track: #47765d;
+  --color-brand-muted: #dfeae2;
+  --color-sun: #ffd35c;
+  --color-sun-soft: #ffecae;
+  --color-sun-track: #d9c98a;
+  --color-mint: #8fd0ae;
+  --color-ink: #1a2b21;
+
+  --color-ground: light-dark(#fcfdfa, #121b16);
+  --color-surface: light-dark(#ffffff, #1d2a22);
+  --color-field: light-dark(#ffffff, #121b16);
+  --color-text: light-dark(#1a2b21, #eef4ef);
+  --color-muted: light-dark(#4a5a50, #a9b8ae);
+  --color-line: light-dark(#d5ddd6, #3a4d42);
+  --color-control: light-dark(#7d8f84, #6f8a7b);
+  --color-accent: light-dark(#1f5138, #8fd0ae);
+
+  /* Panneau des ingrédients : jaune en clair, foncé en sombre */
+  --color-panel: light-dark(#ffd35c, #1d2a22);
+  --color-panel-title: light-dark(#1a2b21, #ffd35c);
+  --color-panel-line: light-dark(#c9971a, #3a4d42);
+  --color-panel-muted: light-dark(#4d4214, #a9b8ae);
+  --color-tint: light-dark(#e3efe6, #1d2a22);
+
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+  /* Trois pulsations lentes, puis rien */
+  --animate-call: call 1.5s ease-in-out 3;
+
+  @keyframes call {
+    50% {
+      box-shadow: inset 0 0 0 5px var(--color-ink);
+    }
+  }
+}
+
+/* Mode cuisine : petit écran, puis deux colonnes (tablette, téléphone à l'horizontale) */
+@custom-variant short (@media (max-height: 43rem));
+@custom-variant split {
+  @media (min-width: 64rem), (orientation: landscape) and (min-width: 36rem) and (max-height: 30rem) {
+    @slot;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* Police agrandie : un mot trop long se coupe au lieu d'élargir la page. */
+    overflow-wrap: break-word;
+  }
+
+  button,
+  [role="button"],
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  /* Un titre ne reçoit le focus que par le code, pour la lecture d'écran. */
+  :focus-visible:not(h1) {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
+/* Une recette sur papier ou en PDF : toujours en clair, et peu d'encre. Le reste est en variantes `print:`. */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+  /* Sans lui, les marges prennent le vert de la WebView (capacitor.config.ts). */
+  background: #ffffff;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    background: #ffffff;
+    font-size: 10pt;
+    print-color-adjust: exact;
+    --color-ground: #ffffff;
+    --color-panel: #fff9e3;
+    --color-panel-title: var(--color-accent);
+    --color-panel-line: #e0d3a4;
+  }
+
+  h2 {
+    break-after: avoid;
+    color: var(--color-accent);
+    font-size: 1.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

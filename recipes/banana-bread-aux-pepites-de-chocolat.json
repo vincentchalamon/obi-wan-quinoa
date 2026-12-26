@@ -1,0 +1,77 @@
+{
+  "title": "Banana bread aux pépites de chocolat",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 14,
+  "calories": 310,
+  "duration": "PT1H40M",
+  "restDuration": "PT1H15M",
+  "cookware": "moule à cake",
+  "ovenTemperature": 165,
+  "recommended": true,
+  "ingredients": [
+    { "name": "bananes", "precision": "bien mûres", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "banane", "precision": "pour le décor", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "yaourt à la grecque", "precision": "allégé", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "cassonade", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "beurre", "precision": "mou", "quantity": { "value": 110, "unit": "GRAM" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "œufs", "precision": "moyens", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "farine de blé", "precision": "T45 ou T55", "quantity": { "value": 320, "unit": "GRAM" } },
+    { "name": "levure chimique", "precision": "bombée", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "bicarbonate de soude", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    {
+      "name": "pépites de chocolat noir",
+      "precision": "70 % de cacao",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "cerneaux de noix", "precision": "facultatif", "quantity": { "value": 80, "unit": "GRAM" } },
+    {
+      "name": "confiture d'abricot",
+      "precision": "ou miel, pour le nappage",
+      "quantity": { "value": 2, "unit": "TABLESPOON" }
+    }
+  ],
+  "steps": [
+    { "text": "Sortir le beurre du réfrigérateur et le laisser ramollir.", "duration": "PT2H" },
+    { "text": "Préchauffer le four à 165 °C en chaleur tournante." },
+    {
+      "text": "Concasser les noix, puis en torréfier les trois quarts à sec dans une poêle.",
+      "duration": "PT5M"
+    },
+    { "text": "Séparer les blancs des jaunes d'œufs." },
+    {
+      "text": "Fouetter le beurre avec la cassonade et le sucre en poudre, jusqu'à ce que le mélange blanchisse et devienne crémeux.",
+      "duration": "PT3M"
+    },
+    { "text": "Ajouter les jaunes un à un, puis le yaourt et la vanille." },
+    { "text": "Écraser les bananes bien mûres à la fourchette et les ajouter." },
+    {
+      "text": "Tamiser la farine, la levure, le bicarbonate et le sel, puis les incorporer à la spatule sans trop travailler la pâte."
+    },
+    { "text": "Monter les blancs en neige souple, en bec d'oiseau." },
+    {
+      "text": "Détendre la pâte avec un tiers des blancs, puis incorporer les autres délicatement à la maryse."
+    },
+    { "text": "Ajouter délicatement les pépites de chocolat et les noix torréfiées." },
+    { "text": "Verser la pâte dans le moule beurré et fariné." },
+    {
+      "text": "Couper la banane du décor en deux dans la longueur, la poser sur la pâte et parsemer des dernières noix."
+    },
+    { "text": "Enfourner à 165 °C, jusqu'à ce qu'une lame ressorte sèche.", "duration": "PT1H" },
+    {
+      "text": "Pendant la cuisson, tiédir la confiture d'abricot dans une petite casserole pour la liquéfier."
+    },
+    { "text": "Dès la sortie du four, badigeonner le dessus du cake de confiture au pinceau." },
+    { "text": "Laisser tiédir dans le moule.", "duration": "PT15M" },
+    { "text": "Démouler et laisser refroidir complètement sur une grille." }
+  ],
+  "photo": {
+    "author": "Ajwren",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Banana_Bread.jpg"
+  }
+}

@@ -1,43 +1,46 @@
 {
-  "id": "bouchees-moelleuses-aux-pommes",
-  "titre": "Bouchées Moelleuses Aux Pommes",
-  "portions": 8,
+  "title": "Bouchées moelleuses aux pommes",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 330,
+  "duration": "PT1H",
+  "restDuration": "PT45M",
+  "cookware": "plat rectangulaire de 30 x 20 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
   "ingredients": [
-    "190 g farine",
-    "150 g sucre",
-    "3 unité oeuf",
-    "1/2 paquet levure",
-    "15 cl crème liquide",
-    "75 g beurre",
-    "2 pommes",
-    "2 cuillères à soupe calvados",
-    "sucre vanillé"
+    { "name": "farine de blé", "quantity": { "value": 190, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 120, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "levure chimique", "quantity": { "value": 0.5, "unit": "SACHET" } },
+    { "name": "crème liquide", "quantity": { "value": 150, "unit": "MILLILITER" } },
+    { "name": "beurre", "precision": "mou", "quantity": { "value": 75, "unit": "GRAM" } },
+    { "name": "pommes", "quantity": { "value": 2, "unit": "PIECE" } },
+    { "name": "calvados", "precision": "facultatif", "quantity": { "value": 2, "unit": "TABLESPOON" } },
+    { "name": "sucre vanillé", "precision": "pour le décor", "quantity": { "value": 1, "unit": "SACHET" } }
   ],
-  "etapes": [
-    "Battre le sucre avec le beurre mou jusqu’à ce que le mélange blanchisse.",
-    "Ajouter les oeufs un à un.",
-    "Lorsque le mélange est homogène, ajouter la crème liquide et le calvados. Mélanger.",
-    "Mélanger la farine avec la levure chimique et l’ajouter progressivement à la pâte, tout en remuant.",
-    "Beurrer et fariner un plat rectangulaire d’environ 30 cm sur 20 cm. Verser la pâte et lisser.",
-    "Éplucher les pommes, les couper en quartier, retirer la partie centrale puis couper chaque quartier en tranches épaisses.",
-    "Disposer les tranches de pommes en ligne sur le dessus de la pâte, en les enfonçant légèrement.",
-    "Enfourner à 200°c pendant 30-35 minutes.",
-    "Couvrir avec une feuille d’aluminium si le dessus du gâteau bronze trop vite.",
-    "Vérifier la cuisson en piquant la lame d’un couteau, elle doit ressortir sèche.",
-    "Laisser tiédir le gâteau puis le saupoudrer de sucre vanillé.",
-    "Couper le gâteau en bouchées lorsqu’il est froid."
+  "steps": [
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Fouetter le beurre mou avec le sucre en poudre jusqu'à ce que le mélange blanchisse." },
+    { "text": "Ajouter les œufs un à un." },
+    { "text": "Verser la crème liquide et le calvados, puis mélanger." },
+    { "text": "Mélanger la farine et la levure, puis les incorporer peu à peu." },
+    { "text": "Beurrer et fariner le plat, y verser la pâte et la lisser." },
+    { "text": "Peler et épépiner les pommes, puis les couper en tranches épaisses." },
+    { "text": "Aligner les tranches de pommes sur la pâte, en les enfonçant légèrement." },
+    {
+      "text": "Enfourner à 180 °C pendant 35 à 40 min, jusqu'à ce qu'une lame ressorte sèche.",
+      "duration": "PT35M"
+    },
+    { "text": "Laisser tiédir, puis saupoudrer de sucre vanillé." },
+    { "text": "Couper en bouchées une fois le gâteau froid." }
   ],
-  "labels": [
-    "végétarien",
-    "dessert",
-    "à optimiser"
-  ],
-  "allergenes": [
-    "gluten",
-    "lait",
-    "oeuf"
-  ],
-  "kcal": 190,
-  "prot": 5,
-  "image": "recipes/images/bouchees-moelleuses-aux-pommes.jpg"
+  "tips": "Si le dessus colore trop vite, le couvrir d'une feuille d'aluminium.",
+  "photo": {
+    "author": "Roozitaa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_juicy_cake_(1).jpg"
+  }
 }

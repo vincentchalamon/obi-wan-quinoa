@@ -1,0 +1,58 @@
+{
+  "title": "Tajine de pois chiches, poivron et pomme",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["AUTUMN"],
+  "servings": 1,
+  "calories": 870,
+  "duration": "PT40M",
+  "cookware": "tajine ou cocotte",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 250, "unit": "GRAM" }
+    },
+    { "name": "poivron", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "pomme", "quantity": { "value": 1, "unit": "PIECE" } },
+    { "name": "oignon", "quantity": { "value": 80, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    {
+      "name": "tomates concassées",
+      "precision": "en conserve",
+      "quantity": { "value": 100, "unit": "GRAM" }
+    },
+    { "name": "huile d'olive", "quantity": { "value": 15, "unit": "GRAM" } },
+    { "name": "cannelle", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "gingembre moulu", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "paprika", "precision": "doux", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "riz basmati", "quantity": { "value": 70, "unit": "GRAM" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Émincer l'oignon et l'ail, puis les faire revenir dans l'huile avec la cannelle, le gingembre, le cumin et le paprika.",
+      "duration": "PT3M"
+    },
+    { "text": "Couper le poivron en lamelles, l'ajouter et cuire 4 à 5 min.", "duration": "PT4M" },
+    { "text": "Couper la pomme en dés et l'ajouter avec les tomates concassées et les pois chiches." },
+    {
+      "text": "Laisser mijoter à couvert et à feu doux, en ajoutant un peu d'eau si nécessaire.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, cuire le riz dans l'eau bouillante salée, 10 à 12 min ou le temps indiqué sur le paquet.",
+      "duration": "PT10M"
+    },
+    { "text": "Saler et poivrer le tajine." },
+    { "text": "Le servir sur le riz." }
+  ],
+  "photo": {
+    "author": "Jennifer",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_Chickpea_and_Vegetable_Stew_(6750034613).jpg"
+  }
+}

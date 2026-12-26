@@ -1,0 +1,47 @@
+{
+  "title": "Gâteau pommes et mascarpone",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 14,
+  "calories": 210,
+  "duration": "PT1H15M",
+  "restDuration": "PT45M",
+  "cookware": "moule à manqué",
+  "ovenTemperature": 160,
+  "recommended": true,
+  "ingredients": [
+    { "name": "pommes", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "mascarpone", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "farine de blé", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "sucre en poudre", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "cassonade", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "œufs", "quantity": { "value": 4, "unit": "PIECE" } },
+    { "name": "levure chimique", "quantity": { "value": 1, "unit": "SACHET" } },
+    { "name": "cannelle", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "beurre", "precision": "pour le moule" },
+    { "name": "sucre glace", "precision": "pour le décor", "quantity": { "value": 2, "unit": "TEASPOON" } }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 160 °C." },
+    { "text": "Peler et épépiner les pommes, puis les couper en dés." },
+    { "text": "Séparer les blancs des jaunes d'œufs." },
+    { "text": "Fouetter les jaunes avec le sucre en poudre jusqu'à ce qu'ils blanchissent." },
+    { "text": "Ajouter le mascarpone et fouetter jusqu'à ce que le mélange soit homogène." },
+    { "text": "Tamiser la farine et la levure, les incorporer avec la cassonade et la cannelle." },
+    { "text": "Ajouter les dés de pommes." },
+    { "text": "Monter les blancs en neige souple, en bec d'oiseau." },
+    {
+      "text": "Détendre la pâte avec un tiers des blancs, puis incorporer les autres délicatement à la maryse."
+    },
+    { "text": "Graisser le moule avec le beurre, puis le fariner légèrement." },
+    { "text": "Verser la pâte dans le moule et enfourner à 160 °C.", "duration": "PT45M" },
+    { "text": "Laisser refroidir, puis démouler." },
+    { "text": "Saupoudrer de sucre glace." }
+  ],
+  "photo": {
+    "author": "Kugaaa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Almatorta_(recept_alapj%C3%A1n).png"
+  }
+}

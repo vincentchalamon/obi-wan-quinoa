@@ -1,0 +1,75 @@
+{
+  "title": "Cake au yaourt et aux pêches",
+  "type": "SNACK",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SUMMER"],
+  "servings": 9,
+  "calories": 220,
+  "duration": "PT1H20M",
+  "restDuration": "PT1H",
+  "cookware": "moule à cake de 24 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    { "name": "pêches", "precision": "mûres mais fermes", "quantity": { "value": 300, "unit": "GRAM" } },
+    {
+      "name": "sucre en poudre",
+      "precision": "pour les pêches",
+      "quantity": { "value": 1, "unit": "TEASPOON" }
+    },
+    { "name": "sucre en poudre", "precision": "pour la pâte", "quantity": { "value": 65, "unit": "GRAM" } },
+    { "name": "farine de blé", "precision": "pour enrober", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "farine de blé", "precision": "pour la pâte", "quantity": { "value": 140, "unit": "GRAM" } },
+    { "name": "yaourt nature", "quantity": { "value": 125, "unit": "GRAM" } },
+    { "name": "fécule de maïs", "quantity": { "value": 40, "unit": "GRAM" } },
+    {
+      "name": "huile végétale",
+      "precision": "tournesol ou pépins de raisin",
+      "quantity": { "value": 45, "unit": "MILLILITER" }
+    },
+    { "name": "œufs", "quantity": { "value": 3, "unit": "PIECE" } },
+    { "name": "levure chimique", "quantity": { "value": 8, "unit": "GRAM" } },
+    { "name": "extrait de vanille", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    {
+      "name": "citron",
+      "precision": "non traité, pour le zeste",
+      "quantity": { "value": 1, "unit": "PIECE" }
+    },
+    { "name": "sel", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "amandes effilées", "quantity": { "value": 30, "unit": "GRAM" } }
+  ],
+  "steps": [
+    { "text": "Peler les pêches, les dénoyauter et les couper en dés d'environ 1 cm." },
+    {
+      "text": "Les mélanger dans une passoire avec le sucre en poudre pour les pêches et laisser dégorger.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Étaler les dés sur du papier absorbant et les tamponner jusqu'à ce que leur surface soit mate."
+    },
+    { "text": "Préchauffer le four à 180 °C." },
+    { "text": "Beurrer et fariner le moule." },
+    { "text": "Séparer les blancs des jaunes d'œufs." },
+    { "text": "Monter les blancs en neige avec le sel." },
+    {
+      "text": "Fouetter les jaunes avec le yaourt, le sucre en poudre pour la pâte, la vanille et le zeste de citron, jusqu'à ce que le mélange pâlisse."
+    },
+    { "text": "Incorporer l'huile en filet." },
+    {
+      "text": "Tamiser la farine pour la pâte, la fécule et la levure, puis les incorporer juste assez pour qu'elles disparaissent."
+    },
+    {
+      "text": "Détendre la pâte avec un tiers des blancs, puis incorporer les autres en deux fois à la spatule."
+    },
+    { "text": "Mélanger les dés de pêches avec la farine pour enrober, juste assez pour les couvrir." },
+    { "text": "Verser la moitié de la pâte dans le moule et y répartir les deux tiers des pêches." },
+    { "text": "Couvrir du reste de pâte, puis disposer les dernières pêches et les amandes effilées." },
+    { "text": "Enfourner à 180 °C pendant 40 à 45 min.", "duration": "PT40M" }
+  ],
+  "tips": "Quelques gouttes de jus de citron aident les blancs à tenir.\nSi les amandes dorent trop vite, couvrir le cake d'une feuille d'aluminium.",
+  "photo": {
+    "author": "Maja Dumat",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pfirsichkuchen_(7972251220).jpg"
+  }
+}

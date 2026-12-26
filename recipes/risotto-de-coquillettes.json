@@ -1,0 +1,52 @@
+{
+  "title": "Risotto de coquillettes aux légumes verts",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 1,
+  "calories": 1040,
+  "duration": "PT30M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    { "name": "coquillettes", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "courgette", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "petits pois", "quantity": { "value": 100, "unit": "GRAM" } },
+    {
+      "name": "pois chiches",
+      "precision": "en conserve, égouttés",
+      "quantity": { "value": 150, "unit": "GRAM" }
+    },
+    { "name": "parmesan", "precision": "végétarien, râpé", "quantity": { "value": 40, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 0.5, "unit": "PIECE" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    {
+      "name": "bouillon de légumes",
+      "precision": "chaud",
+      "quantity": { "value": 400, "unit": "MILLILITER" }
+    },
+    { "name": "huile d'olive", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "fromage blanc", "precision": "pour le dessert", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Émincer l'oignon, couper la courgette en dés et écraser l'ail." },
+    { "text": "Les faire revenir dans l'huile à feu moyen.", "duration": "PT5M" },
+    {
+      "text": "Ajouter les coquillettes, les petits pois et les pois chiches, puis remuer à feu vif.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Verser le bouillon louche par louche, en remuant souvent, pendant 12 à 15 min : les coquillettes sont cuites et crémeuses.",
+      "duration": "PT12M"
+    },
+    { "text": "Hors du feu, ajouter le parmesan et poivrer." },
+    { "text": "Laisser reposer.", "duration": "PT1M" },
+    { "text": "Servir bien crémeux, avec le fromage blanc en dessert." }
+  ],
+  "photo": {
+    "author": "Stacy Spensley",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_primavera_(1).jpg"
+  }
+}

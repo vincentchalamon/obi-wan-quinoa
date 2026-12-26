@@ -1,0 +1,48 @@
+{
+  "title": "Mijoté de lentilles vertes et blettes",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "seasons": ["SUMMER", "AUTUMN"],
+  "servings": 1,
+  "calories": 850,
+  "duration": "PT40M",
+  "cookware": "sauteuse",
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles vertes", "quantity": { "value": 90, "unit": "GRAM" } },
+    { "name": "blettes", "precision": "feuilles et côtes", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "allumettes végétales", "precision": "fumées", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "crème de soja", "quantity": { "value": 50, "unit": "GRAM" } },
+    { "name": "pommes de terre", "quantity": { "value": 250, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 10, "unit": "GRAM" } },
+    { "name": "muscade", "quantity": { "value": 1, "unit": "PINCH" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    {
+      "text": "Rincer les lentilles et les cuire 20 à 25 min dans l'eau bouillante non salée, jusqu'à ce qu'elles soient tendres.",
+      "duration": "PT20M"
+    },
+    { "text": "Les égoutter." },
+    {
+      "text": "Couper les pommes de terre en morceaux et les cuire 15 à 20 min à l'eau ou à la vapeur.",
+      "duration": "PT15M"
+    },
+    { "text": "Émincer l'oignon et l'ail, puis les faire revenir dans l'huile.", "duration": "PT3M" },
+    {
+      "text": "Émincer les blettes et les ajouter, les côtes d'abord, avec les allumettes végétales. Laisser suer 5 à 6 min.",
+      "duration": "PT5M"
+    },
+    { "text": "Ajouter les lentilles, la crème de soja, la muscade, le sel et le poivre." },
+    { "text": "Réchauffer à feu doux.", "duration": "PT2M" },
+    { "text": "Servir avec les pommes de terre." }
+  ],
+  "photo": {
+    "author": "Marco Antonio Correa Flores",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lentejas_03.JPG"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Velouté de lentilles corail et tomates",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "seasons": ["SUMMER"],
+  "servings": 1,
+  "calories": 720,
+  "duration": "PT35M",
+  "cookware": "casserole",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    { "name": "lentilles corail", "quantity": { "value": 100, "unit": "GRAM" } },
+    { "name": "tomates concassées", "quantity": { "value": 200, "unit": "GRAM" } },
+    { "name": "lait de soja", "precision": "non sucré", "quantity": { "value": 200, "unit": "MILLILITER" } },
+    { "name": "courgette", "quantity": { "value": 150, "unit": "GRAM" } },
+    { "name": "oignon", "quantity": { "value": 60, "unit": "GRAM" } },
+    { "name": "ail", "quantity": { "value": 1, "unit": "CLOVE" } },
+    { "name": "huile d'olive", "quantity": { "value": 20, "unit": "GRAM" } },
+    { "name": "cumin", "precision": "en poudre", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "curcuma", "quantity": { "value": 1, "unit": "TEASPOON" } },
+    { "name": "ciboulette", "quantity": { "value": 1, "unit": "TABLESPOON" } },
+    { "name": "sel" },
+    { "name": "poivre" }
+  ],
+  "steps": [
+    { "text": "Préchauffer le four à 200 °C." },
+    { "text": "Couper la courgette en dés et la mélanger avec la moitié de l'huile, le sel et le poivre." },
+    {
+      "text": "Enfourner à 200 °C pendant 20 à 25 min, jusqu'à ce que les dés soient dorés.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Émincer l'oignon et l'ail, puis les faire revenir dans le reste de l'huile avec le cumin et le curcuma.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Rincer les lentilles corail, puis les ajouter avec les tomates concassées et le lait de soja."
+    },
+    {
+      "text": "Laisser mijoter 15 à 18 min, en remuant, jusqu'à ce que les lentilles soient fondantes.",
+      "duration": "PT15M"
+    },
+    { "text": "Mixer jusqu'à obtenir un velouté lisse et rectifier l'assaisonnement." },
+    { "text": "Servir chaud, avec les dés de courgette et la ciboulette ciselée." }
+  ],
+  "tips": "Si le velouté est trop épais, l'allonger avec un peu d'eau.",
+  "photo": {
+    "author": "E4024",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_lentil_soup_from_Turkey.jpg"
+  }
+}
