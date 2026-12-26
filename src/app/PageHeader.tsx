@@ -19,7 +19,7 @@ export function PageHeader({ title, documentTitle = title, children }: Props) {
         </div>
         <h1
           tabIndex={-1}
-          className="outline-none font-extrabold font-title text-[2.625rem] leading-none tracking-tight md:text-[clamp(3rem,6.2vw,5rem)]"
+          className="outline-none font-extrabold font-title text-[min(2.625rem,19vw)] leading-none tracking-tight md:text-[clamp(3rem,6.2vw,5rem)]"
         >
           {title}
         </h1>

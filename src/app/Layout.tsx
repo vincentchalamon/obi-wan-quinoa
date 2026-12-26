@@ -1,10 +1,12 @@
 import { Outlet, useMatch } from 'react-router'
 import { TimerDock } from '../cooking/TimerDock'
+import { UndoBar } from '../shopping/UndoBar'
 import { BackToTop } from './BackToTop'
 import { BottomNav } from './Nav'
 
 export function Layout() {
   const onList = useMatch('/')
+  const onShopping = useMatch('/shopping')
 
   return (
     <div className="flex min-h-dvh flex-col print:block">
@@ -13,6 +15,7 @@ export function Layout() {
       </div>
       <div className="sticky bottom-0 z-10 print:hidden">
         {onList && <BackToTop />}
+        {onShopping && <UndoBar />}
         <TimerDock />
         <BottomNav />
       </div>

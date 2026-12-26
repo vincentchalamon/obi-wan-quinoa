@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { matchIngredients } from '../cooking/matching'
 import { parseDuration, totalDuration } from '../recipe/duration'
+import { findAisle } from '../shopping/aisles'
+import { isTapWater } from '../shopping/shopping'
 import { normalize, type RecipeFile, toRecipes } from './recipes'
 import {
   ALLERGENS,
@@ -198,6 +200,13 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
       matchIngredients(ingredients, steps).flatMap((found) => found.map(({ ingredient }) => ingredient)),
     )
     expect(ingredients.filter((ingredient) => !cited.has(ingredient)).map(({ name }) => name)).toEqual([])
+  })
+
+  test('ingrédients : chacun a un rayon dans la liste de courses', () => {
+    const unknown = ingredients.filter(
+      (ingredient) => !isTapWater(ingredient) && findAisle(ingredient.name, ingredient.precision) === 'OTHER',
+    )
+    expect(unknown).toEqual([])
   })
 
   test('régimes cohérents avec les ingrédients', () => {

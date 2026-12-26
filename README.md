@@ -19,6 +19,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Quantités adaptées au nombre de portions, en métrique ou en US.
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
+- Liste de courses : les ingrédients de plusieurs recettes additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.
 
 ## Dans un navigateur
@@ -51,7 +52,7 @@ Publier une release GitHub avec un tag `vX.Y.Z`, ou `vX.Y.Z-beta.N` en pré-vers
 
 ## Ancienne version
 
-La version 1 proposait aussi des menus de la semaine et une liste de courses. Son code est dans le tag [`v1.0.0`](https://github.com/vincentchalamon/obi-wan-quinoa/tree/v1.0.0).
+La version 1 proposait aussi des menus de la semaine. Son code est dans le tag [`v1.0.0`](https://github.com/vincentchalamon/obi-wan-quinoa/tree/v1.0.0).
 
 ## Crédits
 
