@@ -10,7 +10,8 @@ const LINKS = [
 
 /** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
 function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.currentTarget.pathname !== '/' || window.location.pathname !== '/') return
+  const list = import.meta.env.BASE_URL
+  if (event.currentTarget.pathname !== list || window.location.pathname !== list) return
   event.preventDefault()
   scrollToTop()
 }

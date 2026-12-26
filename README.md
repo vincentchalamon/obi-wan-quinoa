@@ -2,7 +2,7 @@
 
 > Que la graine soit avec toi, padawan.
 
-Application Android de recettes végétariennes. Elle fonctionne sans connexion, sans compte et sans publicité.
+Application de recettes végétariennes, sur Android ou dans un navigateur. Elle fonctionne sans connexion, sans compte et sans publicité.
 
 <table>
 <tr>
@@ -18,10 +18,14 @@ Application Android de recettes végétariennes. Elle fonctionne sans connexion,
 - Recherche et filtres : recommandées, type, régime, saison, durée, calories.
 - Quantités adaptées au nombre de portions, en métrique ou en US.
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
-- Plusieurs minuteurs en même temps, qui sonnent même téléphone verrouillé.
+- Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
 - Favoris, thème clair ou sombre, recette en PDF.
 
-## Installer
+## Dans un navigateur
+
+[vincentchalamon.github.io/obi-wan-quinoa](https://vincentchalamon.github.io/obi-wan-quinoa/), à ajouter à l'écran d'accueil pour l'utiliser sans connexion comme une application. Les minuteurs ne sonnent que si elle reste ouverte.
+
+## Installer sur Android
 
 1. Télécharger l'APK depuis la page [Releases](https://github.com/vincentchalamon/obi-wan-quinoa/releases).
 2. L'ouvrir sur un téléphone Android 8 ou plus récent.
@@ -43,11 +47,11 @@ Les règles du projet et le format des recettes sont dans [CLAUDE.md](CLAUDE.md)
 
 ## Publier une version
 
-Publier une release GitHub avec un tag `vX.Y.Z`, ou `vX.Y.Z-beta.N` en pré-version. `release.yml` construit l'APK, le signe et l'ajoute à la release.
+Publier une release GitHub avec un tag `vX.Y.Z`, ou `vX.Y.Z-beta.N` en pré-version. `release.yml` construit l'APK, le signe et l'ajoute à la release, puis publie l'application web sur GitHub Pages.
 
 ## Ancienne version
 
-La version 1 était une application web, avec menus de la semaine et liste de courses. Son code est dans le tag [`v1.0.0`](https://github.com/vincentchalamon/obi-wan-quinoa/tree/v1.0.0).
+La version 1 proposait aussi des menus de la semaine et une liste de courses. Son code est dans le tag [`v1.0.0`](https://github.com/vincentchalamon/obi-wan-quinoa/tree/v1.0.0).
 
 ## Crédits
 

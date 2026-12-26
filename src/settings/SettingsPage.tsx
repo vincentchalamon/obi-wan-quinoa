@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { PageHeader } from '../app/PageHeader'
+import { isAndroid, isInstalled, isIPhone, isPwa } from '../app/pwa'
 import { Segmented } from '../app/Segmented'
 import { formatQuantity, formatTemperature, type UnitSystem } from '../recipe/quantity'
 import { settings, type Theme } from './settings'
@@ -42,6 +43,22 @@ export function SettingsPage() {
               onChange={(value) => settings.set({ theme: value })}
             />
           </Group>
+          {isPwa && isAndroid && (
+            <Install title="Application Android">
+              <p>Avec elle, les minuteurs sonnent même quand le téléphone est verrouillé.</p>
+              <a
+                href="https://github.com/vincentchalamon/obi-wan-quinoa/releases"
+                className="flex min-h-11 items-center font-bold text-accent underline underline-offset-4"
+              >
+                Voir les versions à télécharger
+              </a>
+            </Install>
+          )}
+          {isPwa && isIPhone && !isInstalled && (
+            <Install title="Installer sur l'iPhone">
+              <p>Dans Safari, touchez Partager, puis "Sur l'écran d'accueil".</p>
+            </Install>
+          )}
           <p className="text-[0.9375rem] text-muted">
             Version {import.meta.env.VITE_VERSION ?? 'de développement'}
           </p>
@@ -57,6 +74,15 @@ function example(units: UnitSystem): string {
     formatQuantity({ value: 300, unit: 'MILLILITER' }, units),
     formatTemperature(180, units),
   ].join(', ')
+}
+
+function Install({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h2 className="mb-3 font-extrabold font-title text-[1.625rem] leading-tight">{title}</h2>
+      {children}
+    </section>
+  )
 }
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
