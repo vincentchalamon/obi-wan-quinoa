@@ -3,3 +3,6 @@ dist/
 dist-e2e/
 test-results/
 playwright-report/
+
+# Clé de signature Android : jamais dans le dépôt.
+*.p12
