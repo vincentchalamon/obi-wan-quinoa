@@ -2,6 +2,7 @@
   "title": "Poivrons farcis à la russe",
   "type": "MAIN_COURSE",
   "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "allergens": ["CELERY"],
   "seasons": ["SUMMER"],
   "servings": 6,
   "calories": 420,

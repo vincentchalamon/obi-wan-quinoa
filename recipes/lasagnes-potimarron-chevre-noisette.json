@@ -2,6 +2,7 @@
   "title": "Lasagnes potimarron, chèvre et noisette",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 690,

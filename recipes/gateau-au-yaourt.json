@@ -2,6 +2,7 @@
   "title": "Gâteau au yaourt",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "PEANUT"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 300,

@@ -2,6 +2,7 @@
   "title": "Chicon gratin",
   "type": "MAIN_COURSE",
   "diets": [],
+  "allergens": ["GLUTEN", "MILK"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 300,

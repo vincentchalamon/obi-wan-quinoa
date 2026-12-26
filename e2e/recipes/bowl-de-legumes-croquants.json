@@ -2,6 +2,7 @@
   "title": "Bowl de légumes croquants",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY", "SESAME"],
   "seasons": ["SUMMER", "AUTUMN"],
   "servings": 2,
   "calories": 380,

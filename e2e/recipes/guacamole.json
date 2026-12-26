@@ -2,6 +2,7 @@
   "title": "Guacamole",
   "type": "STARTER",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": [],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 190,

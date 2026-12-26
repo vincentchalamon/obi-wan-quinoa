@@ -2,6 +2,7 @@
   "title": "Gâteau aux poires et aux amandes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 16,
   "calories": 230,

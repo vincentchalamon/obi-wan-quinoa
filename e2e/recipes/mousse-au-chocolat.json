@@ -1,7 +1,8 @@
 {
   "title": "Mousse au chocolat",
   "type": "DESSERT",
-  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "diets": ["VEGETARIAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["EGG", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 310,

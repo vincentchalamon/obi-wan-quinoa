@@ -2,6 +2,7 @@
   "title": "Pâtes à la courgette et aux lardons végétaux",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "NUTS", "SOY"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 790,

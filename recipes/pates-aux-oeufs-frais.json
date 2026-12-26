@@ -2,6 +2,7 @@
   "title": "Pâtes aux œufs frais",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "EGG"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 400,

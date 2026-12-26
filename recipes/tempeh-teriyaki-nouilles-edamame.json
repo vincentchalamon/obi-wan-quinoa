@@ -2,6 +2,7 @@
   "title": "Tempeh teriyaki, nouilles et edamame",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "SOY", "SESAME"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 1000,

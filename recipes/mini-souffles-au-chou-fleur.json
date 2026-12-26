@@ -2,6 +2,7 @@
   "title": "Mini-soufflés au chou-fleur",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 240,

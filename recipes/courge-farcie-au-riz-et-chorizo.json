@@ -2,6 +2,7 @@
   "title": "Courge farcie au riz et au chorizo",
   "type": "MAIN_COURSE",
   "diets": ["GLUTEN_FREE"],
+  "allergens": ["MILK"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 670,

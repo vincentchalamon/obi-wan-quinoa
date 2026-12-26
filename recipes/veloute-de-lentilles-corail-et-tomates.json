@@ -2,6 +2,7 @@
   "title": "Velouté de lentilles corail et tomates",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["SOY"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 720,

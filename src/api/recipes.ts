@@ -30,7 +30,7 @@ export function normalize(text: string): string {
 }
 
 export function matches(recipe: Recipe, query: RecipeQuery): boolean {
-  const { recommended, types, diets, seasons, restExcluded } = query
+  const { recommended, types, diets, excludedAllergens, seasons, restExcluded } = query
   const { maxDuration = Number.POSITIVE_INFINITY, maxCalories = Number.POSITIVE_INFINITY } = query
   const duration = restExcluded ? parseDuration(recipe.duration) : totalDuration(recipe)
   const searched = normalize(
@@ -40,6 +40,7 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
     (!recommended || recipe.recommended) &&
     (types.length === 0 || types.includes(recipe.type)) &&
     diets.every((diet) => recipe.diets.includes(diet)) &&
+    !excludedAllergens.some((allergen) => recipe.allergens.includes(allergen)) &&
     (seasons.length === 0 || seasons.some((season) => recipe.seasons.includes(season))) &&
     duration <= maxDuration * 60 &&
     recipe.calories <= maxCalories &&

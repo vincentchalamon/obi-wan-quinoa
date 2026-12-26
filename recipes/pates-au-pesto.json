@@ -2,6 +2,7 @@
   "title": "Pâtes au pesto",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "NUTS", "SULPHITES"],
   "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 450,

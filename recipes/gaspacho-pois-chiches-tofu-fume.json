@@ -2,6 +2,7 @@
   "title": "Gaspacho, pois chiches et tofu fumé",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["SOY", "SULPHITES"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 890,

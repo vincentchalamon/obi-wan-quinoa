@@ -2,6 +2,7 @@
   "title": "Pancakes vegan",
   "type": "BREAKFAST",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY", "SULPHITES"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 10,
   "calories": 110,

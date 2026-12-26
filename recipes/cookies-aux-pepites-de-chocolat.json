@@ -2,6 +2,7 @@
   "title": "Cookies aux pépites de chocolat",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 420,

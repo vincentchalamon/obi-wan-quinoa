@@ -2,6 +2,7 @@
   "title": "Madeleines légères au citron",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 350,

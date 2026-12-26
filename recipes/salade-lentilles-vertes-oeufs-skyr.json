@@ -2,6 +2,7 @@
   "title": "Salade de lentilles vertes, œufs et skyr",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS", "MUSTARD", "SULPHITES"],
   "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 930,

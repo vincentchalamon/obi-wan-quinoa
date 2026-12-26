@@ -2,6 +2,7 @@
   "title": "Mini-tartes aux pommes, érable et caramel",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 9,
   "calories": 370,

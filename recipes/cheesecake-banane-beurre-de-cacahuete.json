@@ -2,6 +2,7 @@
   "title": "Cheesecake banane et beurre de cacahuète",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "PEANUT"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 16,
   "calories": 360,

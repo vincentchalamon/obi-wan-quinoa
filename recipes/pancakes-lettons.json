@@ -2,6 +2,7 @@
   "title": "Pancakes lettons aux pommes de terre",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["EGG"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 390,

@@ -2,6 +2,7 @@
   "title": "Tartelettes normandes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 530,

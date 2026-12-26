@@ -41,6 +41,15 @@ describe('recherche et filtres', () => {
     expect(find('diet=VEGAN&diet=LOW_FAT&type=STARTER')).toEqual(['gaspacho'])
   })
 
+  test("plusieurs allergènes à éviter : ni l'un ni l'autre", () => {
+    expect(find('type=DESSERT&without=GLUTEN')).toEqual([
+      'mousse-au-chocolat',
+      'riz-au-lait',
+      'verrine-chocolat-framboise',
+    ])
+    expect(find('type=DESSERT&without=GLUTEN&without=NUTS')).toEqual(['mousse-au-chocolat', 'riz-au-lait'])
+  })
+
   test('le maximum de calories est inclus', () => {
     const query = { ...parseQuery(new URLSearchParams()), maxCalories: 290 }
     const found = recipes.filter((recipe) => matches(recipe, query)).map(({ calories }) => calories)

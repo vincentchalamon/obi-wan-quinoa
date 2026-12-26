@@ -2,6 +2,7 @@
   "title": "Orzotto aux fèves et petits pois",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "CELERY"],
   "seasons": ["SPRING", "SUMMER"],
   "servings": 1,
   "calories": 710,

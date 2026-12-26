@@ -2,6 +2,7 @@
   "title": "Curry de pois chiches aux épinards",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE", "GLUTEN_FREE"],
+  "allergens": ["MUSTARD"],
   "seasons": ["SUMMER"],
   "servings": 2,
   "calories": 250,

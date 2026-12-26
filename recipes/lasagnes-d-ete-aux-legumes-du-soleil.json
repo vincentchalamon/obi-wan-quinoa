@@ -2,6 +2,7 @@
   "title": "Lasagnes d'été aux légumes du soleil",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY"],
   "seasons": ["SUMMER"],
   "servings": 4,
   "calories": 580,

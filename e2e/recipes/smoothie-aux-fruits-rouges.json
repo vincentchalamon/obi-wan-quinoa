@@ -2,6 +2,7 @@
   "title": "Smoothie aux fruits rouges",
   "type": "DRINK",
   "diets": ["VEGETARIAN", "GLUTEN_FREE", "LOW_FAT"],
+  "allergens": ["MILK"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 2,
   "calories": 160,

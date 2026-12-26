@@ -82,6 +82,23 @@ test("plusieurs saisons : l'une ou l'autre, retirées une par une", async ({ pag
   await expect(page).toHaveURL('/?q=tarte&season=WINTER')
 })
 
+test("allergènes à éviter : ni l'un ni l'autre, retirés un par un", async ({ page }) => {
+  await page.goto('/?type=DESSERT')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const allergens = page.getByRole('group', { name: 'Allergènes à éviter' })
+  await expect(allergens.getByRole('checkbox')).toHaveCount(14)
+  await allergens.getByRole('checkbox', { name: 'Gluten' }).check()
+  await expect(page.getByRole('button', { name: 'Voir 3 recettes' })).toBeVisible()
+  await allergens.getByRole('checkbox', { name: 'Fruits à coque' }).check()
+  await page.getByRole('button', { name: 'Voir 2 recettes' }).click()
+  await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Riz au lait'])
+  await expect(page).toHaveURL('/?type=DESSERT&without=GLUTEN&without=NUTS')
+
+  await page.getByRole('button', { name: 'Sans fruits à coque' }).click()
+  await expect(cards(page)).toHaveText(['Mousse au chocolat', 'Riz au lait', 'Verrine chocolat framboise'])
+  await expect(page).toHaveURL('/?type=DESSERT&without=GLUTEN')
+})
+
 test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   await page.goto('/?q=chocolat&type=DESSERT')
   await page.getByRole('button', { name: 'Filtres' }).click()
@@ -199,7 +216,7 @@ test('retour en haut, par le bouton et par "Recettes"', async ({ page }) => {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`liste et filtres accessibles, thème ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
-    await page.goto('/?type=DESSERT&type=SNACK&recommended=true')
+    await page.goto('/?type=DESSERT&type=SNACK&without=NUTS&recommended=true')
     await expect(cards(page).first()).toBeVisible()
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     await page.getByRole('button', { name: 'Filtres' }).click()

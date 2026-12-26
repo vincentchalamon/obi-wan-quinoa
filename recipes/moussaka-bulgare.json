@@ -2,6 +2,7 @@
   "title": "Moussaka bulgare",
   "type": "MAIN_COURSE",
   "diets": [],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
   "seasons": ["SUMMER"],
   "servings": 4,
   "calories": 770,

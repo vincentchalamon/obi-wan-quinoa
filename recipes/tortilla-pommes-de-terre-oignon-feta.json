@@ -2,6 +2,7 @@
   "title": "Tortilla pommes de terre, oignon et feta",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 1,
   "calories": 490,

@@ -2,6 +2,7 @@
   "title": "Muffins aux pêches blanches et amandes",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS"],
   "seasons": ["SUMMER"],
   "servings": 15,
   "calories": 220,

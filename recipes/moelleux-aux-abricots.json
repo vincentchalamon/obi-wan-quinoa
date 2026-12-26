@@ -2,6 +2,7 @@
   "title": "Moelleux aux abricots",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
   "seasons": ["SUMMER"],
   "servings": 8,
   "calories": 350,

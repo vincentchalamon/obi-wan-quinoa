@@ -11,6 +11,7 @@ test('la fiche affiche toute la recette', async ({ page }) => {
   await expect(page.locator('header').getByRole('listitem')).toHaveText([
     'Durée : 2 h 10',
     '480 kcal par portion',
+    'Aucun des 14 allergènes majeurs',
     'Contenant : plat à four',
     'Four : 200 °C',
   ])
@@ -21,6 +22,11 @@ test('la fiche affiche toute la recette', async ({ page }) => {
 test('le repos final est à part, avec le total', async ({ page }) => {
   await page.goto('/recipes/gaspacho')
   await expect(page.getByText('Durée : 25 min + 2 h de repos = 2 h 25')).toBeVisible()
+})
+
+test('la fiche liste les allergènes', async ({ page }) => {
+  await page.goto('/recipes/pancakes-aux-noix')
+  await expect(page.getByText('Allergènes : gluten, lait, œufs, fruits à coque')).toBeVisible()
 })
 
 test('conseils et crédit de la photo', async ({ page }) => {
@@ -45,7 +51,8 @@ test('les quantités suivent le nombre de portions', async ({ page }) => {
   await page.getByRole('button', { name: 'Une portion de moins' }).click()
   await expect(servings(page)).toHaveText('3 portions')
   await expect(ingredient(page, 'farine de blé')).toContainText('188 g')
-  await expect(ingredient(page, 'œufs').first()).toContainText('1 ½')
+  const ingredients = page.getByRole('region', { name: 'Ingrédients' })
+  await expect(ingredients.getByRole('listitem').filter({ hasText: 'œufs' })).toContainText('1 ½')
   await expect(page.getByText('Recette prévue pour 4 portions')).toBeVisible()
 
   await page.reload()

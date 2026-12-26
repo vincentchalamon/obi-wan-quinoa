@@ -2,6 +2,7 @@
   "title": "Tarte aux pommes",
   "type": "DESSERT",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 8,
   "calories": 290,

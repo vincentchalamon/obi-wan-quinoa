@@ -2,6 +2,7 @@
   "title": "Chou vert mijoté aux petits légumes",
   "type": "SIDE_DISH",
   "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY", "SESAME", "CELERY"],
   "seasons": ["AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 190,

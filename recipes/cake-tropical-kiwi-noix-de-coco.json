@@ -2,6 +2,7 @@
   "title": "Cake tropical kiwi et noix de coco",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY", "SULPHITES"],
   "seasons": ["SPRING", "WINTER"],
   "servings": 11,
   "calories": 230,

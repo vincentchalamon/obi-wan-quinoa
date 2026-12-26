@@ -2,6 +2,7 @@
   "title": "Riz au lait",
   "type": "DESSERT",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 4,
   "calories": 260,

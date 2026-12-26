@@ -2,6 +2,7 @@
   "title": "Moelleux amande et framboise",
   "type": "SNACK",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG", "NUTS"],
   "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
   "servings": 6,
   "calories": 350,

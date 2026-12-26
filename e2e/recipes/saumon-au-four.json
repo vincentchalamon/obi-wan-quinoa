@@ -2,6 +2,7 @@
   "title": "Saumon au four",
   "type": "MAIN_COURSE",
   "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "allergens": ["FISH"],
   "seasons": ["SUMMER"],
   "servings": 4,
   "calories": 360,

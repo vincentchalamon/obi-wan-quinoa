@@ -2,6 +2,7 @@
   "title": "Muffins groseilles et chocolat blanc",
   "type": "SNACK",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SOY"],
   "seasons": ["SUMMER"],
   "servings": 10,
   "calories": 330,

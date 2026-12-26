@@ -2,6 +2,7 @@
   "title": "Falafels au four, taboulé et tzatziki",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 920,

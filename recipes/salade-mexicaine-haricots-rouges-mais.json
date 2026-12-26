@@ -2,6 +2,7 @@
   "title": "Salade mexicaine haricots rouges et maïs",
   "type": "MAIN_COURSE",
   "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG"],
   "seasons": ["SUMMER"],
   "servings": 1,
   "calories": 750,
