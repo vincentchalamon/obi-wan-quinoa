@@ -44,11 +44,14 @@ test('les ingrédients partent aux quantités affichées, additionnés et rangé
 
 test('changer les portions propose de mettre la liste à jour, retirer la recette aussi', async ({ page }) => {
   await add(page, 'pancakes-aux-noix', 4)
+  const announced = page.getByRole('group', { name: 'Liste de courses' }).locator('[aria-live]')
+  await expect(announced).toHaveText('Recette dans la liste : 4 portions')
   await button(page, 'Une portion de plus').click()
   await expect(page.getByText('4 portions dans les courses')).toBeVisible()
   await button(page, 'Passer à 5 portions').click()
   await expect(page.getByText('✓ Dans les courses')).toBeVisible()
   await button(page, 'Retirer des courses').click()
+  await expect(announced).toHaveText('Recette absente de la liste')
   await expect(button(page, 'Ajouter aux courses')).toBeVisible()
   await page.goto('/')
   await expect(navLink(page)).toHaveAccessibleName('Courses')

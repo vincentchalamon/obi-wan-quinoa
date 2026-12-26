@@ -12,7 +12,7 @@ export function AddToShopping({ recipe, servings }: { recipe: Recipe; servings: 
   const listed = findServings(shopping.use().items, recipe.id)
   const group = useRef<HTMLFieldSetElement>(null)
 
-  // Le bouton touché disparaît : le focus reste ici, et le nouvel état est lu.
+  // Le bouton touché disparaît : le focus reste ici.
   function act(change: (items: Item[]) => Item[]) {
     shop(change)
     group.current?.focus({ preventScroll: true })
@@ -26,6 +26,12 @@ export function AddToShopping({ recipe, servings }: { recipe: Recipe; servings: 
       tabIndex={-1}
       className="flex min-h-13 min-w-0 max-w-lg flex-wrap items-center gap-2 print:hidden"
     >
+      {/* Toujours présent : un lecteur d'écran n'annonce que ce qui change dans une zone déjà là. */}
+      <p aria-live="polite" className="sr-only">
+        {listed === undefined
+          ? 'Recette absente de la liste'
+          : `Recette dans la liste : ${formatServings(listed)}`}
+      </p>
       {listed === undefined ? (
         <button
           type="button"
