@@ -18,5 +18,5 @@ test.each([
   [{ duration: 'PT2H', restDuration: 'PT1H30M' }, 12_600, '2 h + 1 h 30 de repos = 3 h 30'],
 ])('durée de la recette : %o', (recipe, total, text) => {
   expect(totalDuration(recipe)).toBe(total)
-  expect(describeDuration(recipe).replaceAll('\u00a0', ' ')).toBe(text)
+  expect(describeDuration(recipe)?.replaceAll('\u00a0', ' ')).toBe(text)
 })

@@ -6,7 +6,7 @@ import {
   useLocation,
   useSearchParams,
 } from 'react-router'
-import { getRecipe } from '../api/recipes'
+import { findRecipe } from '../api/recipes'
 import type { Ingredient, Recipe, Step } from '../api/types'
 import { BackLink } from '../app/BackLink'
 import { IconButton } from '../app/IconButton'
@@ -27,8 +27,8 @@ import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
 
-export async function recipeLoader({ params: { id = '' } }: LoaderFunctionArgs): Promise<Recipe> {
-  const recipe = await getRecipe(id)
+export function recipeLoader({ params: { id = '' } }: LoaderFunctionArgs): Recipe {
+  const recipe = findRecipe(id)
   if (!recipe) throw data(null, { status: 404 })
   return recipe
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { recipes } from '../api/recipes'
+import { findRecipe } from '../api/recipes'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { isEnding, secondsLeft, type Timer } from './cooking'
 import { formatClock } from './formatClock'
@@ -216,7 +216,7 @@ const paused = ({ pausedAt }: Timer) => pausedAt !== undefined
 
 /** `title` vide : recette retirée de l'application depuis. */
 function describe(id: string) {
-  const { title = '', image, steps = [] } = recipes.find((recipe) => recipe.id === id) ?? {}
+  const { title = '', image, steps = [] } = findRecipe(id) ?? {}
   return { title, image, steps }
 }
 

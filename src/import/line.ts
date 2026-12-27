@@ -1,32 +1,32 @@
 import { normalize } from '../api/recipes'
 import type { Ingredient } from '../api/types'
-import { readContents, VOCABULARY } from '../recipe/allergens'
+import { type Answers, readContents, VOCABULARY } from '../recipe/allergens'
 import { parseIngredient, writeIngredient } from './ingredient'
 
 /* Ligne d'ingrédient en cours de saisie ou de relecture : ce qui empêche de l'enregistrer, ce qu'on propose. */
 
-const isKnown = (ingredient: Ingredient) => !!readContents(ingredient)
+const isKnown = (ingredient: Ingredient, answers?: Answers) => !!readContents(ingredient, answers)
 
 /** "sel, poivre" : deux ingrédients, si chacun est un produit connu. "beurre, fondu" n'en est qu'un. */
-export function splitLine(line: string): string[] {
+export function splitLine(line: string, answers?: Answers): string[] {
   const parts = line
     .replace(/^(sel) (?=poivre)/i, '$1, ')
     .split(/, | et | & /i)
     .map((part) => part.trim())
-  return !/\d/.test(line) && parts.every((part) => isKnown(parseIngredient(part))) ? parts : [line]
+  return !/\d/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers)) ? parts : [line]
 }
 
 /** `MISSING` : une quantité seule. `UNKNOWN` : l'application ne sait pas ce que contient le produit. */
-export function findError(line: string): 'MISSING' | 'UNKNOWN' | undefined {
+export function findError(line: string, answers?: Answers): 'MISSING' | 'UNKNOWN' | undefined {
   const ingredient = parseIngredient(line)
   if (!/\p{L}/u.test(ingredient.name)) return 'MISSING'
-  return isKnown(ingredient) ? undefined : 'UNKNOWN'
+  return isKnown(ingredient, answers) ? undefined : 'UNKNOWN'
 }
 
 export type Suggestion = { label: string; lines: string[] }
 
 /** Un doute, qui ne bloque rien : chaque proposition se prend d'un geste. */
-export function suggest(line: string): Suggestion[] {
+export function suggest(line: string, answers?: Answers): Suggestion[] {
   const ingredient = parseIngredient(line)
   const { name, quantity } = ingredient
   const several = splitSum(line)
@@ -50,7 +50,7 @@ export function suggest(line: string): Suggestion[] {
       )
       return [{ label: `${fixed} ?`, lines: [fixed] }]
     }
-    if (quantity.value >= 20 && isKnown(ingredient)) {
+    if (quantity.value >= 20 && isKnown(ingredient, answers)) {
       const grams = { ...quantity, unit: 'GRAM' as const }
       return [
         { label: `${quantity.value} g ?`, lines: [writeIngredient({ ...ingredient, quantity: grams })] },
@@ -58,7 +58,7 @@ export function suggest(line: string): Suggestion[] {
     }
   }
 
-  if (isKnown(ingredient)) return []
+  if (isKnown(ingredient, answers)) return []
   // Un seul mot corrigé, celui qui rend le produit reconnaissable.
   const fixed = [...name.matchAll(/\p{L}{4,}/gu)]
     .map(([word]) => name.replace(word, findClosest(word) ?? word))
@@ -67,7 +67,7 @@ export function suggest(line: string): Suggestion[] {
 }
 
 /** "210 g de beurre + 10 g pour le moule" : le produit peut n'être écrit qu'une fois. */
-function splitSum(line: string): string[] {
+export function splitSum(line: string): string[] {
   const parts = line.split(/ \+ (?=\d)(?![^(]*\))/).map(parseIngredient)
   const product = parts.find(({ name }) => name && !name.startsWith('pour '))?.name ?? ''
   return parts.map((part) => {

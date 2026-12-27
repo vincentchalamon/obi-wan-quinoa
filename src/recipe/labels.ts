@@ -1,4 +1,4 @@
-import type { Allergen, Diet, RecipeType, Season } from '../api/types'
+import type { Allergen, Diet, RecipeSummary, RecipeType, Season } from '../api/types'
 
 export const TYPE_LABELS: Record<RecipeType, string> = {
   STARTER: 'Entrée',
@@ -41,6 +41,11 @@ export const SEASON_LABELS: Record<Season, string> = {
   SUMMER: 'Été',
   AUTUMN: 'Automne',
   WINTER: 'Hiver',
+}
+
+/** "Dessert, 320 kcal" */
+export function describeSummary({ type, calories }: Pick<RecipeSummary, 'type' | 'calories'>): string {
+  return calories ? `${TYPE_LABELS[type]}, ${calories}\u00a0kcal` : TYPE_LABELS[type]
 }
 
 /** Un plat vegan est forcément végétarien et sans lactose : inutile de le répéter. */
