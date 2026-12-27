@@ -6,25 +6,30 @@ import { toIso } from '../recipe/duration'
 /** Au-delà, une étape se lit mal en mode cuisine. */
 const LONG = 160
 
-const FRACTIONS: Record<string, number> = {
-  'un quart': 15,
-  'trois quarts': 45,
-  'une demi': 30,
-  'une demie': 30,
-  '1/2': 30,
-  '½': 30,
-  une: 60,
+const NUMBERS = ['une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
+
+/** "Une heure et demie", "1h1/2", "un quart d'heure" : les durées en toutes lettres deviennent des chiffres. */
+function writeDurations(text: string): string {
+  return text
+    .replace(/trois quarts d'heure/gi, '45 min')
+    .replace(/(?:un|1) quart d'heure|1\/4 d'heure/gi, '15 min')
+    .replace(/(\d+) ?(?:1\/2|½) ?h(?:eures?)?(?!\p{L})/giu, '$1 h 30')
+    .replace(/(?:une demie?|1\/2|½)[ -](?:d')?heures?(?!\p{L})/giu, '30 min')
+    .replace(new RegExp(`\\b(?:${NUMBERS.join('|')})(?= (?:heure|minute)s?(?!\\p{L}))`, 'giu'), (word) =>
+      String(NUMBERS.indexOf(word.toLowerCase()) + 1),
+    )
+    .replace(/(\d ?h(?:eures?)?) ?(?:et demie?|1\/2|½|trente)(?!\p{L})/giu, '$1 30')
+    .replace(/(\d ?h(?:eures?)?) ?(?:et quart|1\/4|¼)(?!\p{L})/giu, '$1 15')
 }
 
-/** La première durée d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
+/** Les durées d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
 function findDurations(text: string): number[] {
   const pattern =
-    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?| et (demie))?|(minutes?|mins?|mn)|(secondes?|secs?|s))(?![\p{L}\d])|(un quart|trois quarts|une demie?|1\/2|½|une)[ -](?:d')?heures?(?![\p{L}\d])/giu
-  return [...text.matchAll(pattern)].map(([, value, minutes, half, isMinutes, isSeconds, words]) => {
-    if (words) return (FRACTIONS[words.toLowerCase()] ?? 0) * 60
+    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)|(secondes?|secs?|s))(?![\p{L}\d])/giu
+  return [...writeDurations(text).matchAll(pattern)].map(([, value, minutes, isMinutes, isSeconds]) => {
     if (isSeconds) return Number(value)
     if (isMinutes) return Number(value) * 60
-    return Number(value) * 3600 + Number(minutes ?? 0) * 60 + (half ? 1800 : 0)
+    return Number(value) * 3600 + Number(minutes ?? 0) * 60
   })
 }
 
@@ -70,8 +75,14 @@ export function tidy(line: string): string {
     })
     .replace(/(\d{2,3}) ?(?:[°º] ?C?|degrés?(?: celsius)?)(?!\p{L})/giu, '$1 °C')
     .replace(/ ?\((?:th\.?|thermostat) ?\d[^)]*\)/giu, '')
-    .replace(/(?:th\.?|thermostat) ?\d+(?: ?[-/] ?\d+)? ?\(?(\d+ °C)\)?/giu, '$1')
-    .replace(/(?:th\.?|thermostat) ?(\d+)(?: ?[-/] ?\d+)?/giu, (_, value) => `${Number(value) * 30} °C`)
+    .replace(
+      /\b(?:th\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
+      '$1',
+    )
+    .replace(/\b(?:th\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
+      // Un thermostat va de 1 à 10 : au-delà, ce sont déjà des degrés.
+      return `${Number(value) <= 10 ? Number(value) * 30 : value} °C`
+    })
     .trim()
   const sentence = text.charAt(0).toUpperCase() + text.slice(1)
   return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`

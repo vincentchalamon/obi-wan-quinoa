@@ -62,7 +62,11 @@ function readRecipe(recipe: Node, source: string): Draft {
   const servings = Number(/\d+/.exec(yields)?.[0])
   const total = readMinutes(recipe.totalTime)
   const nutrition = isNode(recipe.nutrition) ? toText(recipe.nutrition.calories) : ''
-  const calories = Math.round(Number(/\d+(?:[.,]\d+)?/.exec(nutrition)?.[0].replace(',', '.')))
+  // "1 250 kcal", "1,234 calories" : trois chiffres après un séparateur sont des milliers.
+  const [found = ''] = /\d{1,3}(?:[\s.,]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/.exec(nutrition) ?? []
+  const calories = Math.round(
+    Number(/^\d+[.,]\d{1,2}$/.test(found) ? found.replace(',', '.') : found.replace(/\D/g, '')),
+  )
   return {
     // Certains sites ajoutent ces mots pour les moteurs de recherche.
     title: tidyText(toText(recipe.name)).replace(/ ?: la meilleure recette.*$/i, ''),
@@ -121,14 +125,16 @@ function readInstructions(json: Json | undefined): string[] {
 /** Arrondies à 5 min. */
 function readMinutes(json: Json | undefined): number {
   const [, days = 0, hours = 0, minutes = 0] =
-    /P.*?(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:[\d.]+S)?$/.exec(toText(json)) ?? []
+    /^P(?:0Y)?(?:0M)?(?:0W)?(?:(\d+)D)?(?:T(?:([\d.]+)H)?(?:([\d.]+)M)?(?:[\d.]+S)?)?$/.exec(
+      toText(json).trim(),
+    ) ?? []
   return Math.ceil((Number(days) * 1440 + Number(hours) * 60 + Number(minutes)) / 5) * 5
 }
 
 function readImage(json: Json | undefined, url: string): string | undefined {
   const [image] = toList(json)
   const address = isNode(image) ? (image.url ?? image.contentUrl) : image
-  if (typeof address !== 'string') return undefined
+  if (typeof address !== 'string' || !URL.canParse(address, url)) return undefined
   return new URL(address, url).href.replace(/^http:/, 'https:')
 }
 

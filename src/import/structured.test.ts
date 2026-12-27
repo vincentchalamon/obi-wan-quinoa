@@ -69,9 +69,17 @@ describe('formes rencontrées sur les sites', () => {
     expect(read({ totalTime: 'P0Y0M0DT1H15M0S' })?.minutes).toBe(75)
     expect(read({ totalTime: 'PT0M' })?.minutes).toBe(45)
     expect(read({ prepTime: undefined, cookTime: 'PT0S' })?.minutes).toBeUndefined()
+    expect(read({ totalTime: 'PT1.5H' })?.minutes).toBe(90)
+    expect(read({ totalTime: 'P1DT2H' })?.minutes).toBe(1560)
+    expect(
+      read({ totalTime: 'PT une heure', prepTime: undefined, cookTime: undefined })?.minutes,
+    ).toBeUndefined()
   })
 
-  test('les calories : jamais en kilojoules', () => {
+  test('les calories : milliers compris, jamais en kilojoules', () => {
+    expect(read({ nutrition: { calories: '1 250 kcal' } })?.calories).toBe(1250)
+    expect(read({ nutrition: { calories: '1,234 calories' } })?.calories).toBe(1234)
+    expect(read({ nutrition: { calories: '240,5 kcal' } })?.calories).toBe(241)
     expect(read({ nutrition: { calories: '1200 kJ' } })?.calories).toBeUndefined()
     expect(read({ nutrition: undefined })?.calories).toBeUndefined()
   })
@@ -91,6 +99,7 @@ describe('formes rencontrées sur les sites', () => {
     const image = { '@type': 'ImageObject', url: 'http://exemple.fr/a.jpg' }
     expect(readPage(page({ ...RECIPE, image }), URL)?.image).toBe('https://exemple.fr/a.jpg')
     expect(readPage(page({ ...RECIPE, image: undefined }), URL)?.image).toBeUndefined()
+    expect(readPage(page({ ...RECIPE, image: 'https://' }), URL)).toMatchObject({ image: undefined })
   })
 })
 
