@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
-import { Link, redirect, useBlocker, useLocation, useNavigate } from 'react-router'
+import { Link, redirect, useLocation, useNavigate } from 'react-router'
 import { toRecipe } from '../api/mine'
 import { findRecipe } from '../api/recipes'
 import { ActionBar } from '../app/ActionBar'
@@ -7,6 +7,7 @@ import { IconButton } from '../app/IconButton'
 import { useBackButton } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { Confirm } from '../app/Sheet'
+import { useLeaving } from '../app/useLeaving'
 import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
 import { DraftEditor } from './DraftEditor'
@@ -15,26 +16,22 @@ import { LinkField } from './ImportButton'
 import { describeSite } from './link'
 import { changeDraft, closeImport, type Import, importing, importLink, saveDraft, waiting } from './state'
 
-const isReady = () => importing.get()?.status === 'READY'
-
 export function importLoader() {
   return importing.get() ? null : redirect('/')
 }
 
 export function ImportPage() {
   const current = importing.use()
-  const { state } = useLocation()
-  const navigate = useNavigate()
+  const leaving = useLeaving('/', () => importing.get()?.status === 'READY')
 
   function leave() {
     closeImport()
-    if (state?.fromParent) navigate(-1)
-    else navigate('/', { replace: true })
+    leaving.leave()
   }
 
   if (!current) return null
   if (current.status === 'READY')
-    return <Ready key={current.draft.source} draft={current.draft} onLeave={leave} />
+    return <Ready key={current.draft.source} draft={current.draft} leaving={leaving} onLeave={leave} />
   return (
     <div className="flex min-h-dvh flex-col">
       <Status current={current} onLeave={leave} />
@@ -71,10 +68,11 @@ function Status({ current, onLeave }: StatusProps) {
   }
 }
 
+type ReadyProps = { draft: Draft; leaving: ReturnType<typeof useLeaving>; onLeave: () => void }
+
 /** La fiche, puis sa correction. Rien n'est gardé avant "Enregistrer". */
-function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
+function Ready({ draft, leaving, onLeave }: ReadyProps) {
   const [isEditing, setEditing] = useState(false)
-  const [isAsking, setAsking] = useState(false)
   const [hasFailed, setFailed] = useState(false)
   const isSaving = useRef(false)
   const next = waiting.use()
@@ -83,10 +81,6 @@ function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
   // Une réponse sur un produit inconnu change les allergènes.
   products.use()
 
-  const blocker = useBlocker(
-    ({ historyAction, nextLocation }) =>
-      historyAction === 'POP' && isReady() && nextLocation.pathname !== '/import',
-  )
   useBackButton(
     useCallback(() => {
       setEditing(false)
@@ -119,7 +113,6 @@ function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
       Enregistrement impossible : il n'y a peut-être plus de place sur l'appareil.
     </p>
   )
-  const askToLeave = () => setAsking(true)
 
   return (
     <>
@@ -128,7 +121,7 @@ function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
           heading="Corriger la recette"
           draft={draft}
           onChange={changeDraft}
-          close={{ label: "Abandonner l'import", act: askToLeave }}
+          close={{ label: "Abandonner l'import", act: () => leaving.ask() }}
           onSave={save}
           failure={failure}
         />
@@ -139,7 +132,11 @@ function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
             top={
               <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold">Pas encore enregistrée</p>
-                <IconButton label="Abandonner l'import" path="M6 6l12 12M18 6L6 18" onClick={askToLeave} />
+                <IconButton
+                  label="Abandonner l'import"
+                  path="M6 6l12 12M18 6L6 18"
+                  onClick={() => leaving.ask()}
+                />
               </div>
             }
           />
@@ -164,19 +161,12 @@ function Ready({ draft, onLeave }: { draft: Draft; onLeave: () => void }) {
           </ActionBar>
         </>
       )}
-      {(isAsking || blocker.state === 'blocked') && (
+      {leaving.isAsking && (
         <Confirm
           title="Abandonner l'import ?"
           action="Abandonner"
-          onConfirm={() => {
-            if (blocker.state !== 'blocked') return onLeave()
-            closeImport()
-            blocker.proceed()
-          }}
-          onClose={() => {
-            setAsking(false)
-            blocker.reset?.()
-          }}
+          onConfirm={onLeave}
+          onClose={() => leaving.stay()}
         >
           La recette ne sera pas enregistrée.
         </Confirm>

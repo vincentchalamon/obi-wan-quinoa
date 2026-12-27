@@ -25,10 +25,12 @@ type Props = {
   onSave: () => void
   /** L'enregistrement a échoué. */
   failure?: ReactNode
+  /** En bas de la page. */
+  children?: ReactNode
 }
 
 /** Tous les textes d'une recette, à corriger. Toucher une ligne ouvre son éditeur. */
-export function DraftEditor({ heading, draft, onChange, close, onSave, failure }: Props) {
+export function DraftEditor({ heading, draft, onChange, close, onSave, failure, children }: Props) {
   const { answers } = products.use()
   const page = useRef<HTMLElement>(null)
   const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
@@ -140,7 +142,7 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
             {steps.map((step, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à l'étape qui prend la place
               <li key={index} className="border-line border-t">
-                <StepRow text={step} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
+                <StepRow text={step.text} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
               </li>
             ))}
           </ol>
@@ -151,6 +153,7 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
             Ajouter une étape
           </AddButton>
         </section>
+        {children && <div className="mx-auto max-w-3xl px-4 pt-3">{children}</div>}
       </main>
       <ActionBar>
         {failure}
@@ -172,8 +175,13 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
       {editing?.list === 'steps' && (
         <StepEditor
           onClose={stopEditing}
-          line={steps[editing.index]}
-          onSave={(lines) => onChange({ steps: steps.toSpliced(editing.index, 1, ...lines) })}
+          line={steps[editing.index]?.text}
+          onSave={([first, ...others]) => {
+            // La première garde sa place dans une recette en cours, les autres sont nouvelles.
+            const lines = first ? [{ ...steps[editing.index], text: first }] : []
+            const added = others.map((text) => ({ text }))
+            onChange({ steps: steps.toSpliced(editing.index, 1, ...lines, ...added) })
+          }}
         />
       )}
     </>

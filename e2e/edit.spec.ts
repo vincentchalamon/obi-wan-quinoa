@@ -1,0 +1,133 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+import { button, call, dialog, importRecipe, install, title } from './importing'
+
+const steps = (page: Page) => page.getByRole('region', { name: 'Préparation' }).getByRole('listitem')
+const alarms = (page: Page) => page.evaluate(() => Object.values(Reflect.get(window, 'alarms')))
+
+/** La fiche d'une recette importée. */
+test.beforeEach(async ({ page }) => {
+  await install(page)
+  await page.goto('/')
+  await importRecipe(page)
+  await button(page, 'Enregistrer').click()
+  await expect(page.getByText('Ma recette')).toBeVisible()
+})
+
+test("modifier garde le favori, l'adresse et le minuteur", async ({ page }) => {
+  const address = page.url()
+  await button(page, 'Ajouter Aubergines laquées aux favoris').click()
+  await button(page, 'Modifier').click()
+  await expect(title(page)).toHaveText('Modifier la recette')
+  await page.getByLabel('Titre').fill('Aubergines du dimanche')
+  await page.getByLabel('Portions').fill('2')
+  await button(page, /Badigeonner/).click()
+  await dialog(page).getByRole('textbox').fill('Badigeonner les aubergines et cuire 40 min.')
+  await button(page, 'Valider').click()
+  await button(page, 'Enregistrer').click()
+
+  await expect(page).toHaveURL(address)
+  await expect(title(page)).toHaveText('Aubergines du dimanche')
+  await expect(button(page, 'Lancer un minuteur de 40 min')).toBeVisible()
+  await expect(button(page, 'Retirer Aubergines du dimanche des favoris')).toBeVisible()
+  await page.reload()
+  await expect(title(page)).toHaveText('Aubergines du dimanche')
+  await expect(page.getByLabel('Ingrédients').getByText('2 portions')).toBeVisible()
+  await page.getByRole('link', { name: /Toutes les recettes/ }).click()
+  await expect(page).toHaveURL('/')
+})
+
+test("quitter ne demande un accord que s'il y a des changements", async ({ page }) => {
+  const address = page.url()
+  await button(page, 'Modifier').click()
+  await button(page, 'Fermer').click()
+  await expect(page).toHaveURL(address)
+
+  await button(page, 'Modifier').click()
+  await page.getByLabel('Titre').fill('Autre')
+  await page.goBack()
+  await expect(dialog(page)).toContainText('Abandonner les modifications ?')
+  await button(page, 'Continuer').click()
+  await expect(page.getByLabel('Titre')).toHaveValue('Autre')
+  await button(page, 'Fermer').first().click()
+  await button(page, 'Abandonner').click()
+  await expect(page).toHaveURL(address)
+  await expect(title(page)).toHaveText('Aubergines laquées')
+
+  await button(page, 'Modifier').click()
+  await call(page, 'back')
+  await expect(page).toHaveURL(address)
+})
+
+test('une recette en cours suit ses étapes, et son alarme aussi', async ({ page }) => {
+  await button(page, 'Lancer un minuteur de 25 min').click()
+  await expect(page.getByRole('link', { name: "Reprendre à l'étape 3" })).toBeVisible()
+  await expect.poll(() => alarms(page)).toEqual([3])
+  await button(page, 'Modifier').click()
+  await steps(page).first().getByRole('button').click()
+  await button(page, 'Supprimer').click()
+  await button(page, 'Enregistrer').click()
+  await expect(page.getByRole('link', { name: "Reprendre à l'étape 2" })).toBeVisible()
+  await expect(button(page, 'Lancer un minuteur de 25 min')).toBeHidden()
+  await expect.poll(() => alarms(page)).toEqual([2])
+
+  // Supprimer l'étape du minuteur l'arrête.
+  await button(page, 'Modifier').click()
+  await steps(page).last().getByRole('button').click()
+  await button(page, 'Supprimer').click()
+  await button(page, 'Enregistrer').click()
+  await expect.poll(() => alarms(page)).toEqual([])
+  await expect(page.getByRole('link', { name: "Reprendre à l'étape 1" })).toBeVisible()
+})
+
+test('supprimer se confirme, et ne laisse que les courses', async ({ page }) => {
+  const address = page.url()
+  await button(page, 'Ajouter Aubergines laquées aux favoris').click()
+  await button(page, /Ajouter aux courses/).click()
+  await button(page, 'Lancer un minuteur de 25 min').click()
+  await button(page, 'Modifier').click()
+  await button(page, 'Supprimer la recette').click()
+  await button(page, 'Garder').click()
+  await expect(title(page)).toHaveText('Modifier la recette')
+  await button(page, 'Supprimer la recette').click()
+  await dialog(page).getByRole('button', { name: 'Supprimer' }).click()
+
+  await expect(page).toHaveURL('/')
+  await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
+  await expect(button(page, 'Mes recettes')).toBeHidden()
+  await expect(page.getByLabel('Recettes et minuteurs en cours')).toBeHidden()
+  await expect.poll(() => alarms(page)).toEqual([])
+  await page.getByRole('link', { name: /Courses/ }).click()
+  await expect(page.getByRole('checkbox', { name: /aubergines/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
+  await page.getByRole('link', { name: 'Favoris' }).click()
+  await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
+  await page.goto(address)
+  await expect(title(page)).toHaveText('Page introuvable')
+})
+
+test('une recette du catalogue ne se modifie pas', async ({ page }) => {
+  await page.goto('/recipes/houmous')
+  await expect(title(page)).toHaveText('Houmous')
+  await expect(button(page, 'Modifier')).toBeHidden()
+  await page.goto('/recipes/houmous/edit')
+  await expect(title(page)).toHaveText('Page introuvable')
+})
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`accessibilité et texte à 200 %, thème ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%'
+    })
+    await button(page, 'Modifier').click()
+    for (const open of [false, true]) {
+      if (open) await button(page, 'Supprimer la recette').click()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow).toBe(0)
+    }
+  })
+}
