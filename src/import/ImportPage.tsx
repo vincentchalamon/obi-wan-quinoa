@@ -67,9 +67,10 @@ function Status({ current, onLeave }: StatusProps) {
     case 'SEVERAL':
       return (
         <Message title="Quelle recette importer ?" onClose={onLeave}>
-          {current.drafts.map((draft) => (
+          {current.drafts.map((draft, index) => (
             <button
-              key={draft.title}
+              // biome-ignore lint/suspicious/noArrayIndexKey: deux recettes peuvent porter le même titre, et la liste ne change pas
+              key={index}
               type="button"
               onClick={() => importing.set({ status: 'READY', draft })}
               className="min-h-14 w-full rounded-2xl border-[1.5px] border-control px-5 py-3 text-left"

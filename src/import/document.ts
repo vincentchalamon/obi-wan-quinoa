@@ -36,9 +36,9 @@ export function dropQuantities(step: string, lines: string[]): string {
     // Deux beurres : "fondu, pour la pâte" dit lequel.
     const isTwice =
       ingredients.filter(({ name }) => findFirst(name) === findFirst(ingredient.name)).length > 1
-    const name = isTwice
-      ? line.slice(line.toLowerCase().indexOf(ingredient.name.toLowerCase()))
-      : ingredient.name
+    // Introuvable si la lecture l'a réécrit : apostrophe, espaces.
+    const start = line.toLowerCase().indexOf(ingredient.name.toLowerCase())
+    const name = isTwice && start >= 0 ? line.slice(start) : ingredient.name
     const copy = new RegExp(
       `(\\bde |\\b(?:le|la|les) |\\bl')?${line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d])`,
       'giu',

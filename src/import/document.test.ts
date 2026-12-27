@@ -31,6 +31,11 @@ test.each([
   expect(dropQuantities(step, LINES)).toBe(expected)
 })
 
+test('une apostrophe typographique ne coupe pas le nom', () => {
+  const lines = ['1 l de lait d\u2019amande', '20 cl de lait de coco']
+  expect(dropQuantities('Verser 1 l de lait d\u2019amande.', lines)).toBe("Verser le lait d'amande.")
+})
+
 test('un document devient un brouillon', () => {
   const at = (y: number, text: string, height = 10) => ({
     page: 1,
