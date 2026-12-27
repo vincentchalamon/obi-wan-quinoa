@@ -121,6 +121,23 @@ export function finish(state: Cooking, recipeId: string): Cooking {
   return { ...state, sessions }
 }
 
+/** Contrairement à "Terminer", arrête aussi les minuteurs de la recette. */
+export function abandon(state: Cooking, recipeId: string): Cooking {
+  const { sessions } = finish(state, recipeId)
+  return { sessions, timers: state.timers.filter((timer) => timer.recipeId !== recipeId) }
+}
+
+/** Annule un abandon. `before` : l'état d'avant, dont seule cette recette est reprise. */
+export function restore(state: Cooking, recipeId: string, before: Cooking): Cooking {
+  const { [recipeId]: session } = before.sessions
+  if (!session) return state
+  const timers = before.timers.filter((timer) => timer.recipeId === recipeId)
+  return {
+    sessions: { ...state.sessions, [recipeId]: session },
+    timers: [...state.timers, ...timers],
+  }
+}
+
 function updateSession(
   state: Cooking,
   recipeId: string,

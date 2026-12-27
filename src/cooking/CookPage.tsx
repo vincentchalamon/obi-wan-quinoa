@@ -25,6 +25,7 @@ import {
 } from './cooking'
 import { formatClock } from './formatClock'
 import { matchIngredients } from './matching'
+import { RecipeTabs } from './RecipeTabs'
 import { cook, cooking, launchTimer, useStepTimer } from './state'
 import { TimerDock } from './TimerDock'
 import { useWakeLock } from './useWakeLock'
@@ -168,8 +169,11 @@ function Cook({ recipe }: { recipe: Recipe }) {
         )}
       </div>
       <div className="sticky bottom-0 z-10 flex flex-col split:top-0 split:h-dvh split:bg-brand-deep split:pt-(--safe-top)">
-        <TimerDock recipeId={id} step={view === 'step' ? step : undefined} />
-        <div className="mt-auto flex shrink-0 gap-3 bg-brand pt-3 pr-[max(1rem,var(--safe-right))] pb-[max(1rem,var(--safe-bottom))] pl-4 split:bg-brand-deep">
+        <div className="flex min-h-0 grow flex-col justify-between bg-brand-deep pr-(--safe-right)">
+          <TimerDock recipeId={id} step={view === 'step' ? step : undefined} />
+          <RecipeTabs recipeId={id} />
+        </div>
+        <div className="flex shrink-0 gap-3 bg-brand pt-3 pr-[max(1rem,var(--safe-right))] pb-[max(1rem,var(--safe-bottom))] pl-4 split:bg-brand-deep">
           {view === 'step' ? (
             <StepButtons
               step={step}

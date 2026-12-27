@@ -5,6 +5,14 @@ const RECIPE = '/recipes/pancakes-aux-noix'
 const step = (page: Page) => page.getByRole('heading', { level: 1 })
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true })
 const timers = (page: Page) => page.getByRole('region', { name: 'Minuteurs' })
+const tabs = (page: Page) => page.getByRole('navigation', { name: 'Recettes en cours' }).getByRole('link')
+
+/** Commence une autre recette : elle en est à l'étape 2. */
+async function startOther(page: Page, id: string) {
+  await page.goto(`/recipes/${id}/cook`)
+  await button(page, 'Suivante').click()
+  await expect(step(page)).toContainText('Étape 2 :')
+}
 
 /** Va à l'étape voulue avec "Suivante", comme en cuisinant. */
 async function cookUntil(page: Page, number: number) {
@@ -143,6 +151,65 @@ test('seul "Suivante" marque une étape comme faite', async ({ page }) => {
   await expect(page.getByRole('list', { name: 'Ingrédients' })).toContainText("sirop d'érable, pour servir")
 })
 
+test('les recettes en cours se retrouvent depuis tout écran', async ({ page }) => {
+  await page.goto('/')
+  await expect(tabs(page)).toHaveCount(0)
+  await startOther(page, 'pesto')
+  await cookUntil(page, 3)
+  await expect(tabs(page)).toHaveText([/Pesto.*Étape 2/])
+  for (const path of ['/', '/favorites', '/shopping', '/settings', RECIPE]) {
+    await page.goto(path)
+    await expect(tabs(page), path).toHaveText([/Pesto.*Étape 2/, /Pancakes aux noix.*Étape 3/])
+  }
+  await tabs(page).filter({ hasText: 'Pancakes' }).click()
+  await expect(page).toHaveURL(`${RECIPE}/cook`)
+  await expect(step(page)).toContainText('Étape 3 :')
+  await expect(step(page)).toBeFocused()
+
+  // Terminée, elle n'est plus en cours.
+  for (let i = 0; i < 4; i++) await button(page, 'Suivante').click()
+  await button(page, 'Terminer').click()
+  await expect(page).toHaveURL(RECIPE)
+  await expect(tabs(page)).toHaveText([/Pesto/])
+})
+
+test("passer d'une recette à l'autre ne s'empile pas dans l'historique", async ({ page }) => {
+  await startOther(page, 'pesto')
+  await page.goto(`${RECIPE}?servings=2`)
+  await page.getByRole('link', { name: 'Mode cuisine' }).click()
+  await button(page, 'Suivante').click()
+  await tabs(page).click()
+  await expect(page).toHaveURL('/recipes/pesto/cook')
+  await tabs(page).click()
+  await expect(page).toHaveURL(`${RECIPE}/cook`)
+  await expect(page.getByRole('list', { name: 'Quantités de cette étape' })).toContainText('150 ml')
+  await tabs(page).click()
+  await expect(page).toHaveURL('/recipes/pesto/cook')
+  await page.goBack()
+  await expect(page).toHaveURL(`${RECIPE}?servings=2`)
+})
+
+test("abandonner une recette, puis annuler l'abandon", async ({ page }) => {
+  await cookUntil(page, 4)
+  await button(page, 'Lancer un minuteur de 15 min').click()
+  await page.goto(RECIPE)
+  await button(page, 'Abandonner').click()
+  await expect(page.getByRole('link', { name: 'Mode cuisine' })).toBeVisible()
+  await expect(tabs(page)).toHaveCount(0)
+  await expect(timers(page)).toBeHidden()
+
+  await expect(button(page, "Annuler l'abandon")).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('link', { name: "Reprendre à l'étape 4" })).toBeVisible()
+  await expect(timers(page)).toContainText('Étape 4')
+  await expect(tabs(page)).toHaveText([/Étape 4/])
+
+  await button(page, 'Abandonner').click()
+  await page.reload()
+  await expect(page.getByRole('link', { name: 'Mode cuisine' })).toBeVisible()
+  await expect(button(page, "Annuler l'abandon")).toBeHidden()
+})
+
 test('un minuteur se termine sur un autre écran', async ({ page }) => {
   await page.goto(RECIPE)
   await button(page, 'Lancer un minuteur de 2 min').click()
@@ -196,6 +263,8 @@ test('toucher un minuteur garde les portions choisies', async ({ page }) => {
 })
 
 test('pire cas : rien ne recouvre le minuteur ni les boutons', async ({ page }) => {
+  await startOther(page, 'pesto')
+  await startOther(page, 'houmous')
   await cookUntil(page, 4)
   await button(page, 'Lancer un minuteur de 15 min').click()
   await button(page, 'Suivante').click()
@@ -218,6 +287,8 @@ test('pire cas : rien ne recouvre le minuteur ni les boutons', async ({ page }) 
     button(page, 'Pause'),
     timers(page).getByRole('button', { name: 'Étape 4' }),
     page.getByRole('alert').getByRole('button', { name: 'OK' }),
+    tabs(page).filter({ hasText: 'Pesto' }),
+    tabs(page).filter({ hasText: 'Houmous' }),
     button(page, 'Précédente'),
     button(page, "Revenir à l'étape 7"),
     button(page, 'Suivante'),
@@ -235,6 +306,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations, screen).toEqual([])
     }
+    await startOther(page, 'pesto')
+    await startOther(page, 'houmous')
     await cookUntil(page, 4)
     await button(page, 'Lancer un minuteur de 15 min').click()
     await button(page, 'Suivante').click()

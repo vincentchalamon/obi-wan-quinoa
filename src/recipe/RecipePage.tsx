@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   data,
   Link,
@@ -13,8 +14,9 @@ import { BackLink } from '../app/BackLink'
 import { IconButton } from '../app/IconButton'
 import { printPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
+import { abandon, type Cooking, restore } from '../cooking/cooking'
 import { formatClock } from '../cooking/formatClock'
-import { cooking, launchTimer, useStepTimer } from '../cooking/state'
+import { cook, cooking, launchTimer, useStepTimer } from '../cooking/state'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
@@ -82,7 +84,7 @@ export function RecipePage() {
             {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
           </ul>
           <div className="flex flex-wrap items-center gap-3 print:hidden">
-            <CookLink recipe={recipe} />
+            <CookActions key={recipe.id} recipe={recipe} />
             <FavoriteButton recipe={recipe} />
             <IconButton
               label="Enregistrer en PDF"
@@ -123,18 +125,38 @@ export function RecipePage() {
   )
 }
 
-function CookLink({ recipe }: { recipe: Recipe }) {
+function CookActions({ recipe: { id } }: { recipe: Recipe }) {
   const { search } = useLocation()
-  const session = cooking.use().sessions[recipe.id]
+  const session = cooking.use().sessions[id]
+  /** L'état d'avant l'abandon, pour l'annuler. */
+  const [abandoned, setAbandoned] = useState<Cooking>()
+
+  function toggleAbandon() {
+    setAbandoned(session && cooking.get())
+    if (session) cook((state) => abandon(state, id))
+    else if (abandoned) cook((state) => restore(state, id, abandoned))
+  }
 
   return (
-    <Link
-      to={{ pathname: `/recipes/${recipe.id}/cook`, search }}
-      state={{ fromParent: true }}
-      className="flex min-h-13 items-center self-start rounded-full bg-sun px-6.5 py-2 font-bold text-[1.0625rem] text-ink"
-    >
-      {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
-    </Link>
+    <>
+      <Link
+        to={{ pathname: `/recipes/${id}/cook`, search }}
+        state={{ fromParent: true }}
+        className="flex min-h-13 items-center self-start rounded-full bg-sun px-6.5 py-2 font-bold text-[1.0625rem] text-ink"
+      >
+        {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
+      </Link>
+      {/* Le même bouton abandonne et annule : le focus n'est pas perdu. */}
+      {(session || abandoned) && (
+        <button
+          type="button"
+          onClick={toggleAbandon}
+          className="min-h-13 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
+        >
+          {session ? 'Abandonner' : "Annuler l'abandon"}
+        </button>
+      )}
+    </>
   )
 }
 

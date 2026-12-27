@@ -1,4 +1,5 @@
 import { Outlet, useMatch } from 'react-router'
+import { RecipeTabs } from '../cooking/RecipeTabs'
 import { TimerDock } from '../cooking/TimerDock'
 import { UndoBar } from '../shopping/UndoBar'
 import { BackToTop } from './BackToTop'
@@ -16,7 +17,10 @@ export function Layout() {
       <div className="sticky bottom-0 z-10 print:hidden">
         {onList && <BackToTop />}
         {onShopping && <UndoBar />}
-        <TimerDock />
+        <div className="bg-brand-deep pr-(--safe-right) pl-(--safe-left) md:not-empty:pb-(--safe-bottom)">
+          <TimerDock />
+          <RecipeTabs />
+        </div>
         <BottomNav />
       </div>
     </div>
