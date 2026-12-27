@@ -68,8 +68,7 @@ function readRecipe(recipe: Node, source: string): Draft {
     Number(/^\d+[.,]\d{1,2}$/.test(found) ? found.replace(',', '.') : found.replace(/\D/g, '')),
   )
   return {
-    // Certains sites ajoutent ces mots pour les moteurs de recherche.
-    title: tidyText(toText(recipe.name)).replace(/ ?: la meilleure recette.*$/i, ''),
+    title: tidyTitle(toText(recipe.name)),
     type: readType(readWords(recipe.recipeCategory), readWords(recipe.keywords)),
     servings: servings >= 1 && servings <= 50 ? servings : undefined,
     minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
@@ -80,10 +79,13 @@ function readRecipe(recipe: Node, source: string): Draft {
   }
 }
 
+/** Certains sites ajoutent ces mots pour les moteurs de recherche. */
+export const tidyTitle = (title: string) => tidyText(title).replace(/ ?: la meilleure(?: recette.*)?$/i, '')
+
 const readWords = (json: Json | undefined) => normalize(toList(json).map(toText).join(' '))
 
 /** Une catégorie peut ne rien dire ("Bio et veggie") : les mots-clés distinguent au moins un dessert. */
-function readType(category: string, keywords: string): RecipeType {
+export function readType(category: string, keywords = ''): RecipeType {
   const type = TYPES.find(([, words]) => words.test(category))?.[0]
   return type ?? (/\bdesserts?\b/.test(keywords) ? 'DESSERT' : 'MAIN_COURSE')
 }
@@ -95,7 +97,8 @@ export function readIngredients(texts: string[]): Draft['ingredients'] {
     .flatMap((text) => text.split('\n'))
     .map(tidyText)
     .flatMap((line) => {
-      const title = /^(pour (?:la |le |les |l'|un |une )?[^\d:]+)(:?)$/i.exec(line)
+      const title =
+        /^(pour (?:la |le |les |l'|un |une )?[^\d:]+)(:?)$/i.exec(line) ?? /^([^\d:]{3,40})(:)$/.exec(line)
       if (title?.[1] && (title[2] || !parseIngredient(line).quantity)) {
         use = title[1].trim().toLowerCase()
         return []

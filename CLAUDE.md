@@ -4,7 +4,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 
 ## Périmètre
 
-- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import.
+- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
@@ -13,6 +13,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
 - Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Retour en haut. Désactivable.
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
+- Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -70,10 +71,12 @@ Recettes importées :
 
 - On dit "importer", jamais "ajouter". Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
-- La fiche s'affiche avant d'enregistrer. Un seul import à la fois. Il survit à la fermeture de l'application, et l'abandonner demande toujours une confirmation.
+- Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Un seul import à la fois. Il survit à la fermeture de l'application, et l'abandonner demande toujours une confirmation.
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
+- Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire.
+- La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner, ou de la garder sans sauvegarde (PWA). Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
 - Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
 
 ## Principes
@@ -142,6 +145,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Limite acceptée : pas de sonnerie si l'application est fermée ou le téléphone verrouillé. L'application le dit au premier minuteur.
 - iPhone : la barre d'état prend la couleur de fond de `<html>`, donc le vert des bandeaux. Un fond sur `<body>` la remplacerait : celui de l'application est sur `#root`.
 - iPhone : aucun SVG dans le manifeste, iOS pourrait le choisir et afficher une lettre à la place de l'icône.
+- La lecture d'un PDF (`src/import/pdf.ts`, `pdfjs-dist`) est chargée à la demande, mais gardée sur l'appareil avec le reste : importer marche sans connexion.
 - Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions

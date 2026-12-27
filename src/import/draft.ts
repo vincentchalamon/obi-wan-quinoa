@@ -18,6 +18,8 @@ export type Draft = {
   steps: DraftStep[]
   source?: string
   photo?: Blob
+  /** Document : les lignes que la lecture a laissées de côté. */
+  ignored?: string[]
 }
 
 /** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */

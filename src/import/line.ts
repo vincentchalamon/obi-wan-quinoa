@@ -26,6 +26,14 @@ export function findError(line: string, answers?: Answers): 'MISSING' | 'UNKNOWN
   return isKnown(ingredient, answers) ? undefined : 'UNKNOWN'
 }
 
+/** Se lit comme un ingrédient : un produit connu, ou une quantité et son unité. */
+export function isUnderstood(text: string): boolean {
+  const ingredient = parseIngredient(text)
+  if (ingredient.name.length > 60 || !/\p{L}/u.test(ingredient.name)) return false
+  const { quantity } = ingredient
+  return isKnown(ingredient) || (!!quantity && quantity.unit !== 'PIECE')
+}
+
 export type Suggestion = { label: string; lines: string[] }
 
 /** Un doute, qui ne bloque rien : chaque proposition se prend d'un geste. */

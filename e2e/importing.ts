@@ -114,3 +114,19 @@ export async function importRecipe(page: Page) {
   await paste(page)
   await expect(title(page)).toHaveText('Aubergines laquées')
 }
+
+/** Une page, telle qu'un navigateur l'imprime en PDF. */
+export async function print(page: Page, html: string): Promise<Buffer> {
+  const sheet = await page.context().newPage()
+  await sheet.setContent(html)
+  const pdf = await sheet.pdf({ format: 'A4' })
+  await sheet.close()
+  return pdf
+}
+
+export async function choosePdf(page: Page, buffer: Buffer) {
+  await button(page, 'Importer une recette').click()
+  const chooser = page.waitForEvent('filechooser')
+  await button(page, 'Choisir un PDF').click()
+  await (await chooser).setFiles({ name: 'recette.pdf', mimeType: 'application/pdf', buffer })
+}

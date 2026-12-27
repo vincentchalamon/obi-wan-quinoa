@@ -14,8 +14,8 @@ import { settings } from '../settings/settings'
 import { DEFAULT_SERVINGS, type Draft, type DraftLine, findProblem } from './draft'
 import { parseIngredient } from './ingredient'
 import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
-import { findError, splitSum } from './line'
-import { readStep } from './steps'
+import { findError, isUnderstood, splitSum } from './line'
+import { readStep, tidy } from './steps'
 
 type Props = {
   heading: string
@@ -161,6 +161,7 @@ export function DraftEditor(props: Props) {
             Ajouter une étape
           </AddButton>
         </section>
+        {draft.ignored && <Ignored draft={draft} onChange={onChange} />}
         {children && <div className="mx-auto max-w-3xl px-4 pt-3">{children}</div>}
       </main>
       <ActionBar>
@@ -305,6 +306,60 @@ function StepRow({ text, index, onOpen }: { text: string; index: number; onOpen:
         )}
       </span>
     </button>
+  )
+}
+
+/** Document : ce que la lecture a laissé de côté. Une ligne se remet d'un geste, à la fin de sa liste. */
+function Ignored({ draft, onChange }: Pick<Props, 'draft' | 'onChange'>) {
+  const [message, setMessage] = useState('')
+  const { ignored = [], ingredients, steps } = draft
+
+  function restore(text: string, index: number) {
+    const others = { ignored: ignored.toSpliced(index, 1) }
+    const isIngredient =
+      isUnderstood(text) && (!!parseIngredient(text).quantity || text.split(' ').length <= 3)
+    if (isIngredient) onChange({ ...others, ingredients: [...ingredients, { text, exact: true }] })
+    else onChange({ ...others, steps: [...steps, { text: tidy(text) }] })
+    setMessage(isIngredient ? 'Remise à la fin des ingrédients.' : 'Remise à la fin de la préparation.')
+  }
+
+  // La dernière ligne remise, le message reste.
+  if (ignored.length === 0 && !message) return null
+
+  return (
+    <details className="mx-auto max-w-3xl px-4 pb-4">
+      <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-semibold text-lg">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5 shrink-0 in-open:rotate-90"
+        >
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+        Lignes laissées de côté ({ignored.length})
+      </summary>
+      {ignored.length > 0 && (
+        <p className="py-2 text-muted">Touchez une ligne pour la remettre dans la recette.</p>
+      )}
+      <p role="status" className="pb-3 font-semibold empty:hidden">
+        {message}
+      </p>
+      <ul>
+        {ignored.map((text, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à la ligne qui prend la place
+          <li key={index} className="border-line border-t">
+            <button type="button" onClick={() => restore(text, index)} className={`${ROW} break-words`}>
+              {text}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
 
