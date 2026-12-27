@@ -18,12 +18,20 @@ export function useLeaving(parent: string, isNeeded: () => boolean) {
       isNeeded(),
   )
 
+  function leave() {
+    isAllowed.current = true
+    if (blocker.state === 'blocked') blocker.proceed()
+    else if (state?.fromParent) navigate(-1)
+    else navigate(parent, { replace: true })
+  }
+
   return {
+    leave,
     isAsking: isAsking || blocker.state === 'blocked',
     /** Croix : sans rien à perdre, la page se ferme. */
     ask() {
       if (isNeeded()) setAsking(true)
-      else this.leave()
+      else leave()
     },
     stay() {
       setAsking(false)
@@ -32,12 +40,6 @@ export function useLeaving(parent: string, isNeeded: () => boolean) {
     /** Plus rien à perdre : enregistré, abandonné ou supprimé. */
     allow() {
       isAllowed.current = true
-    },
-    leave() {
-      isAllowed.current = true
-      if (blocker.state === 'blocked') blocker.proceed()
-      else if (state?.fromParent) navigate(-1)
-      else navigate(parent, { replace: true })
     },
   }
 }

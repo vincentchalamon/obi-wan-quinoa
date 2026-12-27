@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, call, dialog, importRecipe, install, title } from './importing'
+import { button, call, dialog, importRecipe, install, refuse, title } from './importing'
 
 const steps = (page: Page) => page.getByRole('region', { name: 'Préparation' }).getByRole('listitem')
 const alarms = (page: Page) => page.evaluate(() => Object.values(Reflect.get(window, 'alarms')))
@@ -47,7 +47,7 @@ test("quitter ne demande un accord que s'il y a des changements", async ({ page 
   await page.getByLabel('Titre').fill('Autre')
   await page.goBack()
   await expect(dialog(page)).toContainText('Abandonner les modifications ?')
-  await button(page, 'Continuer').click()
+  await refuse(page)
   await expect(page.getByLabel('Titre')).toHaveValue('Autre')
   await button(page, 'Fermer').first().click()
   await button(page, 'Abandonner').click()
@@ -122,7 +122,7 @@ test('supprimer se confirme, et ne laisse que les courses', async ({ page }) => 
   await button(page, 'Lancer un minuteur de 25 min').click()
   await button(page, 'Modifier').click()
   await button(page, 'Supprimer la recette').click()
-  await button(page, 'Garder').click()
+  await refuse(page, 'Garder')
   await expect(title(page)).toHaveText('Modifier la recette')
   await button(page, 'Supprimer la recette').click()
   await dialog(page).getByRole('button', { name: 'Supprimer' }).click()
@@ -139,6 +139,16 @@ test('supprimer se confirme, et ne laisse que les courses', async ({ page }) => 
   await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
   await page.goto(address)
   await expect(title(page)).toHaveText('Page introuvable')
+})
+
+test("supprimer ramène à la liste, même si l'application a redémarré", async ({ page }) => {
+  await button(page, 'Modifier').click()
+  await expect(title(page)).toHaveText('Modifier la recette')
+  await page.reload()
+  await button(page, 'Supprimer la recette').click()
+  await dialog(page).getByRole('button', { name: 'Supprimer' }).click()
+  await expect(page).toHaveURL('/')
+  await expect(title(page)).toBeVisible()
 })
 
 test('une recette du catalogue ne se modifie pas', async ({ page }) => {
