@@ -48,7 +48,7 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
     normalize(query.search)
       .split(/\s+/)
       // Le singulier doit être un mot entier : "pois" ne trouve pas "poivron".
-      .every((word) => searched.includes(word) || words.includes(word.replace(/[sx]$/, '')))
+      .every((word) => searched.includes(word) || words.includes(word.replace(/(?<=.)[sx]$/, '')))
   )
 }
 
