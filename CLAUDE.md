@@ -25,6 +25,8 @@ Navigation :
 - Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste, les favoris, les courses et les réglages : une recette n'a que son retour. Pas de barre d'onglets.
 - Sur écran large : les liens sont visibles en haut, sans menu ni panier.
 - Sur la liste, la recherche et les filtres restent en haut quand on défile. Le menu prend alors la place de la loupe.
+- Sur une recette, un en-tête apparaît quand le titre est sorti de l'écran : flèche de retour et titre, qui n'est pas un lien. "Mode cuisine" est toujours visible : en bas sur téléphone, en haut sur grand écran.
+- Du mode cuisine, le titre et le retour du téléphone ramènent en haut de la fiche. La liste complète des ingrédients est là : chaque étape montre déjà les siens.
 
 Recettes en cours :
 

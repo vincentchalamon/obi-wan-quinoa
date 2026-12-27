@@ -1,13 +1,13 @@
 import { type ReactNode, type Ref, useEffect, useMemo, useRef, useState } from 'react'
-import { useLoaderData, useLocation, useNavigate } from 'react-router'
+import { Link, useLoaderData, useLocation, useNavigate } from 'react-router'
 import type { Ingredient, Recipe } from '../api/types'
-import { BackLink } from '../app/BackLink'
+import { BackArrow, useBack } from '../app/BackLink'
 import { useBackButton, useDarkPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { formatDuration, parseDuration } from '../recipe/duration'
 import { formatQuantity, formatText, scale } from '../recipe/quantity'
 import type { recipeLoader } from '../recipe/RecipePage'
-import { formatServings, useServings } from '../recipe/servings'
+import { useServings } from '../recipe/servings'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { settings } from '../settings/settings'
 import {
@@ -30,7 +30,7 @@ import { TimerDock } from './TimerDock'
 import { useSwipe } from './useSwipe'
 import { useWakeLock } from './useWakeLock'
 
-type View = 'step' | 'list' | 'ingredients'
+type View = 'step' | 'list'
 
 export function CookPage() {
   const recipe = useLoaderData<typeof recipeLoader>()
@@ -52,8 +52,8 @@ function Cook({ recipe }: { recipe: Recipe }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const navigate = useNavigate()
   const { key, state } = useLocation()
+  const onBack = useBack()
 
-  const toggle = (other: View) => setView(view === other ? 'step' : other)
   const act = (change: (state: Cooking, now: number) => Cooking) =>
     cook((current, now) => setServings(change(current, now), id, servings, now))
 
@@ -109,30 +109,25 @@ function Cook({ recipe }: { recipe: Recipe }) {
     <main className="flex min-h-dvh flex-col bg-brand text-white split:grid split:grid-cols-[minmax(0,1fr)_clamp(20rem,33vw,26rem)]">
       <PageTitle>{`Mode cuisine : ${title}`}</PageTitle>
       <div className="flex grow flex-col overflow-x-clip pt-(--safe-top) pr-(--page-x) pb-4 pl-[max(var(--page-x),var(--safe-left))] [--page-x:1rem] lg:[--page-x:2.5rem]">
-        <header className="flex flex-wrap items-center justify-end gap-x-3 py-2">
-          <div className="min-w-0 flex-[1_1_8rem]">
-            <BackLink to={`/recipes/${id}`}>{title}</BackLink>
-          </div>
-          <button
-            type="button"
-            aria-pressed={view === 'ingredients'}
-            onClick={() => toggle('ingredients')}
-            className="min-h-11 shrink-0 rounded-full border-[1.5px] border-brand-line px-4 font-semibold aria-pressed:bg-white aria-pressed:text-brand"
+        <header className="flex py-2">
+          <Link
+            to={`/recipes/${id}`}
+            onClick={onBack}
+            className="-ml-1 flex min-h-11 min-w-0 items-center gap-2 font-bold text-[1.0625rem] leading-tight hover:underline"
           >
-            Ingrédients
-          </button>
+            <BackArrow />
+            <span className="line-clamp-2">{title}</span>
+          </Link>
         </header>
         <button
           type="button"
           aria-expanded={view === 'list'}
-          onClick={() => toggle('list')}
+          onClick={() => setView(view === 'list' ? 'step' : 'list')}
           className="mt-1 flex w-full flex-col gap-2 py-1.5 text-left font-semibold text-[1.0625rem] text-sun"
         >
           <ProgressBar recipe={recipe} step={step} />
           <span className="flex min-h-7 items-center gap-1.5">
-            {view === 'step' && `Étape ${step + 1} sur ${steps.length}`}
-            {view === 'list' && 'Toutes les étapes'}
-            {view === 'ingredients' && `Ingrédients, ${formatServings(servings)}`}
+            {view === 'step' ? `Étape ${step + 1} sur ${steps.length}` : 'Toutes les étapes'}
             <Icon path="M6 9l6 6 6-6" className={`size-4.5 ${view === 'list' ? 'rotate-180' : ''}`} />
           </span>
         </button>
@@ -151,13 +146,11 @@ function Cook({ recipe }: { recipe: Recipe }) {
               ))}
           </div>
         )}
-        {view !== 'step' && (
-          <h1 tabIndex={-1} className="sr-only">
-            {view === 'list' ? 'Toutes les étapes' : 'Ingrédients'}
-          </h1>
-        )}
         {view === 'list' && (
           <>
+            <h1 tabIndex={-1} className="sr-only">
+              Toutes les étapes
+            </h1>
             <StepList
               recipe={recipe}
               step={step}
@@ -180,13 +173,6 @@ function Cook({ recipe }: { recipe: Recipe }) {
               </button>
             )}
           </>
-        )}
-        {view === 'ingredients' && (
-          <Quantities
-            label="Ingrédients"
-            ingredients={ingredients.map((ingredient) => ({ ingredient, partial: false }))}
-            ratio={[servings, recipe.servings]}
-          />
         )}
       </div>
       <div className="sticky bottom-0 z-10 flex flex-col split:top-0 split:h-dvh split:bg-brand-deep split:pt-(--safe-top)">

@@ -44,6 +44,9 @@
   /* Vers le haut : le panneau est posé sur la page, il ne la coupe pas. */
   --shadow-panel: 0 -3px 14px rgb(0 0 0 / 0.7);
 
+  /* Bouton rond posé sur la page */
+  --shadow-float: 0 2px 10px rgb(0 0 0 / 0.35);
+
   --font-sans: "Figtree Variable", system-ui, sans-serif;
   --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
 

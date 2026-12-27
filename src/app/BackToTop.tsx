@@ -21,12 +21,12 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      aria-label="Revenir en haut de la liste"
+      aria-label="Revenir en haut"
       onClick={() => {
         scrollToTop()
         document.querySelector('h1')?.focus({ preventScroll: true })
       }}
-      className="absolute right-4 bottom-full mb-4 flex size-14 items-center justify-center rounded-full border-2 border-ground bg-accent text-ground"
+      className="absolute right-4 bottom-full mb-4 flex size-14 items-center justify-center rounded-full bg-accent text-ground shadow-float"
     >
       <svg
         aria-hidden="true"

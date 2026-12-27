@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router'
+import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'react-router'
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
 import { listLoader } from '../recipe/list'
@@ -9,10 +9,16 @@ import { ShoppingPage, shoppingLoader } from '../shopping/ShoppingPage'
 import { ErrorPage } from './ErrorPage'
 import { Layout } from './Layout'
 
+/** Du mode cuisine, on revient en haut de la fiche, pas là où on l'avait quittée. Ailleurs, la position est retrouvée. */
+function scrollKey({ key, pathname }: Location): string {
+  const fromCook = router.state.location.pathname.endsWith('/cook')
+  return fromCook && !pathname.endsWith('/cook') ? `${key}/top` : key
+}
+
 const root = (
   <>
     <Outlet />
-    <ScrollRestoration />
+    <ScrollRestoration getKey={scrollKey} />
   </>
 )
 
