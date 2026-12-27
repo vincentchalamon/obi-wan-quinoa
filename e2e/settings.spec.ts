@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
+
+const background = (page: Page) =>
+  page.locator('#root').evaluate((root) => getComputedStyle(root).backgroundColor)
 
 test("les unités US s'appliquent aux fiches et sont gardées", async ({ page }) => {
   await page.goto('/settings')
@@ -19,12 +22,11 @@ test("les unités US s'appliquent aux fiches et sont gardées", async ({ page })
 test("le thème choisi remplace celui de l'appareil", async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/settings')
-  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  expect(await background()).toBe('rgb(252, 253, 250)')
+  expect(await background(page)).toBe('rgb(252, 253, 250)')
   await page.getByRole('radio', { name: 'Sombre' }).check()
-  expect(await background()).toBe('rgb(18, 27, 22)')
+  expect(await background(page)).toBe('rgb(18, 27, 22)')
   await page.getByRole('radio', { name: 'Auto' }).check()
-  expect(await background()).toBe('rgb(252, 253, 250)')
+  expect(await background(page)).toBe('rgb(252, 253, 250)')
 })
 
 test("pas d'éclair blanc : le thème est posé sans attendre l'application", async ({ page }) => {
@@ -33,7 +35,7 @@ test("pas d'éclair blanc : le thème est posé sans attendre l'application", as
   await page.getByRole('radio', { name: 'Sombre' }).check()
   await page.route('**/assets/*.js', (route) => route.abort())
   await page.reload()
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 27, 22)')
+  expect(await background(page)).toBe('rgb(18, 27, 22)')
 })
 
 test('la version installée est affichée en bas des réglages', async ({ page }) => {
