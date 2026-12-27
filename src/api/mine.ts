@@ -27,13 +27,10 @@ const images = new Map<Blob, string>()
 /** La lecture a échoué : la liste ne montre que le catalogue. */
 export const unreadable = createValue(false)
 
-/** À attendre avant le premier affichage. Une base muette ne bloque pas l'application. */
+/** À attendre avant le premier affichage. */
 export async function loadMine() {
-  const timeout = new Promise<never>((_, reject) =>
-    setTimeout(reject, 2000, new Error('IndexedDB est muette')),
-  )
   try {
-    const all = await Promise.race([run<Stored[]>('recipes', 'readonly', (store) => store.getAll()), timeout])
+    const all = await run<Stored[]>('recipes', 'readonly', (store) => store.getAll())
     stored = all.filter(isReadable).sort((a, b) => b.addedAt - a.addedAt)
     publish()
   } catch (error) {
@@ -89,7 +86,10 @@ function isReadable({ id, format, title, ingredients, steps }: Stored): boolean 
   )
 }
 
-/** Ouverte à chaque fois : iOS coupe une connexion restée ouverte en arrière-plan. */
+/**
+ * Ouverte à chaque fois : iOS coupe une connexion restée ouverte en arrière-plan. Une base muette échoue, sans
+ * bloquer l'application.
+ */
 export async function run<T>(
   name: 'recipes' | 'draft',
   mode: IDBTransactionMode,
@@ -117,5 +117,6 @@ function open(): Promise<IDBDatabase> {
     }
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error)
+    setTimeout(reject, 2000, new Error('IndexedDB ne répond pas'))
   })
 }

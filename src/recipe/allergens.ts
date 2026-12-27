@@ -185,7 +185,7 @@ export function readRecipe(ingredients: Ingredient[], answers?: Answers): Readin
     text: describe(ingredient),
     contents: readContents(ingredient, answers),
   }))
-  const unknown = products.filter(({ contents }) => !contents).map(({ name }) => name)
+  const unknown = [...new Set(products.filter(({ contents }) => !contents).map(({ name }) => name))]
   const contains = (...searched: Content[]) =>
     products.some(({ contents }) => contents?.some((content) => searched.includes(content)))
 

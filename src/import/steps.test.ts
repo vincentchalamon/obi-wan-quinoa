@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { readStep, splitSteps, tidy } from './steps'
+import { mentionsQuantity, readStep, splitSteps, tidy } from './steps'
 
 test.each([
   ['Cuire 25 min.', 'PT25M'],
@@ -52,4 +52,14 @@ test('une étape courte reste entière, une longue se découpe', () => {
 
 test('une ligne sans mot est ignorée', () => {
   expect(splitSteps(['1.\nMélanger.\n\n-'])).toEqual(['Mélanger.'])
+})
+
+test.each([
+  ['Ajouter 200 g de sucre.', true],
+  ["Ajouter 2 cuillères à soupe d'huile.", true],
+  ['Verser 20cl de lait.', true],
+  ['Cuire 25 min à 180 °C.', false],
+  ['Former 12 galettes.', false],
+])('quantité écrite dans une étape : %s', (text, expected) => {
+  expect(mentionsQuantity(text)).toBe(expected)
 })

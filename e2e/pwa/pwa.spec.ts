@@ -34,6 +34,12 @@ test('toucher "Recettes" sur la liste garde les filtres', async ({ page }) => {
   await expect(page).toHaveURL(/q=houmous$/)
 })
 
+test("pas d'import par lien : un navigateur interdit de lire un autre site", async ({ page }) => {
+  await page.goto('?q=introuvable')
+  await expect(page.getByRole('button', { name: 'Effacer les filtres' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Importer une recette' })).toBeHidden()
+})
+
 test("l'application est installable", async ({ page, request, baseURL }) => {
   await page.goto('')
   const href = await page.locator('link[rel=manifest]').getAttribute('href')

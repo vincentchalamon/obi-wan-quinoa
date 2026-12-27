@@ -1,4 +1,4 @@
-import type { Allergen, Diet, RecipeSummary, RecipeType, Season } from '../api/types'
+import type { Allergen, Diet, Recipe, RecipeSummary, RecipeType, Season } from '../api/types'
 
 export const TYPE_LABELS: Record<RecipeType, string> = {
   STARTER: 'Entrée',
@@ -55,7 +55,9 @@ export function describeDiets(diets: Diet[]): string[] {
 }
 
 /** Une recette sans allergène le dit : l'absence de la ligne se lirait comme un oubli. */
-export function describeAllergens(allergens: Allergen[]): string {
-  if (allergens.length === 0) return 'Aucun des 14 allergènes majeurs'
-  return `Allergènes : ${allergens.map((allergen) => ALLERGEN_LABELS[allergen].toLowerCase()).join(', ')}`
+export function describeAllergens({ allergens, mine }: Pick<Recipe, 'allergens' | 'mine'>): string {
+  // Une recette importée n'a pas été relue : rien n'y est garanti.
+  if (allergens.length === 0) return mine ? 'Aucun allergène repéré' : 'Aucun des 14 allergènes majeurs'
+  const names = allergens.map((allergen) => ALLERGEN_LABELS[allergen].toLowerCase()).join(', ')
+  return `${mine ? 'Allergènes repérés' : 'Allergènes'} : ${names}`
 }

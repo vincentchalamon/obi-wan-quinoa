@@ -1,0 +1,99 @@
+import { readFileSync } from 'node:fs'
+import { expect, type Page } from '@playwright/test'
+
+/** L'import n'existe que dans l'APK : un faux pont Capacitor répond à la place des sites et du menu "Partager". */
+
+export const LINK = 'https://exemple.fr/aubergines'
+/** Le mirin est inconnu de la table des allergènes. */
+export const RECIPE = {
+  '@type': 'Recipe',
+  name: 'Aubergines laquées',
+  recipeCategory: 'Plat principal',
+  recipeYield: '6 personnes',
+  totalTime: 'PT50M',
+  nutrition: { calories: '410 kcal' },
+  image: 'https://exemple.fr/aubergines.webp',
+  recipeIngredient: ['3 aubergines', '10 cl de mirin', '60 g de beurre', '2 cuillères à soupe de sésame'],
+  recipeInstructions: [
+    { text: 'Préchauffer le four à 180°C' },
+    { text: 'Fondre 60 g de beurre avec le mirin.' },
+    { text: 'Badigeonner les aubergines, parsemer de sésame et cuire 25 min.' },
+  ],
+}
+
+type Site = { status?: number; type?: string; location?: string; body?: string }
+export const html = (recipe: object) =>
+  `<script type="application/ld+json">${JSON.stringify(recipe)}</script>`
+export const base64 = (text: string, encoding: BufferEncoding = 'utf8') =>
+  Buffer.from(text, encoding).toString('base64')
+
+/** `sites` : ce que répond chaque adresse, en base64. Une adresse absente ne répond pas. */
+export async function install(page: Page, sites: Record<string, Site> = {}) {
+  const photo = readFileSync('e2e/recipes/crepes.webp').toString('base64')
+  const all = {
+    [LINK]: { body: base64(html(RECIPE)) },
+    'https://exemple.fr/aubergines.webp': { type: 'image/webp', body: photo },
+    ...sites,
+  }
+  await page.addInitScript((sites: Record<string, Site>) => {
+    const promise = (...names: string[]) => names.map((name) => ({ name, rtype: 'promise' }))
+    const events = [{ name: 'addListener' }, ...promise('removeListener')]
+    const listeners: Record<string, (data: object) => void> = {}
+    const calls: string[] = []
+    Object.assign(window, {
+      calls,
+      sites,
+      share: (text: string) => listeners.receive?.({ text }),
+      back: () => listeners.backButton?.({ canGoBack: true }),
+      CapacitorCustomPlatform: { name: 'android', plugins: {} },
+      Capacitor: {
+        PluginHeaders: [
+          { name: 'CapacitorHttp', methods: promise('get') },
+          { name: 'SharedText', methods: events },
+          { name: 'App', methods: [...promise('minimizeApp'), ...events] },
+          { name: 'SystemBars', methods: promise('setStyle') },
+          { name: 'Timers', methods: [...promise('checkPermissions', 'requestPermissions'), ...events] },
+        ],
+        nativePromise: async (plugin: string, _method: string, options: { url: string }) => {
+          if (plugin !== 'CapacitorHttp') return { notifications: 'denied' }
+          calls.push(options.url)
+          const site = sites[options.url]
+          if (!site) throw new Error('Unable to resolve host')
+          const { status = 200, type = 'text/html', location, body = '' } = site
+          return {
+            status,
+            data: body,
+            headers: { 'Content-Type': type, ...(location && { Location: location }) },
+            url: options.url,
+          }
+        },
+        nativeCallback: (
+          _plugin: string,
+          _method: string,
+          { eventName }: { eventName: string },
+          listener: (data: object) => void,
+        ) => {
+          listeners[eventName] = listener
+          return eventName
+        },
+      },
+    })
+  }, all)
+}
+
+export const call = (page: Page, name: 'share' | 'back', text = '') =>
+  page.evaluate(([name, text]) => Reflect.get(window, name as string)(text), [name, text])
+export const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true })
+export const title = (page: Page) => page.getByRole('heading', { level: 1 })
+export const dialog = (page: Page) => page.getByRole('dialog')
+
+/** Colle un lien depuis la liste. */
+export async function paste(page: Page, link = LINK) {
+  await button(page, 'Importer une recette').click()
+  await page.getByLabel('Collez un lien').fill(link)
+}
+
+export async function importRecipe(page: Page) {
+  await paste(page)
+  await expect(title(page)).toHaveText('Aubergines laquées')
+}

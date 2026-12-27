@@ -76,6 +76,17 @@ describe('formes rencontrées sur les sites', () => {
     expect(read({ nutrition: undefined })?.calories).toBeUndefined()
   })
 
+  test('le type : la catégorie, sinon un mot-clé "dessert"', () => {
+    expect(read({ recipeCategory: ['Plats', 'Sauce'] })?.type).toBe('MAIN_COURSE')
+    expect(read({ recipeCategory: 'Entrées' })?.type).toBe('STARTER')
+    expect(read({ recipeCategory: 'Chocolat', keywords: 'hiver, dessert de Noël' })?.type).toBe('DESSERT')
+    expect(read({ recipeCategory: undefined, keywords: 'sauce tomate' })?.type).toBe('MAIN_COURSE')
+  })
+
+  test('le titre, sans les mots pour les moteurs de recherche', () => {
+    expect(read({ name: 'Tarte à l’oignon : la meilleure recette' })?.title).toBe("Tarte à l'oignon")
+  })
+
   test('la photo : une adresse, ou un objet', () => {
     const image = { '@type': 'ImageObject', url: 'http://exemple.fr/a.jpg' }
     expect(readPage(page({ ...RECIPE, image }), URL)?.image).toBe('https://exemple.fr/a.jpg')

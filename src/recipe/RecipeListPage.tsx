@@ -1,8 +1,12 @@
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { unreadable } from '../api/mine'
+import { mine } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
+import { ImportButton } from '../import/ImportButton'
+import { PendingImport } from '../import/PendingImport'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
@@ -15,6 +19,7 @@ export function RecipeListPage() {
   const { query, recipes, hasNext, loadMore } = useRecipeList()
   const [filtering, setFiltering] = useState(false)
   const navigate = useNavigate()
+  const hasMine = mine.use().length > 0
 
   const { header, bar, stuck, scrollToResults } = useStickyBar()
 
@@ -28,7 +33,7 @@ export function RecipeListPage() {
   const { recommended, types, diets, excludedAllergens, seasons, maxDuration, maxCalories } = query
   const count =
     [types, diets, excludedAllergens, seasons].flat().length +
-    [recommended, maxDuration, maxCalories].filter(Boolean).length
+    [recommended, query.mine, maxDuration, maxCalories].filter(Boolean).length
 
   return (
     <>
@@ -55,6 +60,11 @@ export function RecipeListPage() {
           <Chip pressed={recommended} onClick={() => change({ recommended: !recommended })}>
             Recommandées
           </Chip>
+          {hasMine && (
+            <Chip pressed={query.mine} onClick={() => change({ mine: !query.mine })}>
+              Mes recettes
+            </Chip>
+          )}
           {query.types.map((type) => (
             <ActiveFilter key={type} onRemove={() => change({ types: toggle(query.types, type) })}>
               {TYPE_LABELS[type]}
@@ -91,7 +101,13 @@ export function RecipeListPage() {
         </div>
       </div>
       {filtering && <FilterPanel query={query} onApply={change} onClose={() => setFiltering(false)} />}
-      <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-9 md:px-16 lg:gap-10 lg:pt-10">
+      <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-24 md:px-16 lg:gap-10 lg:pt-10">
+        <PendingImport />
+        {unreadable.use() && (
+          <p className="text-lg">
+            Vos recettes importées n'ont pas pu être lues. Fermez l'application, puis rouvrez-la.
+          </p>
+        )}
         {toBlocks(recipes).map((block) => (
           <BlockGrid key={block.featured.id} block={block} />
         ))}
@@ -105,6 +121,7 @@ export function RecipeListPage() {
             >
               Effacer les filtres
             </button>
+            <ImportButton />
           </div>
         )}
         <p role="status" className="sr-only">

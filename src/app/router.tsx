@@ -1,6 +1,7 @@
 import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'react-router'
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
+import { ImportPage, importLoader } from '../import/ImportPage'
 import { listLoader } from '../recipe/list'
 import { RecipeListPage } from '../recipe/RecipeListPage'
 import { RecipePage, recipeLoader, recipeShouldRevalidate } from '../recipe/RecipePage'
@@ -8,6 +9,8 @@ import { SettingsPage } from '../settings/SettingsPage'
 import { ShoppingPage, shoppingLoader } from '../shopping/ShoppingPage'
 import { ErrorPage } from './ErrorPage'
 import { Layout } from './Layout'
+
+let router: ReturnType<typeof createBrowserRouter>
 
 /** Du mode cuisine, on revient en haut de la fiche, pas là où on l'avait quittée. Ailleurs, la position est retrouvée. */
 function scrollKey({ key, pathname }: Location): string {
@@ -22,42 +25,52 @@ const root = (
   </>
 )
 
-export const router = createBrowserRouter(
-  [
-    {
-      element: root,
-      hydrateFallbackElement: null,
-      children: [
-        {
-          element: <Layout />,
-          children: [
-            {
-              errorElement: <ErrorPage />,
-              children: [
-                { path: '/', loader: listLoader, element: <RecipeListPage /> },
-                {
-                  path: '/recipes/:id',
-                  loader: recipeLoader,
-                  shouldRevalidate: recipeShouldRevalidate,
-                  element: <RecipePage />,
-                },
-                { path: '/favorites', loader: favoritesLoader, element: <FavoritesPage /> },
-                { path: '/shopping', loader: shoppingLoader, element: <ShoppingPage /> },
-                { path: '/settings', element: <SettingsPage /> },
-                { path: '*', element: <ErrorPage /> },
-              ],
-            },
-          ],
-        },
-        {
-          path: '/recipes/:id/cook',
-          loader: recipeLoader,
-          shouldRevalidate: recipeShouldRevalidate,
-          element: <CookPage />,
-          errorElement: <ErrorPage />,
-        },
-      ],
-    },
-  ],
-  { basename: import.meta.env.BASE_URL },
-)
+/** Les adresses des recettes importées n'existent qu'une fois celles-ci lues. */
+export function createRouter() {
+  router = createBrowserRouter(
+    [
+      {
+        element: root,
+        hydrateFallbackElement: null,
+        children: [
+          {
+            element: <Layout />,
+            children: [
+              {
+                errorElement: <ErrorPage />,
+                children: [
+                  { path: '/', loader: listLoader, element: <RecipeListPage /> },
+                  {
+                    path: '/recipes/:id',
+                    loader: recipeLoader,
+                    shouldRevalidate: recipeShouldRevalidate,
+                    element: <RecipePage />,
+                  },
+                  { path: '/favorites', loader: favoritesLoader, element: <FavoritesPage /> },
+                  { path: '/shopping', loader: shoppingLoader, element: <ShoppingPage /> },
+                  { path: '/settings', element: <SettingsPage /> },
+                  { path: '*', element: <ErrorPage /> },
+                ],
+              },
+            ],
+          },
+          {
+            path: '/recipes/:id/cook',
+            loader: recipeLoader,
+            shouldRevalidate: recipeShouldRevalidate,
+            element: <CookPage />,
+            errorElement: <ErrorPage />,
+          },
+          {
+            path: '/import',
+            loader: importLoader,
+            element: <ImportPage />,
+            errorElement: <ErrorPage />,
+          },
+        ],
+      },
+    ],
+    { basename: import.meta.env.BASE_URL },
+  )
+  return router
+}

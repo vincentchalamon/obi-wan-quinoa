@@ -1,8 +1,9 @@
 import type { MyRecipe } from '../api/mine'
 import type { RecipeType } from '../api/types'
+import type { Answers } from '../recipe/allergens'
 import { toIso } from '../recipe/duration'
 import { parseIngredient } from './ingredient'
-import { splitLine } from './line'
+import { findError, splitLine } from './line'
 import { readStep } from './steps'
 
 /** Recette lue, pas encore enregistrée. Les textes restent libres jusqu'à l'enregistrement. */
@@ -38,6 +39,18 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
     source,
     photo,
   }
+}
+
+/** Ce qui empêche d'enregistrer, dans l'ordre de l'écran. Un numéro : la ligne d'ingrédient en erreur. */
+export function findProblem(
+  { title, ingredients, steps }: Draft,
+  answers?: Answers,
+): 'TITLE' | 'INGREDIENTS' | 'STEPS' | number | undefined {
+  if (!title.trim()) return 'TITLE'
+  if (ingredients.length === 0) return 'INGREDIENTS'
+  const wrong = ingredients.findIndex(({ text, exact }) => !exact && findError(text, answers))
+  if (wrong >= 0) return wrong
+  return steps.length === 0 ? 'STEPS' : undefined
 }
 
 /** Contient un chiffre : aucun conflit possible avec le catalogue. */

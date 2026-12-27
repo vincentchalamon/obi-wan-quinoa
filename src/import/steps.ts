@@ -35,6 +35,13 @@ export function readStep(line: string): Step {
   return seconds ? { text, duration: toIso(seconds) } : { text }
 }
 
+/** "Ajouter 200 g de sucre" : ce nombre ne suivra pas les portions. */
+export function mentionsQuantity(text: string): boolean {
+  return /\d ?(?:kg|g|mg|ml|cl|dl|l|cuill\p{L}*|c\.|pinc\p{L}*|gousses?|sachets?|\p{L}*grammes?|litres?)(?![\p{L}\d])/iu.test(
+    text,
+  )
+}
+
 /** Une étape par action, avec une seule durée : le minuteur doit être le bon. */
 export function splitSteps(texts: string[]): string[] {
   return texts

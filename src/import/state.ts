@@ -1,0 +1,91 @@
+import { run, saveMine } from '../api/mine'
+import { mine } from '../api/recipes'
+import { createValue } from '../app/store'
+import { createId, type Draft, toMyRecipe } from './draft'
+import { findLink } from './link'
+import { type Failure, readLink } from './page'
+
+/** Un seul import à la fois. */
+export type Import =
+  | { status: 'READING'; link: string }
+  | { status: 'FAILED'; reason: Failure; link: string }
+  | { status: 'NO_LINK' }
+  /** Lien déjà importé. */
+  | { status: 'KNOWN'; id: string }
+  | { status: 'READY'; draft: Draft }
+
+export const importing = createValue<Import | undefined>(undefined)
+
+/** Lien partagé pendant qu'une autre recette attend d'être enregistrée. */
+export const waiting = createValue<string | undefined>(undefined)
+
+/** À attendre avant le premier affichage : Android ferme souvent une application en arrière-plan. */
+export async function loadDraft() {
+  try {
+    const draft = await run<Draft | undefined>('draft', 'readonly', (store) => store.get('current'))
+    if (draft) importing.set({ status: 'READY', draft })
+  } catch (error) {
+    console.error(error)
+  }
+  let timer: number | undefined
+  importing.subscribe(() => {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(keepDraft, importing.get()?.status === 'READY' ? 300 : 0)
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') keepDraft()
+  })
+}
+
+function keepDraft() {
+  const current = importing.get()
+  run('draft', 'readwrite', (store) =>
+    current?.status === 'READY' ? store.put(current.draft, 'current') : store.delete('current'),
+  ).catch(console.error)
+}
+
+export async function importLink(link: string) {
+  const known = findKnown(link)
+  if (known) return importing.set(known)
+  const reading: Import = { status: 'READING', link }
+  importing.set(reading)
+  const result = await readLink(link)
+  // Annulé, ou remplacé par un autre lien.
+  if (importing.get() !== reading) return
+  if ('failure' in result) return importing.set({ status: 'FAILED', reason: result.failure, link })
+  importing.set(findKnown(result.draft.source) ?? { status: 'READY', draft: result.draft })
+}
+
+function findKnown(link: string | undefined): Import | undefined {
+  const recipe = mine.get().find((recipe) => recipe.mine?.source === link)
+  return link && recipe ? { status: 'KNOWN', id: recipe.id } : undefined
+}
+
+/** Un import à terminer n'est jamais remplacé sans l'accord de l'utilisateur. */
+export function receiveText(text: string) {
+  const link = findLink(text)
+  const current = importing.get()
+  if (current?.status !== 'READY') {
+    if (link) importLink(link)
+    else importing.set({ status: 'NO_LINK' })
+  } else if (link && link !== current.draft.source) waiting.set(link)
+}
+
+export function changeDraft(changes: Partial<Draft>) {
+  const current = importing.get()
+  if (current?.status === 'READY') importing.set({ status: 'READY', draft: { ...current.draft, ...changes } })
+}
+
+/** Échoue si le stockage est plein. Répond l'identifiant de la recette. */
+export async function saveDraft(draft: Draft): Promise<string> {
+  const recipe = toMyRecipe(draft, createId(draft.title, Date.now()))
+  await saveMine(recipe)
+  // Tout de suite : fermer l'application juste après ne doit pas laisser un import à terminer.
+  await run('draft', 'readwrite', (store) => store.delete('current')).catch(console.error)
+  return recipe.id
+}
+
+/** Abandonné ou enregistré. */
+export function closeImport() {
+  importing.set(undefined)
+}

@@ -1,6 +1,7 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { countRecipes } from '../api/recipes'
+import { countRecipes, mine } from '../api/recipes'
 import { ALLERGENS, DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
+import { Choice } from '../app/Choice'
 import { IconButton } from '../app/IconButton'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
@@ -18,6 +19,7 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
     draft
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
+  const hasMine = mine.use().length > 0
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
 
   // Ouvert avant les effets des enfants : l'échelle a besoin de sa largeur pour se placer.
@@ -52,6 +54,11 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
             <Choice checked={recommended} onChange={() => change({ recommended: !recommended })}>
               Recommandées
             </Choice>
+            {hasMine && (
+              <Choice checked={draft.mine} onChange={() => change({ mine: !draft.mine })}>
+                Mes recettes
+              </Choice>
+            )}
           </Group>
           <Group title="Type de repas">
             {RECIPE_TYPES.map((type) => (
@@ -166,26 +173,5 @@ function Group({ title, value, children }: { title: string; value?: ReactNode; c
       </legend>
       <div className="flex flex-wrap gap-2">{children}</div>
     </fieldset>
-  )
-}
-
-type ChoiceProps = { checked: boolean; onChange: () => void; children: ReactNode }
-
-function Choice({ checked, onChange, children }: ChoiceProps) {
-  return (
-    <label className="relative flex min-h-11 max-w-full items-center rounded-full border-[1.5px] border-control bg-field px-4 font-semibold has-checked:border-accent has-checked:bg-accent has-checked:text-ground has-focus-visible:outline-3 has-focus-visible:outline-sun has-focus-visible:outline-offset-2">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        className="absolute inset-0 cursor-pointer opacity-0"
-      />
-      {checked && (
-        <span aria-hidden="true" className="mr-1.5">
-          ✓
-        </span>
-      )}
-      <span className="min-w-0 hyphens-auto">{children}</span>
-    </label>
   )
 }

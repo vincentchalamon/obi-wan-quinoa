@@ -11,11 +11,12 @@ type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 type Node = { [key: string]: Json }
 
 const TYPES: [RecipeType, RegExp][] = [
+  ['MAIN_COURSE', /\b(plats?|main)\b/],
   ['SAUCE', /\bsauces?\b/],
   ['DRINK', /\b(boissons?|cocktails?|drinks?|smoothies?)\b/],
   ['BREAKFAST', /\b(petit[- ]dejeuner|breakfast|brunch)\b/],
   ['SNACK', /\b(gouters?|snacks?|en-cas)\b/],
-  ['DESSERT', /\b(desserts?|gateaux?|patisseries?|biscuits?|cakes?|confiserie)\b/],
+  ['DESSERT', /\b(desserts?|gateaux?|patisseries?|biscuits?|cakes?|confiserie|douceurs?)\b/],
   ['SIDE_DISH', /\b(accompagnements?|side dish)\b/],
   ['STARTER', /\b(entrees?|aperitifs?|amuse|starters?|appetizers?|soupes?)\b/],
 ]
@@ -63,8 +64,9 @@ function readRecipe(recipe: Node, source: string): Draft {
   const nutrition = isNode(recipe.nutrition) ? toText(recipe.nutrition.calories) : ''
   const calories = Math.round(Number(/\d+(?:[.,]\d+)?/.exec(nutrition)?.[0].replace(',', '.')))
   return {
-    title: toText(recipe.name).trim(),
-    type: readType(toList(recipe.recipeCategory).map(toText).join(' ')),
+    // Certains sites ajoutent ces mots pour les moteurs de recherche.
+    title: tidyText(toText(recipe.name)).replace(/ ?: la meilleure recette.*$/i, ''),
+    type: readType(readWords(recipe.recipeCategory), readWords(recipe.keywords)),
     servings: servings >= 1 && servings <= 50 ? servings : undefined,
     minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
     calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
@@ -74,8 +76,12 @@ function readRecipe(recipe: Node, source: string): Draft {
   }
 }
 
-function readType(category: string): RecipeType {
-  return TYPES.find(([, words]) => words.test(normalize(category)))?.[0] ?? 'MAIN_COURSE'
+const readWords = (json: Json | undefined) => normalize(toList(json).map(toText).join(' '))
+
+/** Une catégorie peut ne rien dire ("Bio et veggie") : les mots-clés distinguent au moins un dessert. */
+function readType(category: string, keywords: string): RecipeType {
+  const type = TYPES.find(([, words]) => words.test(category))?.[0]
+  return type ?? (/\bdesserts?\b/.test(keywords) ? 'DESSERT' : 'MAIN_COURSE')
 }
 
 /** "Pour la pâte :" devient la précision des lignes suivantes. */

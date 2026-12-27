@@ -10,6 +10,11 @@ test('un plat vegan ne répète pas végétarien et sans lactose', () => {
 })
 
 test("les allergènes sont listés, et leur absence s'écrit", () => {
-  expect(describeAllergens(['GLUTEN', 'EGG', 'NUTS'])).toBe('Allergènes : gluten, œufs, fruits à coque')
-  expect(describeAllergens([])).toBe('Aucun des 14 allergènes majeurs')
+  expect(describeAllergens({ allergens: ['GLUTEN', 'EGG', 'NUTS'] })).toBe(
+    'Allergènes : gluten, œufs, fruits à coque',
+  )
+  expect(describeAllergens({ allergens: [] })).toBe('Aucun des 14 allergènes majeurs')
+  const mine = { unknown: [] }
+  expect(describeAllergens({ allergens: ['MILK'], mine })).toBe('Allergènes repérés : lait')
+  expect(describeAllergens({ allergens: [], mine })).toBe('Aucun allergène repéré')
 })
