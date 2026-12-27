@@ -1,0 +1,52 @@
+import type { MyRecipe } from '../api/mine'
+import type { RecipeType } from '../api/types'
+import { toIso } from '../recipe/duration'
+import { parseIngredient } from './ingredient'
+import { splitLine } from './line'
+import { readStep } from './steps'
+
+/** Recette lue, pas encore enregistrée. Les textes restent libres jusqu'à l'enregistrement. */
+export type Draft = {
+  title: string
+  type: RecipeType
+  /** Absentes : la page ne le dit pas. */
+  servings?: number
+  minutes?: number
+  calories?: number
+  ingredients: DraftLine[]
+  steps: string[]
+  source?: string
+  photo?: Blob
+}
+
+/** `exact` : texte du site, jamais retouché. Un produit inconnu n'y est qu'un doute, pas une faute de frappe. */
+export type DraftLine = { text: string; exact: boolean }
+
+export const DEFAULT_SERVINGS = 4
+
+export function toMyRecipe(draft: Draft, id: string): MyRecipe {
+  const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, source, photo } = draft
+  return {
+    id,
+    title: title.trim(),
+    type,
+    servings,
+    calories,
+    duration: minutes ? toIso(minutes * 60) : undefined,
+    ingredients: draft.ingredients.flatMap(({ text }) => splitLine(text).map(parseIngredient)),
+    steps: draft.steps.map(readStep),
+    source,
+    photo,
+  }
+}
+
+/** Contient un chiffre : aucun conflit possible avec le catalogue. */
+export function createId(title: string, now: number): string {
+  const words =
+    title
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .match(/[a-z0-9]+/g) ?? []
+  return [...words.slice(0, 6), now].join('-')
+}

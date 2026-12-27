@@ -1,0 +1,135 @@
+import { normalize } from '../api/recipes'
+import type { RecipeType } from '../api/types'
+import type { Draft } from './draft'
+import { parseIngredient, writeIngredient } from './ingredient'
+import { splitLine } from './line'
+import { splitSteps, tidyText } from './steps'
+
+/* La recette qu'un site décrit pour les moteurs de recherche : https://schema.org/Recipe, en JSON-LD. */
+
+type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
+type Node = { [key: string]: Json }
+
+const TYPES: [RecipeType, RegExp][] = [
+  ['SAUCE', /\bsauces?\b/],
+  ['DRINK', /\b(boissons?|cocktails?|drinks?|smoothies?)\b/],
+  ['BREAKFAST', /\b(petit[- ]dejeuner|breakfast|brunch)\b/],
+  ['SNACK', /\b(gouters?|snacks?|en-cas)\b/],
+  ['DESSERT', /\b(desserts?|gateaux?|patisseries?|biscuits?|cakes?|confiserie)\b/],
+  ['SIDE_DISH', /\b(accompagnements?|side dish)\b/],
+  ['STARTER', /\b(entrees?|aperitifs?|amuse|starters?|appetizers?|soupes?)\b/],
+]
+
+/** `image` : adresse de la photo du plat. */
+export type Page = { draft: Draft; image?: string }
+
+/** Rien si la page ne décrit pas de recette complète. */
+export function readPage(html: string, url: string): Page | undefined {
+  const blocks = html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)
+  const recipes = [...blocks].flatMap(([, json = '']) => findRecipes(parseJson(json)))
+  for (const recipe of recipes) {
+    const draft = readRecipe(recipe, url)
+    if (draft.ingredients.length > 0 && draft.steps.length > 0)
+      return { draft, image: readImage(recipe.image, url) }
+  }
+  return undefined
+}
+
+function parseJson(json: string): Json {
+  try {
+    // Un retour à la ligne dans un texte est interdit en JSON, mais fréquent.
+    return JSON.parse(json.replace(/\s+/g, ' '))
+  } catch {
+    return null
+  }
+}
+
+const isNode = (json: Json | undefined): json is Node =>
+  typeof json === 'object' && json !== null && !Array.isArray(json)
+const toList = (json: Json | undefined): Json[] => (Array.isArray(json) ? json : json == null ? [] : [json])
+const isA = (node: Node, type: string) => toList(node['@type']).includes(type)
+
+/** Souvent rangée dans `@graph`, ou dans la page qui la contient. */
+function findRecipes(json: Json): Node[] {
+  if (Array.isArray(json)) return json.flatMap(findRecipes)
+  if (!isNode(json)) return []
+  return isA(json, 'Recipe') ? [json] : Object.values(json).flatMap(findRecipes)
+}
+
+function readRecipe(recipe: Node, source: string): Draft {
+  const yields = toList(recipe.recipeYield).map(toText).join(' ')
+  const servings = Number(/\d+/.exec(yields)?.[0])
+  const total = readMinutes(recipe.totalTime)
+  const nutrition = isNode(recipe.nutrition) ? toText(recipe.nutrition.calories) : ''
+  const calories = Math.round(Number(/\d+(?:[.,]\d+)?/.exec(nutrition)?.[0].replace(',', '.')))
+  return {
+    title: toText(recipe.name).trim(),
+    type: readType(toList(recipe.recipeCategory).map(toText).join(' ')),
+    servings: servings >= 1 && servings <= 50 ? servings : undefined,
+    minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
+    calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
+    ingredients: readIngredients(toList(recipe.recipeIngredient ?? recipe.ingredients).map(toText)),
+    steps: splitSteps(readInstructions(recipe.recipeInstructions)),
+    source,
+  }
+}
+
+function readType(category: string): RecipeType {
+  return TYPES.find(([, words]) => words.test(normalize(category)))?.[0] ?? 'MAIN_COURSE'
+}
+
+/** "Pour la pâte :" devient la précision des lignes suivantes. */
+export function readIngredients(texts: string[]): Draft['ingredients'] {
+  let use = ''
+  return texts
+    .flatMap((text) => text.split('\n'))
+    .map(tidyText)
+    .flatMap((line) => {
+      const title = /^(pour (?:la |le |les |l'|un |une )?[^\d:]+)(:?)$/i.exec(line)
+      if (title?.[1] && (title[2] || !parseIngredient(line).quantity)) {
+        use = title[1].trim().toLowerCase()
+        return []
+      }
+      return splitLine(line).flatMap((part) => {
+        const ingredient = parseIngredient(part)
+        if (!/\p{L}/u.test(ingredient.name)) return []
+        const { name, precision = '' } = ingredient
+        const precise = use && !/\bpour /i.test(`${name} ${precision}`)
+        return writeIngredient(
+          precise ? { ...ingredient, precision: [precision, use].filter(Boolean).join(', ') } : ingredient,
+        )
+      })
+    })
+    .map((text) => ({ text, exact: true }))
+}
+
+/** Texte, liste de textes, d'étapes, ou de parties qui contiennent des étapes. */
+function readInstructions(json: Json | undefined): string[] {
+  return toList(json).flatMap((step) => {
+    if (!isNode(step)) return toText(step)
+    if (step.itemListElement) return readInstructions(step.itemListElement)
+    return toText(step.text ?? step.name)
+  })
+}
+
+/** Arrondies à 5 min. */
+function readMinutes(json: Json | undefined): number {
+  const [, days = 0, hours = 0, minutes = 0] =
+    /P.*?(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:[\d.]+S)?$/.exec(toText(json)) ?? []
+  return Math.ceil((Number(days) * 1440 + Number(hours) * 60 + Number(minutes)) / 5) * 5
+}
+
+function readImage(json: Json | undefined, url: string): string | undefined {
+  const [image] = toList(json)
+  const address = isNode(image) ? (image.url ?? image.contentUrl) : image
+  if (typeof address !== 'string') return undefined
+  return new URL(address, url).href.replace(/^http:/, 'https:')
+}
+
+/** Balises et entités HTML s'y glissent souvent. */
+function toText(json: Json | undefined): string {
+  const text = typeof json === 'string' ? json : typeof json === 'number' ? String(json) : ''
+  if (!/[<&]/.test(text)) return text
+  const lines = text.replace(/<(br|\/p|\/li|\/div)\b[^>]*>/gi, '\n')
+  return new DOMParser().parseFromString(lines, 'text/html').body.textContent ?? ''
+}
