@@ -108,6 +108,25 @@ test("l'en-tête suit le défilement, avec un retour et le titre", async ({ page
   await expect(page).toHaveURL('/?type=DESSERT')
 })
 
+test("l'en-tête apparaît même si le titre sort de l'écran dès l'ouverture", async ({ page }) => {
+  // Page rouverte déjà défilée : le navigateur annonce d'un coup le titre visible, puis sorti.
+  await page.addInitScript(() => {
+    window.IntersectionObserver = class extends IntersectionObserver {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        const all: IntersectionObserverEntry[] = []
+        super((entries, observer) => {
+          all.push(...entries)
+          if (all.length > 1) callback(all, observer)
+        }, options)
+      }
+    }
+  })
+  await page.goto('/recipes/riz-au-lait')
+  await expect(page.getByRole('heading', { name: 'Préparation' })).toBeVisible()
+  await scrollToEnd(page)
+  await expect(page.getByRole('link', { name: 'Retour aux recettes' })).toBeInViewport({ ratio: 1 })
+})
+
 test('le mode cuisine est toujours à portée', async ({ page }) => {
   await page.goto('/recipes/risotto-aux-champignons')
   const cook = page.getByRole('link', { name: 'Mode cuisine' })

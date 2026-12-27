@@ -41,9 +41,11 @@ export function RecipeTopBar({ recipe: { id, title }, back }: TopBarProps) {
   useEffect(() => {
     const heading = document.querySelector('h1')
     if (!heading) return
-    const observer = new IntersectionObserver(
-      ([entry]) => entry && setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    )
+    const observer = new IntersectionObserver((entries) => {
+      // Plusieurs relevés peuvent arriver d'un coup : seul le dernier est à jour.
+      const entry = entries.at(-1)
+      if (entry) setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0)
+    })
     observer.observe(heading)
     return () => observer.disconnect()
   }, [])
