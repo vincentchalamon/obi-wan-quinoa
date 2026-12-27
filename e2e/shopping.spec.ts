@@ -5,7 +5,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const article = (page: Page, name: string | RegExp) => page.getByRole('checkbox', { name })
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ has: article(page, name) })
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
-const navLink = (page: Page) => page.getByRole('navigation').getByRole('link', { name: 'Courses' })
+const navLink = (page: Page) => page.getByRole('link', { name: /^Courses/ })
 const checkedBefore = (page: Page) => page.locator('summary')
 
 async function add(page: Page, id: string, servings: number) {

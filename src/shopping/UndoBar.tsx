@@ -7,7 +7,7 @@ export function UndoBar() {
   return (
     <div role="status">
       {last && (
-        <div className="flex flex-wrap items-center justify-end gap-x-3 bg-brand-deep py-2 pr-[max(0.5rem,var(--safe-right))] pl-[max(1rem,var(--safe-left))] text-white md:pb-[calc(var(--safe-bottom)+0.5rem)]">
+        <div className="flex flex-wrap items-center justify-end gap-x-3 bg-brand-deep py-2 pr-[max(0.5rem,var(--safe-right))] pl-[max(1rem,var(--safe-left))] text-white pb-[calc(var(--safe-bottom)+0.5rem)]">
           <p className="min-w-0 flex-[1_1_10rem] leading-snug">{last.message}</p>
           <button
             type="button"

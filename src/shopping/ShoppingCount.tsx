@@ -5,10 +5,14 @@ export function describeCount(count: number): string {
   return `${count} ${count > 1 ? 'articles' : 'article'} à prendre`
 }
 
+/** Lignes de la liste qui restent à prendre. */
+export function useShoppingCount(): number {
+  return toRows(shopping.use().items.filter(({ checked }) => !checked)).length
+}
+
 /** Nom du lien dans la navigation, avec ce qu'il reste à prendre. */
 export function ShoppingCount({ label }: { label: string }) {
-  const { items } = shopping.use()
-  const count = toRows(items.filter(({ checked }) => !checked)).length
+  const count = useShoppingCount()
   if (count === 0) return label
 
   return (

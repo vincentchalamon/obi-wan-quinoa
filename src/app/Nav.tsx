@@ -1,7 +1,8 @@
-import type { MouseEvent } from 'react'
+import { type MouseEvent, useRef } from 'react'
 import { NavLink } from 'react-router'
 import { settings } from '../settings/settings'
-import { ShoppingCount } from '../shopping/ShoppingCount'
+import { CartIcon } from '../shopping/CartIcon'
+import { describeCount, ShoppingCount, useShoppingCount } from '../shopping/ShoppingCount'
 import { scrollToTop } from './BackToTop'
 
 const LINKS = [
@@ -24,24 +25,86 @@ function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
   scrollToTop()
 }
 
-/** Navigation du bas, sur téléphone. */
-export function BottomNav() {
+/** Sur téléphone, la navigation est dans un menu. */
+export function MenuButton() {
+  const dialog = useRef<HTMLDialogElement>(null)
+
   return (
-    <nav
-      aria-label="Navigation principale"
-      className="grid auto-cols-fr grid-flow-col overflow-hidden border-line border-t bg-surface pb-(--safe-bottom) md:hidden"
-    >
-      {useLinks().map(({ to, label }) => (
-        <NavLink
-          key={to}
-          to={to}
-          onClick={onNavigate}
-          className="flex min-h-16 items-center justify-center text-[min(1rem,5vw)] font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
+    <>
+      <button
+        type="button"
+        aria-label="Menu"
+        onClick={() => dialog.current?.showModal()}
+        className="-ml-2.5 flex size-11 shrink-0 items-center justify-center md:hidden"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          className="size-6.5"
         >
-          {to === '/shopping' ? <ShoppingCount label={label} /> : label}
-        </NavLink>
-      ))}
-    </nav>
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <dialog
+        ref={dialog}
+        closedby="any"
+        aria-label="Menu"
+        className="m-0 h-full max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60"
+      >
+        <p className="bg-brand px-4 pt-[calc(var(--safe-top)+1rem)] pb-4 font-semibold text-sun">
+          Obi-Wan Quinoa
+        </p>
+        <nav
+          aria-label="Navigation principale"
+          className="flex flex-col py-2 pl-(--safe-left) [&>:last-child]:mt-2 [&>:last-child]:border-line [&>:last-child]:border-t"
+        >
+          {useLinks().map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={(event) => {
+                dialog.current?.close()
+                onNavigate(event)
+              }}
+              className="flex min-h-14 items-center px-4 font-semibold text-lg aria-[current=page]:bg-tint aria-[current=page]:font-bold aria-[current=page]:text-accent"
+            >
+              {to === '/shopping' ? <ShoppingCount label={label} /> : label}
+            </NavLink>
+          ))}
+        </nav>
+      </dialog>
+    </>
+  )
+}
+
+/** Sur téléphone, les courses à un geste, avec ce qu'il reste à prendre. */
+export function CartLink() {
+  const count = useShoppingCount()
+  if (!settings.use().shopping) return null
+
+  return (
+    <NavLink
+      to="/shopping"
+      className="relative -mr-2.5 flex size-11 shrink-0 items-center justify-center rounded-full aria-[current=page]:bg-brand-raised md:hidden"
+    >
+      <CartIcon className="size-6.5" />
+      <span className="sr-only">Courses</span>
+      {count > 0 && (
+        <>
+          <span
+            aria-hidden="true"
+            className="absolute -top-0.5 -right-0.5 min-w-[1.6em] rounded-full bg-sun px-[0.35em] text-center font-bold text-ink text-xs leading-[1.6]"
+          >
+            {count}
+          </span>{' '}
+          <span className="sr-only">{describeCount(count)}</span>
+        </>
+      )}
+    </NavLink>
   )
 }
 

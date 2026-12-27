@@ -20,10 +20,15 @@ Règles d'affichage :
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
 - L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
 
+Navigation :
+
+- Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste, les favoris, les courses et les réglages : une recette n'a que son retour. Pas de barre d'onglets.
+- Sur écran large : les liens sont visibles en haut, sans menu ni panier.
+
 Recettes en cours :
 
 - Une recette est en cours dès une étape passée ou un minuteur lancé, jusqu'à "Terminer", "Abandonner" ou 12 h sans y toucher.
-- Elles partagent un panneau avec les minuteurs, au-dessus de la navigation. Réduit par défaut, il garde la même hauteur quel que soit leur nombre : l'étape doit rester lisible. Il montre le minuteur le plus proche de la fin, toutes recettes confondues.
+- Elles partagent un panneau avec les minuteurs, en bas de l'écran. Réduit par défaut, il garde la même hauteur quel que soit leur nombre : l'étape doit rester lisible. Il montre le minuteur le plus proche de la fin, toutes recettes confondues.
 - On l'ouvre en glissant, ou en touchant sa barre. Choisir une recette ou un minuteur le réduit. Sur grand écran, en mode cuisine, il est toujours ouvert.
 - Ouvert : tous les minuteurs de la recette affichée (fiche ou mode cuisine), puis les autres recettes, dans l'ordre où elles ont commencé, chacune avec son prochain minuteur et leur nombre. La recette affichée n'est jamais dans la liste.
 - Un minuteur terminé s'affiche toujours au-dessus, même panneau réduit.
