@@ -49,7 +49,7 @@ const BOOK = page([
   line(0.05, 0.29, 'PRÉPARATION : 2O min'),
   line(0.05, 0.36, '• 12o g de beurre'),
   line(0.06, 0.4, 'mou'),
-  line(0.05, 0.44, '• 3 œufs'),
+  line(0.05, 0.44, '3 œufs'),
   line(0.05, 0.52, 'POUR LA CRÈME'),
   line(0.05, 0.56, 'AU CAFÉ'),
   line(0.05, 0.6, '• 1o cl de lait'),

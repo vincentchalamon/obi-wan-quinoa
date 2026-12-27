@@ -301,6 +301,9 @@ function readList(lines: Line[]): Texts {
   return readBullets(lines) ?? readAmounts(lines)
 }
 
+/** La suite est sur la ligne d'après. */
+const OPEN = /(?:[,+(]| (?:ou|et|de|à|soit|environ)| d['’])$/i
+
 /** Une puce commence un ingrédient. Le reste le continue, nomme une partie, ou n'en est pas un : "Cuisson : 20 min". */
 function readBullets(lines: Line[]): Texts | undefined {
   const isIngredient = ({ text }: Line) => isUnderstood(text) && !!parseIngredient(text).quantity
@@ -315,7 +318,10 @@ function readBullets(lines: Line[]): Texts | undefined {
     const isNear = previous?.last.page === line.page && line.y - previous.last.y < previous.last.height * 3.5
     // "1 œuf entier", puis "+ 2 jaunes d'œufs"
     const added = /^\+ ?(?=\d)/.exec(line.text)
-    if (line.isBullet || added) items.push({ text: line.text.slice(added?.[0].length ?? 0), last: line })
+    // La puce n'a pas été lue. Pas après "300 g de chocolat ou".
+    const isNew = /^\d/.test(line.text) && isIngredient(line) && !OPEN.test(previous?.text ?? '')
+    if (line.isBullet || added || (isNear && isNew))
+      items.push({ text: line.text.slice(added?.[0].length ?? 0), last: line })
     else if (previous?.isPart && isNear && isUpper(previous.text) === isUpper(line.text)) {
       previous.text += ` ${line.text}`
       previous.last = line
