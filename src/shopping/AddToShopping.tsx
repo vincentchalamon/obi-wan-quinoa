@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router'
 import type { Recipe } from '../api/types'
 import { formatServings } from '../recipe/servings'
+import { CartIcon } from './CartIcon'
 import { addRecipe, findServings, type Item, removeRecipe } from './shopping'
 import { shop, shopping } from './state'
 
@@ -38,18 +39,7 @@ export function AddToShopping({ recipe, servings }: { recipe: Recipe; servings: 
           onClick={add}
           className={`${FILLED} flex min-h-13 grow items-center justify-center gap-2.5 px-5 py-2 text-[1.0625rem]`}
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="size-6 shrink-0"
-          >
-            <path d="M3.5 10h17l-1.7 9.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8zM8 10l3-6M16 10l-3-6" />
-          </svg>
+          <CartIcon className="size-6 shrink-0" />
           Ajouter aux courses
         </button>
       ) : (

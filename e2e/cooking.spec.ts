@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { openMenu } from './navigation'
 
 const RECIPE = '/recipes/pancakes-aux-noix'
 const step = (page: Page) => page.getByRole('heading', { level: 1 })
@@ -312,6 +313,7 @@ test('un minuteur se termine sur un autre écran', async ({ page }) => {
   await button(page, 'Lancer un minuteur de 2 min').click()
   await expect(panel(page)).toContainText('Étape 5')
   await page.getByRole('link', { name: 'Toutes les recettes' }).click()
+  await openMenu(page)
   await page.getByRole('link', { name: 'Réglages' }).click()
   expect(await ringing(page)).toBe(0)
 

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { openMenu } from '../navigation'
 
 /** L'application web installable, sur le même sous-chemin que GitHub Pages. */
 
@@ -28,6 +29,7 @@ test('tout fonctionne sans connexion, même une recette jamais ouverte', async (
 
 test('toucher "Recettes" sur la liste garde les filtres', async ({ page }) => {
   await page.goto('?q=houmous')
+  await openMenu(page)
   await page.getByRole('link', { name: 'Recettes', exact: true }).click()
   await expect(page).toHaveURL(/q=houmous$/)
 })

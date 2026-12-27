@@ -197,20 +197,16 @@ test("au retour d'une fiche, la position est retrouvée", async ({ page }) => {
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(2)
 })
 
-test('retour en haut, par le bouton et par "Recettes"', async ({ page }) => {
+test('retour en haut, sans perdre les filtres', async ({ page }) => {
   await page.goto('/?diet=VEGETARIAN')
   const up = page.getByRole('button', { name: 'Revenir en haut de la liste' })
   await expect(cards(page).first()).toBeVisible()
   await expect(up).toBeHidden()
-  for (const target of [up, page.getByRole('link', { name: 'Recettes', exact: true })]) {
-    await scrollToEnd(page)
-    // Sur tablette, la navigation est en haut de la page : seul le bouton sert.
-    if (!(await target.isVisible())) continue
-    await target.click()
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
-    await expect(up).toBeHidden()
-    await expect(page).toHaveURL('/?diet=VEGETARIAN')
-  }
+  await scrollToEnd(page)
+  await up.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(up).toBeHidden()
+  await expect(page).toHaveURL('/?diet=VEGETARIAN')
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

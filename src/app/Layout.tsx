@@ -2,7 +2,6 @@ import { Outlet, useMatch } from 'react-router'
 import { TimerDock } from '../cooking/TimerDock'
 import { UndoBar } from '../shopping/UndoBar'
 import { BackToTop } from './BackToTop'
-import { BottomNav } from './Nav'
 
 export function Layout() {
   const onList = useMatch('/')
@@ -17,10 +16,11 @@ export function Layout() {
       <div className="sticky bottom-0 z-10 print:hidden">
         {onList && <BackToTop />}
         {onShopping && <UndoBar />}
-        <div className="not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) md:not-empty:pb-(--safe-bottom)">
+        <div className="peer not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) not-empty:pb-(--safe-bottom)">
           <TimerDock recipeId={onRecipe?.params.id} />
         </div>
-        <BottomNav />
+        {/* Sous les boutons du téléphone, rien ne défile et rien n'est posé. */}
+        <div className="h-(--safe-bottom) bg-ground peer-not-empty:hidden" />
       </div>
     </div>
   )
