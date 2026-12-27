@@ -10,9 +10,11 @@ export async function readPhotos(
   photos: Blob[],
   signal: AbortSignal,
 ): Promise<{ drafts: Draft[] } | { failure: ReadingFailure }> {
+  signal.throwIfAborted()
   const worker = new Worker(new URL('./photo.worker.ts', import.meta.url), { type: 'module' })
-  signal.addEventListener('abort', () => worker.terminate())
   const answer = await new Promise<Answer>((resolve, reject) => {
+    // Un worker arrêté ne répond plus : la promesse resterait en attente.
+    signal.addEventListener('abort', () => reject(signal.reason))
     worker.onmessage = ({ data }: MessageEvent<Answer>) => resolve(data)
     worker.onerror = reject
     worker.postMessage(photos)

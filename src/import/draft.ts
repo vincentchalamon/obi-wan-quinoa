@@ -27,9 +27,9 @@ export type Draft = {
 
 /**
  * `BROKEN` : pas un PDF, ou protégé. `NO_TEXT` : un PDF d'images. `UNREADABLE` : aucune recette reconnue. `CRASHED` : la
- * lecture elle-même.
+ * lecture elle-même. `MIXED` : un PDF avec d'autres fichiers.
  */
-export type ReadingFailure = 'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'CRASHED'
+export type ReadingFailure = 'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'CRASHED' | 'MIXED'
 
 /** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
 export type DraftStep = { text: string; from?: number; excerpt?: Excerpt }

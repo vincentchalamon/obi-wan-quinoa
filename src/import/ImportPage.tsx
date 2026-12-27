@@ -103,6 +103,10 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
     title: 'La lecture a échoué',
     text: 'Vérifiez la connexion, puis réessayez, ou choisissez un autre fichier.',
   },
+  MIXED: {
+    title: 'Trop de fichiers à la fois',
+    text: 'Choisissez un seul PDF, ou seulement des photos.',
+  },
   NO_TEXT: {
     title: 'Aucun texte dans ce PDF',
     text: 'Il contient des images de pages. Prenez-les en photo, ou choisissez leurs photos.',

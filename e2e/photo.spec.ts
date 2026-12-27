@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { button, chooseFiles, dialog, install, photograph, title } from './importing'
+import { button, chooseFiles, dialog, install, photograph, print, title } from './importing'
 
 test.beforeEach(async ({ page }) => {
   // La lecture prend quelques secondes.
@@ -67,10 +67,18 @@ test('une photo sans recette le dit, et propose de recommencer', async ({ page }
   await expect(button(page, 'Prendre une photo')).toBeVisible()
 })
 
+test('un PDF avec des photos est refusé, sans rien ignorer en silence', async ({ page }) => {
+  const pdf = { name: 'recette.pdf', mimeType: 'application/pdf', buffer: await print(page, COOKIES) }
+  await chooseFiles(page, [await photograph(page, COOKIES), pdf])
+  await expect(title(page)).toHaveText('Trop de fichiers à la fois')
+  await expect(button(page, 'Choisir une photo ou un PDF')).toBeVisible()
+})
+
 test('annuler arrête la lecture', async ({ page }) => {
   await chooseFiles(page, [await photograph(page, COOKIES)])
   await button(page, 'Annuler').click()
   await expect(page).toHaveURL('/')
+  await expect.poll(() => page.workers().length).toBe(0)
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

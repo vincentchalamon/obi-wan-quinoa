@@ -65,6 +65,7 @@ export async function importLink(link: string) {
 /** Un PDF, ou une photo par page. */
 export async function importFiles(files: File[]) {
   const pdf = files.find(({ type, name }) => type === 'application/pdf' || /\.pdf$/i.test(name))
+  if (pdf && files.length > 1) return importing.set({ status: 'UNREAD', reason: 'MIXED' })
   const from = pdf?.name ?? (files.length > 1 ? `${files.length} photos` : 'Votre photo')
   const reading: Import = { status: 'READING', from }
   importing.set(reading)
@@ -75,7 +76,7 @@ export async function importFiles(files: File[]) {
     ? import('./pdf').then(({ readPdf }) => readPdf(pdf))
     : import('./photo').then(({ readPhotos }) => readPhotos(files, reader.signal))
   ).catch((error) => {
-    console.error(error)
+    if (!reader.signal.aborted) console.error(error)
     return { failure: 'CRASHED' as const }
   })
   stop()
