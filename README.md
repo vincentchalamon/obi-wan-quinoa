@@ -23,7 +23,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.
-- Sur Android, import d'une recette depuis un site : Partager, puis Obi-Wan Quinoa. Elle se corrige avant d'être enregistrée, et reste sur le téléphone.
+- Sur Android, import d'une recette depuis un site : Partager, puis Obi-Wan Quinoa. Elle se corrige, se modifie ou se supprime, et reste sur le téléphone.
 
 ## Dans un navigateur
 

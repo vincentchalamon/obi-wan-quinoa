@@ -40,8 +40,10 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
     const events = [{ name: 'addListener' }, ...promise('removeListener')]
     const listeners: Record<string, (data: object) => void> = {}
     const calls: string[] = []
+    const alarms: Record<number, number> = {}
     Object.assign(window, {
       calls,
+      alarms,
       sites,
       share: (text: string) => listeners.receive?.({ text }),
       back: () => listeners.backButton?.({ canGoBack: true }),
@@ -52,10 +54,19 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
           { name: 'SharedText', methods: events },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
-          { name: 'Timers', methods: [...promise('checkPermissions', 'requestPermissions'), ...events] },
+          {
+            name: 'Timers',
+            methods: [...promise('checkPermissions', 'requestPermissions', 'schedule', 'cancel'), ...events],
+          },
         ],
-        nativePromise: async (plugin: string, _method: string, options: { url: string }) => {
-          if (plugin !== 'CapacitorHttp') return { notifications: 'denied' }
+        nativePromise: async (
+          plugin: string,
+          method: string,
+          options: { url: string; id: number; step: number },
+        ) => {
+          if (method === 'schedule') alarms[options.id] = options.step + 1
+          if (method === 'cancel') delete alarms[options.id]
+          if (plugin !== 'CapacitorHttp') return { notifications: 'granted' }
           calls.push(options.url)
           const site = sites[options.url]
           if (!site) throw new Error('Unable to resolve host')

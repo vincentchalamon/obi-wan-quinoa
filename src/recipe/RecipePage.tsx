@@ -5,6 +5,7 @@ import {
   type ShouldRevalidateFunctionArgs,
   useLoaderData,
   useLocation,
+  useNavigate,
   useSearchParams,
 } from 'react-router'
 import { findRecipe, mine } from '../api/recipes'
@@ -46,6 +47,7 @@ export function recipeShouldRevalidate({ currentUrl, nextUrl }: ShouldRevalidate
 export function RecipePage() {
   const { id } = useLoaderData<typeof recipeLoader>()
   const { state } = useLocation()
+  const navigate = useNavigate()
   // Une réponse sur un produit inconnu change ses allergènes.
   mine.use()
   const recipe = findRecipe(id)
@@ -69,6 +71,17 @@ export function RecipePage() {
         <>
           <CookActions key={id} recipe={recipe} />
           <FavoriteButton recipe={recipe} />
+          {recipe.mine && (
+            <IconButton
+              label="Modifier"
+              path="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"
+              onClick={() =>
+                navigate(`/recipes/${id}/edit`, {
+                  state: { fromParent: true, fromList: !!state?.fromParent },
+                })
+              }
+            />
+          )}
           <IconButton
             label="Enregistrer en PDF"
             path="M12 4v11m-5-5 5 5 5-5M5 20h14"

@@ -1,6 +1,7 @@
 import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'react-router'
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
+import { EditPage, editLoader } from '../import/EditPage'
 import { ImportPage, importLoader } from '../import/ImportPage'
 import { useGiveUp } from '../import/state'
 import { listLoader } from '../recipe/list'
@@ -64,6 +65,12 @@ export function createRouter() {
             loader: recipeLoader,
             shouldRevalidate: recipeShouldRevalidate,
             element: <CookPage />,
+            errorElement: <ErrorPage />,
+          },
+          {
+            path: '/recipes/:id/edit',
+            loader: editLoader,
+            element: <EditPage />,
             errorElement: <ErrorPage />,
           },
           {

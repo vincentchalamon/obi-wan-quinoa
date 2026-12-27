@@ -74,13 +74,15 @@ type ConfirmProps = {
   title: string
   /** Libellé du bouton qui engage. */
   action: string
+  /** Libellé du refus. */
+  cancel?: string
   onConfirm: () => void
   onClose: () => void
   children: ReactNode
 }
 
 /** Demande un accord avant de perdre quelque chose. Le retour et la croix valent un refus. */
-export function Confirm({ title, action, onConfirm, onClose, children }: ConfirmProps) {
+export function Confirm({ title, action, cancel = 'Continuer', onConfirm, onClose, children }: ConfirmProps) {
   return (
     <Sheet title={title} onClose={onClose}>
       <p className="text-lg">{children}</p>
@@ -90,7 +92,7 @@ export function Confirm({ title, action, onConfirm, onClose, children }: Confirm
           onClick={closeSheet}
           className="min-h-14 flex-[1_1_8rem] rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem]"
         >
-          Continuer
+          {cancel}
         </button>
         <button
           type="button"

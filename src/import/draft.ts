@@ -1,8 +1,8 @@
 import type { MyRecipe } from '../api/mine'
 import type { RecipeType } from '../api/types'
 import type { Answers } from '../recipe/allergens'
-import { toIso } from '../recipe/duration'
-import { parseIngredient } from './ingredient'
+import { parseDuration, toIso } from '../recipe/duration'
+import { parseIngredient, writeIngredient } from './ingredient'
 import { findError, splitLine } from './line'
 import { readStep } from './steps'
 
@@ -15,10 +15,13 @@ export type Draft = {
   minutes?: number
   calories?: number
   ingredients: DraftLine[]
-  steps: string[]
+  steps: DraftStep[]
   source?: string
   photo?: Blob
 }
+
+/** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
+export type DraftStep = { text: string; from?: number }
 
 /** `exact` : texte du site, jamais retouché. Un produit inconnu n'y est qu'un doute, pas une faute de frappe. */
 export type DraftLine = { text: string; exact: boolean }
@@ -35,9 +38,19 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
     calories,
     duration: minutes ? toIso(minutes * 60) : undefined,
     ingredients: draft.ingredients.flatMap(({ text }) => splitLine(text).map(parseIngredient)),
-    steps: draft.steps.map(readStep),
+    steps: draft.steps.map(({ text }) => readStep(text)),
     source,
     photo,
+  }
+}
+
+/** L'inverse de `toMyRecipe`. Les textes ont déjà été acceptés : aucun ne bloque tant qu'il ne change pas. */
+export function toDraft({ duration, ingredients, steps, ...recipe }: MyRecipe): Draft {
+  return {
+    ...recipe,
+    minutes: duration ? parseDuration(duration) / 60 : undefined,
+    ingredients: ingredients.map((ingredient) => ({ text: writeIngredient(ingredient), exact: true })),
+    steps: steps.map(({ text }, from) => ({ text, from })),
   }
 }
 

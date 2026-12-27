@@ -40,6 +40,17 @@ export async function loadMine() {
   products.subscribe(publish)
 }
 
+export function findMine(id: string): MyRecipe | undefined {
+  return stored.find((recipe) => recipe.id === id)
+}
+
+/** Définitif. */
+export async function removeMine(id: string) {
+  await run('recipes', 'readwrite', (store) => store.delete(id))
+  stored = stored.filter((recipe) => recipe.id !== id)
+  publish()
+}
+
 /** Échoue si le stockage est plein. */
 export async function saveMine(recipe: MyRecipe) {
   const old = stored.find(({ id }) => id === recipe.id)

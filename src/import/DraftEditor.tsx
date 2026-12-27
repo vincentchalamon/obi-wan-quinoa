@@ -23,12 +23,17 @@ type Props = {
   onChange: (changes: Partial<Draft>) => void
   close: { label: string; act: () => void }
   onSave: () => void
+  /** En haut de la page. */
+  notice?: string
   /** L'enregistrement a échoué. */
   failure?: ReactNode
+  /** En bas de la page. */
+  children?: ReactNode
 }
 
 /** Tous les textes d'une recette, à corriger. Toucher une ligne ouvre son éditeur. */
-export function DraftEditor({ heading, draft, onChange, close, onSave, failure }: Props) {
+export function DraftEditor(props: Props) {
+  const { heading, draft, onChange, close, onSave, notice, failure, children } = props
   const { answers } = products.use()
   const page = useRef<HTMLElement>(null)
   const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
@@ -68,6 +73,11 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
             {problem === 'TITLE' && <p className="font-semibold">Donnez un titre à la recette.</p>}
           </div>
         </header>
+        {notice && (
+          <p className="mx-auto mt-6 max-w-3xl px-4">
+            <span className="block rounded-2xl bg-tint px-4 py-3">{notice}</span>
+          </p>
+        )}
         <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
           <Field label="Type">
             {(id) => (
@@ -140,7 +150,7 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
             {steps.map((step, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à l'étape qui prend la place
               <li key={index} className="border-line border-t">
-                <StepRow text={step} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
+                <StepRow text={step.text} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
               </li>
             ))}
           </ol>
@@ -151,6 +161,7 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
             Ajouter une étape
           </AddButton>
         </section>
+        {children && <div className="mx-auto max-w-3xl px-4 pt-3">{children}</div>}
       </main>
       <ActionBar>
         {failure}
@@ -172,8 +183,13 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure }
       {editing?.list === 'steps' && (
         <StepEditor
           onClose={stopEditing}
-          line={steps[editing.index]}
-          onSave={(lines) => onChange({ steps: steps.toSpliced(editing.index, 1, ...lines) })}
+          line={steps[editing.index]?.text}
+          onSave={([first, ...others]) => {
+            // La première garde sa place dans une recette en cours, les autres sont nouvelles.
+            const lines = first ? [{ ...steps[editing.index], text: first }] : []
+            const added = others.map((text) => ({ text }))
+            onChange({ steps: steps.toSpliced(editing.index, 1, ...lines, ...added) })
+          }}
         />
       )}
     </>
