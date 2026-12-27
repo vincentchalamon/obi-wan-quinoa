@@ -32,6 +32,10 @@ describe('recherche et filtres', () => {
     expect(find('q=pois')).toEqual(['curry-de-legumes', 'houmous'])
   })
 
+  test('sans accents, "pâtes" trouve aussi "pâte brisée" : accepté', () => {
+    expect(find('q=pâtes')).toEqual(['curry-de-legumes', 'tarte-aux-poireaux', 'tarte-aux-pommes'])
+  })
+
   test('tous les mots cherchés sont présents', () => {
     expect(find('q=chocolat+framboise')).toEqual(['verrine-chocolat-framboise'])
     expect(find('q=chocolat+poireau')).toEqual([])
