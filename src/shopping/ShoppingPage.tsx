@@ -13,6 +13,7 @@ import {
   addArticle,
   check,
   describeRow,
+  findLastDrop,
   findRecipes,
   type Item,
   type Row,
@@ -33,6 +34,7 @@ export function ShoppingPage() {
   const [putAway, setPutAway] = useState(() => items.filter(({ checked }) => checked).map(({ id }) => id))
   const isPutAway = ({ id, checked }: { id: string; checked: boolean }) => checked && putAway.includes(id)
   const aisles = toAisles(items.filter((item) => !isPutAway(item)))
+  const lastDrop = findLastDrop(items)
   const checkedBefore = toRows(items.filter(isPutAway))
 
   function toggle({ ids, checked }: Row) {
@@ -47,7 +49,7 @@ export function ShoppingPage() {
         <AddArticle />
       </PageHeader>
       <p role="status" className="sr-only">
-        {items.some(({ dropped }) => dropped) && "Retiré. Le bouton permet encore d'annuler."}
+        {lastDrop && `Retiré : ${lastDrop.label}. Le bouton permet encore d'annuler.`}
       </p>
       <main className="mx-auto max-w-7xl px-4 pt-5 pb-5 md:px-16 lg:pt-10">
         {items.length === 0 ? (
@@ -199,7 +201,7 @@ function Rows({ rows, onToggle }: { rows: Row[]; onToggle: (row: Row) => void })
               <Remove
                 label={name}
                 at={row.dropped?.at}
-                onDrop={() => drop(by, ({ id }) => row.ids.includes(id))}
+                onDrop={() => drop(by, name, ({ id }) => row.ids.includes(id))}
                 onUndo={() => undoDrop(by)}
               />
             )}
@@ -254,26 +256,37 @@ function DropButtons() {
   return (
     <div className="flex flex-col gap-3">
       {(partial || isDropping) && (
-        <DropButton by="checked" match={({ checked }) => checked} className="bg-accent text-ground">
+        <DropButton
+          by="checked"
+          label="articles cochés"
+          match={({ checked }) => checked}
+          className="bg-accent text-ground"
+        >
           Retirer les articles cochés
         </DropButton>
       )}
-      <DropButton by="all" match={() => true} className="bg-danger text-ground">
+      <DropButton by="all" label="toute la liste" match={() => true} className="bg-danger text-ground">
         Vider la liste
       </DropButton>
     </div>
   )
 }
 
-type DropButtonProps = { by: string; match: (item: Item) => boolean; className: string; children: string }
+type DropButtonProps = {
+  by: string
+  label: string
+  match: (item: Item) => boolean
+  className: string
+  children: string
+}
 
-function DropButton({ by, match, className, children }: DropButtonProps) {
+function DropButton({ by, label, match, className, children }: DropButtonProps) {
   const at = shopping.use().items.find(({ dropped }) => dropped?.by === by)?.dropped?.at
 
   return (
     <button
       type="button"
-      onClick={() => (at ? undoDrop(by) : drop(by, match))}
+      onClick={() => (at ? undoDrop(by) : drop(by, label, match))}
       data-undo={at ? 'shopping' : undefined}
       className={`relative min-h-13 overflow-hidden rounded-full px-5 py-2 font-bold text-[1.0625rem] ${at ? 'bg-tint text-accent' : className}`}
     >
@@ -327,7 +340,12 @@ function ShoppingRecipe({ recipe, servings }: { recipe: Recipe; servings: number
         </span>
       </Link>
       {(!gone || own) && (
-        <Remove label={title} at={own?.at} onDrop={() => drop(by, isOwn)} onUndo={() => undoDrop(by)} />
+        <Remove
+          label={title}
+          at={own?.at}
+          onDrop={() => drop(by, title, isOwn)}
+          onUndo={() => undoDrop(by)}
+        />
       )}
     </li>
   )

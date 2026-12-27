@@ -120,6 +120,7 @@ test('retirer plusieurs articles : rien ne bouge avant la fin du dernier', async
   await button(page, 'Retirer : lait').click()
   await page.clock.runFor(4000)
   await button(page, 'Retirer : beurre').click()
+  await expect(page.getByRole('status')).toContainText('Retiré : beurre.')
   await expect(navLink(page)).toHaveAccessibleName('Courses 9 articles à prendre')
   await page.clock.runFor(4000)
   await expect(article(page, 'lait')).toBeDisabled()

@@ -13,8 +13,8 @@ export type Item = Ingredient & {
   dropped?: Dropped
 }
 
-/** Retiré par ce geste, à cette heure : cela s'annule encore. */
-export type Dropped = { by: string; at: number }
+/** Retiré par ce bouton, à cette heure : cela s'annule encore. `label` : ce qui a été retiré. */
+export type Dropped = { by: string; label: string; at: number }
 
 /** Le même produit pour toutes les recettes : une seule ligne, une seule case. */
 export type Row = {
@@ -102,6 +102,26 @@ export function check(items: Item[], ids: string[], checked: boolean): Item[] {
   return items.map((item) => (ids.includes(item.id) ? { ...item, checked } : item))
 }
 
+/** Retire sans effacer : cela s'annule encore. Ce qui l'est déjà garde son heure et son bouton. */
+export function markDropped(items: Item[], dropped: Dropped, match: (item: Item) => boolean): Item[] {
+  return items.map((item) => (match(item) && !item.dropped ? { ...item, dropped } : item))
+}
+
+export function restoreDropped(items: Item[], by: string): Item[] {
+  return items.map((item) => (item.dropped?.by === by ? { ...item, dropped: undefined } : item))
+}
+
+/** Le dernier geste, tant qu'il s'annule. */
+export function findLastDrop(items: Item[]): Dropped | undefined {
+  return items.flatMap(({ dropped }) => dropped ?? []).sort((a, b) => b.at - a.at)[0]
+}
+
+/** Tout part ensemble, après le dernier geste : rien ne bouge sous le doigt pendant qu'on en retire plusieurs. */
+export function purgeDropped(items: Item[], before: number): Item[] {
+  const last = findLastDrop(items)
+  return last && last.at <= before ? items.filter(({ dropped }) => !dropped) : items
+}
+
 /**
  * Une ligne par produit. Ce qui est coché et ce qui reste à prendre ne se mélangent pas. Ce qui est retiré ne compte
  * plus, mais garde sa ligne s'il ne reste rien d'autre.
@@ -116,7 +136,7 @@ export function toRows(items: Item[]): Row[] {
     .map(({ all, group }) => ({
       key: all[0]?.id ?? '',
       // Le dernier geste : c'est lui qui s'annule ici.
-      dropped: group.flatMap(({ dropped }) => dropped ?? []).sort((a, b) => b.at - a.at)[0],
+      dropped: findLastDrop(group),
       name: chooseName(group),
       note: describePrecisions(group),
       quantities: sum(group.flatMap(({ quantity }) => quantity ?? [])),

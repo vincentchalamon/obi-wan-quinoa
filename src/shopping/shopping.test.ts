@@ -8,7 +8,10 @@ import {
   describeRow,
   findServings,
   type Item,
+  markDropped,
+  purgeDropped,
   removeRecipe,
+  restoreDropped,
   sum,
   toAisles,
   toRows,
@@ -130,7 +133,7 @@ test('retirer une recette laisse les autres', () => {
 
 describe("retirer, tant que cela s'annule", () => {
   const drop = (items: Item[], by: string, match: (item: Item) => boolean, at = 1) =>
-    items.map((item) => (match(item) && !item.dropped ? { ...item, dropped: { by, at } } : item))
+    markDropped(items, { by, label: by, at }, match)
   const items = addRecipe(addRecipe([], soup, 2), cake, 2)
   const carrots = (list: Item[]) => toRows(list).find(({ name }) => name.startsWith('carotte'))
 
@@ -146,6 +149,25 @@ describe("retirer, tant que cela s'annule", () => {
     const first = drop(items, 'recipe/soupe', ({ recipe }) => recipe?.id === 'soupe')
     const both = drop(first, 'row/x', ({ name }) => name.startsWith('carotte'), 2)
     expect(carrots(both)?.dropped?.by).toBe('row/x')
+  })
+
+  test('annuler ne rend que ce que ce bouton a retiré', () => {
+    const first = drop(items, 'row/sel', ({ name }) => name === 'sel')
+    const both = drop(first, 'row/œuf', ({ name }) => name === 'œuf', 2)
+    const restored = restoreDropped(both, 'row/œuf').filter(({ dropped }) => !dropped)
+    expect(names(restored)).toEqual(['carottes', 'carotte', 'œuf'])
+  })
+
+  test('tout part ensemble, après le dernier geste', () => {
+    const both = drop(
+      drop(items, 'row/sel', ({ name }) => name === 'sel', 1000),
+      'row/œuf',
+      ({ name }) => name === 'œuf',
+      5000,
+    )
+    expect(purgeDropped(both, 4999)).toBe(both)
+    expect(names(purgeDropped(both, 5000))).toEqual(['carottes', 'carotte'])
+    expect(purgeDropped(items, 5000)).toBe(items)
   })
 })
 
