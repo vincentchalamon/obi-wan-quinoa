@@ -1,5 +1,6 @@
 import { normalize } from '../api/recipes'
 import type { Ingredient, Quantity, Recipe, Unit } from '../api/types'
+import { parseIngredient } from '../import/ingredient'
 import { scale } from '../recipe/quantity'
 import { AISLES, type Aisle, findAisle } from './aisles'
 
@@ -92,10 +93,11 @@ export function removeRecipe(items: Item[], recipeId: string): Item[] {
   return items.filter(({ recipe }) => recipe?.id !== recipeId)
 }
 
-/** Le même texte ne s'ajoute pas deux fois : il redevient à prendre. */
-export function addArticle(items: Item[], name: string): Item[] {
-  const id = `/${name}`
-  return [...items.filter((item) => item.id !== id), { id, name, checked: false }]
+/** "1 oignon jaune" : la quantité est lue, et s'ajoute à celle des recettes. Déjà pris, l'article redevient à prendre. */
+export function addArticle(items: Item[], text: string): Item[] {
+  const item = { id: `/${crypto.randomUUID()}`, ...parseIngredient(text), checked: false }
+  const isTaken = (other: Item) => !other.recipe && other.checked && toProduct(other) === toProduct(item)
+  return [...items.filter((other) => !isTaken(other)), item]
 }
 
 export function check(items: Item[], ids: string[], checked: boolean): Item[] {
@@ -155,15 +157,16 @@ export function toAisles(items: Item[]): { aisle: Aisle; rows: Row[] }[] {
   })
 }
 
-/** Un article ajouté à la main garde sa ligne, telle qu'elle a été écrite. */
-function toProduct({ id, name, recipe }: Item): string {
-  if (!recipe) return id
+function toProduct({ name }: Item): string {
   const product = normalize(name)
     .replace(/\bd'/g, '')
     .split(/[^a-z]+/)
-    .map((word) => (word.length > 3 ? word.replace(/s$|(?<=[ae]u)x$/, '') : word))
+    .map((word) => (word.length > 3 ? word.replace(/s$|([ae]u)x$/, '$1') : word))
     .join(' ')
-  return SYNONYMS[product] ?? product
+    .trim()
+  // "Chocolat noir 70 %" n'est pas n'importe quel chocolat noir.
+  const strength = /\d+(?= ?%)/.exec(name)?.[0] ?? ''
+  return `${SYNONYMS[product] ?? product} ${strength}`
 }
 
 /** "oignon", "oignons" et "oignons jaunes" donnent "oignons" : le plus simple, puis le pluriel. */

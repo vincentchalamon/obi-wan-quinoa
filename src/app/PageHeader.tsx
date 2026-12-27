@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { CartLink, MenuButton, TopNav } from './Nav'
 import { PageTitle } from './PageTitle'
@@ -10,11 +9,10 @@ type Props = {
   flat?: boolean
   /** Le menu est ailleurs. */
   hideMenu?: boolean
-  children?: ReactNode
 }
 
 /** Bandeau vert en tête de page : menu et panier, ou navigation sur écran large, puis titre. */
-export function PageHeader({ title, documentTitle = title, flat, hideMenu, children }: Props) {
+export function PageHeader({ title, documentTitle = title, flat, hideMenu }: Props) {
   return (
     <header className="bg-brand pt-(--safe-top) text-white">
       <PageTitle>{documentTitle}</PageTitle>
@@ -37,7 +35,6 @@ export function PageHeader({ title, documentTitle = title, flat, hideMenu, child
         >
           {title}
         </h1>
-        {children}
       </div>
     </header>
   )

@@ -45,6 +45,7 @@ Liste de courses :
 - Cocher veut dire "pris" ou "déjà à la maison" : un seul geste. Un article coché reste à sa place, barré, tant que la page est ouverte : rien ne bouge sous le doigt. À la visite suivante, il est replié en bas.
 - Les rayons sont ceux d'un supermarché (`aisles.ts`). Sel, huile et farine sont dans le leur, pas à part.
 - Une ligne tient en une seule écriture : la précision suit le nom ("Oignon jaune"), comme si elle en faisait partie.
+- "+" en bas à droite ouvre un panneau : un article par ligne. La quantité écrite est lue et s'ajoute à celle des recettes. Les lignes ajoutées sont surlignées un instant, sans message.
 - Eau et glaçons n'y vont jamais. Une précision qui ne sert qu'en cuisine ("fondu, pour la pâte") ne s'affiche pas.
 - Une croix retire un article ou une recette. En bas, "Retirer les articles cochés" (seulement s'il reste autre chose), puis "Vider la liste", en rouge.
 - Retirer s'annule pendant 5 s, sur le bouton lui-même, sans notification ni confirmation. Ce qui est retiré reste grisé à sa place, et part en une fois, 5 s après le dernier geste.

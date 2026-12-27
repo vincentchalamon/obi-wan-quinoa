@@ -55,7 +55,17 @@
 
   /* Trois pulsations lentes, puis rien */
   --animate-call: call 1.5s ease-in-out 3;
+  /* Article ajouté : surligné, puis comme les autres */
+  --color-flash: light-dark(#ffe08a, #6b5a1c);
+  --animate-added: added 2.4s ease-out;
   --animate-drain: drain linear forwards;
+
+  @keyframes added {
+    0%,
+    45% {
+      background: var(--color-flash);
+    }
+  }
 
   @keyframes drain {
     to {
