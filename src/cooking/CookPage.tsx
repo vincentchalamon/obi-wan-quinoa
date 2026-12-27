@@ -196,10 +196,12 @@ function Cook({ recipe }: { recipe: Recipe }) {
           ) : (
             <button
               type="button"
+              aria-label="Fermer"
+              title="Fermer"
               onClick={() => setView('step')}
               className={`${FOOTER_BUTTON} flex-1 bg-white text-brand`}
             >
-              Fermer
+              <Icon path="M6 6l12 12M18 6L6 18" className="size-7" />
             </button>
           )}
         </div>

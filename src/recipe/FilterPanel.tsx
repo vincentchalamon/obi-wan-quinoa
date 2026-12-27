@@ -1,6 +1,7 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { countRecipes } from '../api/recipes'
 import { ALLERGENS, DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
+import { IconButton } from '../app/IconButton'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
@@ -44,13 +45,7 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
           <h2 id="filters-title" className="font-extrabold font-title text-[1.75rem] leading-none">
             Filtres
           </h2>
-          <button
-            type="button"
-            onClick={() => dialog.current?.close()}
-            className="min-h-11 rounded-full border-[1.5px] border-brand-line px-4 font-semibold"
-          >
-            Fermer
-          </button>
+          <IconButton label="Fermer" path="M6 6l12 12M18 6L6 18" onClick={() => dialog.current?.close()} />
         </div>
         <div className="flex grow flex-col gap-6.5 px-4 py-5.5">
           <Group title="Sélection">
