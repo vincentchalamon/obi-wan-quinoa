@@ -22,12 +22,24 @@ export function cook(change: (state: Cooking, now: number) => Cooking) {
   cooking.set(change(cooking.get(), Date.now()))
 }
 
-/** Dernière recette abandonnée, et l'état d'avant pour l'annuler. */
-export const abandoned = createValue<{ recipeId: string; before: Cooking } | undefined>(undefined)
+/** Temps laissé pour annuler un abandon, en millisecondes. */
+export const UNDO_DELAY = 5000
+
+/** Dernière recette abandonnée, et l'état d'avant, tant que cela s'annule. */
+export const abandoned = createValue<{ recipeId: string; before: Cooking; at: number } | undefined>(undefined)
 
 export function abandonRecipe(recipeId: string) {
-  abandoned.set({ recipeId, before: cooking.get() })
+  const last = { recipeId, before: cooking.get(), at: Date.now() }
+  abandoned.set(last)
   cook((state) => abandon(state, recipeId))
+  window.setTimeout(() => {
+    if (abandoned.get() !== last) return
+    // Le bouton "Annuler" disparaît : le focus va au titre de la page.
+    if (document.activeElement?.hasAttribute('data-undo')) {
+      document.querySelector('h1')?.focus({ preventScroll: true })
+    }
+    abandoned.set(undefined)
+  }, UNDO_DELAY)
 }
 
 export function undoAbandon() {

@@ -27,7 +27,7 @@ Recettes en cours :
 - On l'ouvre en glissant, ou en touchant sa barre. Choisir une recette ou un minuteur le réduit. Sur grand écran, en mode cuisine, il est toujours ouvert.
 - Ouvert : tous les minuteurs de la recette affichée (fiche ou mode cuisine), puis les autres recettes, dans l'ordre où elles ont commencé, chacune avec son prochain minuteur et leur nombre. La recette affichée n'est jamais dans la liste.
 - Un minuteur terminé s'affiche toujours au-dessus, même panneau réduit.
-- "Terminer" garde les minuteurs (un gâteau peut encore refroidir), "Abandonner" les arrête et s'annule.
+- "Terminer" garde les minuteurs (un gâteau peut encore refroidir), "Abandonner" les arrête, et s'annule pendant 5 s : le bouton "Annuler" se vide. Ensuite, la recette est à recommencer.
 
 Liste de courses :
 

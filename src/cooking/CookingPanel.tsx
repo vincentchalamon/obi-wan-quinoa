@@ -6,6 +6,7 @@ import { isEnding, secondsLeft, type Timer } from './cooking'
 import { formatClock } from './formatClock'
 import { cookLink, keepOpenRecipe, openStep } from './openStep'
 import { abandoned, abandonRecipe, cooking, undoAbandon } from './state'
+import { UndoDelay } from './UndoDelay'
 
 /** Photos dans le panneau réduit. S'il y a plus de recettes, la dernière case devient "+N". */
 const SLOTS = 3
@@ -30,7 +31,7 @@ export function CookingPanel({ recipeId, running, now }: Props) {
   const location = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  /** Abandonnée depuis le panneau : sa ligne reste, pour annuler, jusqu'à ce qu'il se réduise. */
+  /** Abandonnée depuis le panneau : sa ligne reste tant que cela s'annule. */
   const [dropped, setDropped] = useState<string>()
   const last = abandoned.use()
   const drag = useRef<{ y: number; done: boolean }>(undefined)
@@ -365,9 +366,17 @@ function Recipe({ id, timers, now, dropped, onLeave, onOpen, onDrop }: RecipePro
         type="button"
         aria-label={dropped ? `Annuler l'abandon : ${title}` : `Abandonner : ${title}`}
         onClick={dropped ? undoAbandon : onDrop}
-        className="flex h-13 min-w-11 shrink-0 items-center justify-center rounded-xl font-bold"
+        data-undo={dropped || undefined}
+        className={`relative flex h-13 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl font-bold ${dropped ? 'bg-brand-deep' : ''}`}
       >
-        {dropped ? <span className="px-3 text-sun">Annuler</span> : <Icon path="M7 7l10 10M17 7L7 17" />}
+        {dropped ? (
+          <>
+            <UndoDelay className="bg-brand" />
+            <span className="relative px-4 text-sun">Annuler</span>
+          </>
+        ) : (
+          <Icon path="M7 7l10 10M17 7L7 17" />
+        )}
       </button>
     </li>
   )

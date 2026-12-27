@@ -46,6 +46,13 @@
 
   /* Trois pulsations lentes, puis rien */
   --animate-call: call 1.5s ease-in-out 3;
+  --animate-drain: drain linear forwards;
+
+  @keyframes drain {
+    to {
+      transform: scaleX(0);
+    }
+  }
 
   @keyframes call {
     50% {

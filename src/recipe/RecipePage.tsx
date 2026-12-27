@@ -15,6 +15,7 @@ import { printPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
 import { formatClock } from '../cooking/formatClock'
 import { abandoned, abandonRecipe, cooking, launchTimer, undoAbandon, useStepTimer } from '../cooking/state'
+import { UndoDelay } from '../cooking/UndoDelay'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
@@ -142,9 +143,11 @@ function CookActions({ recipe: { id } }: { recipe: Recipe }) {
         <button
           type="button"
           onClick={() => (session ? abandonRecipe(id) : undoAbandon())}
-          className="min-h-13 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
+          data-undo={canUndo || undefined}
+          className="relative overflow-hidden min-h-13 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
         >
-          {session ? 'Abandonner' : "Annuler l'abandon"}
+          {canUndo && <UndoDelay className="bg-brand-raised" />}
+          <span className="relative">{session ? 'Abandonner' : "Annuler l'abandon"}</span>
         </button>
       )}
       <p aria-live="polite" className="sr-only">

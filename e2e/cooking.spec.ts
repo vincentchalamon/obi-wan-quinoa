@@ -292,12 +292,16 @@ for (const place of ['la fiche', 'le mode cuisine', 'le panneau']) {
     await openPanel(page)
     await expect(panel(page).getByRole('listitem')).toHaveText([/Pesto/, /Pancakes.*Étape 5 sur 7.*Étape 4/])
 
-    // Le panneau réduit, il n'y a plus rien à annuler.
+    // Sans annuler : 5 s, puis elle est à recommencer.
     await button(page, 'Abandonner : Pancakes aux noix').click()
-    await page.getByRole('link', { name: 'Réglages' }).click()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Réglages')
-    await openPanel(page)
+    await expect(undo).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    await page.clock.runFor(5000)
     await expect(panel(page).getByRole('listitem')).toHaveText([/Pesto/])
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+    await page.goto(RECIPE)
+    await expect(page.getByRole('link', { name: 'Mode cuisine' })).toBeVisible()
+    await expect(undo).toBeHidden()
   })
 }
 
