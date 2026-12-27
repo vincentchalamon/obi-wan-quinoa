@@ -6,7 +6,16 @@ import { tidyText } from './steps'
 /* Une page imprimée, vers une recette. On n'a que des textes et leur place : ni titres, ni listes, ni colonnes. */
 
 /** `y` : la ligne de base, du haut vers le bas. */
-export type Fragment = { page: number; x: number; y: number; width: number; height: number; text: string }
+export type Fragment = {
+  page: number
+  x: number
+  y: number
+  width: number
+  height: number
+  text: string
+  /** Lue sur une photo : la ligne est entière, sa voisine est dans une autre colonne. */
+  isWhole?: boolean
+}
 
 /** `ignored` : lu, mais laissé de côté. Une publicité, le titre d'une partie, des conseils. */
 export type Layout = {
@@ -22,7 +31,7 @@ export type Layout = {
 }
 
 /** `order` : son rang dans le document, qui suit en général l'ordre de lecture. */
-type Line = Fragment & { order: number }
+type Line = Fragment & { order: number; isBullet?: boolean }
 
 const right = ({ x, width }: Fragment) => x + width
 const middle = ({ x, width }: Fragment) => x + width / 2
@@ -39,9 +48,14 @@ const squeeze = (text: string) => normalize(text).replace(/[\s:|]+/g, '')
 
 const INGREDIENTS = /^(les|vos|listedes)?ingredients?(pour.{1,25}|\(.{1,25})?$/
 const STEPS =
-  /^(la|les|etapesde(la)?)?(preparation|etapes?|instructions?|realisation|methode|deroulement|progression|recette)(de(la)?recette)?$/
+  /^(la|les|etapesde(la)?)?(preparation|etapes?(asuivre)?|instructions?|realisation|methode|deroulement|progression|recette)(de(la)?recette)?$/
 const END =
   /^(notes?|(le|les|nos)?(conseils?|astuces?)|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager)/
+const BULLET = /^(?:[•·▪◦‣∙●] ?|\.(?=\d))/
+/** "Recette de financiers :" */
+const NAMED = /^recette (?!.*[.!?])\p{L}.{0,40}$/iu
+/** "> Pour varier" : un conseil, dans un livre. */
+const TIP = /^> ?\p{Lu}/u
 const AD = /^(la suite apres cette )?publicite$/
 const BUTTON = /^(je |j'|ajouter |acheter)|€|\?$/
 /** "Pour la pâte" */
@@ -103,7 +117,13 @@ function toLines(fragments: Fragment[]): Line[] {
         const last = joined.at(-1)
         const gap = last ? next.x - right(last) : 0
         // Un texte qui en recouvre un autre vient d'un bandeau.
-        if (last && gap > next.height * -0.4 && gap < next.height * 1.2 && isSameSize(last, next)) {
+        if (
+          last &&
+          !next.isWhole &&
+          gap > next.height * -0.4 &&
+          gap < next.height * 1.2 &&
+          isSameSize(last, next)
+        ) {
           last.text += (gap > next.height * 0.12 ? ' ' : '') + next.text
           last.width = right(next) - last.x
           last.order = Math.min(last.order, next.order)
@@ -111,7 +131,10 @@ function toLines(fragments: Fragment[]): Line[] {
       }
       return joined
     })
-    .map((line) => ({ ...line, text: tidyText(line.text.replace(/\p{Co}/gu, ' ')) }))
+    .map((line) => {
+      const text = tidyText(line.text.replace(/\p{Co}/gu, ' '))
+      return { ...line, text: text.replace(BULLET, ''), isBullet: BULLET.test(text) }
+    })
     .filter(({ text }) => /[\p{L}\d½¼¾]/u.test(text))
     .sort(compare)
 }
@@ -162,9 +185,14 @@ function until(lines: Line[], title: Line): Line[] {
 /** Sans titre "Ingrédients" : une colonne de quantités à côté du texte. */
 function readUntitled(lines: Line[]): Reading | undefined {
   const [first] = lines
-  const amounts = lines.filter(
+  const title = lines.findIndex(({ text }) => STEPS.test(squeeze(text)))
+  if (first && title > 0 && NAMED.test(first.text))
+    return read(lines.slice(1, title), lines.slice(title + 1), first)
+  const all = lines.filter(
     ({ text }) => text.length < 50 && isUnderstood(text) && parseIngredient(text).quantity,
   )
+  const bullets = all.filter(({ isBullet }) => isBullet)
+  const amounts = bullets.length < 3 ? all : bullets
   if (!first || amounts.length < 3) return undefined
   const from = Math.min(...amounts.map(({ x }) => x))
   const to = Math.max(...amounts.map(right))
@@ -173,19 +201,41 @@ function readUntitled(lines: Line[]): Reading | undefined {
   const others = lines.filter((line) => !isInColumn(line))
   // Le texte de la recette, sans les colonnes voisines : durées, contact.
   const columns = [...Map.groupBy(others, ({ x }) => Math.round(x / 10)).values()]
-  const [body] = columns.sort((a, b) => countLetters(b) - countLetters(a))
-  return body && read(lines.filter(isInColumn), body, first)
+  const [widest, ...rest] = columns.sort((a, b) => countLetters(b) - countLetters(a))
+  const body = widest && followText(widest, rest)
+  const tip = body?.findIndex(({ text }) => TIP.test(text)) ?? -1
+  return body && read(lines.filter(isInColumn), tip < 0 ? body : body.slice(0, tip), first)
+}
+
+/** Le texte qui contourne une photo change de marge, sans changer d'interligne. */
+function followText(body: Line[], others: Line[][]): Line[] {
+  const isNext = (last: Line | undefined, next: Line | undefined) =>
+    !!last &&
+    !!next &&
+    next.page === last.page &&
+    next.y > last.y &&
+    next.y - last.y < last.height * 2.5 &&
+    next.x < right(last) &&
+    last.x < right(next)
+  const next = others.find((lines) => isNext(body.at(-1), lines[0]) || isNext(lines.at(-1), body[0]))
+  if (!next) return body
+  return followText(
+    [...body, ...next].sort(compare),
+    others.filter((lines) => lines !== next),
+  )
 }
 
 const countLetters = (lines: Line[]) => lines.reduce((total, { text }) => total + text.length, 0)
 
-/** Plusieurs recettes à la suite : chacune commence par le plus grand texte. */
+/** Plusieurs recettes à la suite : chacune commence par le plus grand texte, ou par "Recette de financiers". */
 function splitByTitle(lines: Line[]): Line[][] {
   const size = Math.max(...lines.filter(({ text }) => /\p{L}{4}/u.test(text)).map(({ height }) => height))
+  // Une feuille sans titre plus grand que le texte.
+  const isStart = ({ height, text }: Line) => (size < 11 ? NAMED.test(text) : height > size * 0.95)
   const parts: Line[][] = [[]]
   let title: Line | undefined
   for (const line of lines) {
-    if (line.height > size * 0.95) {
+    if (isStart(line)) {
       const isSameTitle = title?.page === line.page && line.y - title.y < size * 2
       if (!isSameTitle) parts.push([])
       title = line
@@ -248,6 +298,41 @@ const DIRECTIONS = ['RIGHT', 'LEFT', 'BELOW', 'ABOVE'] as const
 type Direction = (typeof DIRECTIONS)[number]
 
 function readList(lines: Line[]): Texts {
+  return readBullets(lines) ?? readAmounts(lines)
+}
+
+/** Une puce commence un ingrédient. Le reste le continue, nomme une partie, ou n'en est pas un : "Cuisson : 20 min". */
+function readBullets(lines: Line[]): Texts | undefined {
+  const isIngredient = ({ text }: Line) => isUnderstood(text) && !!parseIngredient(text).quantity
+  const bullets = lines.filter(({ isBullet }) => isBullet)
+  const plain = lines.filter((line) => !line.isBullet && isIngredient(line) && !DURATION.test(line.text))
+  if (bullets.filter(isIngredient).length < 3 || plain.length > bullets.length) return undefined
+
+  const items: { text: string; last: Line; isPart?: boolean }[] = []
+  const used: Line[] = []
+  for (const line of lines) {
+    const previous = items.at(-1)
+    const isNear = previous?.last.page === line.page && line.y - previous.last.y < previous.last.height * 3.5
+    // "1 œuf entier", puis "+ 2 jaunes d'œufs"
+    const added = /^\+ ?(?=\d)/.exec(line.text)
+    if (line.isBullet || added) items.push({ text: line.text.slice(added?.[0].length ?? 0), last: line })
+    else if (previous?.isPart && isNear && isUpper(previous.text) === isUpper(line.text)) {
+      previous.text += ` ${line.text}`
+      previous.last = line
+    } else if (isPart(line.text)) items.push({ text: line.text, last: line, isPart: true })
+    else if (previous && !previous.isPart && isNear) {
+      previous.text += ` ${line.text}`
+      previous.last = line
+    } else continue
+    used.push(line)
+  }
+  // "150 g de beurre + pour le moule"
+  return { texts: items.map(({ text }) => text.replace(/ \+ (?=pour )/, ', et ')), used }
+}
+
+const isUpper = (text: string) => text === text.toUpperCase()
+
+function readAmounts(lines: Line[]): Texts {
   const useful = joinEnds(
     keepReadable(
       lines.filter(
@@ -422,6 +507,9 @@ function readText(lines: Line[]): Texts {
   const numbered = findNumbered(numbers, body)
   // Un titre, une publicité ou une photo sépare deux paragraphes.
   const starts = new Set(numbered)
+  // Une étape par ligne, sans point final : la majuscule les sépare.
+  const isStart = ({ text }: Line) => /^\p{Lu}/u.test(text)
+  if (!body.some(({ text }) => /[.!?]$/.test(text))) for (const line of body.filter(isStart)) starts.add(line)
   for (const mark of lines)
     if (!isBody(mark) && !numbers.includes(mark)) starts.add(body.find((line) => isBefore(mark, line)))
 
@@ -510,7 +598,7 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
     const isWrap =
       last?.page === line.page &&
       isSameSize(last, line) &&
-      line.y - last.y < line.height * 1.6 &&
+      line.y - last.y < line.height * 2 &&
       (Math.abs(last.x - line.x) < line.height || Math.abs(middle(last) - middle(line)) < 200)
     if (last && isWrap) titles[titles.length - 1] = { ...line, text: `${last.text} ${line.text}` }
     else titles.push(line)
@@ -523,7 +611,7 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
     return shared > 0.4 ? shared : 0
   }
   const best = titles
-    .filter(({ height }) => height >= 11)
+    .filter(({ height, text }) => height >= 11 || NAMED.test(text))
     .toSorted((a, b) => share(b) - share(a) || b.height - a.height)[0]
   const isNamed = words.size > 1 && !(best && share(best))
   const title = isNamed ? name : (best?.text ?? '')
