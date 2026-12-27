@@ -1,55 +1,79 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { data, type LoaderFunctionArgs, useLoaderData, useLocation, useNavigate } from 'react-router'
-import { findMine, type MyRecipe, removeMine, saveMine } from '../api/mine'
+import { findMine, removeMine, run, saveMine } from '../api/mine'
 import { Confirm } from '../app/Sheet'
 import { useLeaving } from '../app/useLeaving'
 import { followRecipe, forgetRecipe } from '../cooking/state'
 import { favorites } from '../favorites/favorites'
 import { DraftEditor } from './DraftEditor'
-import { toDraft, toMyRecipe } from './draft'
+import { type Draft, toDraft, toMyRecipe } from './draft'
 
-/** Une recette du catalogue ne se modifie pas. */
-export function editLoader({ params: { id = '' } }: LoaderFunctionArgs): MyRecipe {
+/**
+ * Une recette du catalogue ne se modifie pas. `kept` : des modifications pas encore enregistrées. Un minuteur ouvert,
+ * un lien partagé ou Android peuvent faire quitter la page.
+ */
+export async function editLoader({ params: { id = '' } }: LoaderFunctionArgs) {
   const recipe = findMine(id)
   if (!recipe) throw data(null, { status: 404 })
-  return recipe
+  const kept = await run<Draft | undefined>('draft', 'readonly', (store) => store.get(id)).catch(
+    () => undefined,
+  )
+  return { recipe, kept }
 }
 
 export function EditPage() {
-  const recipe = useLoaderData<typeof editLoader>()
-  const { id } = recipe
+  const { recipe, kept } = useLoaderData<typeof editLoader>()
+  const { id, photo } = recipe
   const [initial] = useState(() => toDraft(recipe))
-  const [draft, setDraft] = useState(initial)
+  const [draft, setDraft] = useState<Draft>(kept ? { ...kept, photo } : initial)
+  const isBusy = useRef(false)
   const [isDeleting, setDeleting] = useState(false)
   const [failure, setFailure] = useState('')
   const { state } = useLocation()
   const navigate = useNavigate()
   const leaving = useLeaving(`/recipes/${id}`, () => JSON.stringify(draft) !== JSON.stringify(initial))
 
+  function change(changes: Partial<Draft>) {
+    const changed = { ...draft, ...changes }
+    setDraft(changed)
+    run('draft', 'readwrite', (store) => store.put({ ...changed, photo: undefined }, id)).catch(console.error)
+  }
+
+  const forget = () => run('draft', 'readwrite', (store) => store.delete(id)).catch(console.error)
+
   async function save() {
+    // Un double appui décalerait deux fois les minuteurs.
+    if (isBusy.current) return
+    isBusy.current = true
     const edited = toMyRecipe(draft, id)
     try {
       await saveMine(edited)
     } catch (error) {
       console.error(error)
+      isBusy.current = false
       return setFailure("Enregistrement impossible : il n'y a peut-être plus de place sur l'appareil.")
     }
     followRecipe(
       edited,
       draft.steps.map(({ from }) => from),
     )
+    await forget()
     leaving.leave()
   }
 
   /** Les articles déjà dans la liste de courses restent : ils sont peut-être à acheter pour autre chose. */
   async function remove() {
+    if (isBusy.current) return
+    isBusy.current = true
     try {
       await removeMine(id)
     } catch (error) {
       console.error(error)
+      isBusy.current = false
       setDeleting(false)
       return setFailure('Suppression impossible. Réessayez.')
     }
+    forget()
     forgetRecipe(id)
     favorites.set({ recipes: favorites.get().recipes.filter((favorite) => favorite !== id) })
     leaving.allow()
@@ -63,7 +87,8 @@ export function EditPage() {
       <DraftEditor
         heading="Modifier la recette"
         draft={draft}
-        onChange={(changes) => setDraft({ ...draft, ...changes })}
+        onChange={change}
+        notice={kept && "Ces modifications n'étaient pas encore enregistrées."}
         close={{ label: 'Fermer', act: () => leaving.ask() }}
         onSave={save}
         failure={
@@ -86,7 +111,10 @@ export function EditPage() {
         <Confirm
           title="Abandonner les modifications ?"
           action="Abandonner"
-          onConfirm={() => leaving.leave()}
+          onConfirm={() => {
+            forget()
+            leaving.leave()
+          }}
           onClose={() => leaving.stay()}
         >
           La recette restera comme avant.

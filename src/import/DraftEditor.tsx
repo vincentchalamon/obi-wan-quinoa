@@ -23,6 +23,8 @@ type Props = {
   onChange: (changes: Partial<Draft>) => void
   close: { label: string; act: () => void }
   onSave: () => void
+  /** En haut de la page. */
+  notice?: string
   /** L'enregistrement a échoué. */
   failure?: ReactNode
   /** En bas de la page. */
@@ -30,7 +32,8 @@ type Props = {
 }
 
 /** Tous les textes d'une recette, à corriger. Toucher une ligne ouvre son éditeur. */
-export function DraftEditor({ heading, draft, onChange, close, onSave, failure, children }: Props) {
+export function DraftEditor(props: Props) {
+  const { heading, draft, onChange, close, onSave, notice, failure, children } = props
   const { answers } = products.use()
   const page = useRef<HTMLElement>(null)
   const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
@@ -70,6 +73,11 @@ export function DraftEditor({ heading, draft, onChange, close, onSave, failure, 
             {problem === 'TITLE' && <p className="font-semibold">Donnez un titre à la recette.</p>}
           </div>
         </header>
+        {notice && (
+          <p className="mx-auto mt-6 max-w-3xl px-4">
+            <span className="block rounded-2xl bg-tint px-4 py-3">{notice}</span>
+          </p>
+        )}
         <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
           <Field label="Type">
             {(id) => (

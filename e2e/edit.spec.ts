@@ -59,6 +59,41 @@ test("quitter ne demande un accord que s'il y a des changements", async ({ page 
   await expect(page).toHaveURL(address)
 })
 
+test('des modifications interrompues attendent leur retour', async ({ page }) => {
+  await button(page, 'Modifier').click()
+  await page.getByLabel('Titre').fill('Autre')
+  await call(page, 'share', 'https://exemple.fr/inconnue')
+  await expect(title(page)).toHaveText('La page ne répond pas')
+  await page.goBack()
+  await expect(page.getByLabel('Titre')).toHaveValue('Autre')
+
+  // Même si Android a fermé l'application.
+  await page.goto('/?mine=true')
+  await page.getByRole('link', { name: /Aubergines laquées/ }).click()
+  await button(page, 'Modifier').click()
+  await expect(page.getByText("Ces modifications n'étaient pas encore enregistrées.")).toBeVisible()
+  await expect(page.getByLabel('Titre')).toHaveValue('Autre')
+  await button(page, 'Fermer').first().click()
+  await button(page, 'Abandonner').click()
+  await button(page, 'Modifier').click()
+  await expect(page.getByLabel('Titre')).toHaveValue('Aubergines laquées')
+})
+
+test("un double appui n'enregistre qu'une fois", async ({ page }) => {
+  await button(page, 'Lancer un minuteur de 25 min').click()
+  const address = page.url()
+  await button(page, 'Modifier').click()
+  await steps(page).first().getByRole('button').click()
+  await button(page, 'Supprimer').click()
+  await button(page, 'Enregistrer').evaluate((save: HTMLButtonElement) => {
+    save.click()
+    save.click()
+  })
+  await expect(page).toHaveURL(address)
+  await expect(page.getByRole('link', { name: "Reprendre à l'étape 2" })).toBeVisible()
+  await expect.poll(() => alarms(page)).toEqual([2])
+})
+
 test('une recette en cours suit ses étapes, et son alarme aussi', async ({ page }) => {
   await button(page, 'Lancer un minuteur de 25 min').click()
   await expect(page.getByRole('link', { name: "Reprendre à l'étape 3" })).toBeVisible()
