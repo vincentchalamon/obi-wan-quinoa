@@ -16,7 +16,7 @@ export function RecipeListPage() {
   const [filtering, setFiltering] = useState(false)
   const navigate = useNavigate()
 
-  const { bar, stuck, scrollToResults } = useStickyBar()
+  const { header, bar, stuck, scrollToResults } = useStickyBar()
 
   function change(next: Partial<RecipeQuery>) {
     scrollToResults()
@@ -32,7 +32,10 @@ export function RecipeListPage() {
 
   return (
     <>
-      <PageHeader title="On cuisine quoi ?" documentTitle="Recettes" flat />
+      {/* Sorti de l'écran, il laisse son menu à la barre : un seul bouton pour le clavier et les lecteurs d'écran. */}
+      <div ref={header}>
+        <PageHeader title="On cuisine quoi ?" documentTitle="Recettes" flat hideMenu={stuck} />
+      </div>
       {/* La barre reste sous l'heure et la batterie : ce qui défile n'apparaît pas derrière elles. */}
       <div className="fixed inset-x-0 top-0 z-10 h-(--safe-top) bg-brand" />
       <div
@@ -40,11 +43,10 @@ export function RecipeListPage() {
         className="sticky top-(--safe-top) z-10 bg-brand text-white shadow-[0_1px_0_var(--color-brand),0_-1px_0_var(--color-brand)]"
       >
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 md:px-16">
-          <SearchField
-            value={query.search}
-            onSearch={(search) => change({ search })}
-            menu={stuck && <MenuButton className="absolute top-0.5 left-0.5 text-accent [&_svg]:size-5.5" />}
-          />
+          <div className="relative min-w-0 grow md:max-w-125">
+            {stuck && <MenuButton className="absolute top-0.5 -left-0.5 pl-2 text-accent [&_svg]:size-5.5" />}
+            <SearchField value={query.search} onSearch={(search) => change({ search })} hasMenu={stuck} />
+          </div>
           <FilterButton count={count} onClick={() => setFiltering(true)} />
         </div>
       </div>
@@ -116,14 +118,16 @@ export function RecipeListPage() {
 
 /** La recherche et les filtres restent en haut quand le titre est sorti de l'écran. */
 function useStickyBar() {
+  const header = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
   const [stuck, setStuck] = useState(false)
 
   /** Négatif une fois la barre collée : ce qui a défilé dessous. */
   const measure = useCallback(() => {
-    const header = bar.current?.previousElementSibling?.previousElementSibling
-    if (!bar.current || !header) return 0
-    return header.getBoundingClientRect().bottom - Number.parseFloat(getComputedStyle(bar.current).top)
+    if (!bar.current || !header.current) return 0
+    return (
+      header.current.getBoundingClientRect().bottom - Number.parseFloat(getComputedStyle(bar.current).top)
+    )
   }, [])
 
   useEffect(() => {
@@ -139,7 +143,7 @@ function useStickyBar() {
     if (offset < 0) window.scrollBy({ top: offset, behavior: 'instant' })
   }
 
-  return { bar, stuck, scrollToResults }
+  return { header, bar, stuck, scrollToResults }
 }
 
 function FilterButton({ count, onClick }: { count: number; onClick: () => void }) {

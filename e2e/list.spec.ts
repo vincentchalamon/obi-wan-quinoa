@@ -233,7 +233,7 @@ test('le menu suit le défilement : "Recettes" remonte sans perdre les filtres',
   const menu = page.getByRole('button', { name: 'Menu', exact: true })
   test.skip(!(await menu.isVisible()), 'sur écran large, les liens sont en haut de la page')
   await scrollToEnd(page)
-  await menu.and(page.getByRole('search').getByRole('button')).click()
+  await menu.click()
   await page.getByRole('link', { name: 'Recettes', exact: true }).click()
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   await expect(page).toHaveURL('/?diet=VEGETARIAN')

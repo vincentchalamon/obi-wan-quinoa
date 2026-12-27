@@ -8,11 +8,13 @@ type Props = {
   documentTitle?: string
   /** Le vert continue dessous. */
   flat?: boolean
+  /** Le menu est ailleurs. */
+  hideMenu?: boolean
   children?: ReactNode
 }
 
 /** Bandeau vert en tête de page : menu et panier, ou navigation sur écran large, puis titre. */
-export function PageHeader({ title, documentTitle = title, flat, children }: Props) {
+export function PageHeader({ title, documentTitle = title, flat, hideMenu, children }: Props) {
   return (
     <header className="bg-brand pt-(--safe-top) text-white">
       <PageTitle>{documentTitle}</PageTitle>
@@ -21,7 +23,7 @@ export function PageHeader({ title, documentTitle = title, flat, children }: Pro
       >
         <div className="flex items-center justify-between gap-8">
           <div className="flex min-w-0 items-center gap-1.5">
-            <MenuButton />
+            <MenuButton className={`-ml-2.5 ${hideMenu ? 'invisible' : ''}`} />
             <Link to="/" className="flex min-h-11 items-center font-semibold text-sun">
               Obi-Wan Quinoa
             </Link>

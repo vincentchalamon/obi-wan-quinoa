@@ -1,14 +1,14 @@
-import { type ReactNode, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 type Props = {
   value: string
   onSearch: (search: string) => void
-  /** Sur téléphone, prend la place de la loupe. */
-  menu?: ReactNode
+  /** Sur téléphone, le menu prend la place de la loupe. */
+  hasMenu: boolean
 }
 
 /** Recherche pendant la frappe, 250 ms après la dernière touche. */
-export function SearchField({ value, onSearch, menu }: Props) {
+export function SearchField({ value, onSearch, hasMenu }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const timer = useRef<number>(undefined)
 
@@ -25,8 +25,7 @@ export function SearchField({ value, onSearch, menu }: Props) {
   }
 
   return (
-    <search className="relative w-full min-w-0 md:max-w-125 md:grow">
-      {menu}
+    <search className="block w-full">
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -42,7 +41,7 @@ export function SearchField({ value, onSearch, menu }: Props) {
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            className={`size-5 shrink-0 text-accent ${menu ? 'max-md:invisible' : ''}`}
+            className={`size-5 shrink-0 text-accent ${hasMenu ? 'max-md:invisible' : ''}`}
           >
             <circle cx="9" cy="9" r="6" />
             <path d="M14 14l4 4" />
