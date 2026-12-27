@@ -13,7 +13,10 @@ export function splitLine(line: string, answers?: Answers): string[] {
     .replace(/^(sel) (?=poivre)/i, '$1, ')
     .split(/, | et | & /i)
     .map((part) => part.trim())
-  return !/\d/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers)) ? parts : [line]
+  // "épices (sel, poivre)" : la parenthèse précise un seul produit.
+  return !/[\d(]/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers))
+    ? parts
+    : [line]
 }
 
 /** `MISSING` : une quantité seule. `UNKNOWN` : l'application ne sait pas ce que contient le produit. */
