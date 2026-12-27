@@ -41,6 +41,9 @@
   --color-panel-muted: light-dark(#4d4214, #a9b8ae);
   --color-tint: light-dark(#e3efe6, #1d2a22);
 
+  /* Vers le haut : le panneau est posé sur la page, il ne la coupe pas. */
+  --shadow-panel: 0 -3px 14px rgb(0 0 0 / 0.7);
+
   --font-sans: "Figtree Variable", system-ui, sans-serif;
   --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
 

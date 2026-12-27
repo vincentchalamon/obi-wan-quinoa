@@ -17,7 +17,7 @@ export function Layout() {
       <div className="sticky bottom-0 z-10 print:hidden">
         {onList && <BackToTop />}
         {onShopping && <UndoBar />}
-        <div className="bg-brand-deep pr-(--safe-right) pl-(--safe-left) md:not-empty:pb-(--safe-bottom)">
+        <div className="not-empty:shadow-panel bg-brand-deep pr-(--safe-right) pl-(--safe-left) md:not-empty:pb-(--safe-bottom)">
           <TimerDock recipeId={onRecipe?.params.id} />
         </div>
         <BottomNav />
