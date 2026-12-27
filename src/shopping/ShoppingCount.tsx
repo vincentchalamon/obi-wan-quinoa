@@ -7,7 +7,7 @@ export function describeCount(count: number): string {
 
 /** Lignes de la liste qui restent à prendre. */
 export function useShoppingCount(): number {
-  return toRows(shopping.use().items.filter(({ checked }) => !checked)).length
+  return toRows(shopping.use().items.filter(({ checked, dropped }) => !checked && !dropped)).length
 }
 
 /** Nom du lien dans la navigation, avec ce qu'il reste à prendre. */

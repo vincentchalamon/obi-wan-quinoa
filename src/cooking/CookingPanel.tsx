@@ -193,7 +193,7 @@ export function CookingPanel({ recipeId, running, now }: Props) {
               id={id}
               timers={running.filter((timer) => timer.recipeId === id)}
               now={now}
-              dropped={undoable?.recipeId === id}
+              droppedAt={undoable?.recipeId === id ? undoable.at : undefined}
               onLeave={keepCurrent}
               onOpen={openTimer}
               onDrop={() => {
@@ -306,14 +306,15 @@ type RecipeProps = {
   id: string
   timers: Timer[]
   now: number
-  dropped: boolean
+  /** Heure de l'abandon, tant qu'il s'annule. */
+  droppedAt?: number
   onLeave: () => void
   onOpen: (timer: Timer) => void
   onDrop: () => void
 }
 
 /** Une autre recette, avec son prochain minuteur. */
-function Recipe({ id, timers, now, dropped, onLeave, onOpen, onDrop }: RecipeProps) {
+function Recipe({ id, timers, now, droppedAt, onLeave, onOpen, onDrop }: RecipeProps) {
   const session = cooking.use().sessions[id]
   const location = useLocation()
   const recipe = describe(id)
@@ -325,7 +326,7 @@ function Recipe({ id, timers, now, dropped, onLeave, onOpen, onDrop }: RecipePro
       <span className="min-w-0">
         <span className="line-clamp-2 font-bold">{title}</span>{' '}
         <span className="block text-[0.9375rem] text-brand-muted">
-          {dropped
+          {droppedAt
             ? 'Abandonnée'
             : session
               ? `Étape ${session.step + 1} sur ${recipe.steps.length}`
@@ -338,7 +339,7 @@ function Recipe({ id, timers, now, dropped, onLeave, onOpen, onDrop }: RecipePro
 
   return (
     <li className="flex shrink-0 flex-wrap items-center justify-end gap-1 rounded-2xl bg-brand-raised p-1.5">
-      {dropped ? (
+      {droppedAt ? (
         <span className={layout}>{content}</span>
       ) : (
         <Link {...cookLink(location, id)} onClick={onLeave} className={layout}>
@@ -364,14 +365,14 @@ function Recipe({ id, timers, now, dropped, onLeave, onOpen, onDrop }: RecipePro
       {/* Le même bouton abandonne et annule : le focus n'est pas perdu. */}
       <button
         type="button"
-        aria-label={dropped ? `Annuler l'abandon : ${title}` : `Abandonner : ${title}`}
-        onClick={dropped ? undoAbandon : onDrop}
-        data-undo={dropped || undefined}
-        className={`relative flex h-13 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl font-bold ${dropped ? 'bg-brand-deep' : ''}`}
+        aria-label={droppedAt ? `Annuler l'abandon : ${title}` : `Abandonner : ${title}`}
+        onClick={droppedAt ? undoAbandon : onDrop}
+        data-undo={droppedAt || undefined}
+        className={`relative flex h-13 min-w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl font-bold ${droppedAt ? 'bg-brand-deep' : ''}`}
       >
-        {dropped ? (
+        {droppedAt ? (
           <>
-            <UndoDelay className="bg-brand" />
+            <UndoDelay at={droppedAt} className="bg-brand" />
             <span className="relative px-4 text-sun">Annuler</span>
           </>
         ) : (

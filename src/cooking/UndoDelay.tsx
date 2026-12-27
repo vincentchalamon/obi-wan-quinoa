@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { abandoned, UNDO_DELAY } from './state'
+import { UNDO_DELAY } from './state'
 
 /** Fond d'un bouton "Annuler", qui se vide jusqu'à ce qu'il soit trop tard. */
-export function UndoDelay({ className }: { className: string }) {
+export function UndoDelay({ at, className }: { at: number; className: string }) {
   // Affiché en cours de route (retour sur la fiche), il reprend au bon endroit.
-  const [elapsed] = useState(() => Date.now() - (abandoned.get()?.at ?? 0))
+  const [elapsed] = useState(() => Date.now() - at)
 
   return (
     <span

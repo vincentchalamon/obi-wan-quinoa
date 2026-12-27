@@ -10,7 +10,11 @@ export type Item = Ingredient & {
   recipe?: { id: string; servings: number }
   /** Pris, ou déjà à la maison. */
   checked: boolean
+  dropped?: Dropped
 }
+
+/** Retiré par ce geste, à cette heure : cela s'annule encore. */
+export type Dropped = { by: string; at: number }
 
 /** Le même produit pour toutes les recettes : une seule ligne, une seule case. */
 export type Row = {
@@ -21,6 +25,8 @@ export type Row = {
   quantities: Quantity[]
   ids: string[]
   checked: boolean
+  /** Tout est retiré. */
+  dropped?: Dropped
 }
 
 /** Écrits autrement, mais c'est le même produit au magasin. Sans accents ni pluriel, comme `toProduct`. */
@@ -52,12 +58,13 @@ export function isTapWater({ name }: Ingredient): boolean {
 
 /** Portions à acheter. Rien si tout est coché : ces courses sont finies, la recette peut être ajoutée de nouveau. */
 export function findServings(items: Item[], recipeId: string): number | undefined {
-  return items.find(({ recipe, checked }) => recipe?.id === recipeId && !checked)?.recipe?.servings
+  return items.find(({ recipe, checked, dropped }) => recipe?.id === recipeId && !checked && !dropped)?.recipe
+    ?.servings
 }
 
 /** Ajoute la recette, ou change ses portions. Ce qui est déjà coché le reste, sauf s'il en faut plus. */
 export function addRecipe(items: Item[], recipe: Recipe, servings: number): Item[] {
-  const checked = findServings(items, recipe.id) ? items.filter((item) => item.checked) : []
+  const checked = findServings(items, recipe.id) ? items.filter((item) => item.checked && !item.dropped) : []
   const added = recipe.ingredients
     .filter((ingredient) => !isTapWater(ingredient))
     .map(({ name, precision, quantity }): Item => {
@@ -95,18 +102,21 @@ export function check(items: Item[], ids: string[], checked: boolean): Item[] {
   return items.map((item) => (ids.includes(item.id) ? { ...item, checked } : item))
 }
 
-/** Retire ce qui est coché. Si tout l'est, ou si rien ne l'est, vide la liste. */
-export function clear(items: Item[]): Item[] {
-  const left = items.filter(({ checked }) => !checked)
-  return left.length === items.length ? [] : left
-}
-
-/** Une ligne par produit. Ce qui est coché et ce qui reste à prendre ne se mélangent pas. */
+/**
+ * Une ligne par produit. Ce qui est coché et ce qui reste à prendre ne se mélangent pas. Ce qui est retiré ne compte
+ * plus, mais garde sa ligne s'il ne reste rien d'autre.
+ */
 export function toRows(items: Item[]): Row[] {
   const groups = Map.groupBy(items, (item) => `${toProduct(item)} ${item.checked}`)
   return [...groups.values()]
-    .map((group) => ({
-      key: group[0]?.id ?? '',
+    .map((all) => {
+      const left = all.filter(({ dropped }) => !dropped)
+      return { all, group: left.length > 0 ? left : all }
+    })
+    .map(({ all, group }) => ({
+      key: all[0]?.id ?? '',
+      // Le dernier geste : c'est lui qui s'annule ici.
+      dropped: group.flatMap(({ dropped }) => dropped ?? []).sort((a, b) => b.at - a.at)[0],
       name: chooseName(group),
       note: describePrecisions(group),
       quantities: sum(group.flatMap(({ quantity }) => quantity ?? [])),
@@ -118,17 +128,11 @@ export function toRows(items: Item[]): Row[] {
 
 /** Rayons qui ont au moins un article, dans l'ordre. */
 export function toAisles(items: Item[]): { aisle: Aisle; rows: Row[] }[] {
-  const groups = Map.groupBy(items, aisleOf)
+  const groups = Map.groupBy(items, ({ name, precision }) => findAisle(name, precision))
   return AISLES.flatMap((aisle) => {
     const group = groups.get(aisle)
     return group ? [{ aisle, rows: toRows(group) }] : []
   })
-}
-
-/** Ajouté à la main, un article est à acheter : jamais "Déjà chez vous ?". */
-export function aisleOf({ name, precision, recipe }: Omit<Item, 'id' | 'checked'>): Aisle {
-  const aisle = findAisle(name, precision)
-  return aisle === 'CUPBOARD' && !recipe ? 'GROCERY' : aisle
 }
 
 /** Un article ajouté à la main garde sa ligne, telle qu'elle a été écrite. */
@@ -174,4 +178,12 @@ export function sum(quantities: Quantity[]): Quantity[] {
     // Un demi-œuf s'achète entier. L'arrondi à deux décimales évite que trois tiers fassent deux.
     value: DIVISIBLE.includes(unit) ? value : Math.ceil(Number(value.toFixed(2))),
   }))
+}
+
+/** Une seule écriture, que la variété vienne du nom ("oignon rouge") ou d'une précision ("oignon", "jaune"). */
+export function describeRow({ name, note }: Pick<Row, 'name' | 'note'>): string {
+  if (!note) return name
+  const isPlural = /s$/.test(name) && /^(jaune|rouge|blanc|vert|noir)$/.test(note)
+  const isApart = /^(facultatif|gros|petite?|moyen|moitié|environ)/.test(note)
+  return `${name}${isApart ? ',' : ''} ${note}${isPlural ? 's' : ''}`
 }

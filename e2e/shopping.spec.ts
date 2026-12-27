@@ -34,8 +34,8 @@ test('les ingrédients partent aux quantités affichées, additionnés et rangé
   await expect(page.getByRole('main').getByRole('heading')).toHaveText([
     'Fruits et légumes',
     'Frais',
-    'Épicerie',
-    'Déjà chez vous ?',
+    'Épicerie salée',
+    'Épicerie sucrée',
     'Pour ces recettes',
   ])
   await page.reload()
@@ -76,17 +76,6 @@ test('cocher ne déplace rien, puis la prochaine visite ne montre que le reste',
   await expect(article(page, 'lait')).toBeChecked()
 })
 
-test("ce qui est déjà dans le placard se coche d'un geste, et s'annule", async ({ page }) => {
-  await addBoth(page)
-  await button(page, "J'ai tout").click()
-  for (const name of ['farine de blé', 'levure chimique', 'sel'])
-    await expect(article(page, name)).toBeChecked()
-  await expect(button(page, "J'ai tout")).toHaveAttribute('aria-disabled', 'true')
-  await button(page, 'Annuler').click()
-  await expect(article(page, 'sel')).not.toBeChecked()
-  await expect(button(page, 'Annuler')).toBeHidden()
-})
-
 test('ajouter plusieurs articles à la suite, chacun dans son rayon', async ({ page }) => {
   await page.goto('/shopping')
   await expect(page.getByText('Votre liste est vide.')).toBeVisible()
@@ -106,36 +95,69 @@ test('ajouter plusieurs articles à la suite, chacun dans son rayon', async ({ p
 })
 
 test('retirer une recette, puis se raviser', async ({ page }) => {
+  await page.clock.install()
   await addBoth(page)
-  await button(page, 'Retirer Cake à la banane des courses').click()
-  await expect(page.getByText('Cake à la banane : ingrédients retirés.')).toBeVisible()
+  await button(page, 'Retirer : Cake à la banane').click()
   await expect(row(page, 'farine de blé')).toContainText('250 g')
-  await expect(heading(page, 'Pour cette recette')).toBeVisible()
-  await button(page, 'Annuler').click()
+  await expect(article(page, 'bananes')).toBeDisabled()
+  const undo = button(page, 'Annuler : Cake à la banane')
+  await expect(undo).toBeFocused()
+  await undo.click()
   await expect(row(page, 'farine de blé')).toContainText('450 g')
+
+  await button(page, 'Retirer : Cake à la banane').click()
+  await page.clock.runFor(5000)
+  await expect(heading(page, 'Pour cette recette')).toBeVisible()
+  await expect(article(page, 'bananes')).toBeHidden()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+})
+
+test('retirer plusieurs articles : rien ne bouge avant la fin du dernier', async ({ page }) => {
+  await page.clock.install()
+  await addBoth(page)
+  await expect(navLink(page)).toHaveAccessibleName('Courses 11 articles à prendre')
+  const before = await article(page, 'œufs').boundingBox()
+  await button(page, 'Retirer : lait').click()
+  await page.clock.runFor(4000)
+  await button(page, 'Retirer : beurre').click()
+  await expect(navLink(page)).toHaveAccessibleName('Courses 9 articles à prendre')
+  await page.clock.runFor(4000)
+  await expect(article(page, 'lait')).toBeDisabled()
+  expect(await article(page, 'œufs').boundingBox()).toEqual(before)
+  await page.clock.runFor(1000)
+  await expect(article(page, 'lait')).toBeHidden()
+  await expect(article(page, 'beurre')).toBeHidden()
+
+  // Application fermée avant la fin : c'est retiré.
+  await button(page, 'Retirer : œufs').click()
+  await page.reload()
+  await expect(article(page, 'bananes')).toBeVisible()
+  await expect(article(page, 'œufs')).toBeHidden()
 })
 
 test('les courses finies, la liste se vide en un geste', async ({ page }) => {
+  await page.clock.install()
   await addBoth(page)
+  const dropChecked = button(page, 'Retirer les articles cochés')
+  await expect(dropChecked).toBeHidden()
   await article(page, 'bananes').check()
   await article(page, 'lait').check()
-  await button(page, 'Retirer les 2 articles cochés').click()
-  await expect(page.getByText('2 articles retirés.')).toBeVisible()
+  await dropChecked.click()
+  await button(page, 'Annuler').click()
+  await expect(article(page, 'lait')).toBeEnabled()
+  await dropChecked.click()
+  await page.clock.runFor(5000)
   await expect(article(page, 'lait')).toBeHidden()
   await expect(article(page, 'œufs')).toBeVisible()
+
   for (const checkbox of await page.getByRole('checkbox').all()) await checkbox.check()
-  await expect(page.getByText('Tout est pris')).toBeVisible()
+  await expect(dropChecked).toBeHidden()
   await button(page, 'Vider la liste').click()
-  await expect(page.getByText('Votre liste est vide.')).toBeVisible()
   await button(page, 'Annuler').click()
   await expect(article(page, 'œufs')).toBeChecked()
-
-  // L'annulation ne survit pas à un changement de page.
   await button(page, 'Vider la liste').click()
-  await page.getByRole('link', { name: 'Voir les recettes' }).click()
-  await navLink(page).click()
+  await page.clock.runFor(5000)
   await expect(page.getByText('Votre liste est vide.')).toBeVisible()
-  await expect(button(page, 'Annuler')).toBeHidden()
 })
 
 test("une recette de la liste s'ouvre avec ses portions, et le retour y ramène", async ({ page }) => {
@@ -176,6 +198,8 @@ test('les quantités suivent les unités choisies', async ({ page }) => {
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`liste de courses accessible, thème ${colorScheme}`, async ({ page }) => {
+    // L'heure est arrêtée : les annulations restent affichées pendant l'analyse.
+    await page.clock.setFixedTime(new Date('2026-12-24T18:00:00'))
     await page.emulateMedia({ colorScheme })
     const violations = async () => (await new AxeBuilder({ page }).analyze()).violations
     await add(page, 'pancakes-aux-noix', 4)
@@ -188,8 +212,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await article(page, 'lait').check()
     await page.reload()
     await checkedBefore(page).click()
-    await button(page, "J'ai tout").click()
-    await expect(button(page, 'Annuler')).toBeVisible()
+    await article(page, 'œufs').check()
     expect(await violations(), 'liste').toEqual([])
+    await button(page, 'Retirer : beurre').click()
+    await button(page, 'Retirer les articles cochés').click()
+    await button(page, 'Retirer : Pancakes aux noix').click()
+    await expect(button(page, 'Annuler : Pancakes aux noix')).toBeVisible()
+    expect(await violations(), 'liste, à annuler').toEqual([])
   })
 }

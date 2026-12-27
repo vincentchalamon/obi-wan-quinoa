@@ -4,9 +4,8 @@ import { findAisle } from './aisles'
 import {
   addArticle,
   addRecipe,
-  aisleOf,
   check,
-  clear,
+  describeRow,
   findServings,
   type Item,
   removeRecipe,
@@ -129,37 +128,68 @@ test('retirer une recette laisse les autres', () => {
   expect(names(removeRecipe(items, 'soupe'))).toEqual(['carotte', 'œuf', 'lait'])
 })
 
-test("vider : d'abord ce qui est coché, tout sinon", () => {
-  const items = addArticle(addArticle([], 'lait'), 'pain')
-  expect(clear(items)).toEqual([])
-  const checked = check(items, ['/lait'], true)
-  expect(names(clear(checked))).toEqual(['pain'])
-  expect(clear(check(checked, ['/pain'], true))).toEqual([])
+describe("retirer, tant que cela s'annule", () => {
+  const drop = (items: Item[], by: string, match: (item: Item) => boolean, at = 1) =>
+    items.map((item) => (match(item) && !item.dropped ? { ...item, dropped: { by, at } } : item))
+  const items = addRecipe(addRecipe([], soup, 2), cake, 2)
+  const carrots = (list: Item[]) => toRows(list).find(({ name }) => name.startsWith('carotte'))
+
+  test('une recette retirée ne compte plus, le reste du produit reste à prendre', () => {
+    const dropped = drop(items, 'recipe/soupe', ({ recipe }) => recipe?.id === 'soupe')
+    expect(carrots(dropped)).toMatchObject({ quantities: [{ value: 1, unit: 'PIECE' }], dropped: undefined })
+    expect(toRows(dropped).find(({ name }) => name === 'sel')?.dropped?.by).toBe('recipe/soupe')
+    expect(findServings(dropped, 'soupe')).toBeUndefined()
+    expect(addRecipe(dropped, soup, 2).every((item) => !item.dropped)).toBe(true)
+  })
+
+  test("deux gestes sur la même ligne : le dernier s'annule", () => {
+    const first = drop(items, 'recipe/soupe', ({ recipe }) => recipe?.id === 'soupe')
+    const both = drop(first, 'row/x', ({ name }) => name.startsWith('carotte'), 2)
+    expect(carrots(both)?.dropped?.by).toBe('row/x')
+  })
+})
+
+test.each([
+  ['oignon', 'jaune', 'oignon jaune'],
+  ['oignons', 'jaune', 'oignons jaunes'],
+  ['oignon rouge', '', 'oignon rouge'],
+  ['farine de blé', 'T55', 'farine de blé T55'],
+  ['noix', 'facultatif', 'noix, facultatif'],
+])('%s + %s : une seule écriture', (name, note, expected) => {
+  expect(describeRow({ name, note })).toBe(expected)
 })
 
 describe('rayons', () => {
-  test("dans l'ordre du magasin, le placard en dernier", () => {
-    const items = addArticle(addArticle(addRecipe(addRecipe([], soup, 2), cake, 2), 'éponge'), 'riz')
+  test("dans l'ordre du magasin, le surgelé en dernier", () => {
+    const items = addArticle(addArticle(addRecipe(addRecipe([], soup, 2), cake, 2), 'petits pois'), 'éponge')
     expect(toAisles(items).map(({ aisle }) => aisle)).toEqual([
       'PRODUCE',
       'FRESH',
-      'GROCERY',
+      'SAVORY',
       'OTHER',
-      'CUPBOARD',
+      'FROZEN',
     ])
   })
 
   test.each([
-    ['lait de coco', 'GROCERY'],
+    ['lait de coco', 'SAVORY'],
     ['lait', 'FRESH'],
     ['pâte brisée', 'FRESH'],
-    ['pâtes', 'GROCERY'],
-    ['tomates concassées', 'GROCERY'],
+    ['pâtes', 'SAVORY'],
+    ['tomates concassées', 'SAVORY'],
     ['tomates cerises', 'PRODUCE'],
-    ['haricots rouges', 'GROCERY'],
+    ['haricots rouges', 'SAVORY'],
     ['haricots verts', 'PRODUCE'],
-    ['sucre glace', 'CUPBOARD'],
-    ['piment', 'CUPBOARD'],
+    ['sucre glace', 'SWEET'],
+    ['farine de blé', 'SWEET'],
+    ['piment', 'SAVORY'],
+    ['vinaigre de vin', 'SAVORY'],
+    ['vin blanc sec', 'DRINKS'],
+    ["sirop d'érable", 'SWEET'],
+    ['bouillon de poulet', 'SAVORY'],
+    ['poulet', 'MEAT'],
+    ['allumettes végétales', 'FRESH'],
+    ['pain de mie', 'BAKERY'],
     ['papier cuisson', 'OTHER'],
   ])('%s : %s', (name, aisle) => {
     expect(findAisle(name)).toBe(aisle)
@@ -168,10 +198,5 @@ describe('rayons', () => {
   test('surgelé seulement si la recette le demande', () => {
     expect(findAisle('framboises', 'surgelées')).toBe('FROZEN')
     expect(findAisle('myrtilles', 'fraîches ou surgelées')).toBe('PRODUCE')
-  })
-
-  test("un article ajouté à la main n'est jamais supposé à la maison", () => {
-    expect(aisleOf({ name: 'farine' })).toBe('GROCERY')
-    expect(aisleOf({ name: 'farine', recipe: { id: 'cake', servings: 2 } })).toBe('CUPBOARD')
   })
 })
