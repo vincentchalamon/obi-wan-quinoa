@@ -126,7 +126,8 @@ export function RecipePage() {
 
 function CookActions({ recipe: { id } }: { recipe: Recipe }) {
   const session = cooking.use().sessions[id]
-  const canUndo = abandoned.use()?.recipeId === id && !session
+  const last = abandoned.use()
+  const canUndo = last?.recipeId === id && !session
 
   return (
     <>
@@ -139,7 +140,7 @@ function CookActions({ recipe: { id } }: { recipe: Recipe }) {
           data-undo={canUndo || undefined}
           className="relative overflow-hidden min-h-13 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
         >
-          {canUndo && <UndoDelay className="bg-brand-raised" />}
+          {canUndo && <UndoDelay at={last.at} className="bg-brand-raised" />}
           <span className="relative">{session ? 'Abandonner' : "Annuler l'abandon"}</span>
         </button>
       )}

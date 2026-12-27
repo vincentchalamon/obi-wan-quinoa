@@ -2,11 +2,9 @@ import { Outlet, useMatch } from 'react-router'
 import { recipes } from '../api/recipes'
 import { TimerDock } from '../cooking/TimerDock'
 import { CookBar } from '../recipe/RecipeBars'
-import { UndoBar } from '../shopping/UndoBar'
 import { BackToTop } from './BackToTop'
 
 export function Layout() {
-  const onShopping = useMatch('/shopping')
   const { id } = useMatch('/recipes/:id')?.params ?? {}
   const cookable = recipes.find((recipe) => recipe.id === id)?.id
 
@@ -17,7 +15,6 @@ export function Layout() {
       </div>
       <div className="sticky bottom-0 z-10 print:hidden">
         {cookable && <BackToTop />}
-        {onShopping && <UndoBar />}
         <div
           className={`peer not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
         >
