@@ -55,6 +55,7 @@ test("quitter ne demande un accord que s'il y a des changements", async ({ page 
   await expect(title(page)).toHaveText('Aubergines laquées')
 
   await button(page, 'Modifier').click()
+  await expect(title(page)).toHaveText('Modifier la recette')
   await call(page, 'back')
   await expect(page).toHaveURL(address)
 })
