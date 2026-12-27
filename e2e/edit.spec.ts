@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 import { button, call, dialog, importRecipe, install, refuse, title } from './importing'
+import { openMenu } from './navigation'
 
 const steps = (page: Page) => page.getByRole('region', { name: 'Préparation' }).getByRole('listitem')
 const alarms = (page: Page) => page.evaluate(() => Object.values(Reflect.get(window, 'alarms')))
@@ -136,6 +137,7 @@ test('supprimer se confirme, et ne laisse que les courses', async ({ page }) => 
   await page.getByRole('link', { name: /Courses/ }).click()
   await expect(page.getByRole('checkbox', { name: /aubergines/ })).toBeVisible()
   await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
+  await openMenu(page)
   await page.getByRole('link', { name: 'Favoris' }).click()
   await expect(page.getByRole('link', { name: /Aubergines laquées/ })).toBeHidden()
   await page.goto(address)
