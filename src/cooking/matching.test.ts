@@ -62,6 +62,7 @@ test('même nom : la précision citée départage', () => {
 
 test('"saler et poivrer" cite le sel et le poivre', () => {
   expect(match(['sel', 'poivre noir'], 'Saler et poivrer.')).toEqual([['sel', 'poivre noir']])
+  expect(match(['sel', 'poivre'], 'Salez et poivrez.')).toEqual([['sel', 'poivre']])
 })
 
 test('au total : ingrédient cité deux fois, ou seulement en partie', () => {

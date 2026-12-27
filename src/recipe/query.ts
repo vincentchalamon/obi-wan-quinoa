@@ -15,6 +15,7 @@ export function parseQuery(params: URLSearchParams): RecipeQuery {
   return {
     search: params.get('q')?.trim() ?? '',
     recommended: params.get('recommended') === 'true',
+    mine: params.get('mine') === 'true',
     types: RECIPE_TYPES.filter((type) => types.includes(type)),
     diets: DIETS.filter((diet) => diets.includes(diet)),
     excludedAllergens: ALLERGENS.filter((allergen) => excludedAllergens.includes(allergen)),
@@ -29,6 +30,7 @@ export function toSearchParams(query: RecipeQuery): URLSearchParams {
   const params = new URLSearchParams()
   if (query.search) params.set('q', query.search)
   if (query.recommended) params.set('recommended', 'true')
+  if (query.mine) params.set('mine', 'true')
   for (const type of query.types) params.append('type', type)
   for (const diet of query.diets) params.append('diet', diet)
   for (const allergen of query.excludedAllergens) params.append('without', allergen)

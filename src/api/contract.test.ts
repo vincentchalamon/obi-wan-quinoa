@@ -101,11 +101,11 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
   })
 
   test('durée arrondie à 5 min, qui laisse le temps du plus long minuteur', () => {
-    for (const iso of [recipe.duration, recipe.restDuration ?? 'PT15M']) {
+    for (const iso of [recipe.duration ?? '', recipe.restDuration ?? 'PT15M']) {
       expect(iso).toMatch(DURATION)
       expect(parseDuration(iso) % 300).toBe(0)
     }
-    expect(parseDuration(recipe.duration)).toBeGreaterThan(0)
+    expect(parseDuration(recipe.duration ?? '')).toBeGreaterThan(0)
     // Un repos plus court compte dans la recette.
     if (recipe.restDuration) expect(parseDuration(recipe.restDuration)).toBeGreaterThanOrEqual(15 * 60)
     const timers = steps.map(({ duration }) => (duration ? parseDuration(duration) : 0))

@@ -1,0 +1,311 @@
+import { type ReactNode, useId, useRef, useState } from 'react'
+import { RECIPE_TYPES, type RecipeType } from '../api/types'
+import { ActionBar } from '../app/ActionBar'
+import { IconButton } from '../app/IconButton'
+import { PageTitle } from '../app/PageTitle'
+import { type Answers, readContents } from '../recipe/allergens'
+import { formatDuration, parseDuration } from '../recipe/duration'
+import { TYPE_LABELS } from '../recipe/labels'
+import { products } from '../recipe/products'
+import { formatQuantity } from '../recipe/quantity'
+import { MAX_SERVINGS } from '../recipe/servings'
+import { TimerIcon } from '../recipe/TimerIcon'
+import { settings } from '../settings/settings'
+import { DEFAULT_SERVINGS, type Draft, type DraftLine, findProblem } from './draft'
+import { parseIngredient } from './ingredient'
+import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
+import { findError, splitSum } from './line'
+import { readStep } from './steps'
+
+type Props = {
+  heading: string
+  draft: Draft
+  onChange: (changes: Partial<Draft>) => void
+  close: { label: string; act: () => void }
+  onSave: () => void
+  /** L'enregistrement a échoué. */
+  failure?: ReactNode
+}
+
+/** Tous les textes d'une recette, à corriger. Toucher une ligne ouvre son éditeur. */
+export function DraftEditor({ heading, draft, onChange, close, onSave, failure }: Props) {
+  const { answers } = products.use()
+  const page = useRef<HTMLElement>(null)
+  const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
+  const { title, type, servings, minutes, calories, ingredients, steps } = draft
+  const problem = findProblem(draft, answers)
+
+  function save() {
+    if (problem === undefined) onSave()
+    else if (typeof problem === 'number') setEditing({ list: 'ingredients', index: problem })
+    else page.current?.querySelector<HTMLElement>('[data-problem]')?.focus()
+  }
+
+  const stopEditing = () => setEditing(undefined)
+
+  return (
+    <>
+      <main ref={page} className="min-h-dvh pb-8">
+        <PageTitle>{heading}</PageTitle>
+        <header className="bg-brand pt-(--safe-top) text-white">
+          <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 pt-3 pb-6">
+            <div className="flex items-center justify-between gap-3">
+              <h1 tabIndex={-1} className="font-semibold text-lg text-sun outline-none">
+                {heading}
+              </h1>
+              <IconButton label={close.label} path="M6 6l12 12M18 6L6 18" onClick={close.act} />
+            </div>
+            <textarea
+              value={title}
+              onChange={(event) => onChange({ title: event.target.value.replace(/\n/g, ' ') })}
+              rows={1}
+              aria-label="Titre"
+              aria-invalid={problem === 'TITLE'}
+              data-problem={problem === 'TITLE' || undefined}
+              placeholder="Titre de la recette"
+              className="field-sizing-content w-full resize-none rounded-2xl bg-field px-4 py-3 font-bold font-title text-2xl text-text leading-tight"
+            />
+            {problem === 'TITLE' && <p className="font-semibold">Donnez un titre à la recette.</p>}
+          </div>
+        </header>
+        <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
+          <Field label="Type">
+            {(id) => (
+              <select
+                id={id}
+                value={type}
+                onChange={(event) => onChange({ type: event.target.value as RecipeType })}
+                className={INPUT}
+              >
+                {RECIPE_TYPES.map((value) => (
+                  <option key={value} value={value}>
+                    {TYPE_LABELS[value]}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+          <NumberField
+            label="Portions"
+            value={servings}
+            max={MAX_SERVINGS}
+            placeholder={`${DEFAULT_SERVINGS}, à vérifier`}
+            onChange={(value) => onChange({ servings: value })}
+          />
+          <NumberField
+            label="Durée, en minutes"
+            value={minutes}
+            max={9999}
+            placeholder="Inconnue"
+            onChange={(value) => onChange({ minutes: value })}
+          />
+          <NumberField
+            label="Calories par portion"
+            value={calories}
+            max={9999}
+            placeholder="Inconnues"
+            onChange={(value) => onChange({ calories: value })}
+          />
+        </div>
+        <section aria-labelledby="ingredients" className="bg-panel">
+          <div className="mx-auto max-w-3xl px-4 py-7">
+            <h2 id="ingredients" className={`${TITLE} text-panel-title`}>
+              Ingrédients
+            </h2>
+            <ul className="text-lg">
+              {ingredients.map((line, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à la ligne qui prend la place
+                <li key={index} className="border-panel-line border-t">
+                  <IngredientRow
+                    line={line}
+                    answers={answers}
+                    onOpen={() => setEditing({ list: 'ingredients', index })}
+                  />
+                </li>
+              ))}
+            </ul>
+            <AddButton
+              isMissing={problem === 'INGREDIENTS'}
+              onClick={() => setEditing({ list: 'ingredients', index: ingredients.length })}
+            >
+              Ajouter un ingrédient
+            </AddButton>
+          </div>
+        </section>
+        <section aria-labelledby="steps" className="mx-auto max-w-3xl px-4 py-7">
+          <h2 id="steps" className={TITLE}>
+            Préparation
+          </h2>
+          <ol className="text-lg">
+            {steps.map((step, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à l'étape qui prend la place
+              <li key={index} className="border-line border-t">
+                <StepRow text={step} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
+              </li>
+            ))}
+          </ol>
+          <AddButton
+            isMissing={problem === 'STEPS'}
+            onClick={() => setEditing({ list: 'steps', index: steps.length })}
+          >
+            Ajouter une étape
+          </AddButton>
+        </section>
+      </main>
+      <ActionBar>
+        {failure}
+        <button
+          type="button"
+          onClick={save}
+          className="min-h-14 grow rounded-full bg-accent px-7 font-bold text-ground text-lg md:grow-0"
+        >
+          Enregistrer
+        </button>
+      </ActionBar>
+      {editing?.list === 'ingredients' && (
+        <IngredientEditor
+          onClose={stopEditing}
+          line={ingredients[editing.index]}
+          onSave={(lines) => onChange({ ingredients: ingredients.toSpliced(editing.index, 1, ...lines) })}
+        />
+      )}
+      {editing?.list === 'steps' && (
+        <StepEditor
+          onClose={stopEditing}
+          line={steps[editing.index]}
+          onSave={(lines) => onChange({ steps: steps.toSpliced(editing.index, 1, ...lines) })}
+        />
+      )}
+    </>
+  )
+}
+
+const TITLE = 'pb-4 font-extrabold font-title text-[2.125rem] leading-none'
+const INPUT =
+  'min-h-13 w-full min-w-0 rounded-2xl border-[1.5px] border-control bg-field px-3.5 font-semibold text-[1.0625rem] placeholder:font-normal placeholder:text-muted placeholder:opacity-100'
+const ROW = 'grid min-h-13 w-full gap-x-4 py-3 text-left leading-snug'
+
+function Field({ label, children }: { label: string; children: (id: string) => ReactNode }) {
+  const id = useId()
+  return (
+    <div className="flex flex-col justify-end gap-1.5">
+      <label htmlFor={id} className="font-semibold">
+        {label}
+      </label>
+      {children(id)}
+    </div>
+  )
+}
+
+type NumberFieldProps = {
+  label: string
+  value: number | undefined
+  max: number
+  placeholder: string
+  onChange: (value: number | undefined) => void
+}
+
+function NumberField({ label, value, max, placeholder, onChange }: NumberFieldProps) {
+  return (
+    <Field label={label}>
+      {(id) => (
+        <input
+          id={id}
+          inputMode="numeric"
+          enterKeyHint="done"
+          value={value ?? ''}
+          placeholder={placeholder}
+          onChange={(event) => {
+            const number = Number(event.target.value.replace(/\D/g, ''))
+            onChange(Math.min(number, max) || undefined)
+          }}
+          onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+          className={INPUT}
+        />
+      )}
+    </Field>
+  )
+}
+
+type IngredientRowProps = { line: DraftLine; answers: Answers; onOpen: () => void }
+
+function IngredientRow({ line: { text, exact }, answers, onOpen }: IngredientRowProps) {
+  const { units } = settings.use()
+  const ingredient = parseIngredient(text)
+  const { name, precision, quantity } = ingredient
+  const isWrong = !exact && findError(text, answers)
+  const isDoubtful = exact && (!readContents(ingredient, answers) || splitSum(text).length > 1)
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`${ROW} grid-cols-[minmax(0,2fr)_minmax(0,3fr)_1.75rem]`}
+    >
+      <span className="font-bold">{quantity && formatQuantity(quantity, units)}</span>
+      <span>
+        {name}
+        {precision && <span className="text-panel-muted">, {precision}</span>}
+      </span>
+      {isWrong && (
+        <span>
+          <ErrorMark />
+          <span className="sr-only">Erreur</span>
+        </span>
+      )}
+      {isDoubtful && (
+        <span>
+          <span
+            aria-hidden="true"
+            className="flex size-7 items-center justify-center rounded-full border-2 border-current font-extrabold"
+          >
+            ?
+          </span>
+          <span className="sr-only">À vérifier</span>
+        </span>
+      )}
+    </button>
+  )
+}
+
+function StepRow({ text, index, onOpen }: { text: string; index: number; onOpen: () => void }) {
+  const { duration } = readStep(text)
+
+  return (
+    <button type="button" onClick={onOpen} className={`${ROW} grid-cols-[2rem_minmax(0,1fr)]`}>
+      <span aria-hidden="true" className="font-extrabold font-title text-accent text-3xl leading-7">
+        {index + 1}
+      </span>
+      <span>
+        {text}
+        {duration && (
+          <span className="mt-1.5 flex items-center gap-2 font-semibold text-base text-muted">
+            <TimerIcon />
+            <span>
+              <span className="sr-only">Minuteur : </span>
+              {formatDuration(parseDuration(duration))}
+            </span>
+          </span>
+        )}
+      </span>
+    </button>
+  )
+}
+
+type AddButtonProps = { isMissing: boolean; onClick: () => void; children: ReactNode }
+
+function AddButton({ isMissing, onClick, children }: AddButtonProps) {
+  return (
+    <>
+      {isMissing && <p className="pt-2 pb-3 font-semibold">Il en faut au moins un pour enregistrer.</p>}
+      <button
+        type="button"
+        onClick={onClick}
+        data-problem={isMissing || undefined}
+        className="mt-3 min-h-12 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
+      >
+        {children}
+      </button>
+    </>
+  )
+}

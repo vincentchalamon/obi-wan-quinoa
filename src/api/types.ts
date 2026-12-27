@@ -77,10 +77,10 @@ export type Recipe = {
   /** Pour le filtre seulement. Les quatre : faisable toute l'année. */
   seasons: Season[]
   servings: number
-  /** Par portion. */
-  calories: number
+  /** Par portion. Peut manquer dans une recette importée, comme la durée. */
+  calories?: number
   /** Jusqu'au dernier geste, repos en cours de recette compris. ISO-8601 ("PT1H30M"), comme les étapes. */
-  duration: string
+  duration?: string
   /** Attente finale, quand il ne reste qu'à démouler, garnir ou servir. Le total se calcule. */
   restDuration?: string
   cookware?: string
@@ -92,13 +92,20 @@ export type Recipe = {
   image?: string
   photo?: PhotoCredit
   recommended: boolean
+  /** Recette importée, gardée sur l'appareil (`mine.ts`). */
+  mine?: { source?: string; unknown: string[] }
 }
 
-export type RecipeSummary = Pick<Recipe, 'id' | 'title' | 'type' | 'calories' | 'image' | 'recommended'>
+export type RecipeSummary = Pick<
+  Recipe,
+  'id' | 'title' | 'type' | 'calories' | 'image' | 'recommended' | 'mine'
+>
 
 export type RecipeQuery = {
   search: string
   recommended: boolean
+  /** Importées seulement. */
+  mine: boolean
   /** L'un ou l'autre. */
   types: RecipeType[]
   /** Tous à la fois. */

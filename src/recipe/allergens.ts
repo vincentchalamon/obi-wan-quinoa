@@ -151,8 +151,15 @@ export const VOCABULARY = [
 
 const describe = ({ name, precision }: Ingredient) => normalize(`${name} ${precision ?? ''}`)
 
+/** Ce que l'utilisateur a dit des produits inconnus, par nom normalisé. */
+export type Answers = Record<string, Content[]>
+
 /** Rien si le produit est inconnu : l'application ne devine pas. */
-export function readContents(ingredient: Ingredient): Content[] | undefined {
+export function readContents(ingredient: Ingredient, answers: Answers = {}): Content[] | undefined {
+  return guessContents(ingredient) ?? answers[normalize(ingredient.name)]
+}
+
+function guessContents(ingredient: Ingredient): Content[] | undefined {
   const name = normalize(ingredient.name).replace(PURPOSE, '')
   if (MIXED.test(name)) return undefined
   if (!PLAIN.test(name.replace(FLAVOR, '')) && !CONTAINS.some(([, words]) => words.test(name)))
@@ -172,13 +179,13 @@ export function readContents(ingredient: Ingredient): Content[] | undefined {
 export type Reading = { allergens: Allergen[]; diets: Diet[]; unknown: string[] }
 
 /** Un seul produit inconnu, et aucun régime n'est annoncé. "Pauvre en graisses" ne se déduit pas. */
-export function readRecipe(ingredients: Ingredient[]): Reading {
+export function readRecipe(ingredients: Ingredient[], answers?: Answers): Reading {
   const products = ingredients.map((ingredient) => ({
     name: ingredient.name,
     text: describe(ingredient),
-    contents: readContents(ingredient),
+    contents: readContents(ingredient, answers),
   }))
-  const unknown = products.filter(({ contents }) => !contents).map(({ name }) => name)
+  const unknown = [...new Set(products.filter(({ contents }) => !contents).map(({ name }) => name))]
   const contains = (...searched: Content[]) =>
     products.some(({ contents }) => contents?.some((content) => searched.includes(content)))
 

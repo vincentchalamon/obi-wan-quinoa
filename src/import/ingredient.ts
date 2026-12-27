@@ -218,8 +218,11 @@ export function writeIngredient({ name, precision, quantity }: Ingredient): stri
   const label = sample.replace(/^\d\s?/, '')
   const amount = `${writeNumber(isLarge ? value / 1000 : value)} ${label}`.trim()
   if (!label || !name) return `${amount} ${text}`.trim()
-  return `${amount} ${/^[aeiouyhœæ]/.test(simplify(name)) ? "d'" : 'de '}${text}`
+  return `${amount} ${ELIDED.test(simplify(name)) ? "d'" : 'de '}${text}`
 }
+
+/** "d'huile", mais "de haricots" et "de yaourt". */
+const ELIDED = /^(?:[aeiouœæ]|h(?:erb|ibis|uil|uit))/
 
 function writeNumber(value: number): string {
   const whole = Math.floor(value)

@@ -1,4 +1,11 @@
-import { type ComponentProps, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
+import {
+  type ComponentProps,
+  type ReactNode,
+  type SyntheticEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from 'react'
 import { IconButton } from './IconButton'
 
 type Props = {
@@ -55,5 +62,44 @@ export function SheetButton({ children, ...props }: ComponentProps<'button'>) {
         {children}
       </button>
     </div>
+  )
+}
+
+/** Ferme le panneau qui contient l'élément : le focus revient au bouton qui l'a ouvert. */
+export function closeSheet({ currentTarget }: SyntheticEvent<HTMLElement>) {
+  currentTarget.closest('dialog')?.close()
+}
+
+type ConfirmProps = {
+  title: string
+  /** Libellé du bouton qui engage. */
+  action: string
+  onConfirm: () => void
+  onClose: () => void
+  children: ReactNode
+}
+
+/** Demande un accord avant de perdre quelque chose. Le retour et la croix valent un refus. */
+export function Confirm({ title, action, onConfirm, onClose, children }: ConfirmProps) {
+  return (
+    <Sheet title={title} onClose={onClose}>
+      <p className="text-lg">{children}</p>
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={closeSheet}
+          className="min-h-14 flex-[1_1_8rem] rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem]"
+        >
+          Continuer
+        </button>
+        <button
+          type="button"
+          onClick={onConfirm}
+          className="min-h-14 flex-[1_1_8rem] rounded-full bg-accent px-5 font-bold text-[1.0625rem] text-ground"
+        >
+          {action}
+        </button>
+      </div>
+    </Sheet>
   )
 }

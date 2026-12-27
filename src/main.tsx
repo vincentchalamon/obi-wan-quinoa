@@ -1,14 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
+import { loadMine } from './api/mine'
 import { setUpNative } from './app/native'
 import { setUpPwa } from './app/pwa'
-import { router } from './app/router'
+import { createRouter } from './app/router'
 import { setUpAlarm } from './cooking/alarm'
 import { prune } from './cooking/cooking'
 import { setUpNotifications } from './cooking/notifications'
-import { openStep } from './cooking/openStep'
+import { keepOpenRecipe, openStep } from './cooking/openStep'
 import { cook } from './cooking/state'
+import { setUpShare } from './import/share'
+import { loadDraft, receiveText } from './import/state'
 import { followTheme } from './settings/settings'
 import './styles.css'
 
@@ -24,12 +27,22 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') cook(prune)
 })
 setUpAlarm()
-setUpNotifications((recipeId, step) => {
-  openStep(router.navigate, router.state.location, recipeId, step)
-})
 
-createRoot(root).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-)
+Promise.all([loadMine(), loadDraft()]).then(() => {
+  const router = createRouter()
+  setUpNotifications((recipeId, step) => {
+    openStep(router.navigate, router.state.location, recipeId, step)
+  })
+  setUpShare((text) => {
+    const { pathname } = router.state.location
+    keepOpenRecipe(router.state.location)
+    receiveText(text)
+    if (pathname !== '/import') router.navigate('/import', { state: { fromParent: pathname === '/' } })
+  })
+
+  createRoot(root).render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  )
+})

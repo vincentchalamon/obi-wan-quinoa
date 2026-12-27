@@ -1,5 +1,5 @@
 import { type LoaderFunctionArgs, useLoaderData, useRevalidator } from 'react-router'
-import { listRecipes } from '../api/recipes'
+import { listRecipes, mine } from '../api/recipes'
 import type { RecipeQuery, RecipeSummary } from '../api/types'
 import { parseQuery } from './query'
 
@@ -10,6 +10,9 @@ type LoadedList = { query: RecipeQuery; recipes: RecipeSummary[]; pages: number;
  * la page retrouve sa hauteur, donc `ScrollRestoration` retrouve la position.
  */
 let current: { key: string; list: LoadedList } | undefined
+mine.subscribe(() => {
+  current = undefined
+})
 
 export async function listLoader({ request }: LoaderFunctionArgs): Promise<LoadedList> {
   const { search, searchParams } = new URL(request.url)

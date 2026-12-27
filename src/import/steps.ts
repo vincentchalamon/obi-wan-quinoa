@@ -1,0 +1,102 @@
+import type { Step } from '../api/types'
+import { toIso } from '../recipe/duration'
+
+/* Le texte d'une préparation, d'une page ou de l'utilisateur, vers les étapes d'une recette. */
+
+/** Au-delà, une étape se lit mal en mode cuisine. */
+const LONG = 160
+
+const NUMBERS = ['une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix']
+
+/** "Une heure et demie", "1h1/2", "un quart d'heure" : les durées en toutes lettres deviennent des chiffres. */
+function writeDurations(text: string): string {
+  return text
+    .replace(/trois quarts d'heure/gi, '45 min')
+    .replace(/(?:un|1) quart d'heure|1\/4 d'heure/gi, '15 min')
+    .replace(/(\d+) ?(?:1\/2|½) ?h(?:eures?)?(?!\p{L})/giu, '$1 h 30')
+    .replace(/(?:une demie?|1\/2|½)[ -](?:d')?heures?(?!\p{L})/giu, '30 min')
+    .replace(new RegExp(`\\b(?:${NUMBERS.join('|')})(?= (?:heure|minute)s?(?!\\p{L}))`, 'giu'), (word) =>
+      String(NUMBERS.indexOf(word.toLowerCase()) + 1),
+    )
+    .replace(/(\d ?h(?:eures?)?) ?(?:et demie?|1\/2|½|trente)(?!\p{L})/giu, '$1 30')
+    .replace(/(\d ?h(?:eures?)?) ?(?:et quart|1\/4|¼)(?!\p{L})/giu, '$1 15')
+}
+
+/** Les durées d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
+function findDurations(text: string): number[] {
+  const pattern =
+    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)|(secondes?|secs?|s))(?![\p{L}\d])/giu
+  return [...writeDurations(text).matchAll(pattern)].map(([, value, minutes, isMinutes, isSeconds]) => {
+    if (isSeconds) return Number(value)
+    if (isMinutes) return Number(value) * 60
+    return Number(value) * 3600 + Number(minutes ?? 0) * 60
+  })
+}
+
+/** "Cuire 25 min." : le minuteur de l'étape suit son texte. */
+export function readStep(line: string): Step {
+  const text = line.trim()
+  const seconds = findDurations(text).find((duration) => duration > 0)
+  return seconds ? { text, duration: toIso(seconds) } : { text }
+}
+
+/** "Ajouter 200 g de sucre" : ce nombre ne suivra pas les portions. */
+export function mentionsQuantity(text: string): boolean {
+  return /\d ?(?:kg|g|mg|ml|cl|dl|l|cuill\p{L}*|c\.|pinc\p{L}*|gousses?|sachets?|\p{L}*grammes?|litres?)(?![\p{L}\d])/iu.test(
+    text,
+  )
+}
+
+/** Une étape par action, avec une seule durée : le minuteur doit être le bon. */
+export function splitSteps(texts: string[]): string[] {
+  return texts
+    .flatMap((text) => text.split('\n'))
+    .map(tidy)
+    .filter((text) => /\p{L}{2}/u.test(text))
+    .flatMap((text) => {
+      const steps: string[] = []
+      for (const sentence of text.replace(/([.!?]) +(?=\p{Lu})/gu, '$1\n').split('\n')) {
+        const last = steps.at(-1)
+        const together = `${last} ${sentence}`
+        if (last && together.length <= LONG && findDurations(together).length <= 1)
+          steps.splice(-1, 1, together)
+        else steps.push(sentence)
+      }
+      return steps
+    })
+}
+
+/** Ponctuation simple, températures en "180 °C", sans numéro d'étape. */
+export function tidy(line: string): string {
+  const text = tidyText(line)
+    .replace(/^(?:étape|etape) ?\d+ ?[:.)–-]* ?|^\d+ ?[.)] ?(?=\p{L})/iu, '')
+    .replace(/(\d{2,3}) ?(?:[°º] ?F|degrés? fahrenheit)(?!\p{L})/giu, (_, value) => {
+      return `${Math.round((Number(value) - 32) / 18) * 10} °C`
+    })
+    .replace(/(\d{2,3}) ?(?:[°º] ?C?|degrés?(?: celsius)?)(?!\p{L})/giu, '$1 °C')
+    .replace(/ ?\((?:th\.?|thermostat) ?\d[^)]*\)/giu, '')
+    .replace(
+      /\b(?:th\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
+      '$1',
+    )
+    .replace(/\b(?:th\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
+      // Un thermostat va de 1 à 10 : au-delà, ce sont déjà des degrés.
+      return `${Number(value) <= 10 ? Number(value) * 30 : value} °C`
+    })
+    .trim()
+  const sentence = text.charAt(0).toUpperCase() + text.slice(1)
+  return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`
+}
+
+/** Guillemets, tirets et espaces simples, comme dans le catalogue. */
+export function tidyText(text: string): string {
+  return text
+    .normalize('NFC')
+    .replace(/[’‘´]/g, "'")
+    .replace(/[“”«»]\s?|\s?»/g, '"')
+    .replace(/[–—]/g, '-')
+    .replace(/…/g, '...')
+    .replace(/\u00ad|\u200b/g, '')
+    .replace(/[^\S\n]+/g, ' ')
+    .trim()
+}

@@ -4,7 +4,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 
 ## Périmètre
 
-- Recettes et photos embarquées : tout fonctionne sans connexion.
+- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
@@ -12,6 +12,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
 - Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
 - Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Retour en haut. Désactivable.
+- Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -65,13 +66,23 @@ Liste de courses :
 - Une croix retire un article ou une recette. En bas, "Retirer les articles cochés" (seulement s'il reste autre chose), puis "Vider la liste", en rouge.
 - Retirer s'annule pendant 5 s, sur le bouton lui-même, sans notification ni confirmation. Ce qui est retiré reste grisé à sa place, et part en une fois, 5 s après le dernier geste.
 
+Recettes importées :
+
+- On dit "importer", jamais "ajouter". Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
+- La fiche s'affiche avant d'enregistrer. Un seul import à la fois. Il survit à la fermeture de l'application, et l'abandonner demande toujours une confirmation.
+- Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
+- Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
+- Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
+- Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
+
 ## Principes
 
 - **Sans API.** L'application vit seule : ne rien prévoir pour une future API.
 - **Un seul code, deux builds** : l'APK (Capacitor) et la PWA (`--mode pwa`, GitHub Pages, sous `/obi-wan-quinoa/`). Le natif se limite à ce que la WebView ne sait pas faire.
 - Les recettes et les photos sont embarquées (`recipes/` : un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
 - Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
-- Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression, courses) reste sur l'appareil, dans `localStorage`.
+- Sans compte. Tout ce qui est personnel (favoris, réglages, progression, courses) reste sur l'appareil, dans `localStorage`. Les recettes importées et l'import en cours sont dans IndexedDB (`src/api/mine.ts`) : `localStorage` est trop petit pour des photos, et ignore un stockage plein.
+- Une recette importée garde ce que l'utilisateur a importé. Ses allergènes et régimes se calculent à l'ouverture. Changer sa forme : augmenter `FORMAT`, et savoir relire l'ancienne.
 - Code sous AGPL-3.0 : une dépendance, un son ou un modèle ajouté doit avoir une licence compatible.
 - Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
 
@@ -111,8 +122,10 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts` et `src/cooking/notifications.ts`.
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts` et `src/import/page.ts`.
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
+- Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
+- Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko.
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
@@ -139,6 +152,9 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %. Le zoom en pinçant est bloqué (`touch-action`), la taille de police du téléphone ou du navigateur est donc le seul moyen d'agrandir.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
 - La recette imprimée (PDF) est la fiche elle-même, avec des variantes `print:` : toujours en clair, peu d'encre, deux pages au plus. Un nouvel élément de la fiche qui ne sert qu'à l'écran porte `print:hidden`.
+- Un panneau (`Sheet`) se ferme par une croix. Le texte reste sur les boutons qui engagent : "Enregistrer", "Abandonner", "Terminer".
+- Aucun contenu d'un site ou d'un document tiers dans le dépôt, même pour un test : les exemples sont écrits par nous.
+- Pas de `(?<=` ni `(?<!` dans une expression régulière : toute l'application planterait avant iOS 16.4.
 - Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes, sur téléphone, petit téléphone (360 x 640) et tablette.
 
 ## Git
