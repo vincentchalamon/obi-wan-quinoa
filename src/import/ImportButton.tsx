@@ -1,4 +1,4 @@
-import { type ChangeEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react'
+import { type ChangeEvent, type SyntheticEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { isNative } from '../app/native'
 import { closeSheet, Sheet } from '../app/Sheet'
@@ -46,7 +46,7 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
       )}
       {choosing && (
         <Sheet title="Importer une recette" onClose={() => setChoosing(false)}>
-          {/* Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
+          {/* Pas de focus sur le champ : le clavier cacherait les fichiers. Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
           {isNative ? (
             <>
               <LinkField onLink={start} />
@@ -125,12 +125,8 @@ function FileButton({ label, onPick, isMain, isCamera }: FileButtonProps) {
 
 /** Un lien collé est lu aussitôt. */
 export function LinkField({ onLink }: { onLink?: () => void }) {
-  const field = useRef<HTMLInputElement>(null)
   const [text, setText] = useState('')
   const [isWrong, setWrong] = useState(false)
-
-  // Après l'ouverture du panneau, qui place lui-même le focus.
-  useEffect(() => field.current?.focus(), [])
 
   function read(value: string, event: SyntheticEvent<HTMLElement>) {
     const link = findLink(value)
@@ -153,7 +149,6 @@ export function LinkField({ onLink }: { onLink?: () => void }) {
         Collez un lien
       </label>
       <input
-        ref={field}
         id="link"
         type="url"
         value={text}
