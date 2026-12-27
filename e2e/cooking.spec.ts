@@ -239,6 +239,8 @@ test('plusieurs minuteurs : tous pour la recette affichée, le prochain et leur 
 
   await recipes(page).click()
   await expect(page).toHaveURL('/recipes/pesto/cook')
+  // Choisir une recette réduit le panneau, juste après le changement d'adresse.
+  await expect(panel(page).getByRole('button', { expanded: true })).toHaveCount(0)
   await openPanel(page)
   await expect(panel(page).getByRole('listitem')).toHaveText([/Pancakes.*2 minuteurs.*Étape 5/])
 })
