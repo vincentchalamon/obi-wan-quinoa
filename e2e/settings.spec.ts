@@ -41,9 +41,9 @@ test("pas d'éclair blanc : le thème est posé sans attendre l'application", as
 test('la version installée et la licence sont affichées en bas des réglages', async ({ page }) => {
   await page.goto('/settings')
   await expect(page.getByText('Version 1.2.3-beta.4')).toBeVisible()
-  await expect(page.getByText('licence AGPL-3.0')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Code source' })).toHaveAttribute(
-    'href',
-    'https://github.com/vincentchalamon/obi-wan-quinoa',
-  )
+  const link = (name: string) => page.getByRole('link', { name })
+  const repository = 'https://github.com/vincentchalamon/obi-wan-quinoa'
+  await expect(link('licence AGPL-3.0')).toHaveAttribute('href', `${repository}/blob/main/LICENSE`)
+  await expect(link('Recettes : CC BY-SA 4.0')).toHaveAttribute('href', /creativecommons\.org.*by-sa\/4\.0/)
+  await expect(link('Code source')).toHaveAttribute('href', repository)
 })
