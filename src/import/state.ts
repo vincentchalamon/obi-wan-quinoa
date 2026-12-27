@@ -3,18 +3,17 @@ import { useLocation, useNavigationType } from 'react-router'
 import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
-import { createId, type Draft, toMyRecipe } from './draft'
+import { createId, type Draft, type ReadingFailure, toMyRecipe } from './draft'
 import { describeSite, findLink } from './link'
 import { type Failure, readLink } from './page'
-import type { PdfFailure } from './pdf'
 
 /** Un seul import à la fois. */
 export type Import =
-  /** `from` : le site, ou le nom du fichier. */
+  /** `from` : le site, le nom du fichier, ou le nombre de photos. */
   | { status: 'READING'; from: string }
   | { status: 'FAILED'; reason: Failure; link: string }
   | { status: 'NO_LINK' }
-  | { status: 'UNREAD'; reason: PdfFailure }
+  | { status: 'UNREAD'; reason: ReadingFailure }
   /** Un document de plusieurs recettes : laquelle ? */
   | { status: 'SEVERAL'; drafts: Draft[] }
   /** Lien déjà importé. */
@@ -63,16 +62,23 @@ export async function importLink(link: string) {
   importing.set(findKnown(result.draft.source) ?? { status: 'READY', draft: result.draft })
 }
 
-export async function importFile(file: File) {
-  const reading: Import = { status: 'READING', from: file.name }
+/** Un PDF, ou une photo par page. */
+export async function importFiles(files: File[]) {
+  const pdf = files.find(({ type, name }) => type === 'application/pdf' || /\.pdf$/i.test(name))
+  const from = pdf?.name ?? (files.length > 1 ? `${files.length} photos` : 'Votre photo')
+  const reading: Import = { status: 'READING', from }
   importing.set(reading)
+  const reader = new AbortController()
+  const stop = importing.subscribe(() => importing.get() !== reading && reader.abort())
   // À la première visite de la PWA, le lecteur vient encore du réseau.
-  const result = await import('./pdf')
-    .then(({ readPdf }) => readPdf(file))
-    .catch((error) => {
-      console.error(error)
-      return { failure: 'CRASHED' as const }
-    })
+  const result = await (pdf
+    ? import('./pdf').then(({ readPdf }) => readPdf(pdf))
+    : import('./photo').then(({ readPhotos }) => readPhotos(files, reader.signal))
+  ).catch((error) => {
+    console.error(error)
+    return { failure: 'CRASHED' as const }
+  })
+  stop()
   if (importing.get() !== reading) return
   if ('failure' in result) return importing.set({ status: 'UNREAD', reason: result.failure })
   const { drafts } = result

@@ -7,9 +7,11 @@ import { answer, products } from '../recipe/products'
 import { formatQuantity } from '../recipe/quantity'
 import { settings } from '../settings/settings'
 import { ContentsQuestion } from './ContentsQuestion'
-import type { DraftLine } from './draft'
+import type { Draft, DraftLine } from './draft'
 import { parseIngredient } from './ingredient'
 import { findError, splitLine, suggest } from './line'
+import { ScannedLine } from './ScannedPages'
+import type { Excerpt } from './scan'
 import { readStep, tidy, tidyText } from './steps'
 
 const FIELD =
@@ -22,10 +24,11 @@ type Props<T> = {
   /** Une saisie peut donner plusieurs lignes, ou aucune : la ligne est supprimée. */
   onSave: (lines: T[]) => void
   onClose: () => void
+  scans?: Draft['scans']
 }
 
 /** Un ingrédient, écrit librement. Ce que l'application en comprend s'affiche pendant la frappe. */
-export function IngredientEditor({ line, onSave, onClose }: Props<DraftLine>) {
+export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLine>) {
   const { units } = settings.use()
   const { answers } = products.use()
   const field = useRef<HTMLTextAreaElement>(null)
@@ -70,6 +73,7 @@ export function IngredientEditor({ line, onSave, onClose }: Props<DraftLine>) {
   return (
     <Sheet title="Ingrédient" onClose={onClose} actions={line && <Delete onDelete={() => onSave([])} />}>
       <form onSubmit={submit} className="flex flex-col gap-4">
+        <ScannedLine scans={scans} excerpt={line?.excerpt} />
         <textarea
           ref={field}
           rows={1}
@@ -151,7 +155,7 @@ export function IngredientEditor({ line, onSave, onClose }: Props<DraftLine>) {
 }
 
 /** Une étape. Sa durée est relue avec son texte. */
-export function StepEditor({ line, onSave, onClose }: Props<string>) {
+export function StepEditor({ line, onSave, onClose, scans, excerpt }: Props<string> & { excerpt?: Excerpt }) {
   const field = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState(line ?? '')
   const steps = text
@@ -171,6 +175,7 @@ export function StepEditor({ line, onSave, onClose }: Props<string>) {
         }}
         className="flex flex-col gap-4"
       >
+        <ScannedLine scans={scans} excerpt={excerpt} />
         <textarea
           ref={field}
           rows={3}

@@ -4,6 +4,7 @@ import type { Answers } from '../recipe/allergens'
 import { parseDuration, toIso } from '../recipe/duration'
 import { parseIngredient, writeIngredient } from './ingredient'
 import { findError, splitLine } from './line'
+import type { Excerpt } from './scan'
 import { readStep } from './steps'
 
 /** Recette lue, pas encore enregistrée. Les textes restent libres jusqu'à l'enregistrement. */
@@ -20,13 +21,24 @@ export type Draft = {
   photo?: Blob
   /** Document : les lignes que la lecture a laissées de côté. */
   ignored?: string[]
+  /** Photos : les pages, à l'endroit, pour comparer. `ratio` : leur hauteur pour une largeur de 1. */
+  scans?: { image: Blob; ratio: number }[]
 }
 
-/** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
-export type DraftStep = { text: string; from?: number }
+/**
+ * `BROKEN` : pas un PDF, ou protégé. `NO_TEXT` : un PDF d'images. `UNREADABLE` : aucune recette reconnue. `CRASHED` : la
+ * lecture elle-même.
+ */
+export type ReadingFailure = 'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'CRASHED'
 
-/** `exact` : texte du site, jamais retouché. Un produit inconnu n'y est qu'un doute, pas une faute de frappe. */
-export type DraftLine = { text: string; exact: boolean }
+/** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
+export type DraftStep = { text: string; from?: number; excerpt?: Excerpt }
+
+/**
+ * `exact` : texte du site, jamais retouché. Un produit inconnu n'y est qu'un doute, pas une faute de frappe.
+ * `excerpt` : où la photo le dit.
+ */
+export type DraftLine = { text: string; exact: boolean; excerpt?: Excerpt }
 
 export const DEFAULT_SERVINGS = 4
 

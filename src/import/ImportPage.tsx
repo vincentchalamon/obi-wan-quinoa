@@ -11,10 +11,9 @@ import { useLeaving } from '../app/useLeaving'
 import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
 import { DraftEditor } from './DraftEditor'
-import { type Draft, findProblem, toMyRecipe } from './draft'
-import { LinkField, PdfButton } from './ImportButton'
+import { type Draft, findProblem, type ReadingFailure, toMyRecipe } from './draft'
+import { FileButtons, LinkField } from './ImportButton'
 import { describeSite } from './link'
-import type { PdfFailure } from './pdf'
 import { changeDraft, closeImport, type Import, importing, importLink, saveDraft, waiting } from './state'
 
 export function importLoader() {
@@ -87,7 +86,7 @@ function Status({ current, onLeave }: StatusProps) {
       return (
         <Message title={UNREAD[current.reason].title} onClose={onLeave}>
           <p>{UNREAD[current.reason].text}</p>
-          <PdfButton isMain />
+          <FileButtons isMain />
         </Message>
       )
     case 'FAILED':
@@ -95,7 +94,7 @@ function Status({ current, onLeave }: StatusProps) {
   }
 }
 
-const UNREAD: Record<PdfFailure, { title: string; text: string }> = {
+const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
   BROKEN: {
     title: "Impossible d'ouvrir ce fichier",
     text: "Ce n'est pas un PDF, ou il est protégé par un mot de passe.",
@@ -106,7 +105,11 @@ const UNREAD: Record<PdfFailure, { title: string; text: string }> = {
   },
   NO_TEXT: {
     title: 'Aucun texte dans ce PDF',
-    text: "Il contient des images de pages : l'application ne sait pas les lire.",
+    text: 'Il contient des images de pages. Prenez-les en photo, ou choisissez leurs photos.',
+  },
+  UNREADABLE_PHOTO: {
+    title: 'Impossible de déchiffrer cette recette',
+    text: "L'application ne lit que les pages imprimées. Reprenez la photo de plus près, à plat et sans ombre.",
   },
   UNREADABLE: {
     title: 'Impossible de déchiffrer cette recette',
@@ -167,7 +170,13 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
       {isEditing ? (
         <DraftEditor
           heading={isDocument ? 'Relire la recette' : 'Corriger la recette'}
-          notice={isDocument ? 'Comparez avec le document : il peut manquer une ligne.' : undefined}
+          notice={
+            draft.scans
+              ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
+              : isDocument
+                ? 'Comparez avec le document : il peut manquer une ligne.'
+                : undefined
+          }
           draft={draft}
           onChange={changeDraft}
           close={{ label: "Abandonner l'import", act: () => leaving.ask() }}
@@ -304,7 +313,7 @@ function PrintHelp() {
   return (
     <>
       <p>Si la recette s'y affiche : imprimez la page en PDF, puis choisissez-la ici.</p>
-      <PdfButton />
+      <FileButtons />
     </>
   )
 }
