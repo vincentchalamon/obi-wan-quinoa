@@ -70,7 +70,7 @@ export function CookingPanel({ recipeId, running, now }: Props) {
   const hidden = started.length - shown.length
 
   return (
-    <section aria-label="En cours" className="@container shrink-0 bg-brand-deep text-white">
+    <section aria-label="En cours" className="@container shrink-0 text-white">
       <div
         className={`touch-none select-none ${docked ? 'split:hidden' : ''}`}
         onPointerDown={({ clientY }) => {

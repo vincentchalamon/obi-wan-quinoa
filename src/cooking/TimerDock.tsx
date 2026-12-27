@@ -37,7 +37,7 @@ export function TimerDock({ recipeId, step }: Props) {
     <>
       <section
         aria-label="Minuteurs"
-        className="max-h-[40dvh] shrink-0 overflow-y-auto bg-brand-deep text-white split:max-h-none"
+        className="max-h-[40dvh] shrink-0 overflow-y-auto rounded-t-[inherit] text-white split:max-h-none"
       >
         {finished.map(({ timer }) => (
           <FinishedTimer

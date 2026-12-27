@@ -192,7 +192,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
         )}
       </div>
       <div className="sticky bottom-0 z-10 flex flex-col split:top-0 split:h-dvh split:bg-brand-deep split:pt-(--safe-top)">
-        <div className="flex min-h-0 grow flex-col justify-between bg-brand-deep not-empty:shadow-panel pr-(--safe-right) split:not-empty:shadow-none">
+        <div className="flex min-h-0 grow flex-col justify-between rounded-t-3xl bg-brand-deep not-empty:shadow-panel pr-(--safe-right) split:rounded-none split:not-empty:shadow-none">
           <TimerDock recipeId={id} step={view === 'step' ? step : undefined} />
         </div>
         <div className="flex shrink-0 gap-3 bg-brand pt-3 pr-[max(1rem,var(--safe-right))] pb-[max(1rem,var(--safe-bottom))] pl-4 split:bg-brand-deep">
