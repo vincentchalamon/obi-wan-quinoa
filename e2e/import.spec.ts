@@ -11,6 +11,7 @@ import {
   LINK,
   paste,
   RECIPE,
+  refuse,
   title,
 } from './importing'
 
@@ -182,7 +183,7 @@ test.describe('menu Partager', () => {
     await page.reload()
     await importRecipe(page)
     await call(page, 'share', 'https://autre.fr/b')
-    await dialog(page).getByRole('button', { name: 'Continuer' }).click()
+    await refuse(page)
     await expect(title(page)).toHaveText('Aubergines laquées')
     await call(page, 'share', 'https://autre.fr/b')
     await dialog(page).getByRole('button', { name: 'Abandonner' }).click()
@@ -308,10 +309,10 @@ test.describe('correction', () => {
 test("l'abandon se confirme toujours, par la croix comme par le retour", async ({ page }) => {
   await importRecipe(page)
   await button(page, "Abandonner l'import").click()
-  await button(page, 'Continuer').click()
+  await refuse(page)
   await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
   await page.goBack()
-  await button(page, 'Continuer').click()
+  await refuse(page)
   await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
   await page.goBack()
   await button(page, 'Abandonner').click()
@@ -337,7 +338,7 @@ test('un import interrompu se reprend, avec ses corrections', async ({ page }) =
   await button(page, 'Importer une recette').click()
   await expect(title(page)).toHaveText('Aubergines du dimanche')
   await page.goBack()
-  await button(page, 'Continuer').click()
+  await refuse(page)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
 })
@@ -474,7 +475,7 @@ async function visit(page: Page, check: (screen: string) => Promise<void>) {
   await button(page, 'Fermer').click()
   await button(page, "Abandonner l'import").click()
   await check('abandon')
-  await button(page, 'Continuer').click()
+  await refuse(page)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
   await check('enregistrée')

@@ -87,6 +87,12 @@ export const button = (page: Page, name: string | RegExp) => page.getByRole('but
 export const title = (page: Page) => page.getByRole('heading', { level: 1 })
 export const dialog = (page: Page) => page.getByRole('dialog')
 
+/** Refuse, puis attend que le panneau ait quitté la page : un test enchaîne plus vite qu'un doigt. */
+export async function refuse(page: Page, name = 'Continuer') {
+  await dialog(page).getByRole('button', { name, exact: true }).click()
+  await expect(page.locator('dialog')).toHaveCount(0)
+}
+
 /** Colle un lien depuis la liste. */
 export async function paste(page: Page, link = LINK) {
   await button(page, 'Importer une recette').click()
