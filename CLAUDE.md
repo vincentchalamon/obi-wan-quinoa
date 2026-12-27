@@ -29,6 +29,8 @@ Recettes en cours :
 - Un minuteur terminé s'affiche toujours au-dessus, même panneau réduit.
 - "Terminer" garde les minuteurs (un gâteau peut encore refroidir), "Abandonner" les arrête, et s'annule pendant 5 s : le bouton "Annuler" se vide. Ensuite, la recette est à recommencer.
 
+Glisser à l'horizontale, en mode cuisine, change d'étape, jamais de recette. Vers la gauche vaut "Suivante", mais ne termine pas la recette. Le bord de l'écran est laissé au geste retour du téléphone.
+
 Liste de courses :
 
 - Une ligne par produit, toutes recettes confondues. Des grammes et des pièces ne s'additionnent pas : "2 + 300 g". Ce qui se compte s'arrondit à l'unité supérieure, une fois additionné.

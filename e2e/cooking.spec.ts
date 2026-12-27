@@ -359,6 +359,31 @@ test('toucher un minuteur garde les portions choisies', async ({ page }) => {
   await expect(page).toHaveURL(`${RECIPE}/cook?servings=6`)
 })
 
+test("glisser à l'horizontale change d'étape", async ({ page }) => {
+  await cookUntil(page, 2)
+  const width = page.viewportSize()?.width ?? 0
+  const y = 150
+  const left = () => swipe(page, { x: 250, y }, -180, 0)
+  await left()
+  await expect(step(page)).toContainText('Étape 3 :')
+  await swipe(page, { x: 60, y }, 180, 0)
+  await expect(step(page)).toContainText('Étape 2 :')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+
+  // Le bord est au geste retour du téléphone, et un défilement n'est pas un glissement.
+  await swipe(page, { x: 5, y }, 180, 0)
+  await swipe(page, { x: 200, y: y + 50 }, -70, -100)
+  await expect(step(page)).toContainText('Étape 2 :')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+
+  // À la dernière étape, glisser ne termine pas la recette.
+  for (let i = 0; i < 5; i++) await button(page, 'Suivante').click()
+  await expect(step(page)).toContainText('Étape 7 :')
+  await left()
+  await expect(page).toHaveURL(`${RECIPE}/cook`)
+  await expect(step(page)).toContainText('Étape 7 :')
+})
+
 test('pire cas : rien ne recouvre le minuteur ni les boutons', async ({ page }) => {
   await startOther(page, 'pesto')
   await startOther(page, 'houmous')
