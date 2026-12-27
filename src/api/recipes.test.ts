@@ -23,6 +23,15 @@ describe('recherche et filtres', () => {
     expect(find('q=cocotte')).toEqual(['ratatouille'])
   })
 
+  test('un pluriel trouve le singulier, sans trouver un autre mot', () => {
+    expect(find('q=courgettes')).toEqual(find('q=courgette'))
+    expect(find('q=courgettes')).toContain('bowl-de-legumes-croquants')
+    expect(find('q=poivrons')).toEqual(['gaspacho', 'ratatouille', 'salade-de-quinoa'])
+    expect(find('q=choux')).toEqual(['bowl-de-legumes-croquants', 'curry-de-legumes'])
+    expect(find('q=noix')).not.toContain('mousse-au-chocolat')
+    expect(find('q=pois')).toEqual(['curry-de-legumes', 'houmous'])
+  })
+
   test('tous les mots cherchés sont présents', () => {
     expect(find('q=chocolat+framboise')).toEqual(['verrine-chocolat-framboise'])
     expect(find('q=chocolat+poireau')).toEqual([])
