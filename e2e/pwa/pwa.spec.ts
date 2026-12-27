@@ -38,11 +38,31 @@ test("l'application est installable", async ({ page, request, baseURL }) => {
   const url = new URL(href ?? '', baseURL)
   const manifest = await (await request.get(url.href)).json()
   expect(new URL(manifest.start_url, url).href).toBe(baseURL)
+  // iOS ne sait pas afficher un SVG sur l'écran d'accueil.
   for (const { src } of manifest.icons) {
     const icon = await request.get(new URL(src, url).href)
-    expect(icon.headers()['content-type'], src).toMatch(/^image\//)
+    expect(icon.headers()['content-type'], src).toBe('image/png')
   }
 })
+
+test("l'icône de l'iPhone se trouve depuis n'importe quelle page", async ({ page, request, baseURL }) => {
+  await page.goto('recipes/houmous/cook')
+  const href = await page.locator('link[rel=apple-touch-icon]').getAttribute('href')
+  const icon = await request.get(new URL(href ?? '', baseURL).href)
+  expect(icon.headers()['content-type']).toBe('image/png')
+})
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`la barre d'état de l'iPhone prolonge le bandeau, thème ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('')
+    const background = (selector: string) =>
+      page.locator(selector).evaluate((element) => getComputedStyle(element).backgroundColor)
+    await expect(title(page)).toBeVisible()
+    expect(await background('html')).toBe(await background('header'))
+    expect(await background('body')).toBe('rgba(0, 0, 0, 0)')
+  })
+}
 
 test('les données de la version 1 sont effacées, pas celles des autres sites', async ({ page }) => {
   await page.goto('manifest.webmanifest')

@@ -64,6 +64,8 @@
 
 :root {
   color-scheme: light dark;
+  /* iOS donne cette couleur à la barre d'état de la PWA, sans lire `theme-color`. Un fond sur <body> la cacherait. */
+  background: var(--color-brand);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -83,8 +85,12 @@
     overflow: hidden;
   }
 
-  body {
+  #root {
+    min-height: 100dvh;
     background: var(--color-ground);
+  }
+
+  body {
     color: var(--color-text);
     font-family: var(--font-sans);
     /* Police agrandie : un mot trop long se coupe au lieu d'élargir la page. */

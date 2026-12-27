@@ -86,6 +86,8 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - `src/sw.js` garde toute l'application sur l'appareil. Une nouvelle version s'active après la fermeture de l'application.
 - Le nom `sw.js` ne change pas : c'est ce qui remplace la version précédente chez ceux qui l'ont installée.
 - Limite acceptée : pas de sonnerie si l'application est fermée ou le téléphone verrouillé. L'application le dit au premier minuteur.
+- iPhone : la barre d'état prend la couleur de fond de `<html>`, donc le vert des bandeaux. Un fond sur `<body>` la remplacerait : celui de l'application est sur `#root`.
+- iPhone : aucun SVG dans le manifeste, iOS pourrait le choisir et afficher une lettre à la place de l'icône.
 - Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions
