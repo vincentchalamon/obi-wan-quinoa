@@ -1,5 +1,4 @@
 import { Outlet, useMatch } from 'react-router'
-import { RecipeTabs } from '../cooking/RecipeTabs'
 import { TimerDock } from '../cooking/TimerDock'
 import { UndoBar } from '../shopping/UndoBar'
 import { BackToTop } from './BackToTop'
@@ -8,6 +7,7 @@ import { BottomNav } from './Nav'
 export function Layout() {
   const onList = useMatch('/')
   const onShopping = useMatch('/shopping')
+  const onRecipe = useMatch('/recipes/:id')
 
   return (
     <div className="flex min-h-dvh flex-col print:block">
@@ -18,8 +18,7 @@ export function Layout() {
         {onList && <BackToTop />}
         {onShopping && <UndoBar />}
         <div className="bg-brand-deep pr-(--safe-right) pl-(--safe-left) md:not-empty:pb-(--safe-bottom)">
-          <TimerDock />
-          <RecipeTabs />
+          <TimerDock recipeId={onRecipe?.params.id} />
         </div>
         <BottomNav />
       </div>

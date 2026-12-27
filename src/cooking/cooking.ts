@@ -129,13 +129,18 @@ export function abandon(state: Cooking, recipeId: string): Cooking {
 
 /** Annule un abandon. `before` : l'état d'avant, dont seule cette recette est reprise. */
 export function restore(state: Cooking, recipeId: string, before: Cooking): Cooking {
-  const { [recipeId]: session } = before.sessions
-  if (!session) return state
-  const timers = before.timers.filter((timer) => timer.recipeId === recipeId)
+  const sessions = { ...state.sessions, ...pick(before.sessions, recipeId) }
+  // Elle retrouve sa place parmi les autres.
+  const order = [...new Set([...Object.keys(before.sessions), ...Object.keys(sessions)])]
   return {
-    sessions: { ...state.sessions, [recipeId]: session },
-    timers: [...state.timers, ...timers],
+    sessions: Object.assign({}, ...order.map((id) => pick(sessions, id))),
+    timers: [...state.timers, ...before.timers.filter((timer) => timer.recipeId === recipeId)],
   }
+}
+
+function pick(sessions: Cooking['sessions'], id: string): Cooking['sessions'] {
+  const { [id]: session } = sessions
+  return session ? { [id]: session } : {}
 }
 
 function updateSession(

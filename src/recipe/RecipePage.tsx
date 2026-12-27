@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   data,
   Link,
@@ -14,9 +13,8 @@ import { BackLink } from '../app/BackLink'
 import { IconButton } from '../app/IconButton'
 import { printPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
-import { abandon, type Cooking, restore } from '../cooking/cooking'
 import { formatClock } from '../cooking/formatClock'
-import { cook, cooking, launchTimer, useStepTimer } from '../cooking/state'
+import { abandoned, abandonRecipe, cooking, launchTimer, undoAbandon, useStepTimer } from '../cooking/state'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
@@ -128,14 +126,7 @@ export function RecipePage() {
 function CookActions({ recipe: { id } }: { recipe: Recipe }) {
   const { search } = useLocation()
   const session = cooking.use().sessions[id]
-  /** L'état d'avant l'abandon, pour l'annuler. */
-  const [abandoned, setAbandoned] = useState<Cooking>()
-
-  function toggleAbandon() {
-    setAbandoned(session && cooking.get())
-    if (session) cook((state) => abandon(state, id))
-    else if (abandoned) cook((state) => restore(state, id, abandoned))
-  }
+  const canUndo = abandoned.use()?.recipeId === id && !session
 
   return (
     <>
@@ -147,15 +138,18 @@ function CookActions({ recipe: { id } }: { recipe: Recipe }) {
         {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
       </Link>
       {/* Le même bouton abandonne et annule : le focus n'est pas perdu. */}
-      {(session || abandoned) && (
+      {(session || canUndo) && (
         <button
           type="button"
-          onClick={toggleAbandon}
+          onClick={() => (session ? abandonRecipe(id) : undoAbandon())}
           className="min-h-13 rounded-full border-[1.5px] border-current/60 px-5 font-semibold"
         >
           {session ? 'Abandonner' : "Annuler l'abandon"}
         </button>
       )}
+      <p aria-live="polite" className="sr-only">
+        {canUndo && 'Recette abandonnée, minuteurs arrêtés.'}
+      </p>
     </>
   )
 }
