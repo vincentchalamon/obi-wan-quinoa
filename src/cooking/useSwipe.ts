@@ -1,4 +1,5 @@
 import { type PointerEvent, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 /** Bande laissée au geste retour d'iOS et d'Android, en pixels. */
 const EDGE = 28
@@ -22,12 +23,18 @@ export function useSwipe({ onPrevious, onNext }: Options) {
     const action = Math.abs(distance) > 70 ? target(distance) : undefined
     const width = element.parentElement?.clientWidth ?? 0
     const end = action ? `translateX(${Math.sign(distance) * width}px)` : 'none'
+    const start = element.style.transform
+    // Posée d'avance : l'étape sortie reste dehors entre la fin de l'animation et l'affichage de la nouvelle.
+    element.style.transform = end
     if (!reduced.matches) {
-      await element.animate([{ transform: end }], { duration: 180, easing: 'ease-out' }).finished
+      const frames = [{ transform: start }, { transform: end }]
+      await element.animate(frames, { duration: 180, easing: 'ease-out' }).finished
     }
-    action?.()
+    flushSync(() => {
+      action?.()
+      setSwiping(false)
+    })
     element.style.transform = ''
-    setSwiping(false)
   }
 
   return {
