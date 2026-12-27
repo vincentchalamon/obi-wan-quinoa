@@ -197,18 +197,6 @@ test("au retour d'une fiche, la position est retrouvée", async ({ page }) => {
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(2)
 })
 
-test('retour en haut, sans perdre les filtres', async ({ page }) => {
-  await page.goto('/?diet=VEGETARIAN')
-  const up = page.getByRole('button', { name: 'Revenir en haut de la liste' })
-  await expect(cards(page).first()).toBeVisible()
-  await expect(up).toBeHidden()
-  await scrollToEnd(page)
-  await up.click()
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
-  await expect(up).toBeHidden()
-  await expect(page).toHaveURL('/?diet=VEGETARIAN')
-})
-
 test('la recherche et les filtres restent en haut pendant le défilement', async ({ page }) => {
   await page.goto('/?diet=VEGETARIAN')
   await expect(cards(page).first()).toBeVisible()

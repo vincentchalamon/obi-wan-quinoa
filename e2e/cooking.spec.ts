@@ -169,8 +169,23 @@ test('seul "Suivante" marque une étape comme faite', async ({ page }) => {
   await button(page, 'Étape 7 sur 7').click()
   await expect(steps.filter({ hasText: 'Faite' })).toHaveCount(2)
   await button(page, 'Fermer').click()
-  await button(page, 'Ingrédients').click()
-  await expect(page.getByRole('list', { name: 'Ingrédients' })).toContainText("sirop d'érable, pour servir")
+  await expect(step(page)).toContainText('Étape 7 :')
+})
+
+test('du mode cuisine, on revient en haut de la fiche', async ({ page }) => {
+  for (const back of ['le titre', 'le téléphone']) {
+    await page.goto(RECIPE)
+    await page.getByRole('heading', { name: 'Préparation' }).scrollIntoViewIfNeeded()
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
+    await page.getByRole('link', { name: 'Mode cuisine' }).last().click()
+    await expect(step(page)).toContainText('Étape 1 :')
+    if (back === 'le titre') await page.getByRole('link', { name: 'Pancakes aux noix' }).click()
+    else await page.goBack()
+    await expect(page).toHaveURL(RECIPE)
+    await expect(step(page)).toHaveText('Pancakes aux noix')
+    await expect.poll(() => page.evaluate(() => window.scrollY), back).toBe(0)
+  }
 })
 
 test('les recettes en cours se retrouvent depuis tout écran, sauf celle affichée', async ({ page }) => {
@@ -303,7 +318,7 @@ for (const place of ['la fiche', 'le mode cuisine', 'le panneau']) {
     await expect(panel(page).getByRole('listitem')).toHaveText([/Pesto/])
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
     await page.goto(RECIPE)
-    await expect(page.getByRole('link', { name: 'Mode cuisine' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Mode cuisine' }).first()).toBeVisible()
     await expect(undo).toBeHidden()
   })
 }
@@ -352,7 +367,10 @@ test('toucher un minuteur garde les portions choisies', async ({ page }) => {
   await page.goto(`${RECIPE}?servings=2`)
   await button(page, 'Lancer un minuteur de 15 min').click()
   await page.goto(`${RECIPE}?servings=6`)
-  await page.getByRole('link', { name: /^Reprendre/ }).click()
+  await page
+    .getByRole('link', { name: /^Reprendre/ })
+    .first()
+    .click()
   await button(page, 'Suivante').click()
   await panel(page).getByRole('button', { name: 'Étape 4' }).click()
   await expect(page).toHaveURL(`${RECIPE}/cook?servings=6`)
@@ -444,10 +462,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await audit('panneau ouvert')
     await button(page, 'Étape 6 sur 7').click()
     await audit('liste des étapes')
-    await button(page, 'Ingrédients').click()
     await page.clock.fastForward('00:15')
     await expect(page.getByRole('alert')).toBeVisible()
-    await audit('ingrédients et minuteur terminé')
+    await audit('minuteur terminé')
     await page.getByRole('link', { name: 'Pancakes aux noix' }).click()
     await expect(page.getByRole('heading', { name: 'Préparation' })).toBeVisible()
     await audit('fiche')

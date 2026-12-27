@@ -1,6 +1,5 @@
 import {
   data,
-  Link,
   type LoaderFunctionArgs,
   type ShouldRevalidateFunctionArgs,
   useLoaderData,
@@ -23,6 +22,7 @@ import { describeDuration, formatDuration, parseDuration } from './duration'
 import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
 import { formatQuantity, formatTemperature, formatText, scale, splitDurations } from './quantity'
+import { CookLink, RecipeTopBar } from './RecipeBars'
 import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
@@ -44,24 +44,24 @@ export function RecipePage() {
   const { units } = settings.use()
   const { servings } = useServings(recipe)
   const { title, type, diets, allergens, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
+  const back = state?.fromFavorites
+    ? { to: '/favorites', name: 'Favoris', label: 'Retour aux favoris' }
+    : state?.fromShopping
+      ? { to: '/shopping', name: 'Courses', label: 'Retour aux courses' }
+      : { to: '/', name: 'Toutes les recettes', label: 'Retour aux recettes' }
 
   return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
       <PageTitle>{title}</PageTitle>
-      <div className="relative h-[min(23.75rem,45dvh)] lg:h-auto lg:min-h-150 print:float-right print:mb-5 print:ml-6 print:h-[4.5cm] print:min-h-0 print:w-[6cm] print:overflow-hidden print:rounded-lg">
+      <RecipeTopBar key={recipe.id} recipe={recipe} back={back} />
+      <div className="relative h-[min(20.25rem,38dvh)] lg:h-auto lg:min-h-150 print:float-right print:mb-5 print:ml-6 print:h-[4.5cm] print:min-h-0 print:w-[6cm] print:overflow-hidden print:rounded-lg">
         <RecipePhoto recipe={recipe} />
         {/* La photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
         <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60 print:hidden" />
       </div>
       <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10 print:bg-transparent print:p-0 print:text-text">
         <div className="print:hidden">
-          {state?.fromFavorites ? (
-            <BackLink to="/favorites">Favoris</BackLink>
-          ) : state?.fromShopping ? (
-            <BackLink to="/shopping">Courses</BackLink>
-          ) : (
-            <BackLink to="/">Toutes les recettes</BackLink>
-          )}
+          <BackLink to={back.to}>{back.name}</BackLink>
         </div>
         <div className="flex flex-col gap-4.5 print:gap-3">
           <p className="font-semibold text-lg text-sun print:text-accent">
@@ -125,19 +125,12 @@ export function RecipePage() {
 }
 
 function CookActions({ recipe: { id } }: { recipe: Recipe }) {
-  const { search } = useLocation()
   const session = cooking.use().sessions[id]
   const canUndo = abandoned.use()?.recipeId === id && !session
 
   return (
     <>
-      <Link
-        to={{ pathname: `/recipes/${id}/cook`, search }}
-        state={{ fromParent: true }}
-        className="flex min-h-13 items-center self-start rounded-full bg-sun px-6.5 py-2 font-bold text-[1.0625rem] text-ink"
-      >
-        {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
-      </Link>
+      <CookLink id={id} className="hidden min-h-13 self-start px-6.5 text-[1.0625rem] md:flex" />
       {/* Le même bouton abandonne et annule : le focus n'est pas perdu. */}
       {(session || canUndo) && (
         <button

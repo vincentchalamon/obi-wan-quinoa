@@ -5,8 +5,8 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 ## Périmètre
 
 - Recettes et photos embarquées : tout fonctionne sans connexion.
-- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
-- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, PDF.
+- Liste : défilement infini, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
+- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
@@ -25,6 +25,8 @@ Navigation :
 - Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste, les favoris, les courses et les réglages : une recette n'a que son retour. Pas de barre d'onglets.
 - Sur écran large : les liens sont visibles en haut, sans menu ni panier.
 - Sur la liste, la recherche et les filtres restent en haut quand on défile. Le menu prend alors la place de la loupe.
+- Sur une recette, un en-tête apparaît quand le titre est sorti de l'écran : flèche de retour et titre, qui n'est pas un lien. "Mode cuisine" est toujours visible : en bas sur téléphone, en haut sur grand écran.
+- Du mode cuisine, le titre et le retour du téléphone ramènent en haut de la fiche. La liste complète des ingrédients est là : chaque étape montre déjà les siens.
 
 Recettes en cours :
 

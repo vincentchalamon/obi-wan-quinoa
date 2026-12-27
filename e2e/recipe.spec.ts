@@ -2,6 +2,11 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 const servings = (page: Page) => page.getByRole('status')
+/** Assez petit pour que le titre sorte de l'écran, même sur tablette. */
+async function scrollToEnd(page: Page) {
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 0, height: 400 })
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+}
 const ingredient = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
 
 test('la fiche affiche toute la recette', async ({ page }) => {
@@ -91,6 +96,41 @@ test('arrivée directe sur une fiche : le retour mène à la liste', async ({ pa
   await expect(page).toHaveURL('/')
 })
 
+test("l'en-tête suit le défilement, avec un retour et le titre", async ({ page }) => {
+  await page.goto('/?type=DESSERT')
+  await page.getByRole('link', { name: 'Riz au lait' }).click()
+  const back = page.getByRole('link', { name: 'Retour aux recettes' })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Riz au lait')
+  await expect(back).toBeHidden()
+  await scrollToEnd(page)
+  await expect(back).toBeInViewport({ ratio: 1 })
+  await back.click()
+  await expect(page).toHaveURL('/?type=DESSERT')
+})
+
+test('le mode cuisine est toujours à portée', async ({ page }) => {
+  await page.goto('/recipes/risotto-aux-champignons')
+  const cook = page.getByRole('link', { name: 'Mode cuisine' })
+  await expect(cook).toBeInViewport({ ratio: 1 })
+  await scrollToEnd(page)
+  await expect(cook.first()).toBeInViewport({ ratio: 1 })
+  await page.goto('/recipes/licorne')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable')
+  await expect(cook).toBeHidden()
+})
+
+test('retour en haut', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 400 })
+  await page.goto('/recipes/risotto-aux-champignons')
+  const up = page.getByRole('button', { name: 'Revenir en haut' })
+  await expect(page.getByRole('heading', { name: 'Préparation' })).toBeVisible()
+  await expect(up).toBeHidden()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await up.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(up).toBeHidden()
+})
+
 test('recette inconnue', async ({ page }) => {
   await page.goto('/recipes/licorne')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable')
@@ -103,6 +143,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto(`/recipes/${id}`)
       await expect(page.getByRole('heading', { name: 'Préparation' })).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations, id).toEqual([])
+      await scrollToEnd(page)
+      await expect(page.getByRole('link', { name: 'Retour aux recettes' })).toBeInViewport({ ratio: 1 })
+      expect((await new AxeBuilder({ page }).analyze()).violations, `${id}, en bas`).toEqual([])
     }
   })
 }
