@@ -6,9 +6,10 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/screenshots/recettes.jpg" width="220" alt="Liste des recettes, avec recherche et filtres"><br><sub>Recettes</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/recette.jpg" width="220" alt="Fiche d'une recette, avec ses portions et ses ingrédients"><br><sub>Fiche</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/cuisine.jpg" width="220" alt="Mode cuisine, une étape à la fois avec son minuteur"><br><sub>Mode cuisine</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/recettes.jpg" width="200" alt="Liste des recettes, avec recherche et filtres"><br><sub>Recettes</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/recette.jpg" width="200" alt="Fiche d'une recette, avec ses portions et ses ingrédients"><br><sub>Fiche</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/cuisine.jpg" width="200" alt="Mode cuisine, une étape à la fois avec son minuteur"><br><sub>Mode cuisine</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/courses.jpg" width="200" alt="Liste de courses, rangée par rayon, avec les quantités"><br><sub>Courses</sub></td>
 </tr>
 </table>
 
@@ -20,7 +21,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
 - Plusieurs recettes en même temps : celles en cours restent à portée de main, à l'étape où elles en sont.
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
-- Liste de courses : les ingrédients de plusieurs recettes additionnés, rangés par rayon, à cocher en magasin.
+- Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.
 
 ## Dans un navigateur
