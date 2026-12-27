@@ -17,6 +17,27 @@ test('la navigation mène à chaque page', async ({ page }) => {
   }
 })
 
+test('le menu se ferme par son bouton, et rend le focus', async ({ page }) => {
+  await page.goto('/')
+  await openMenu(page)
+  const close = page.getByRole('button', { name: 'Fermer le menu' })
+  test.skip(!(await close.isVisible()), 'pas de menu sur grand écran')
+  await close.click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeFocused()
+})
+
+test("rien n'est posé sous les boutons du téléphone", async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('main').getByRole('listitem').first()).toBeVisible()
+  const covered = await page.evaluate(() => {
+    document.documentElement.style.setProperty('--safe-bottom', '48px')
+    window.scrollTo(0, 400)
+    return !document.elementFromPoint(window.innerWidth / 2, window.innerHeight - 24)?.closest('main')
+  })
+  expect(covered).toBe(true)
+})
+
 test('une adresse inconnue propose de revenir aux recettes', async ({ page }) => {
   await page.goto('/nulle-part')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable')

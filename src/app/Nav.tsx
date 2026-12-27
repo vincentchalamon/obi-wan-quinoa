@@ -55,9 +55,27 @@ export function MenuButton() {
         aria-label="Menu"
         className="m-0 h-full max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60"
       >
-        <p className="bg-brand px-4 pt-[calc(var(--safe-top)+1rem)] pb-4 font-semibold text-sun">
-          Obi-Wan Quinoa
-        </p>
+        <div className="flex items-center justify-between bg-brand pt-[calc(var(--safe-top)+0.5rem)] pr-2 pb-2 pl-[max(1rem,var(--safe-left))] text-white">
+          <p className="font-semibold text-sun">Obi-Wan Quinoa</p>
+          <button
+            type="button"
+            aria-label="Fermer le menu"
+            onClick={() => dialog.current?.close()}
+            className="flex size-11 items-center justify-center"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              className="size-6"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
         <nav
           aria-label="Navigation principale"
           className="flex flex-col py-2 pl-(--safe-left) [&>:last-child]:mt-2 [&>:last-child]:border-line [&>:last-child]:border-t"
