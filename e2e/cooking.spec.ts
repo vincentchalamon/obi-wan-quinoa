@@ -252,6 +252,10 @@ test('le panneau suit le doigt, sans toucher ce qui est dessous', async ({ page 
   await swipe(page, from, 0, -100)
   await expect(bar).toHaveAttribute('aria-expanded', 'true')
   await expect(page).toHaveURL('/')
+  // La barre monte pendant l'ouverture.
+  await panel(page).evaluate((element) =>
+    Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+  )
   const opened = await bar.boundingBox()
   await swipe(page, { x: from.x, y: (opened?.y ?? 0) + 10 }, 0, 80)
   await expect(bar).toHaveAttribute('aria-expanded', 'false')
