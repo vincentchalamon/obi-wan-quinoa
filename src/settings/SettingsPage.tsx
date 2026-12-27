@@ -67,9 +67,19 @@ export function SettingsPage() {
               <p>Dans Safari, touchez Partager, puis "Sur l'écran d'accueil".</p>
             </Install>
           )}
-          <p className="text-[0.9375rem] text-muted">
-            Version {import.meta.env.VITE_VERSION ?? 'de développement'}
-          </p>
+          <div className="text-[0.9375rem] text-muted">
+            <p>Version {import.meta.env.VITE_VERSION ?? 'de développement'}</p>
+            <p>Logiciel libre, licence AGPL-3.0</p>
+            <p>Recettes : CC BY-SA 4.0</p>
+            <a
+              href="https://github.com/vincentchalamon/obi-wan-quinoa"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Code source
+            </a>
+          </div>
         </div>
       </main>
     </>

@@ -55,6 +55,9 @@ Publier une release GitHub avec un tag `vX.Y.Z`, ou `vX.Y.Z-beta.N` en pré-vers
 
 La version 1 proposait aussi des menus de la semaine. Son code est dans le tag [`v1.0.0`](https://github.com/vincentchalamon/obi-wan-quinoa/tree/v1.0.0).
 
-## Crédits
+## Licences
 
-Photos sous licence libre (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette.
+- **Code** : [AGPL-3.0](LICENSE). Une version modifiée, distribuée ou mise en ligne, doit rester libre, avec son code source.
+- **Textes des recettes** : [CC BY-SA 4.0](recipes/LICENSE).
+- **Photos** : chacune garde la sienne (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette.
+- **Polices** : Bricolage Grotesque et Figtree, sous licence OFL 1.1.
