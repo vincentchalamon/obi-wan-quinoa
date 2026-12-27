@@ -108,7 +108,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`.
 - Fonctionnalité désactivable : un booléen dans `settings`, un `Feature` dans les réglages. Désactivée, son lien et ses boutons disparaissent, son adresse répond 404, ses données sont gardées.
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
-- Tailles de texte en `rem` : l'application doit rester utilisable à 200 %.
+- Tailles de texte en `rem` : l'application doit rester utilisable à 200 %. Le zoom en pinçant est bloqué (`touch-action`), la taille de police du téléphone ou du navigateur est donc le seul moyen d'agrandir.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
 - La recette imprimée (PDF) est la fiche elle-même, avec des variantes `print:` : toujours en clair, peu d'encre, deux pages au plus. Un nouvel élément de la fiche qui ne sert qu'à l'écran porte `print:hidden`.
 - Logique (calculs, minuteurs, correspondances) dans des fonctions pures, testées par Vitest. Écrans testés par Playwright, avec axe dans les deux thèmes, sur téléphone, petit téléphone (360 x 640) et tablette.

@@ -37,3 +37,30 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
     expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
   }
 })
+
+test('pincer ne zoome pas, et les champs font au moins 16 px', async ({ page }) => {
+  const client = await page.context().newCDPSession(page)
+  for (const path of ['/', '/recipes/houmous', '/recipes/houmous/cook', '/shopping']) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    // Deux vrais points de contact : le pincement tout fait de Chromium ne tient pas compte de la page.
+    for (const gap of [30, 60, 90, 120]) {
+      await client.send('Input.dispatchTouchEvent', {
+        type: gap === 30 ? 'touchStart' : 'touchMove',
+        touchPoints: [
+          { x: 180 - gap, y: 300, id: 0 },
+          { x: 180 + gap, y: 300, id: 1 },
+        ],
+      })
+    }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    expect(await page.evaluate(() => window.visualViewport?.scale), path).toBe(1)
+    // iOS zoome sur un champ dont le texte fait moins de 16 px.
+    for (const field of await page
+      .locator('input:not([type=radio], [type=checkbox]), textarea, select')
+      .all()) {
+      const size = await field.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))
+      expect(size, path).toBeGreaterThanOrEqual(16)
+    }
+  }
+})
