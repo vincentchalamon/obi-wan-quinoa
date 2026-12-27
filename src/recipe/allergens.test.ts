@@ -66,6 +66,22 @@ test('la précision compte, sauf si elle dit seulement à quoi sert le produit',
   expect(read('beurre', 'pour les moules')).toEqual(['MILK'])
 })
 
+test.each([
+  ['farine de blé', 'ou mélange sans gluten', 'GLUTEN'],
+  ['farine', 'sans gluten si besoin', 'GLUTEN'],
+  ['farine', 'sans gluten pour les intolérants', 'GLUTEN'],
+  ["flocons d'avoine", 'sans gluten si intolérant', 'GLUTEN'],
+  ['sauce soja', 'ou tamari sans gluten', 'GLUTEN'],
+  ['lait', 'végétal ou non', 'MILK'],
+  ['lait végétal ou de vache', '', 'MILK'],
+  ['lait', 'coco, vache...', 'MILK'],
+  ['crème', 'coco ou fraîche', 'MILK'],
+  ['yaourt au coco', '', 'MILK'],
+  ['saucisses', 'végétariennes ou non', 'MEAT'],
+] as const)('un choix laissé ouvert ne retire rien : %s, %s', (name, precision, content) => {
+  expect(read(name, precision)).toContain(content)
+})
+
 const diets = (...names: string[]) => readRecipe(names.map((name) => ({ name }))).diets
 
 test('régimes déduits', () => {
@@ -74,6 +90,12 @@ test('régimes déduits', () => {
   expect(diets('riz', 'lait sans lactose')).toEqual(['VEGETARIAN', 'GLUTEN_FREE', 'LACTOSE_FREE'])
   expect(diets('riz', 'gélatine')).toEqual(['GLUTEN_FREE', 'LACTOSE_FREE'])
   expect(diets('riz', 'saumon')).toEqual(['GLUTEN_FREE', 'LACTOSE_FREE'])
+})
+
+test("un régime possible n'est pas annoncé", () => {
+  const read = (name: string, precision: string) => readRecipe([{ name, precision }]).diets
+  expect(read('crème fraîche', 'sans lactose si besoin')).not.toContain('LACTOSE_FREE')
+  expect(read('parmesan', 'végétarien si possible')).not.toContain('VEGETARIAN')
 })
 
 test('un parmesan non précisé contient de la présure animale', () => {

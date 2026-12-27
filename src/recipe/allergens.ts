@@ -100,10 +100,13 @@ const PLAIN_WORDS = `eau, glaçon, sel, poivre, sucre, cassonade, vergeoise, mus
 const EXCEPTIONS: Partial<Record<Content, RegExp>> = {
   GLUTEN:
     /\b(farine|semoule|pates?|nouilles?|vermicelles?|galettes?)(?= (de |d'|a )(riz|mais|sarrasin|pois chiches?|lentilles|coco|chataignes?|soja|lupin|quinoa|millet|manioc|tapioca|souchet|patate douce|curry|tomates?|sesame|tamarin|piments?|amandes?|pistaches?|noisettes?|cacahuetes?|dattes?|fruits?|vanille|cacao|miso|tartiner)\b)|\blevures?(?= (de boulang|boulang|fraiche|seche))|\bsucre semoule|\bvermicelles?(?= (de|en) (couleur|sucre|chocolat))|.*\bsans gluten\b.*/g,
-  MILK: /\b(lait|creme|beurre|yaourts?|fromages?)(?= (([a-z]+ )?(vegeta(l|ux|le|les)|vegan)|(de |d'|a base de |au )?(coco|soja|riz|cajou|cacahuetes?|cacao|noisettes?|sesame|amandes?|avoine|epeautre|marrons?|chataignes?|cassis|tartre|balsamique))\b)|\b(sucre|marrons?|the|cafe) glaces?\b|\bglace(?= pilee)/g,
+  MILK: /\b(lait|creme|beurre|fromages?|yaourts?(?! (au )?(coco|riz|cacao|noisettes?|amandes?|marrons?|chataignes?|cassis)\b))(?= (([a-z]+ )?(vegeta(l|ux|le|les)|vegan)|(de |d'|a base de |au )?(coco|soja|riz|cajou|cacahuetes?|cacao|noisettes?|sesame|amandes?|avoine|epeautre|marrons?|chataignes?|cassis|tartre|balsamique))\b)|\b(sucre|marrons?|the|cafe) glaces?\b|\bglace(?= pilee)/g,
   EGG: /\b(sucre|marrons?|the|cafe) glaces?\b|\bglace(?= pilee)/g,
   NUTS: /\bnoix(?= (de |d')?(coco|muscade|saint-jacques|st[- ]jacques|beurre|veau|porc|jambon)\b)/g,
 }
+
+/** "farine (sans gluten si besoin)", "lait végétal ou de vache" : le produit ordinaire reste possible. */
+const ALTERNATIVE = /\b(ou|si|selon)\b|\bpour les (intolerant|allergique|coeliaque)|\/|\.\.\.|…/
 
 /** "beurre, pour le moule" : l'usage n'est pas un ingrédient. */
 const PURPOSE = /\bpour [^,()]*/g
@@ -111,6 +114,7 @@ const PURPOSE = /\bpour [^,()]*/g
 /** Jamais dans un produit végétarien. */
 const KILLED: Content[] = ['MEAT', 'FISH', 'CRUSTACEANS', 'MOLLUSCS']
 const VEGETARIAN = /\b(vegeta(l|le|ux|les)|vegetarien(ne)?s?|vegan)\b/
+const isVegetarian = (text: string) => VEGETARIAN.test(text) && !ALTERNATIVE.test(text)
 
 /** Un mélange dont le nom ne dit pas la composition. Ceux que la table connaît sont exclus. */
 const MIXED =
@@ -153,11 +157,13 @@ export function readContents(ingredient: Ingredient): Content[] | undefined {
   if (MIXED.test(name)) return undefined
   if (!PLAIN.test(name.replace(FLAVOR, '')) && !CONTAINS.some(([, words]) => words.test(name)))
     return undefined
-  const text = describe(ingredient).replace(PURPOSE, '')
+  const described = describe(ingredient)
+  const text = described.replace(PURPOSE, '')
+  const isSure = !ALTERNATIVE.test(described)
   const contents = CONTAINS.filter(([content, words]) =>
-    words.test(text.replace(EXCEPTIONS[content] ?? '', '')),
+    words.test(isSure ? text.replace(EXCEPTIONS[content] ?? '', '') : text),
   ).map(([content]) => content)
-  if (!VEGETARIAN.test(text) || !contents.some((content) => KILLED.includes(content))) return contents
+  if (!isVegetarian(text) || !contents.some((content) => KILLED.includes(content))) return contents
   // "steak végétal" : pas de viande, mais peut-être du soja ou du blé, que le nom ne dit pas.
   const others = contents.filter((content) => !KILLED.includes(content))
   return others.length > 0 ? others : undefined
@@ -177,13 +183,14 @@ export function readRecipe(ingredients: Ingredient[]): Reading {
     products.some(({ contents }) => contents?.some((content) => searched.includes(content)))
 
   const vegetarian =
-    !contains(...KILLED) && !products.some(({ text }) => RENNET.test(text) && !VEGETARIAN.test(text))
+    !contains(...KILLED) && !products.some(({ text }) => RENNET.test(text) && !isVegetarian(text))
   const applies: Record<Diet, boolean> = {
     VEGETARIAN: vegetarian,
     VEGAN: vegetarian && !contains('MILK', 'EGG', 'HONEY'),
     GLUTEN_FREE: !contains('GLUTEN'),
     LACTOSE_FREE: products.every(
-      ({ text, contents }) => !contents?.includes('MILK') || text.includes('sans lactose'),
+      ({ text, contents }) =>
+        !contents?.includes('MILK') || (text.includes('sans lactose') && !ALTERNATIVE.test(text)),
     ),
     LOW_FAT: false,
   }
