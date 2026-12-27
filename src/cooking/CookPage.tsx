@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, type Ref, useEffect, useMemo, useRef, useState } from 'react'
 import { useLoaderData, useLocation, useNavigate } from 'react-router'
 import type { Ingredient, Recipe } from '../api/types'
 import { BackLink } from '../app/BackLink'
@@ -27,6 +27,7 @@ import { formatClock } from './formatClock'
 import { matchIngredients } from './matching'
 import { abandoned, abandonRecipe, cook, cooking, launchTimer, useStepTimer } from './state'
 import { TimerDock } from './TimerDock'
+import { useSwipe } from './useSwipe'
 import { useWakeLock } from './useWakeLock'
 
 type View = 'step' | 'list' | 'ingredients'
@@ -39,7 +40,6 @@ export function CookPage() {
 function Cook({ recipe }: { recipe: Recipe }) {
   const { id, title, steps, ingredients } = recipe
   const { sessions } = cooking.use()
-  const { units } = settings.use()
   // Progression effacée par "Terminer" : la dernière étape reste affichée jusqu'à l'arrivée sur la fiche.
   const [finished, setFinished] = useState<Session>()
   const session = finished ?? sessions[id]
@@ -97,10 +97,18 @@ function Cook({ recipe }: { recipe: Recipe }) {
     else navigate(`/recipes/${id}`, { replace: true })
   }
 
+  const previous = () => act((current, now) => move(current, id, step - 1, now))
+  // Jamais "Terminer" en glissant : la progression serait effacée par mégarde.
+  const { swiping, handlers } = useSwipe({
+    onPrevious: step > 0 ? previous : undefined,
+    onNext: following && goNext,
+  })
+  const stepProps = { recipe, servings, stepIngredients }
+
   return (
     <main className="flex min-h-dvh flex-col bg-brand text-white split:grid split:grid-cols-[minmax(0,1fr)_clamp(20rem,33vw,26rem)]">
       <PageTitle>{`Mode cuisine : ${title}`}</PageTitle>
-      <div className="flex grow flex-col pt-(--safe-top) pr-(--page-x) pb-4 pl-[max(var(--page-x),var(--safe-left))] [--page-x:1rem] lg:[--page-x:2.5rem]">
+      <div className="flex grow flex-col overflow-x-clip pt-(--safe-top) pr-(--page-x) pb-4 pl-[max(var(--page-x),var(--safe-left))] [--page-x:1rem] lg:[--page-x:2.5rem]">
         <header className="flex flex-wrap items-center justify-end gap-x-3 py-2">
           <div className="min-w-0 flex-[1_1_8rem]">
             <BackLink to={`/recipes/${id}`}>{title}</BackLink>
@@ -129,28 +137,18 @@ function Cook({ recipe }: { recipe: Recipe }) {
           </span>
         </button>
         {view === 'step' && (
-          <div className="mt-4 flex grow flex-col gap-4.5 short:mt-2 short:gap-3.5">
-            <h1
-              ref={heading}
-              tabIndex={-1}
-              aria-live="polite"
-              className="font-bold font-title text-[2rem] leading-[1.18] tracking-tight outline-none short:text-[1.625rem] split:text-[clamp(1.75rem,6vw-1.3rem,3.5rem)]"
-            >
-              <span className="sr-only">Étape {step + 1} : </span>
-              {formatText(steps[step]?.text ?? '', units)}
-            </h1>
-            {/* Une autre étape oublie le minuteur arrêté. */}
-            <StepTimer key={step} recipe={recipe} step={step} servings={servings} />
-            <Quantities
-              label="Quantités de cette étape"
-              ingredients={(stepIngredients[step] ?? []).filter(({ ingredient }) => ingredient.quantity)}
-              ratio={[servings, recipe.servings]}
-            />
-            {following && (
-              <p className="mt-auto text-[1.0625rem] text-brand-muted leading-snug">
-                <strong className="text-white">Ensuite :</strong> {formatText(following.text, units)}
-              </p>
-            )}
+          <div {...handlers} className="relative mt-4 flex grow touch-pan-y flex-col short:mt-2">
+            <StepView {...stepProps} step={step} heading={heading} />
+            {swiping &&
+              [step - 1, step + 1].map((index) => (
+                <div
+                  key={index}
+                  inert
+                  className={`absolute inset-y-0 flex w-full flex-col ${index < step ? 'right-[calc(100%+2*var(--page-x))]' : 'left-[calc(100%+2*var(--page-x))]'}`}
+                >
+                  {steps[index] && <StepView {...stepProps} step={index} />}
+                </div>
+              ))}
           </div>
         )}
         {view !== 'step' && (
@@ -201,7 +199,7 @@ function Cook({ recipe }: { recipe: Recipe }) {
               step={step}
               back={back}
               isLast={!following}
-              onPrevious={() => act((current, now) => move(current, id, step - 1, now))}
+              onPrevious={previous}
               onNext={goNext}
               onBack={(index) => {
                 act((current, now) => jump(current, id, index, now))
@@ -221,6 +219,47 @@ function Cook({ recipe }: { recipe: Recipe }) {
         </div>
       </div>
     </main>
+  )
+}
+
+type StepViewProps = {
+  recipe: Recipe
+  step: number
+  servings: number
+  stepIngredients: ReturnType<typeof matchIngredients>
+  /** Absent pour une étape voisine, visible le temps d'un glissement. */
+  heading?: Ref<HTMLHeadingElement>
+}
+
+function StepView({ recipe, step, servings, stepIngredients, heading }: StepViewProps) {
+  const { units } = settings.use()
+  const following = recipe.steps[step + 1]
+  const Title = heading ? 'h1' : 'p'
+
+  return (
+    <div className="flex grow flex-col gap-4.5 short:gap-3.5">
+      <Title
+        ref={heading}
+        tabIndex={-1}
+        aria-live={heading ? 'polite' : undefined}
+        className="font-bold font-title text-[2rem] leading-[1.18] tracking-tight outline-none short:text-[1.625rem] split:text-[clamp(1.75rem,6vw-1.3rem,3.5rem)]"
+      >
+        <span className="sr-only">Étape {step + 1} : </span>
+        {formatText(recipe.steps[step]?.text ?? '', units)}
+      </Title>
+      {/* Une autre étape oublie le minuteur arrêté. */}
+      <StepTimer key={step} recipe={recipe} step={step} servings={servings} />
+      <Quantities
+        label="Quantités de cette étape"
+        ingredients={(stepIngredients[step] ?? []).filter(({ ingredient }) => ingredient.quantity)}
+        ratio={[servings, recipe.servings]}
+      />
+      {following && (
+        <p className="mt-auto text-[1.0625rem] text-brand-muted leading-snug">
+          <strong className="text-white">Ensuite :</strong> {formatText(following.text, units)}
+        </p>
+      )}
+    </div>
   )
 }
 
