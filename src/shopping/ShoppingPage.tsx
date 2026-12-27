@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { data, Link } from 'react-router'
 import { recipes } from '../api/recipes'
 import type { Recipe } from '../api/types'
@@ -8,9 +8,9 @@ import { formatQuantity } from '../recipe/quantity'
 import { RecipePhoto } from '../recipe/RecipePhoto'
 import { formatServings } from '../recipe/servings'
 import { settings } from '../settings/settings'
-import { AISLE_LABELS, findAisle } from './aisles'
+import { added } from './AddArticle'
+import { AISLE_LABELS } from './aisles'
 import {
-  addArticle,
   check,
   describeRow,
   findLastDrop,
@@ -37,6 +37,18 @@ export function ShoppingPage() {
   const lastDrop = findLastDrop(items)
   const checkedBefore = toRows(items.filter(isPutAway))
 
+  const justAdded = added.use()
+
+  // Un article ajouté peut être hors de l'écran. Sans glissement : le surlignage serait fini avant d'arriver.
+  useEffect(() => {
+    if (justAdded.length === 0) return
+    const row = document.querySelector('[data-added]')
+    const { top = 0, bottom = 0 } = row?.getBoundingClientRect() ?? {}
+    if (top < 64 || bottom > window.innerHeight - 96) {
+      row?.scrollIntoView({ block: 'center', behavior: 'instant' })
+    }
+  }, [justAdded])
+
   function toggle({ ids, checked }: Row) {
     shop((current) => check(current, ids, !checked))
     // Décoché, un article revient dans son rayon, et y reste s'il est coché de nouveau.
@@ -45,16 +57,23 @@ export function ShoppingPage() {
 
   return (
     <>
-      <PageHeader title="Courses">
-        <AddArticle />
-      </PageHeader>
+      <PageHeader title="Courses" />
       <p role="status" className="sr-only">
-        {lastDrop && `Retiré : ${lastDrop.label}. Le bouton permet encore d'annuler.`}
+        {lastDrop
+          ? `Retiré : ${lastDrop.label}. Le bouton permet encore d'annuler.`
+          : justAdded.length > 0 &&
+            `Ajouté : ${items
+              .filter(({ id }) => justAdded.includes(id))
+              .map(({ name }) => name)
+              .join(', ')}`}
       </p>
-      <main className="mx-auto max-w-7xl px-4 pt-5 pb-5 md:px-16 lg:pt-10">
+      <main className="mx-auto max-w-7xl px-4 pt-5 pb-24 md:px-16 lg:pt-10">
         {items.length === 0 ? (
           <div className="flex flex-col items-start gap-5 text-lg">
-            <p>Votre liste est vide. Ouvrez une recette, puis touchez "Ajouter aux courses".</p>
+            <p>
+              Votre liste est vide. Ouvrez une recette, puis touchez "Ajouter aux courses". Pour le reste,
+              touchez "+".
+            </p>
             <Link to="/" className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink">
               Voir les recettes
             </Link>
@@ -108,72 +127,26 @@ function describeChecked(count: number): string {
   return `${count} ${count > 1 ? 'articles cochés' : 'article coché'}`
 }
 
-/** Le champ garde le focus : on ajoute souvent plusieurs articles à la suite. */
-function AddArticle() {
-  const input = useRef<HTMLInputElement>(null)
-  const [message, setMessage] = useState('')
-
-  function add(event: FormEvent) {
-    event.preventDefault()
-    if (!input.current) return
-    const name = input.current.value.trim()
-    input.current.value = ''
-    input.current.focus()
-    if (!name) return
-    shop((items) => addArticle(items, name))
-    setMessage(`Ajouté dans ${AISLE_LABELS[findAisle(name)]} : ${name}`)
-  }
-
-  return (
-    <form onSubmit={add} className="flex w-full flex-col gap-2 md:max-w-125">
-      <div className="flex min-h-13 items-center gap-2 rounded-full bg-field pr-1 pl-4.5 text-text has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-sun has-[input:focus-visible]:outline-offset-2">
-        <input
-          ref={input}
-          aria-label="Ajouter un article"
-          placeholder="Ajouter un article"
-          autoComplete="off"
-          enterKeyHint="enter"
-          className="min-h-11 min-w-0 grow bg-transparent font-medium placeholder:text-muted placeholder:opacity-100 focus-visible:shadow-none focus-visible:outline-none"
-        />
-        <button
-          type="submit"
-          aria-label="Ajouter"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-ground"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            className="size-6"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </button>
-      </div>
-      <p role="status" className="text-brand-muted empty:hidden">
-        {message}
-      </p>
-    </form>
-  )
-}
-
 function Title({ children }: { children: ReactNode }) {
   return <h2 className="font-extrabold font-title text-[1.625rem] leading-tight">{children}</h2>
 }
 
 function Rows({ rows, onToggle }: { rows: Row[]; onToggle: (row: Row) => void }) {
   const { units } = settings.use()
+  const justAdded = added.use()
 
   return (
     <ul>
       {rows.map((row) => {
         const by = `row/${row.key}`
+        const isAdded = row.ids.some((id) => justAdded.includes(id))
         const name = describeRow(row)
         return (
-          <li key={row.key} className="flex items-center border-line border-t">
+          <li
+            key={row.key}
+            data-added={isAdded || undefined}
+            className={`flex items-center border-line border-t ${isAdded ? '-mx-2 animate-added rounded-lg px-2 motion-reduce:bg-flash' : ''}`}
+          >
             <label
               className={`flex min-h-14 min-w-0 grow items-center gap-3.5 py-2 has-checked:text-muted has-checked:line-through ${row.dropped ? 'opacity-45' : ''}`}
             >

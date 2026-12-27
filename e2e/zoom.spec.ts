@@ -27,6 +27,10 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
     expect(await overflow(page), path).toBeLessThanOrEqual(0)
   }
 
+  await page.goto('/shopping')
+  await page.getByRole('button', { name: 'Ajouter des articles' }).click()
+  expect(await overflow(page), 'ajout').toBeLessThanOrEqual(0)
+
   await page.goto('/?maxDuration=120&maxCalories=1000')
   await page.getByRole('button', { name: 'Filtres' }).click()
   expect(await overflow(page), 'filtres').toBeLessThanOrEqual(0)

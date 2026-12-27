@@ -115,14 +115,42 @@ describe('une ligne par produit', () => {
 })
 
 describe('articles ajoutés à la main', () => {
-  test("ils gardent leur ligne, et ne s'ajoutent pas deux fois", () => {
-    const items = addArticle(addArticle(addRecipe([], cake, 2), 'carotte'), 'carotte')
-    expect(toRows(items).map(({ name }) => name)).toEqual(['carotte', 'carotte', 'œuf'])
+  const lines = (items: Item[]) => toRows(items).map(({ name, quantities }) => [name, quantities[0]?.value])
+
+  test("la quantité est lue, et s'ajoute à celle des recettes", () => {
+    const pie = recipe('tarte', [piece('oignon', 2, 'jaune')])
+    const items = addArticle(addArticle(addRecipe([], pie, 2), '1 oignon jaune'), '1 oignon rouge')
+    expect(lines(items)).toEqual([
+      ['oignon', 3],
+      ['oignon rouge', 1],
+    ])
+  })
+
+  test('le pourcentage compte dans le choix du produit', () => {
+    const items = addArticle(addArticle([], '100 g de chocolat noir'), '120g de chocolat noir 70%')
+    expect(lines(items)).toEqual([
+      ['chocolat noir', 100],
+      ['chocolat noir 70%', 120],
+    ])
+  })
+
+  test('sans quantité, rien ne change à ce qui est déjà là', () => {
+    expect(lines(addArticle(addRecipe([], cake, 2), 'carottes'))).toEqual([
+      ['carottes', 1],
+      ['œuf', 3],
+    ])
   })
 
   test('coché puis ajouté de nouveau : à prendre', () => {
-    const items = check(addArticle([], 'lait'), ['/lait'], true)
+    const items = addArticle([], 'lait').map((item) => ({ ...item, checked: true }))
     expect(addArticle(items, 'lait')).toMatchObject([{ name: 'lait', checked: false }])
+  })
+
+  test("plusieurs lignes d'un coup, dont une remplace un article coché : chacune a son identifiant", () => {
+    const items = addArticle([], 'lait').map((item) => ({ ...item, checked: true }))
+    const all = ['pain', 'lait', 'beurre'].reduce(addArticle, items)
+    expect(names(all)).toEqual(['pain', 'lait', 'beurre'])
+    expect(new Set(all.map(({ id }) => id)).size).toBe(3)
   })
 })
 
@@ -212,6 +240,10 @@ describe('rayons', () => {
     ['poulet', 'MEAT'],
     ['allumettes végétales', 'FRESH'],
     ['pain de mie', 'BAKERY'],
+    ['ketchup', 'SAVORY'],
+    ['noix de muscade', 'SAVORY'],
+    ['steaks hachés', 'MEAT'],
+    ['raisins secs', 'SAVORY'],
     ['papier cuisson', 'OTHER'],
   ])('%s : %s', (name, aisle) => {
     expect(findAisle(name)).toBe(aisle)
