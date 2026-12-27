@@ -38,7 +38,7 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
   }
 })
 
-test('pincer ou toucher un champ ne zoome pas', async ({ page }) => {
+test('pincer ne zoome pas, et les champs font au moins 16 px', async ({ page }) => {
   const client = await page.context().newCDPSession(page)
   for (const path of ['/', '/recipes/houmous', '/recipes/houmous/cook', '/shopping']) {
     await page.goto(path)
@@ -56,7 +56,9 @@ test('pincer ou toucher un champ ne zoome pas', async ({ page }) => {
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     expect(await page.evaluate(() => window.visualViewport?.scale), path).toBe(1)
     // iOS zoome sur un champ dont le texte fait moins de 16 px.
-    for (const field of await page.locator('input[type=search], input[type=text], input:not([type])').all()) {
+    for (const field of await page
+      .locator('input:not([type=radio], [type=checkbox]), textarea, select')
+      .all()) {
       const size = await field.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))
       expect(size, path).toBeGreaterThanOrEqual(16)
     }
