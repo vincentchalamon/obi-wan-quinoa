@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { button, choosePdf, dialog, print, title } from '../importing'
 import { openMenu } from '../navigation'
 
 /** L'application web installable, sur le même sous-chemin que GitHub Pages. */
 
-const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const isLoaded = (image: Element) => (image as HTMLImageElement).naturalWidth > 0
 
 async function launchTimer(page: Page) {
@@ -34,10 +34,27 @@ test('toucher "Recettes" sur la liste garde les filtres', async ({ page }) => {
   await expect(page).toHaveURL(/q=houmous$/)
 })
 
-test("pas d'import par lien : un navigateur interdit de lire un autre site", async ({ page }) => {
-  await page.goto('?q=introuvable')
-  await expect(page.getByRole('button', { name: 'Effacer les filtres' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Importer une recette' })).toBeHidden()
+test("l'import passe par un PDF, même sans connexion, et jamais par un lien", async ({ page, context }) => {
+  const pdf = await print(
+    page,
+    `<h1>Crêpes au sarrasin</h1>
+    <h2>Ingrédients</h2><ul><li>250 g de farine de sarrasin</li><li>1 œuf</li><li>50 cl d'eau</li></ul>
+    <h2>Préparation</h2><p>Mélanger, puis cuire 2 min par face.</p>`,
+  )
+  await page.goto('')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  await button(page, 'Importer une recette').click()
+  await expect(dialog(page)).toContainText('imprimez la page en PDF')
+  await expect(page.getByLabel('Collez un lien')).toBeHidden()
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await page.keyboard.press('Escape')
+
+  await choosePdf(page, pdf)
+  await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin')
+  await button(page, 'Enregistrer').click()
+  await expect(page.getByText('Ma recette')).toBeVisible()
 })
 
 test("l'application est installable", async ({ page, request, baseURL }) => {

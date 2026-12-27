@@ -1,0 +1,67 @@
+import { normalize, recipes } from '../api/recipes'
+import type { Draft } from './draft'
+import { isElided, parseIngredient } from './ingredient'
+import { type Fragment, readLayout } from './layout'
+import { splitSteps } from './steps'
+import { readIngredients, readType, tidyTitle } from './structured'
+
+/**
+ * Les recettes d'un document. `name` : le titre qu'il se donne. Les lignes laissées de côté restent dans le brouillon,
+ * à remettre si besoin.
+ */
+export function readDocument(fragments: Fragment[], name = ''): Draft[] {
+  // "Recette de Gratin - Un site - Un groupe"
+  const [clean = ''] = name.replace(/^recette (?:de |d')?/i, '').split(/ [-|_] /)
+  return readLayout(fragments, clean).map(({ title, subtitle, ingredients, steps, ...others }) => ({
+    ...others,
+    title: tidyTitle(title),
+    type: readType(normalize(subtitle).slice(0, 40)),
+    ingredients: readIngredients(ingredients),
+    steps: splitSteps(steps.map((step) => dropQuantities(step, ingredients))).map((text) => ({ text })),
+  }))
+}
+
+/**
+ * Un ingrédient recopié tel quel dans une étape perd sa quantité : elle ne suivrait pas les portions, et le mode cuisine
+ * l'affiche déjà. "Hache l'2 gousses d'ail" devient "Hache l'ail".
+ */
+export function dropQuantities(step: string, lines: string[]): string {
+  const ingredients = lines
+    .map((line) => ({ line, ...parseIngredient(line) }))
+    .filter(({ quantity }) => quantity)
+    .sort((a, b) => b.line.length - a.line.length)
+  const findFirst = (name: string) => normalize(name).split(' ')[0]
+
+  return ingredients.reduce((text, { line, quantity, ...ingredient }) => {
+    // Deux beurres : "fondu, pour la pâte" dit lequel.
+    const isTwice =
+      ingredients.filter(({ name }) => findFirst(name) === findFirst(ingredient.name)).length > 1
+    // Introuvable si la lecture l'a réécrit : apostrophe, espaces.
+    const start = line.toLowerCase().indexOf(ingredient.name.toLowerCase())
+    const name = isTwice && start >= 0 ? line.slice(start) : ingredient.name
+    const copy = new RegExp(
+      `(\\bde |\\b(?:le|la|les) |\\bl')?${line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d])`,
+      'giu',
+    )
+    return text.replace(copy, (found, link: string | undefined, offset: number) => {
+      const before = text.slice(0, offset)
+      // "1450 g de farine" ne contient pas "450 g de farine".
+      if (/[\p{L}\d,.]$/u.test(before)) return found
+      if (link?.toLowerCase() === 'de ') return `${isElided(name) ? "d'" : 'de '}${name}`
+      if (!link && /(?:^|\s)(?:d'un|de|du|des|une?|demie?|autre) (?:demie? )?$/i.test(before)) return name
+      return `${findArticle(ingredient.name, (quantity?.value ?? 0) >= 2) ?? link ?? ''}${name}`
+    })
+  }, step)
+}
+
+/** D'après les étapes du catalogue : "la cassonade", "le beurre". */
+function findArticle(name: string, isPlural: boolean): string | undefined {
+  const [word = ''] = name.split(' ')
+  const [, article] =
+    new RegExp(`(?:^| )(la|le|les) ${word.replace(/[^\p{L}-]/gu, '')}(?![\\p{L}-])`, 'iu').exec(STEPS) ?? []
+  if (article === 'les' || (!article && isPlural && /[sx]$/.test(word))) return 'les '
+  if (isElided(name)) return "l'"
+  return article && `${article.toLowerCase()} `
+}
+
+const STEPS = recipes.flatMap(({ steps }) => steps.map(({ text }) => text)).join(' ')

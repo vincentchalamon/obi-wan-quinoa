@@ -2,7 +2,7 @@
 
 > Que la graine soit avec toi, padawan.
 
-Application de recettes végétariennes, sur Android ou dans un navigateur. Elle fonctionne sans connexion (sauf pour importer une recette), sans compte et sans publicité.
+Application de recettes végétariennes, sur Android ou dans un navigateur. Elle fonctionne sans connexion (sauf pour importer une recette depuis un site), sans compte et sans publicité.
 
 <table>
 <tr>
@@ -23,7 +23,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.
-- Sur Android, import d'une recette depuis un site : Partager, puis Obi-Wan Quinoa. Elle se corrige, se modifie ou se supprime, et reste sur le téléphone.
+- Import de ses propres recettes. Sur Android, depuis un site : Partager, puis Obi-Wan Quinoa. Partout, depuis un PDF, par exemple une page web imprimée. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
 
 ## Dans un navigateur
 

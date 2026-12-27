@@ -4,14 +4,19 @@ import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
 import { createId, type Draft, toMyRecipe } from './draft'
-import { findLink } from './link'
+import { describeSite, findLink } from './link'
 import { type Failure, readLink } from './page'
+import type { PdfFailure } from './pdf'
 
 /** Un seul import à la fois. */
 export type Import =
-  | { status: 'READING'; link: string }
+  /** `from` : le site, ou le nom du fichier. */
+  | { status: 'READING'; from: string }
   | { status: 'FAILED'; reason: Failure; link: string }
   | { status: 'NO_LINK' }
+  | { status: 'UNREAD'; reason: PdfFailure }
+  /** Un document de plusieurs recettes : laquelle ? */
+  | { status: 'SEVERAL'; drafts: Draft[] }
   /** Lien déjà importé. */
   | { status: 'KNOWN'; id: string }
   | { status: 'READY'; draft: Draft }
@@ -49,13 +54,30 @@ function keepDraft() {
 export async function importLink(link: string) {
   const known = findKnown(link)
   if (known) return importing.set(known)
-  const reading: Import = { status: 'READING', link }
+  const reading: Import = { status: 'READING', from: describeSite(link) }
   importing.set(reading)
   const result = await readLink(link)
   // Annulé, ou remplacé par un autre lien.
   if (importing.get() !== reading) return
   if ('failure' in result) return importing.set({ status: 'FAILED', reason: result.failure, link })
   importing.set(findKnown(result.draft.source) ?? { status: 'READY', draft: result.draft })
+}
+
+export async function importFile(file: File) {
+  const reading: Import = { status: 'READING', from: file.name }
+  importing.set(reading)
+  // À la première visite de la PWA, le lecteur vient encore du réseau.
+  const result = await import('./pdf')
+    .then(({ readPdf }) => readPdf(file))
+    .catch((error) => {
+      console.error(error)
+      return { failure: 'CRASHED' as const }
+    })
+  if (importing.get() !== reading) return
+  if ('failure' in result) return importing.set({ status: 'UNREAD', reason: result.failure })
+  const { drafts } = result
+  const [draft, ...others] = drafts
+  if (draft) importing.set(others.length > 0 ? { status: 'SEVERAL', drafts } : { status: 'READY', draft })
 }
 
 function findKnown(link: string | undefined): Import | undefined {

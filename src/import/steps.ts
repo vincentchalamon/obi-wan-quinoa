@@ -1,5 +1,5 @@
 import type { Step } from '../api/types'
-import { toIso } from '../recipe/duration'
+import { formatDuration, toIso } from '../recipe/duration'
 
 /* Le texte d'une préparation, d'une page ou de l'utilisateur, vers les étapes d'une recette. */
 
@@ -25,18 +25,32 @@ function writeDurations(text: string): string {
 /** Les durées d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
 function findDurations(text: string): number[] {
   const pattern =
-    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)|(secondes?|secs?|s))(?![\p{L}\d])/giu
-  return [...writeDurations(text).matchAll(pattern)].map(([, value, minutes, isMinutes, isSeconds]) => {
-    if (isSeconds) return Number(value)
-    if (isMinutes) return Number(value) * 60
-    return Number(value) * 3600 + Number(minutes ?? 0) * 60
-  })
+    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)(?: ?(\d{1,2}) ?(?:secondes?|secs?|s)?(?= ?(?:[.),;]|$)))?|(secondes?|secs?|s))(?![\p{L}\d])/giu
+  return [...writeDurations(text).matchAll(pattern)].map(
+    ([, value, minutes, isMinutes, seconds = 0, isSeconds]) => {
+      if (isSeconds) return Number(value)
+      if (isMinutes) return Number(value) * 60 + Number(seconds)
+      return Number(value) * 3600 + Number(minutes ?? 0) * 60
+    },
+  )
+}
+
+/** "(1min 30s)" ou "1 h 15" après la dernière phrase : la durée de l'étape, et le texte qui la précède. */
+function readEnd(text: string): { text: string; seconds: number } | undefined {
+  const [, body = '', amount = ''] =
+    /^(.*?\S) ?\(([^()]+)\)\.?$/.exec(text) ?? /^(.*[.!?]) (\d[^.!?]*)$/.exec(text) ?? []
+  if (
+    !/^(?:\d+ ?h(?:eures?)?)? ?(?:\d+ ?(?:min(?:ute)?s?|mn)?)? ?(?:\d+ ?(?:s|sec|secondes?)?)?$/i.test(amount)
+  )
+    return undefined
+  const [seconds = 0] = findDurations(amount)
+  return seconds > 0 ? { text: body, seconds } : undefined
 }
 
 /** "Cuire 25 min." : le minuteur de l'étape suit son texte. */
 export function readStep(line: string): Step {
   const text = line.trim()
-  const seconds = findDurations(text).find((duration) => duration > 0)
+  const seconds = readEnd(text)?.seconds ?? findDurations(text).find((duration) => duration > 0)
   return seconds ? { text, duration: toIso(seconds) } : { text }
 }
 
@@ -54,6 +68,8 @@ export function splitSteps(texts: string[]): string[] {
     .map(tidy)
     .filter((text) => /\p{L}{2}/u.test(text))
     .flatMap((text) => {
+      // Sa durée vaut pour toute l'étape.
+      if (readEnd(text)) return text
       const steps: string[] = []
       for (const sentence of text.replace(/([.!?]) +(?=\p{Lu})/gu, '$1\n').split('\n')) {
         const last = steps.at(-1)
@@ -68,8 +84,8 @@ export function splitSteps(texts: string[]): string[] {
 
 /** Ponctuation simple, températures en "180 °C", sans numéro d'étape. */
 export function tidy(line: string): string {
-  const text = tidyText(line)
-    .replace(/^(?:étape|etape) ?\d+ ?[:.)–-]* ?|^\d+ ?[.)] ?(?=\p{L})/iu, '')
+  const text = tidyEnd(tidyText(line))
+    .replace(/^(?:étape|etape) ?\d+ ?[:.)–-]* ?|^\d+ ?[.)] ?(?=\p{L})|^\d{1,2}[.)] (?=\d)/iu, '')
     .replace(/(\d{2,3}) ?(?:[°º] ?F|degrés? fahrenheit)(?!\p{L})/giu, (_, value) => {
       return `${Math.round((Number(value) - 32) / 18) * 10} °C`
     })
@@ -86,6 +102,14 @@ export function tidy(line: string): string {
     .trim()
   const sentence = text.charAt(0).toUpperCase() + text.slice(1)
   return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`
+}
+
+/** La durée finale ne se répète pas si le texte la donne déjà. */
+function tidyEnd(text: string): string {
+  const end = readEnd(text)
+  if (!end) return text
+  if (findDurations(end.text)[0] === end.seconds) return end.text
+  return `${end.text.replace(/\.$/, '')} (${tidyText(formatDuration(end.seconds))}).`
 }
 
 /** Guillemets, tirets et espaces simples, comme dans le catalogue. */
