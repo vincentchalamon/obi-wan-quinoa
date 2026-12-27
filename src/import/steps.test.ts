@@ -23,6 +23,10 @@ test.each([
   ["Laisser reposer trois quarts d'heure.", 'PT45M'],
   ['Cuire dix minutes.', 'PT10M'],
   ["Ajouter l'aneth 5 minutes avant la fin.", 'PT5M'],
+  ['Cuire 1 min 30.', 'PT1M30S'],
+  ['Cuire 1min 30s, puis servir.', 'PT1M30S'],
+  ['Cuire 5 min 180 °C.', 'PT5M'],
+  ['Griller 5 min par face (10 min).', 'PT10M'],
   ['Préchauffer le four à 180 °C.', undefined],
   ['Couper en 4 morceaux.', undefined],
   ['Ajouter 3 sachets de sucre et 2 mandarines.', undefined],
@@ -44,6 +48,12 @@ test.each([
   ['Four à 400 degrés Fahrenheit.', 'Four à 200 °C.'],
   ['Four à 350°F.', 'Four à 180 °C.'],
   ['Étape 2 : mélanger', 'Mélanger.'],
+  ['6. 10 minutes avant la fin, arroser.', '10 minutes avant la fin, arroser.'],
+  ['Laisser tiédir. (30min)', 'Laisser tiédir (30 min).'],
+  ['Goûter et saler. (1min 30s)', 'Goûter et saler (1 min 30).'],
+  ['Cuire 25 à 30 min. 25 min', 'Cuire 25 à 30 min.'],
+  ['Laisser tiédir. 1 h 15', 'Laisser tiédir (1 h 15).'],
+  ['Mélanger (sans fouet).', 'Mélanger (sans fouet).'],
   ['2. Mélanger…', 'Mélanger...'],
   ['2 œufs suffisent.', '2 œufs suffisent.'],
   ['Ajouter l’« huile »', 'Ajouter l\'"huile".'],
@@ -61,6 +71,11 @@ test('une étape courte reste entière, une longue se découpe', () => {
   const sentence = 'Mélanger doucement la farine et le sucre dans un grand saladier.'
   expect(splitSteps([`${sentence} ${sentence}`])).toHaveLength(1)
   expect(splitSteps([`${sentence} ${sentence} ${sentence}`])).toHaveLength(2)
+})
+
+test('une étape qui finit par sa durée reste entière', () => {
+  const text = 'Rôtir 20 min. Retourner, puis remettre 5 min. Laisser tiédir'
+  expect(splitSteps([`${text}. (30min)`])).toEqual([`${text} (30 min).`])
 })
 
 test('une ligne sans mot est ignorée', () => {
