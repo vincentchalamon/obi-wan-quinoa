@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => {
     base: isPwa ? '/obi-wan-quinoa/' : '/',
     plugins: [react(), tailwindcss(), isPwa && pwa()],
     resolve: { alias: { '#recipes': fileURLToPath(new URL(recipes, import.meta.url)) } },
+    // Le lecteur de PDF, chargé à la demande.
+    build: { chunkSizeWarningLimit: 600 },
     test: { include: ['src/**/*.test.ts'] },
   }
 })

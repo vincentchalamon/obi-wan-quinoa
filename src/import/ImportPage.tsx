@@ -12,8 +12,9 @@ import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
 import { DraftEditor } from './DraftEditor'
 import { type Draft, findProblem, toMyRecipe } from './draft'
-import { LinkField } from './ImportButton'
+import { LinkField, PdfButton } from './ImportButton'
 import { describeSite } from './link'
+import type { PdfFailure } from './pdf'
 import { changeDraft, closeImport, type Import, importing, importLink, saveDraft, waiting } from './state'
 
 export function importLoader() {
@@ -47,7 +48,7 @@ function Status({ current, onLeave }: StatusProps) {
 
   switch (current.status) {
     case 'READING':
-      return <Reading link={current.link} onCancel={onLeave} />
+      return <Reading from={current.from} onCancel={onLeave} />
     case 'KNOWN':
       return (
         <Message title="Vous avez déjà cette recette" onClose={onLeave}>
@@ -63,16 +64,61 @@ function Status({ current, onLeave }: StatusProps) {
           <LinkField />
         </Message>
       )
+    case 'SEVERAL':
+      return (
+        <Message title="Quelle recette importer ?" onClose={onLeave}>
+          {current.drafts.map((draft) => (
+            <button
+              key={draft.title}
+              type="button"
+              onClick={() => importing.set({ status: 'READY', draft })}
+              className="min-h-14 w-full rounded-2xl border-[1.5px] border-control px-5 py-3 text-left"
+            >
+              <span className="block font-bold">{draft.title}</span>
+              <span className="text-[0.9375rem] text-muted">
+                {draft.ingredients.length} ingrédients, {draft.steps.length} étapes
+              </span>
+            </button>
+          ))}
+        </Message>
+      )
+    case 'UNREAD':
+      return (
+        <Message title={UNREAD[current.reason].title} onClose={onLeave}>
+          <p>{UNREAD[current.reason].text}</p>
+          <PdfButton isMain />
+        </Message>
+      )
     case 'FAILED':
       return <Failed {...current} onClose={onLeave} />
   }
 }
 
+const UNREAD: Record<PdfFailure, { title: string; text: string }> = {
+  BROKEN: {
+    title: "Impossible d'ouvrir ce fichier",
+    text: "Ce n'est pas un PDF, ou il est protégé par un mot de passe.",
+  },
+  CRASHED: {
+    title: 'La lecture a échoué',
+    text: 'Vérifiez la connexion, puis réessayez, ou choisissez un autre fichier.',
+  },
+  NO_TEXT: {
+    title: 'Aucun texte dans ce PDF',
+    text: "Il contient des images de pages : l'application ne sait pas les lire.",
+  },
+  UNREADABLE: {
+    title: 'Impossible de déchiffrer cette recette',
+    text: "L'application n'y reconnaît pas assez d'ingrédients ou d'étapes. Vérifiez que le PDF contient bien une recette, en entier.",
+  },
+}
+
 type ReadyProps = { draft: Draft; leaving: ReturnType<typeof useLeaving>; onLeave: () => void }
 
-/** La fiche, puis sa correction. Rien n'est gardé avant "Enregistrer". */
+/** La fiche, puis sa correction. Un document se relit d'abord. Rien n'est gardé avant "Enregistrer". */
 function Ready({ draft, leaving, onLeave }: ReadyProps) {
-  const [isEditing, setEditing] = useState(false)
+  const isDocument = !!draft.ignored
+  const [isEditing, setEditing] = useState(isDocument)
   const [hasFailed, setFailed] = useState(false)
   const isSaving = useRef(false)
   const next = waiting.use()
@@ -83,9 +129,10 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
 
   useBackButton(
     useCallback(() => {
+      if (isDocument) return false
       setEditing(false)
       return isEditing
-    }, [isEditing]),
+    }, [isDocument, isEditing]),
   )
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: changer de vue ramène en haut
@@ -118,7 +165,8 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
     <>
       {isEditing ? (
         <DraftEditor
-          heading="Corriger la recette"
+          heading={isDocument ? 'Relire la recette' : 'Corriger la recette'}
+          notice={isDocument ? 'Comparez avec le document : il peut manquer une ligne.' : undefined}
           draft={draft}
           onChange={changeDraft}
           close={{ label: "Abandonner l'import", act: () => leaving.ask() }}
@@ -188,7 +236,7 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
   )
 }
 
-function Reading({ link, onCancel }: { link: string; onCancel: () => void }) {
+function Reading({ from, onCancel }: { from: string; onCancel: () => void }) {
   return (
     <main className="flex grow flex-col items-center justify-center gap-6 bg-brand px-4 pt-(--safe-top) pb-(--safe-bottom) text-center text-white">
       <PageTitle>Importer une recette</PageTitle>
@@ -200,7 +248,7 @@ function Reading({ link, onCancel }: { link: string; onCancel: () => void }) {
         <h1 tabIndex={-1} className="font-extrabold font-title text-[2rem] leading-tight outline-none">
           Lecture de la recette
         </h1>
-        <p className="mt-2 text-brand-muted text-lg">{describeSite(link)}</p>
+        <p className="mt-2 break-words text-brand-muted text-lg">{from}</p>
       </div>
       <button
         type="button"
@@ -235,6 +283,7 @@ function Failed({ reason, link, onClose }: FailedProps) {
       <Message title="Impossible de lire cette page" onClose={onClose}>
         <p>{describeSite(link)} refuse la lecture, ou la page n'existe plus.</p>
         {page}
+        <PrintHelp />
       </Message>
     )
   return (
@@ -244,7 +293,18 @@ function Failed({ reason, link, onClose }: FailedProps) {
         à une liste de recettes.
       </p>
       {page}
+      <PrintHelp />
     </Message>
+  )
+}
+
+/** Ce que le navigateur affiche, l'application sait presque toujours le lire une fois imprimé. */
+function PrintHelp() {
+  return (
+    <>
+      <p>Si la recette s'y affiche : imprimez la page en PDF, puis choisissez-la ici.</p>
+      <PdfButton />
+    </>
   )
 }
 

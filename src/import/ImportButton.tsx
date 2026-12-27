@@ -1,15 +1,13 @@
-import { type SyntheticEvent, useEffect, useRef, useState } from 'react'
+import { type ChangeEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { isNative } from '../app/native'
 import { closeSheet, Sheet } from '../app/Sheet'
 import { findLink } from './link'
-import { importing, importLink } from './state'
+import { importFile, importing, importLink } from './state'
 
-/** Seulement dans l'APK : un navigateur interdit de lire la page d'un autre site. */
 export function ImportButton({ floating = false }: { floating?: boolean }) {
   const [choosing, setChoosing] = useState(false)
   const navigate = useNavigate()
-  if (!isNative) return null
 
   const start = () => navigate('/import', { state: { fromParent: true } })
   // Un seul import à la fois : celui qui attend d'être enregistré passe d'abord.
@@ -48,12 +46,54 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
       )}
       {choosing && (
         <Sheet title="Importer une recette" onClose={() => setChoosing(false)}>
-          <LinkField onLink={start} />
-          <p className="text-[0.9375rem] text-muted">
-            Plus rapide : dans le navigateur, touchez Partager, puis Obi-Wan Quinoa.
-          </p>
+          {/* Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
+          {isNative ? (
+            <>
+              <LinkField onLink={start} />
+              <p className="text-[0.9375rem] text-muted">
+                Plus rapide : dans le navigateur, touchez Partager, puis Obi-Wan Quinoa.
+              </p>
+              <PdfButton onPick={start} />
+            </>
+          ) : (
+            <>
+              <p className="text-lg">
+                Pour une recette du web : imprimez la page en PDF, puis choisissez-la ici.
+              </p>
+              <PdfButton onPick={start} isMain />
+            </>
+          )}
         </Sheet>
       )}
+    </>
+  )
+}
+
+type PdfButtonProps = { onPick?: () => void; isMain?: boolean }
+
+export function PdfButton({ onPick, isMain }: PdfButtonProps) {
+  const input = useRef<HTMLInputElement>(null)
+
+  function read(event: ChangeEvent<HTMLInputElement>) {
+    const [file] = event.target.files ?? []
+    if (!file) return
+    closeSheet(event)
+    importFile(file)
+    onPick?.()
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => input.current?.click()}
+        className={`min-h-14 rounded-full px-6 text-[1.125rem] ${
+          isMain ? 'bg-accent font-bold text-ground' : 'border-[1.5px] border-control font-semibold'
+        }`}
+      >
+        Choisir un PDF
+      </button>
+      <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={read} />
     </>
   )
 }
