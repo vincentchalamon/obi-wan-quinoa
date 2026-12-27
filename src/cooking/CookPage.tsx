@@ -4,10 +4,11 @@ import type { Ingredient, Recipe } from '../api/types'
 import { BackArrow, useBack } from '../app/BackLink'
 import { useBackButton, useDarkPage } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
+import { mentionsQuantity } from '../import/steps'
 import { formatDuration, parseDuration } from '../recipe/duration'
 import { formatQuantity, formatText, scale } from '../recipe/quantity'
 import type { recipeLoader } from '../recipe/RecipePage'
-import { useServings } from '../recipe/servings'
+import { formatServings, useServings } from '../recipe/servings'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { settings } from '../settings/settings'
 import {
@@ -197,10 +198,12 @@ function Cook({ recipe }: { recipe: Recipe }) {
           ) : (
             <button
               type="button"
+              aria-label="Fermer"
+              title="Fermer"
               onClick={() => setView('step')}
               className={`${FOOTER_BUTTON} flex-1 bg-white text-brand`}
             >
-              Fermer
+              <Icon path="M6 6l12 12M18 6L6 18" className="size-7" />
             </button>
           )}
         </div>
@@ -241,6 +244,11 @@ function StepView({ recipe, step, servings, stepIngredients, heading }: StepView
         ingredients={(stepIngredients[step] ?? []).filter(({ ingredient }) => ingredient.quantity)}
         ratio={[servings, recipe.servings]}
       />
+      {servings !== recipe.servings && mentionsQuantity(recipe.steps[step]?.text ?? '') && (
+        <p className="text-[1.0625rem] text-brand-muted leading-snug">
+          Quantités du texte prévues pour {formatServings(recipe.servings)}.
+        </p>
+      )}
       {following && (
         <p className="mt-auto text-[1.0625rem] text-brand-muted leading-snug">
           <strong className="text-white">Ensuite :</strong> {formatText(following.text, units)}

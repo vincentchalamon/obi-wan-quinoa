@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { data, Link } from 'react-router'
-import { recipes } from '../api/recipes'
+import { findRecipe } from '../api/recipes'
 import type { Recipe } from '../api/types'
 import { PageHeader } from '../app/PageHeader'
 import { UndoDelay } from '../cooking/UndoDelay'
@@ -276,7 +276,7 @@ function DropButton({ by, label, match, className, children }: DropButtonProps) 
 /** Une recette supprimée depuis n'apparaît plus, mais ses articles restent. */
 function ShoppingRecipes() {
   const listed = findRecipes(shopping.use().items).flatMap(({ id, servings }) => {
-    const recipe = recipes.find((other) => other.id === id)
+    const recipe = findRecipe(id)
     return recipe ? [{ recipe, servings }] : []
   })
   if (listed.length === 0) return null

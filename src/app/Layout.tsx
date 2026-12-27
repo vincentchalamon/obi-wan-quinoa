@@ -1,6 +1,7 @@
 import { Outlet, useMatch } from 'react-router'
-import { recipes } from '../api/recipes'
+import { findRecipe } from '../api/recipes'
 import { TimerDock } from '../cooking/TimerDock'
+import { ImportButton } from '../import/ImportButton'
 import { CookBar } from '../recipe/RecipeBars'
 import { settings } from '../settings/settings'
 import { AddArticle } from '../shopping/AddArticle'
@@ -11,7 +12,7 @@ export function Layout() {
   const { shopping } = settings.use()
   const onList = useMatch('/')
   const onShopping = useMatch('/shopping') && shopping
-  const cookable = recipes.find((recipe) => recipe.id === id)?.id
+  const cookable = id && findRecipe(id)?.id
 
   return (
     <div className="flex min-h-dvh flex-col print:block">
@@ -22,6 +23,7 @@ export function Layout() {
         {/* Côte à côte : empilés, ils cacheraient les croix des courses. */}
         <div className="absolute right-4 bottom-full mb-4 flex gap-3">
           {(onList || cookable || onShopping) && <BackToTop screens={onShopping ? 1 : 2} />}
+          {onList && <ImportButton floating />}
           {onShopping && <AddArticle />}
         </div>
         <div

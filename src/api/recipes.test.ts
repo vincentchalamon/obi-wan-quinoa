@@ -65,7 +65,7 @@ describe('recherche et filtres', () => {
 
   test('le maximum de calories est inclus', () => {
     const query = { ...parseQuery(new URLSearchParams()), maxCalories: 290 }
-    const found = recipes.filter((recipe) => matches(recipe, query)).map(({ calories }) => calories)
+    const found = recipes.filter((recipe) => matches(recipe, query)).map(({ calories = 0 }) => calories)
     expect(Math.max(...found)).toBe(290)
     expect(countRecipes(query)).toBe(found.length)
   })

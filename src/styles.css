@@ -138,7 +138,7 @@
   }
 
   /* Un titre ne reçoit le focus que par le code, pour la lecture d'écran. */
-  :focus-visible:not(h1) {
+  :focus-visible:not(h1, h2) {
     outline: 3px solid var(--color-sun);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--color-ink);
