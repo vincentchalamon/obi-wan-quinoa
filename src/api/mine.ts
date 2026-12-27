@@ -115,8 +115,14 @@ function open(): Promise<IDBDatabase> {
       request.result.createObjectStore('recipes', { keyPath: 'id' })
       request.result.createObjectStore('draft')
     }
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-    setTimeout(reject, 2000, new Error('IndexedDB ne répond pas'))
+    const timeout = setTimeout(reject, 2000, new Error('IndexedDB ne répond pas'))
+    request.onsuccess = () => {
+      clearTimeout(timeout)
+      resolve(request.result)
+    }
+    request.onerror = () => {
+      clearTimeout(timeout)
+      reject(request.error)
+    }
   })
 }
