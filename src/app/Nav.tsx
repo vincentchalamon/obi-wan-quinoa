@@ -26,7 +26,7 @@ function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 /** Sur téléphone, la navigation est dans un menu. */
-export function MenuButton() {
+export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   return (
@@ -35,7 +35,7 @@ export function MenuButton() {
         type="button"
         aria-label="Menu"
         onClick={() => dialog.current?.showModal()}
-        className="-ml-2.5 flex size-11 shrink-0 items-center justify-center md:hidden"
+        className={`flex size-11 shrink-0 items-center justify-center md:hidden ${className}`}
       >
         <svg
           aria-hidden="true"
