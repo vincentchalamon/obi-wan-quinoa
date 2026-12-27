@@ -2,6 +2,7 @@ import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'r
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
 import { ImportPage, importLoader } from '../import/ImportPage'
+import { useGiveUp } from '../import/state'
 import { listLoader } from '../recipe/list'
 import { RecipeListPage } from '../recipe/RecipeListPage'
 import { RecipePage, recipeLoader, recipeShouldRevalidate } from '../recipe/RecipePage'
@@ -18,19 +19,22 @@ function scrollKey({ key, pathname }: Location): string {
   return fromCook && !pathname.endsWith('/cook') ? `${key}/top` : key
 }
 
-const root = (
-  <>
-    <Outlet />
-    <ScrollRestoration getKey={scrollKey} />
-  </>
-)
+function Root() {
+  useGiveUp()
+  return (
+    <>
+      <Outlet />
+      <ScrollRestoration getKey={scrollKey} />
+    </>
+  )
+}
 
 /** Les adresses des recettes importées n'existent qu'une fois celles-ci lues. */
 export function createRouter() {
   router = createBrowserRouter(
     [
       {
-        element: root,
+        element: <Root />,
         hydrateFallbackElement: null,
         children: [
           {

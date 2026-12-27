@@ -128,7 +128,40 @@ test('annuler la lecture revient à la liste, sans rien garder', async ({ page }
   await expect(page.getByText('Import à terminer')).toBeHidden()
 })
 
+test('le retour pendant la lecture y renonce', async ({ page }) => {
+  await page.goto('/shopping')
+  await page.evaluate(() => {
+    const bridge = Reflect.get(window, 'Capacitor')
+    const read = bridge.nativePromise
+    const answered = new Promise((resolve) => Reflect.set(window, 'answer', resolve))
+    bridge.nativePromise = (...args: unknown[]) => answered.then(() => read(...args))
+  })
+  await call(page, 'share', LINK)
+  await expect(title(page)).toHaveText('Lecture de la recette')
+  await page.goBack()
+  await expect(page).toHaveURL('/shopping')
+  await page.evaluate(() => Reflect.get(window, 'answer')())
+  // Le temps de lire la page et sa photo.
+  await page.waitForTimeout(500)
+  await page.getByRole('link', { name: 'Recettes', exact: true }).click()
+  await expect(title(page)).toBeVisible()
+  await expect(page.getByText('Import à terminer')).toBeHidden()
+})
+
 test.describe('menu Partager', () => {
+  test("vers l'application fermée, ouvre la fiche", async ({ page }) => {
+    // Android retient le lien, et le donne au pire moment : juste après le premier affichage.
+    await page.addInitScript((link) => {
+      new MutationObserver((_, observer) => {
+        if (!document.querySelector('h1')) return
+        observer.disconnect()
+        Reflect.get(window, 'share')(link)
+      }).observe(document, { childList: true, subtree: true })
+    }, LINK)
+    await page.reload()
+    await expect(title(page)).toHaveText('Aubergines laquées')
+  })
+
   test('ouvre la fiche, et garde la recette en cours', async ({ page }) => {
     await page.goto('/recipes/pancakes-aux-noix/cook')
     await expect(title(page)).toBeVisible()
@@ -326,6 +359,7 @@ test("un produit inconnu sort la recette des filtres, jusqu'à la réponse", asy
   await page.getByRole('checkbox', { name: 'Rien de tout cela' }).check()
   await button(page, 'Valider').click()
   await expect(page.getByText('À vérifier')).toBeHidden()
+  await expect(title(page)).toBeFocused()
   await expect(page.getByText('Plat, végétarien')).toBeVisible()
   await page.goto('/?mine=true&without=GLUTEN')
   await expect(card).toBeVisible()

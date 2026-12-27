@@ -1,15 +1,9 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router'
-import { closeImport, importing } from './state'
+import { importing } from './state'
 
 /** Sur la liste : un import quitté avant d'être enregistré, par exemple pour un minuteur. */
 export function PendingImport() {
   const current = importing.use()
-
-  // Revenir à la liste pendant la lecture, ou après un échec, y renonce.
-  useEffect(() => {
-    if (importing.get()?.status !== 'READY') closeImport()
-  }, [])
 
   if (current?.status !== 'READY') return null
 

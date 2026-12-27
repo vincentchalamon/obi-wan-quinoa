@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+import { useLocation, useNavigationType } from 'react-router'
 import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
@@ -88,4 +90,17 @@ export async function saveDraft(draft: Draft): Promise<string> {
 /** Abandonné ou enregistré. */
 export function closeImport() {
   importing.set(undefined)
+}
+
+/** Revenir en arrière pendant la lecture, ou après un échec, y renonce. Un minuteur qui sonne, non. */
+export function useGiveUp() {
+  const { pathname } = useLocation()
+  const action = useNavigationType()
+  const last = useRef(pathname)
+
+  useEffect(() => {
+    const hasLeft = last.current === '/import' && pathname !== '/import'
+    if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
+    last.current = pathname
+  }, [pathname, action])
 }

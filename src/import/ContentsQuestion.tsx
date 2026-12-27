@@ -75,6 +75,8 @@ export function UnknownProduct({ product }: ButtonProps) {
               if (!contents) return
               closeSheet(event)
               answer(product, contents)
+              // Le bouton qui a ouvert le panneau disparaît avec la question.
+              document.querySelector('h1')?.focus({ preventScroll: true })
             }}
           >
             Valider
