@@ -124,9 +124,29 @@ export async function print(page: Page, html: string): Promise<Buffer> {
   return pdf
 }
 
-export async function choosePdf(page: Page, buffer: Buffer) {
+export const choosePdf = (page: Page, buffer: Buffer) =>
+  chooseFiles(page, [{ name: 'recette.pdf', mimeType: 'application/pdf', buffer }])
+
+type File = { name: string; mimeType: string; buffer: Buffer }
+
+export async function chooseFiles(page: Page, files: File[]) {
   await button(page, 'Importer une recette').click()
   const chooser = page.waitForEvent('filechooser')
-  await button(page, 'Choisir un PDF').click()
-  await (await chooser).setFiles({ name: 'recette.pdf', mimeType: 'application/pdf', buffer })
+  await button(page, 'Choisir une photo ou un PDF').click()
+  await (await chooser).setFiles(files)
+}
+
+/** Une page de livre, photographiée : un peu penchée, sur une table. `turn` : téléphone tenu autrement. */
+export async function photograph(page: Page, html: string, turn = 0): Promise<File> {
+  const sheet = await page.context().newPage()
+  await sheet.setViewportSize({ width: 1200, height: 1200 })
+  await sheet.setContent(`
+    <body style="margin: 0; background: #b9a68c">
+      <div style="position: absolute; inset: 60px 150px; padding: 60px; background: #f4f1ea; color: #222; font: 24px/1.5 Georgia, serif; transform: rotate(${turn + 1.5}deg)">
+        ${html}
+      </div>
+    </body>`)
+  const buffer = await sheet.screenshot({ type: 'jpeg', quality: 85 })
+  await sheet.close()
+  return { name: 'page.jpg', mimeType: 'image/jpeg', buffer }
 }

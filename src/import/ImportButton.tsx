@@ -1,9 +1,9 @@
-import { type ChangeEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react'
+import { type ChangeEvent, type SyntheticEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { isNative } from '../app/native'
 import { closeSheet, Sheet } from '../app/Sheet'
 import { findLink } from './link'
-import { importFile, importing, importLink } from './state'
+import { importFiles, importing, importLink } from './state'
 
 export function ImportButton({ floating = false }: { floating?: boolean }) {
   const [choosing, setChoosing] = useState(false)
@@ -46,21 +46,21 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
       )}
       {choosing && (
         <Sheet title="Importer une recette" onClose={() => setChoosing(false)}>
-          {/* Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
+          {/* Pas de focus sur le champ : le clavier cacherait les fichiers. Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
           {isNative ? (
             <>
               <LinkField onLink={start} />
               <p className="text-[0.9375rem] text-muted">
                 Plus rapide : dans le navigateur, touchez Partager, puis Obi-Wan Quinoa.
               </p>
-              <PdfButton onPick={start} />
+              <FileButtons onPick={start} />
             </>
           ) : (
             <>
-              <p className="text-lg">
+              <FileButtons onPick={start} isMain />
+              <p className="text-[0.9375rem] text-muted">
                 Pour une recette du web : imprimez la page en PDF, puis choisissez-la ici.
               </p>
-              <PdfButton onPick={start} isMain />
             </>
           )}
         </Sheet>
@@ -69,16 +69,30 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
   )
 }
 
-type PdfButtonProps = { onPick?: () => void; isMain?: boolean }
+type FileButtonsProps = { onPick?: () => void; isMain?: boolean }
 
-export function PdfButton({ onPick, isMain }: PdfButtonProps) {
+export function FileButtons({ onPick, isMain }: FileButtonsProps) {
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <FileButton label="Prendre une photo" onPick={onPick} isMain={isMain} isCamera />
+      <FileButton label="Choisir une photo ou un PDF" onPick={onPick} />
+      <p className="text-[0.9375rem] text-muted">
+        Une page imprimée, à plat, nette et sans ombre. L'écriture à la main ne se lit pas.
+      </p>
+    </div>
+  )
+}
+
+type FileButtonProps = FileButtonsProps & { label: string; isCamera?: boolean }
+
+function FileButton({ label, onPick, isMain, isCamera }: FileButtonProps) {
   const input = useRef<HTMLInputElement>(null)
 
   function read(event: ChangeEvent<HTMLInputElement>) {
-    const [file] = event.target.files ?? []
-    if (!file) return
+    const files = [...(event.target.files ?? [])]
+    if (files.length === 0) return
     closeSheet(event)
-    importFile(file)
+    importFiles(files)
     onPick?.()
   }
 
@@ -91,21 +105,28 @@ export function PdfButton({ onPick, isMain }: PdfButtonProps) {
           isMain ? 'bg-accent font-bold text-ground' : 'border-[1.5px] border-control font-semibold'
         }`}
       >
-        Choisir un PDF
+        {label}
       </button>
-      <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={read} />
+      {isCamera ? (
+        <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={read} />
+      ) : (
+        <input
+          ref={input}
+          type="file"
+          accept="image/*,application/pdf,.pdf"
+          multiple
+          hidden
+          onChange={read}
+        />
+      )}
     </>
   )
 }
 
 /** Un lien collé est lu aussitôt. */
 export function LinkField({ onLink }: { onLink?: () => void }) {
-  const field = useRef<HTMLInputElement>(null)
   const [text, setText] = useState('')
   const [isWrong, setWrong] = useState(false)
-
-  // Après l'ouverture du panneau, qui place lui-même le focus.
-  useEffect(() => field.current?.focus(), [])
 
   function read(value: string, event: SyntheticEvent<HTMLElement>) {
     const link = findLink(value)
@@ -128,7 +149,6 @@ export function LinkField({ onLink }: { onLink?: () => void }) {
         Collez un lien
       </label>
       <input
-        ref={field}
         id="link"
         type="url"
         value={text}

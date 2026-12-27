@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, choosePdf, dialog, print, title } from '../importing'
+import { button, chooseFiles, choosePdf, dialog, photograph, print, title } from '../importing'
 import { openMenu } from '../navigation'
 
 /** L'application web installable, sur le même sous-chemin que GitHub Pages. */
@@ -55,6 +55,27 @@ test("l'import passe par un PDF, même sans connexion, et jamais par un lien", a
   await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin')
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
+})
+
+test('une première photo garde de quoi lire les suivantes sans connexion', async ({ page, context }) => {
+  test.slow()
+  const photo = await photograph(
+    page,
+    `<h1>Crêpes au sarrasin</h1>
+    <h2>Ingrédients</h2>250 g de farine<br>2 œufs<br>50 cl de lait
+    <h2>Préparation</h2>Mélanger, puis cuire 2 min par face.`,
+  )
+  await page.goto('')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  for (const isOffline of [false, true]) {
+    await context.setOffline(isOffline)
+    await chooseFiles(page, [photo])
+    await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin', { timeout: 30_000 })
+    await button(page, "Abandonner l'import").click()
+    await button(page, 'Abandonner').click()
+    await expect(title(page)).toHaveText('On cuisine quoi ?')
+  }
 })
 
 test("l'application est installable", async ({ page, request, baseURL }) => {
