@@ -14,7 +14,8 @@ import { settings } from '../settings/settings'
 import { DEFAULT_SERVINGS, type Draft, type DraftLine, findProblem } from './draft'
 import { parseIngredient } from './ingredient'
 import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
-import { findError, isUnderstood, splitSum } from './line'
+import { findError, isUnderstood, splitSum, suggest } from './line'
+import { ScannedPages } from './ScannedPages'
 import { readStep, tidy } from './steps'
 
 type Props = {
@@ -78,6 +79,7 @@ export function DraftEditor(props: Props) {
             <span className="block rounded-2xl bg-tint px-4 py-3">{notice}</span>
           </p>
         )}
+        {draft.scans && <ScannedPages scans={draft.scans} />}
         <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
           <Field label="Type">
             {(id) => (
@@ -178,13 +180,20 @@ export function DraftEditor(props: Props) {
         <IngredientEditor
           onClose={stopEditing}
           line={ingredients[editing.index]}
-          onSave={(lines) => onChange({ ingredients: ingredients.toSpliced(editing.index, 1, ...lines) })}
+          scans={draft.scans}
+          onSave={(lines) => {
+            const excerpt = ingredients[editing.index]?.excerpt
+            const changed = lines.map((line) => (excerpt ? { ...line, excerpt } : line))
+            onChange({ ingredients: ingredients.toSpliced(editing.index, 1, ...changed) })
+          }}
         />
       )}
       {editing?.list === 'steps' && (
         <StepEditor
           onClose={stopEditing}
           line={steps[editing.index]?.text}
+          excerpt={steps[editing.index]?.excerpt}
+          scans={draft.scans}
           onSave={([first, ...others]) => {
             // La première garde sa place dans une recette en cours, les autres sont nouvelles.
             const lines = first ? [{ ...steps[editing.index], text: first }] : []
@@ -246,12 +255,14 @@ function NumberField({ label, value, max, placeholder, onChange }: NumberFieldPr
 
 type IngredientRowProps = { line: DraftLine; answers: Answers; onOpen: () => void }
 
-function IngredientRow({ line: { text, exact }, answers, onOpen }: IngredientRowProps) {
+function IngredientRow({ line: { text, exact, excerpt }, answers, onOpen }: IngredientRowProps) {
   const { units } = settings.use()
   const ingredient = parseIngredient(text)
   const { name, precision, quantity } = ingredient
   const isWrong = !exact && findError(text, answers)
-  const isDoubtful = exact && (!readContents(ingredient, answers) || splitSum(text).length > 1)
+  const isDoubtful = excerpt
+    ? !isWrong && suggest(text, answers).length > 0
+    : exact && (!readContents(ingredient, answers) || splitSum(text).length > 1)
 
   return (
     <button

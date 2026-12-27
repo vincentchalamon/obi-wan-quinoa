@@ -5,16 +5,20 @@ import { type Fragment, readLayout } from './layout'
 import { splitSteps } from './steps'
 import { readIngredients, readType, tidyTitle } from './structured'
 
+const RECIPE_OF = /^recette (?:des? |d')?/i
+
 /**
  * Les recettes d'un document. `name` : le titre qu'il se donne. Les lignes laissées de côté restent dans le brouillon,
  * à remettre si besoin.
  */
 export function readDocument(fragments: Fragment[], name = ''): Draft[] {
   // "Recette de Gratin - Un site - Un groupe"
-  const [clean = ''] = name.replace(/^recette (?:de |d')?/i, '').split(/ [-|_] /)
+  const [clean = ''] = name.replace(RECIPE_OF, '').split(/ [-|_] /)
   return readLayout(fragments, clean).map(({ title, subtitle, ingredients, steps, ...others }) => ({
     ...others,
-    title: tidyTitle(title),
+    title: tidyTitle(title.replace(RECIPE_OF, '').replace(/ ?:$/, '')).replace(/^\p{Ll}/u, (letter) =>
+      letter.toUpperCase(),
+    ),
     type: readType(normalize(subtitle).slice(0, 40)),
     ingredients: readIngredients(ingredients),
     steps: splitSteps(steps.map((step) => dropQuantities(step, ingredients))).map((text) => ({ text })),

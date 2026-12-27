@@ -14,6 +14,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Retour en haut. Désactivable.
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
+- Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -71,11 +72,11 @@ Recettes importées :
 
 - On dit "importer", jamais "ajouter". Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
-- Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Un seul import à la fois. Il survit à la fermeture de l'application, et l'abandonner demande toujours une confirmation.
+- Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application, et l'abandonner demande toujours une confirmation.
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
-- Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire.
+- Un PDF ou une photo dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire.
 - La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner, ou de la garder sans sauvegarde (PWA). Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
 - Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
 
@@ -131,6 +132,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko.
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
+- L'appareil photo est celui du téléphone (`capture` sur le champ de fichier, `<queries>` dans le manifeste) : aucune permission.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
 - L'APK d'usage vient toujours des releases GitHub (`release.yml`), signé avec une seule clé. Une autre clé obligerait à désinstaller, donc à perdre les favoris : le workflow refuse tout APK dont l'empreinte diffère.
@@ -146,6 +148,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - iPhone : la barre d'état prend la couleur de fond de `<html>`, donc le vert des bandeaux. Un fond sur `<body>` la remplacerait : celui de l'application est sur `#root`.
 - iPhone : aucun SVG dans le manifeste, iOS pourrait le choisir et afficher une lettre à la place de l'icône.
 - La lecture d'un PDF (`src/import/pdf.ts`, `pdfjs-dist`) est chargée à la demande, mais gardée sur l'appareil avec le reste : importer marche sans connexion.
+- Les modèles qui lisent une photo (`src/import/models/`, 20 Mo avec `onnxruntime-web`) ne sont pris qu'à la première photo, puis gardés.
 - Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions

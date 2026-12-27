@@ -46,6 +46,13 @@
         </provider>
     </application>
 
+    <!-- Android 11 et plus : sans cette question, "Prendre une photo" ouvre la galerie. Aucune permission à demander. -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

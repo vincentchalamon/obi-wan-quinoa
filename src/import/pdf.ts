@@ -6,7 +6,7 @@ import {
 } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import worker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'
 import { readDocument } from './document'
-import type { Draft } from './draft'
+import type { Draft, ReadingFailure } from './draft'
 import type { Fragment } from './layout'
 
 /* Chargé à la demande : le lecteur de PDF pèse plus que le reste de l'application. */
@@ -16,10 +16,7 @@ GlobalWorkerOptions.workerSrc = worker
 /** Un livre entier prendrait trop longtemps. */
 const MAX_PAGES = 30
 
-/** `BROKEN` : pas un PDF, ou protégé. `NO_TEXT` : des images de pages. `CRASHED` : la lecture elle-même. */
-export type PdfFailure = 'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'CRASHED'
-
-export async function readPdf(file: Blob): Promise<{ drafts: Draft[] } | { failure: PdfFailure }> {
+export async function readPdf(file: Blob): Promise<{ drafts: Draft[] } | { failure: ReadingFailure }> {
   const task = getDocument({ data: new Uint8Array(await file.arrayBuffer()) })
   try {
     const document = await task.promise
