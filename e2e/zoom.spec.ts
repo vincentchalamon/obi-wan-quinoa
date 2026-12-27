@@ -10,6 +10,8 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
       document.documentElement.style.fontSize = '200%'
     })
   })
+  await page.goto('/recipes/houmous/cook')
+  await page.getByRole('button', { name: 'Suivante' }).click()
   await page.goto('/recipes/risotto-aux-champignons?servings=50')
   await page.getByRole('button', { name: 'Ajouter aux courses' }).click()
   for (const path of [

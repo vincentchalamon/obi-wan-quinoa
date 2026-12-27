@@ -89,7 +89,7 @@ test("au premier minuteur, le rappel s'affiche jusqu'à ce qu'il soit lu", async
   await page.getByRole('button', { name: 'Compris' }).click()
   await expect(hint).toBeHidden()
   await page.goto('settings')
-  await expect(page.getByRole('button', { name: 'Étape 4' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Pancakes aux noix' })).toBeVisible()
   await expect(hint).toBeHidden()
 })
 

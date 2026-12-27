@@ -25,7 +25,7 @@ import {
 } from './cooking'
 import { formatClock } from './formatClock'
 import { matchIngredients } from './matching'
-import { cook, cooking, launchTimer, useStepTimer } from './state'
+import { abandoned, abandonRecipe, cook, cooking, launchTimer, useStepTimer } from './state'
 import { TimerDock } from './TimerDock'
 import { useWakeLock } from './useWakeLock'
 
@@ -57,6 +57,11 @@ function Cook({ recipe }: { recipe: Recipe }) {
   const act = (change: (state: Cooking, now: number) => Cooking) =>
     cook((current, now) => setServings(change(current, now), id, servings, now))
 
+  // La recette recommence : il n'y a plus d'abandon à annuler.
+  useEffect(() => {
+    if (abandoned.get()?.recipeId === id) abandoned.set(undefined)
+  }, [id])
+
   useWakeLock()
   useDarkPage()
   useBackButton(() => {
@@ -84,6 +89,10 @@ function Cook({ recipe }: { recipe: Recipe }) {
     if (following) return act((current, now) => next(current, id, now))
     setFinished(session)
     cook((current) => finish(current, id))
+    leave()
+  }
+
+  function leave() {
     if (state?.fromParent) navigate(-1)
     else navigate(`/recipes/${id}`, { replace: true })
   }
@@ -150,14 +159,29 @@ function Cook({ recipe }: { recipe: Recipe }) {
           </h1>
         )}
         {view === 'list' && (
-          <StepList
-            recipe={recipe}
-            step={step}
-            onSelect={(index) => {
-              act((current, now) => jump(current, id, index, now))
-              setView('step')
-            }}
-          />
+          <>
+            <StepList
+              recipe={recipe}
+              step={step}
+              onSelect={(index) => {
+                act((current, now) => jump(current, id, index, now))
+                setView('step')
+              }}
+            />
+            {session && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFinished(session)
+                  abandonRecipe(id)
+                  leave()
+                }}
+                className="mt-6 min-h-12 self-start rounded-full border-[1.5px] border-brand-line px-5 font-semibold"
+              >
+                Abandonner la recette
+              </button>
+            )}
+          </>
         )}
         {view === 'ingredients' && (
           <Quantities
@@ -168,8 +192,10 @@ function Cook({ recipe }: { recipe: Recipe }) {
         )}
       </div>
       <div className="sticky bottom-0 z-10 flex flex-col split:top-0 split:h-dvh split:bg-brand-deep split:pt-(--safe-top)">
-        <TimerDock recipeId={id} step={view === 'step' ? step : undefined} />
-        <div className="mt-auto flex shrink-0 gap-3 bg-brand pt-3 pr-[max(1rem,var(--safe-right))] pb-[max(1rem,var(--safe-bottom))] pl-4 split:bg-brand-deep">
+        <div className="flex min-h-0 grow flex-col justify-between rounded-t-3xl bg-brand-deep not-empty:shadow-panel pr-(--safe-right) split:rounded-none split:not-empty:shadow-none">
+          <TimerDock recipeId={id} step={view === 'step' ? step : undefined} />
+        </div>
+        <div className="flex shrink-0 gap-3 bg-brand pt-3 pr-[max(1rem,var(--safe-right))] pb-[max(1rem,var(--safe-bottom))] pl-4 split:bg-brand-deep">
           {view === 'step' ? (
             <StepButtons
               step={step}

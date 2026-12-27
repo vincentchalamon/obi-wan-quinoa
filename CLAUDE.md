@@ -9,6 +9,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
+- Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
 - Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
 - Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Désactivable.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
@@ -18,6 +19,15 @@ Règles d'affichage :
 - En US : g vers oz ou lb, ml vers cup, °C vers °F. Pas de conversion de g vers cup : elle dépend de la densité de chaque ingrédient.
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
 - L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
+
+Recettes en cours :
+
+- Une recette est en cours dès une étape passée ou un minuteur lancé, jusqu'à "Terminer", "Abandonner" ou 12 h sans y toucher.
+- Elles partagent un panneau avec les minuteurs, au-dessus de la navigation. Réduit par défaut, il garde la même hauteur quel que soit leur nombre : l'étape doit rester lisible. Il montre le minuteur le plus proche de la fin, toutes recettes confondues.
+- On l'ouvre en glissant, ou en touchant sa barre. Choisir une recette ou un minuteur le réduit. Sur grand écran, en mode cuisine, il est toujours ouvert.
+- Ouvert : tous les minuteurs de la recette affichée (fiche ou mode cuisine), puis les autres recettes, dans l'ordre où elles ont commencé, chacune avec son prochain minuteur et leur nombre. La recette affichée n'est jamais dans la liste.
+- Un minuteur terminé s'affiche toujours au-dessus, même panneau réduit.
+- "Terminer" garde les minuteurs (un gâteau peut encore refroidir), "Abandonner" les arrête, et s'annule pendant 5 s : le bouton "Annuler" se vide. Ensuite, la recette est à recommencer.
 
 Liste de courses :
 

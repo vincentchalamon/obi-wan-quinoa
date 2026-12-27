@@ -18,6 +18,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Recherche et filtres : recommandées, type, régime, allergènes à éviter, saison, durée, calories.
 - Quantités adaptées au nombre de portions, en métrique ou en US.
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
+- Plusieurs recettes en même temps : celles en cours restent à portée de main, à l'étape où elles en sont.
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
 - Liste de courses : les ingrédients de plusieurs recettes additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.

@@ -107,6 +107,20 @@ describe('progression', () => {
     expect(state.sessions).toEqual({})
     expect(state.timers).toHaveLength(1)
   })
+
+  test("abandonner arrête aussi ses minuteurs, et l'annulation ne touche pas aux autres recettes", () => {
+    const curry = { ...rest, recipeId: 'curry' }
+    const before = c.startTimer(c.startTimer(advance(empty, 3), rest, NOW), curry, NOW + 1000)
+    const abandoned = c.abandon(before, 'pancakes')
+    expect(abandoned.sessions).toEqual({})
+    expect(abandoned.timers.map(({ recipeId }) => recipeId)).toEqual(['curry'])
+
+    const later = c.next({ ...abandoned, timers: [] }, 'curry', NOW)
+    const restored = c.restore(later, 'pancakes', before)
+    expect(at(restored)).toEqual({ step: 3, back: undefined, done: [0, 1, 2] })
+    expect(restored.sessions).toHaveProperty('curry')
+    expect(restored.timers.map(({ recipeId }) => recipeId)).toEqual(['pancakes'])
+  })
 })
 
 describe('expiration', () => {
