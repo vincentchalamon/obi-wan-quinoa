@@ -1,6 +1,7 @@
-import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { RecipeQuery } from '../api/types'
+import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
@@ -15,18 +16,45 @@ export function RecipeListPage() {
   const [filtering, setFiltering] = useState(false)
   const navigate = useNavigate()
 
-  const change = (next: Partial<RecipeQuery>) =>
-    navigate({ search: toSearchParams({ ...query, ...next }).toString() }, { replace: true })
+  const { header, bar, stuck, scrollToResults } = useStickyBar()
+
+  function change(next: Partial<RecipeQuery>) {
+    scrollToResults()
+    navigate(
+      { search: toSearchParams({ ...query, ...next }).toString() },
+      { replace: true, preventScrollReset: true },
+    )
+  }
+  const { recommended, types, diets, excludedAllergens, seasons, maxDuration, maxCalories } = query
+  const count =
+    [types, diets, excludedAllergens, seasons].flat().length +
+    [recommended, maxDuration, maxCalories].filter(Boolean).length
 
   return (
     <>
-      <PageHeader title="On cuisine quoi ?" documentTitle="Recettes">
-        <div className="flex flex-wrap gap-2 md:gap-3">
-          <SearchField value={query.search} onSearch={(search) => change({ search })} />
-          <Chip pressed={query.recommended} onClick={() => change({ recommended: !query.recommended })}>
+      {/* Sorti de l'écran, il laisse son menu à la barre : un seul bouton pour le clavier et les lecteurs d'écran. */}
+      <div ref={header}>
+        <PageHeader title="On cuisine quoi ?" documentTitle="Recettes" flat hideMenu={stuck} />
+      </div>
+      {/* La barre reste sous l'heure et la batterie : ce qui défile n'apparaît pas derrière elles. */}
+      <div className="fixed inset-x-0 top-0 z-10 h-(--safe-top) bg-brand" />
+      <div
+        ref={bar}
+        className="sticky top-(--safe-top) z-10 bg-brand text-white shadow-[0_1px_0_var(--color-brand),0_-1px_0_var(--color-brand)]"
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 md:px-16">
+          <div className="relative min-w-0 grow md:max-w-125">
+            {stuck && <MenuButton className="absolute top-0.5 -left-0.5 pl-2 text-accent [&_svg]:size-5.5" />}
+            <SearchField value={query.search} onSearch={(search) => change({ search })} hasMenu={stuck} />
+          </div>
+          <FilterButton count={count} onClick={() => setFiltering(true)} />
+        </div>
+      </div>
+      <div className="bg-brand text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pt-1 pb-5 md:gap-3 md:px-16 md:pb-8">
+          <Chip pressed={recommended} onClick={() => change({ recommended: !recommended })}>
             Recommandées
           </Chip>
-          <Chip onClick={() => setFiltering(true)}>Filtres</Chip>
           {query.types.map((type) => (
             <ActiveFilter key={type} onRemove={() => change({ types: toggle(query.types, type) })}>
               {TYPE_LABELS[type]}
@@ -61,10 +89,8 @@ export function RecipeListPage() {
             </ActiveFilter>
           )}
         </div>
-      </PageHeader>
-      {filtering && (
-        <FilterPanel query={query} onApply={(next) => change(next)} onClose={() => setFiltering(false)} />
-      )}
+      </div>
+      {filtering && <FilterPanel query={query} onApply={change} onClose={() => setFiltering(false)} />}
       <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-9 md:px-16 lg:gap-10 lg:pt-10">
         {toBlocks(recipes).map((block) => (
           <BlockGrid key={block.featured.id} block={block} />
@@ -87,6 +113,68 @@ export function RecipeListPage() {
         {hasNext && <LoadMore count={recipes.length} onLoad={loadMore} />}
       </main>
     </>
+  )
+}
+
+/** La recherche et les filtres restent en haut quand le titre est sorti de l'écran. */
+function useStickyBar() {
+  const header = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const [stuck, setStuck] = useState(false)
+
+  /** Négatif une fois la barre collée : ce qui a défilé dessous. */
+  const measure = useCallback(() => {
+    if (!bar.current || !header.current) return 0
+    return (
+      header.current.getBoundingClientRect().bottom - Number.parseFloat(getComputedStyle(bar.current).top)
+    )
+  }, [])
+
+  useEffect(() => {
+    const update = () => setStuck(measure() <= 0)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [measure])
+
+  /** Les nouveaux résultats commencent juste sous la barre, qui ne bouge pas sous le doigt. */
+  function scrollToResults() {
+    const offset = measure()
+    if (offset < 0) window.scrollBy({ top: offset, behavior: 'instant' })
+  }
+
+  return { header, bar, stuck, scrollToResults }
+}
+
+function FilterButton({ count, onClick }: { count: number; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title="Filtres"
+      className="relative flex size-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-brand-line"
+    >
+      <span className="sr-only">Filtres</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        className="size-6"
+      >
+        <path d="M4 7h8M18 7h2M4 17h2M12 17h8" />
+        <circle cx="15" cy="7" r="2.6" />
+        <circle cx="9" cy="17" r="2.6" />
+      </svg>
+      {count > 0 && (
+        <span className="absolute -top-1.5 -right-1 min-w-[1.6em] rounded-full bg-sun px-[0.35em] text-center font-bold text-ink text-sm leading-[1.6]">
+          {count}
+          <span className="sr-only"> {count > 1 ? 'actifs' : 'actif'}</span>
+        </span>
+      )}
+    </button>
   )
 }
 

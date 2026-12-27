@@ -209,12 +209,44 @@ test('retour en haut, sans perdre les filtres', async ({ page }) => {
   await expect(page).toHaveURL('/?diet=VEGETARIAN')
 })
 
+test('la recherche et les filtres restent en haut pendant le défilement', async ({ page }) => {
+  await page.goto('/?diet=VEGETARIAN')
+  await expect(cards(page).first()).toBeVisible()
+  const filters = page.getByRole('button', { name: 'Filtres 1 actif' })
+  const before = await search(page).boundingBox()
+  await scrollToEnd(page)
+  await expect(search(page)).toBeInViewport({ ratio: 1 })
+  await expect(filters).toBeInViewport({ ratio: 1 })
+  // Le menu prend la place de la loupe, sans pousser le texte.
+  expect((await search(page).boundingBox())?.x).toBe(before?.x)
+
+  // Les résultats commencent sous la barre, sans revenir au titre.
+  await search(page).fill('chocolat')
+  await expect(page).toHaveURL('/?q=chocolat&diet=VEGETARIAN')
+  await expect(cards(page).first()).toBeInViewport()
+  await expect(search(page)).toBeFocused()
+})
+
+test('le menu suit le défilement : "Recettes" remonte sans perdre les filtres', async ({ page }) => {
+  await page.goto('/?diet=VEGETARIAN')
+  await expect(cards(page).first()).toBeVisible()
+  const menu = page.getByRole('button', { name: 'Menu', exact: true })
+  test.skip(!(await menu.isVisible()), 'sur écran large, les liens sont en haut de la page')
+  await scrollToEnd(page)
+  await menu.click()
+  await page.getByRole('link', { name: 'Recettes', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(page).toHaveURL('/?diet=VEGETARIAN')
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`liste et filtres accessibles, thème ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
     await page.goto('/?type=DESSERT&type=SNACK&without=NUTS&recommended=true')
     await expect(cards(page).first()).toBeVisible()
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    await scrollToEnd(page)
+    expect((await new AxeBuilder({ page }).analyze()).violations, 'barre collée').toEqual([])
     await page.getByRole('button', { name: 'Filtres' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

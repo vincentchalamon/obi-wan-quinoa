@@ -93,6 +93,11 @@
 }
 
 @layer base {
+  /* Au clavier, l'élément atteint n'est pas caché sous un en-tête collant. */
+  html {
+    scroll-padding-top: calc(var(--safe-top) + 4.5rem);
+  }
+
   html:has(dialog[open]) {
     overflow: hidden;
   }

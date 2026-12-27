@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react'
 
-type Props = { value: string; onSearch: (search: string) => void }
+type Props = {
+  value: string
+  onSearch: (search: string) => void
+  /** Sur téléphone, le menu prend la place de la loupe. */
+  hasMenu: boolean
+}
 
 /** Recherche pendant la frappe, 250 ms après la dernière touche. */
-export function SearchField({ value, onSearch }: Props) {
+export function SearchField({ value, onSearch, hasMenu }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const timer = useRef<number>(undefined)
 
@@ -20,7 +25,7 @@ export function SearchField({ value, onSearch }: Props) {
   }
 
   return (
-    <search className="w-full md:max-w-125 md:grow">
+    <search className="block w-full">
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -28,7 +33,7 @@ export function SearchField({ value, onSearch }: Props) {
           input.current?.blur()
         }}
       >
-        <label className="flex h-13 items-center gap-2.5 rounded-full bg-field px-4 text-text md:h-12">
+        <label className="flex h-12 items-center gap-2 rounded-full bg-field pr-3 pl-3.5 text-text">
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
@@ -36,7 +41,7 @@ export function SearchField({ value, onSearch }: Props) {
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            className="size-5 shrink-0 text-accent"
+            className={`size-5 shrink-0 text-accent ${hasMenu ? 'max-md:invisible' : ''}`}
           >
             <circle cx="9" cy="9" r="6" />
             <path d="M14 14l4 4" />
