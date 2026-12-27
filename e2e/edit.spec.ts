@@ -4,6 +4,9 @@ import { button, call, dialog, importRecipe, install, refuse, title } from './im
 import { openMenu } from './navigation'
 
 const steps = (page: Page) => page.getByRole('region', { name: 'Préparation' }).getByRole('listitem')
+/** Deux fois sur grand écran, quand l'en-tête apparaît. */
+const resume = (page: Page, name: string) =>
+  page.getByRole('link', { name }).filter({ visible: true }).first()
 const alarms = (page: Page) => page.evaluate(() => Object.values(Reflect.get(window, 'alarms')))
 
 /** La fiche d'une recette importée. */
@@ -92,19 +95,19 @@ test("un double appui n'enregistre qu'une fois", async ({ page }) => {
     save.click()
   })
   await expect(page).toHaveURL(address)
-  await expect(page.getByRole('link', { name: "Reprendre à l'étape 2" })).toBeVisible()
+  await expect(resume(page, "Reprendre à l'étape 2")).toBeVisible()
   await expect.poll(() => alarms(page)).toEqual([2])
 })
 
 test('une recette en cours suit ses étapes, et son alarme aussi', async ({ page }) => {
   await button(page, 'Lancer un minuteur de 25 min').click()
-  await expect(page.getByRole('link', { name: "Reprendre à l'étape 3" })).toBeVisible()
+  await expect(resume(page, "Reprendre à l'étape 3")).toBeVisible()
   await expect.poll(() => alarms(page)).toEqual([3])
   await button(page, 'Modifier').click()
   await steps(page).first().getByRole('button').click()
   await button(page, 'Supprimer').click()
   await button(page, 'Enregistrer').click()
-  await expect(page.getByRole('link', { name: "Reprendre à l'étape 2" })).toBeVisible()
+  await expect(resume(page, "Reprendre à l'étape 2")).toBeVisible()
   await expect(button(page, 'Lancer un minuteur de 25 min')).toBeHidden()
   await expect.poll(() => alarms(page)).toEqual([2])
 
@@ -114,7 +117,7 @@ test('une recette en cours suit ses étapes, et son alarme aussi', async ({ page
   await button(page, 'Supprimer').click()
   await button(page, 'Enregistrer').click()
   await expect.poll(() => alarms(page)).toEqual([])
-  await expect(page.getByRole('link', { name: "Reprendre à l'étape 1" })).toBeVisible()
+  await expect(resume(page, "Reprendre à l'étape 1")).toBeVisible()
 })
 
 test('supprimer se confirme, et ne laisse que les courses', async ({ page }) => {
