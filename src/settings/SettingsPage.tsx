@@ -16,6 +16,14 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Sombre' },
 ]
 
+const REPOSITORY = 'https://github.com/vincentchalamon/obi-wan-quinoa'
+
+const LICENSES = [
+  { label: 'Logiciel libre, licence AGPL-3.0', href: `${REPOSITORY}/blob/main/LICENSE` },
+  { label: 'Recettes : CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr' },
+  { label: 'Code source', href: REPOSITORY },
+]
+
 export function SettingsPage() {
   const { units, theme, shopping } = settings.use()
 
@@ -55,7 +63,7 @@ export function SettingsPage() {
             <Install title="Application Android">
               <p>Avec elle, les minuteurs sonnent même quand le téléphone est verrouillé.</p>
               <a
-                href="https://github.com/vincentchalamon/obi-wan-quinoa/releases"
+                href={`${REPOSITORY}/releases`}
                 className="flex min-h-11 items-center font-bold text-accent underline underline-offset-4"
               >
                 Voir les versions à télécharger
@@ -67,9 +75,23 @@ export function SettingsPage() {
               <p>Dans Safari, touchez Partager, puis "Sur l'écran d'accueil".</p>
             </Install>
           )}
-          <p className="text-[0.9375rem] text-muted">
-            Version {import.meta.env.VITE_VERSION ?? 'de développement'}
-          </p>
+          <div className="text-[0.9375rem] text-muted">
+            <p>Version {import.meta.env.VITE_VERSION ?? 'de développement'}</p>
+            <ul>
+              {LICENSES.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </main>
     </>

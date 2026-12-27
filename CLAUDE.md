@@ -46,6 +46,7 @@ Liste de courses :
 - Les recettes et les photos sont embarquées (`recipes/` : un JSON et une photo WebP par recette, le nom du fichier est l'identifiant). Aucune connexion nécessaire.
 - Un identifiant de recette ne change plus une fois publié : les favoris en dépendent.
 - Lecture seule, sans compte. Tout ce qui est personnel (favoris, réglages, progression, courses) reste sur l'appareil, dans `localStorage`.
+- Code sous AGPL-3.0 : une dépendance, un son ou un modèle ajouté doit avoir une licence compatible.
 - Solution la plus simple : pas de bibliothèque d'état, pas d'abstraction pour un seul usage.
 
 ## Stack
@@ -66,7 +67,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
 - Les tests n'utilisent pas ces recettes, mais celles de `e2e/recipes/` : modifier une vraie recette ne casse aucun test, sauf si elle ne respecte pas ces règles.
-- Photo : CC0, domaine public, CC BY ou CC BY-SA, créditée dans `photo`. Ni NC, ni ND.
+- Photo : CC0, domaine public, CC BY ou CC BY-SA, créditée dans `photo`. Ni NC, ni ND. Elle garde sa licence : `recipes/LICENSE` (CC BY-SA 4.0) ne couvre que les textes.
 - La photo montre les ingrédients principaux, et rien qui contredise la recette ou son régime (pas de jambon sur un plat végétarien).
 
 ## Commandes
