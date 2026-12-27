@@ -54,7 +54,7 @@ const DIVISIBLE: Unit[] = ['GRAM', 'MILLILITER', 'TEASPOON', 'TABLESPOON']
 
 /** Eau du robinet et glaçons. */
 export function isTapWater({ name }: Ingredient): boolean {
-  return /^(eau( glacee)?|glacons?)$/.test(normalize(name))
+  return /^(eau( (glacee|froide|tiede|chaude|bouillante))?|glacons?)$/.test(normalize(name))
 }
 
 /** Portions à acheter. Rien si tout est coché : ces courses sont finies, la recette peut être ajoutée de nouveau. */
