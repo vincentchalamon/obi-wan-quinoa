@@ -8,6 +8,7 @@ import {
   abandon,
   type Cooking,
   findTimer,
+  followSteps,
   jump,
   restore,
   secondsLeft,
@@ -46,6 +47,27 @@ export function undoAbandon() {
   const last = abandoned.get()
   if (last) cook((state) => restore(state, last.recipeId, last.before))
   abandoned.set(undefined)
+}
+
+/** Recette modifiée. `origins` : l'ancienne place de chaque étape (voir `followSteps`). */
+export function followRecipe(
+  { id, title, steps }: Pick<Recipe, 'id' | 'title' | 'steps'>,
+  origins: (number | undefined)[],
+) {
+  forgetAbandon(id)
+  const texts = steps.map(({ text }) => formatText(text, settings.get().units))
+  cook((state) => followSteps(state, { id, title, texts }, origins))
+}
+
+/** Recette supprimée. */
+export function forgetRecipe(id: string) {
+  forgetAbandon(id)
+  cook((state) => abandon(state, id))
+}
+
+/** Annuler un abandon ramènerait d'anciennes étapes. */
+function forgetAbandon(id: string) {
+  if (abandoned.get()?.recipeId === id) abandoned.set(undefined)
 }
 
 /** Lancé depuis la fiche, un minuteur commence la recette à cette étape. */

@@ -75,7 +75,7 @@ function readRecipe(recipe: Node, source: string): Draft {
     minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
     calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
     ingredients: readIngredients(toList(recipe.recipeIngredient ?? recipe.ingredients).map(toText)),
-    steps: splitSteps(readInstructions(recipe.recipeInstructions)),
+    steps: splitSteps(readInstructions(recipe.recipeInstructions)).map((text) => ({ text })),
     source,
   }
 }

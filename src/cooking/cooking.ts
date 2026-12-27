@@ -153,6 +153,39 @@ function updateSession(
   return { ...state, sessions: { ...state.sessions, [recipeId]: { ...update(session), updatedAt: now } } }
 }
 
+/**
+ * Recette modifiée : la progression et les minuteurs suivent leur étape. `origins[n]` : l'ancienne place de l'étape n,
+ * absente si elle est nouvelle. Le minuteur d'une étape supprimée s'arrête.
+ */
+export function followSteps(
+  state: Cooking,
+  { id, title, texts }: { id: string; title: string; texts: string[] },
+  origins: (number | undefined)[],
+): Cooking {
+  const find = (step: number) => origins.flatMap((origin, place) => (origin === step ? place : []))
+  /** Une étape supprimée laisse sa place à la suivante. */
+  const findNext = (step: number) => {
+    const place = origins.findIndex((origin) => origin !== undefined && origin >= step)
+    return place < 0 ? Math.max(0, texts.length - 1) : place
+  }
+  const timers = state.timers.flatMap((timer) =>
+    timer.recipeId === id
+      ? find(timer.step).map((step) => ({ ...timer, step, recipeTitle: title, text: texts[step] ?? '' }))
+      : timer,
+  )
+  const session = state.sessions[id]
+  if (!session) return { ...state, timers }
+  const step = findNext(session.step)
+  const back = session.back === undefined ? undefined : findNext(session.back)
+  const followed = {
+    ...session,
+    step,
+    back: back !== undefined && back > step ? back : undefined,
+    done: session.done.flatMap(find),
+  }
+  return { sessions: { ...state.sessions, [id]: followed }, timers }
+}
+
 /** Oublie ce qui date de plus de 12 h : dernière action pour une recette, fin ou pause pour un minuteur. */
 export function prune(state: Cooking, now: number): Cooking {
   const isActive = ({ pausedAt, endsAt }: Timer) => (pausedAt ?? endsAt) > now - EXPIRES_AFTER

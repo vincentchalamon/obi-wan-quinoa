@@ -32,7 +32,7 @@ test('une recette complète', () => {
       minutes: 45,
       calories: 312,
       ingredients: ['1 pot de yaourt', '3 œufs', 'sel', 'poivre'].map((text) => ({ text, exact: true })),
-      steps: ['Mélanger le yaourt et les œufs.', 'Cuire 30 min à 180 °C.'],
+      steps: [{ text: 'Mélanger le yaourt et les œufs.' }, { text: 'Cuire 30 min à 180 °C.' }],
       source: URL,
     },
   })
@@ -48,7 +48,7 @@ describe('formes rencontrées sur les sites', () => {
   })
 
   test('les étapes : un texte, une liste de textes, ou des parties', () => {
-    const steps = ['Mélanger.', 'Cuire.']
+    const steps = [{ text: 'Mélanger.' }, { text: 'Cuire.' }]
     expect(read({ recipeInstructions: 'Mélanger.\nCuire.' })?.steps).toEqual(steps)
     expect(read({ recipeInstructions: ['1. Mélanger', '2. Cuire'] })?.steps).toEqual(steps)
     const section = {

@@ -63,8 +63,10 @@ async function followPermission(notifications: PermissionState) {
   if (isNew) await program(cooking.get().timers)
 }
 
+/** L'étape et les textes changent quand la recette est modifiée. */
 function isSame(a: Timer, b: Timer): boolean {
-  return a.id === b.id && a.endsAt === b.endsAt && a.pausedAt === b.pausedAt
+  const keys = ['id', 'endsAt', 'pausedAt', 'step', 'text', 'recipeTitle'] as const
+  return keys.every((key) => a[key] === b[key])
 }
 
 function isRunning({ endsAt, pausedAt }: Timer): boolean {
