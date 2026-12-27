@@ -48,6 +48,7 @@
     },
     {
       "name": "pâte de curry",
+      "precision": "végétarienne",
       "quantity": {
         "value": 2,
         "unit": "TABLESPOON"
