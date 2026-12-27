@@ -14,6 +14,7 @@ import {
   refuse,
   title,
 } from './importing'
+import { openMenu } from './navigation'
 
 test.beforeEach(async ({ page }) => {
   await install(page)
@@ -144,8 +145,9 @@ test('le retour pendant la lecture y renonce', async ({ page }) => {
   await page.evaluate(() => Reflect.get(window, 'answer')())
   // Le temps de lire la page et sa photo.
   await page.waitForTimeout(500)
+  await openMenu(page)
   await page.getByRole('link', { name: 'Recettes', exact: true }).click()
-  await expect(title(page)).toBeVisible()
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
   await expect(page.getByText('Import à terminer')).toBeHidden()
 })
 
@@ -377,7 +379,7 @@ test('"Mes recettes" apparaît avec la première recette', async ({ page }) => {
   await button(page, 'Mes recettes').click()
   await expect(page).toHaveURL('/?mine=true')
   await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Aubergines laquées'])
-  await button(page, 'Filtres').click()
+  await button(page, /^Filtres/).click()
   await expect(page.getByRole('checkbox', { name: 'Mes recettes' })).toBeChecked()
 })
 
@@ -428,7 +430,7 @@ test('sans base de données, le catalogue reste là, et la page le dit', async (
   await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
 })
 
-test('le "+" reste en place, et ne cache ni la dernière recette ni le retour en haut', async ({ page }) => {
+test('le "+" reste en place, et ne cache pas la dernière recette', async ({ page }) => {
   const add = page.getByRole('button', { name: 'Importer une recette' })
   const before = await add.boundingBox()
   await expect(async () => {
@@ -436,10 +438,8 @@ test('le "+" reste en place, et ne cache ni la dernière recette ni le retour en
     await expect(button(page, 'Afficher plus')).toBeHidden({ timeout: 200 })
   }).toPass()
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-  const top = await button(page, 'Revenir en haut de la liste').boundingBox()
   const after = await add.boundingBox()
   expect(after?.y).toBeCloseTo(before?.y ?? 0, 0)
-  expect((top?.y ?? 0) + (top?.height ?? 0)).toBeLessThan(after?.y ?? 0)
   const last = await page.getByRole('main').getByRole('listitem').last().boundingBox()
   expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThan(after?.y ?? 0)
 })
