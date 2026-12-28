@@ -5,12 +5,12 @@ import { mine } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
-import { ImportButton } from '../import/ImportButton'
 import { PendingImport } from '../import/PendingImport'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
 import { useRecipeList } from './list'
+import { NoRecipe } from './NoRecipe'
 import { describeMaxDuration, toggle, toSearchParams } from './query'
 import { RecipeCard } from './RecipeCard'
 import { SearchField } from './SearchField'
@@ -113,19 +113,7 @@ export function RecipeListPage() {
         {toBlocks(recipes).map((block) => (
           <BlockGrid key={block.featured.id} block={block} />
         ))}
-        {recipes.length === 0 && (
-          <div className="flex flex-col items-start gap-5 py-6 text-lg">
-            <p>Aucune recette ne correspond à votre recherche.</p>
-            <button
-              type="button"
-              onClick={() => navigate({ search: '' }, { replace: true })}
-              className="min-h-12 rounded-full bg-sun px-6 font-bold text-ink"
-            >
-              Effacer les filtres
-            </button>
-            <ImportButton />
-          </div>
-        )}
+        {recipes.length === 0 && <NoRecipe query={query} onChange={change} />}
         <p role="status" className="sr-only">
           {recipes.length} recettes affichées
         </p>
