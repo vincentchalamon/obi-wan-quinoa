@@ -55,12 +55,9 @@ export function DraftEditor(props: Props) {
         <PageTitle>{heading}</PageTitle>
         <header className="bg-brand pt-(--safe-top) text-white">
           <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 pt-3 pb-6">
-            <div className="flex items-center justify-between gap-3">
-              <h1 tabIndex={-1} className="font-semibold text-lg text-sun outline-none">
-                {heading}
-              </h1>
-              <IconButton label={close.label} path="M6 6l12 12M18 6L6 18" onClick={close.act} />
-            </div>
+            <h1 tabIndex={-1} className="font-semibold text-lg text-sun outline-none">
+              {heading}
+            </h1>
             <textarea
               value={title}
               onChange={(event) => onChange({ title: event.target.value.replace(/\n/g, ' ') })}
@@ -168,6 +165,7 @@ export function DraftEditor(props: Props) {
       </main>
       <ActionBar>
         {failure}
+        <IconButton label={close.label} path="M6 6l12 12M18 6L6 18" onClick={close.act} />
         <button
           type="button"
           onClick={save}
