@@ -36,6 +36,7 @@ test.each([
 })
 
 test.each([
+  ['Saler et poivrer,', 'Saler et poivrer.'],
   ['préchauffer le four à 180°C', 'Préchauffer le four à 180 °C.'],
   ['Préchauffer le four à 180° (th. 6).', 'Préchauffer le four à 180 °C.'],
   ['Préchauffer le four th. 6 (180 °C).', 'Préchauffer le four 180 °C.'],

@@ -72,6 +72,8 @@ export function tidyRead(text: string): string {
         /(^|\P{L})(l['’]?)?(?:c?œ|ce|oe)il(?!\p{L})/giu,
         (word, before, l) => before + matchCase(word, `${l ? "l'" : ''}œil`),
       )
+      .replace(/(\d[,.]\d) ?1 (?=de |d['’])/g, '$1 l ')
+      .replace(/(d['’])c?e?u[fi]s(?!\p{L})/gu, '$1œufs')
       // "1/2" lu "½2", "1/1/2" ou "1/", et "1 1/2" lu "11/2".
       .replace(/(^|\D)1 ?\/ ?(?=1\/[2-8])/g, '$1')
       .replace(/(^|\D)1\/ ?(?=c\. ?à|cuil)/g, '$1½ ')
@@ -84,7 +86,7 @@ export function tidyRead(text: string): string {
       .replace(/((?:\d|^I|: I) )pin[ce]?ée(?=s?(?!\p{L}))/gu, '$1pincée')
       // "2v½", "1 pincée" et "1 min" lus avec une lettre.
       .replace(/(\d) ?[vV√] ?(?=[½¼¾])/g, '$1')
-      .replace(/(^|\P{N} )[lI](?= (?:min|h|mug|pincée|cuil|moule|sachet))/gu, '$11')
+      .replace(/(^|\P{N} )[lI](?= (?:min|h|cm|mug|pincée|cuil|moule|sachet))/gu, '$11')
       .replace(/(\d)S(?= ?min)/g, '$15')
       .replace(/(^| )lou(?= |$)/g, '$1(ou')
       // Des espaces perdus.
@@ -251,19 +253,28 @@ function joinTitles(fragments: Fragment[]) {
   }
 }
 
-/** "ROULÉAUTAHIN", dont les lettres se touchent : un mot du texte dit où couper. */
+/**
+ * "ROULÉAUTAHIN", dont les lettres se touchent, ou "MELETTE", dont l'initiale est un dessin : les mots du texte disent
+ * quoi écrire.
+ */
 function splitTitles(fragments: Fragment[], isWord: Dictionary) {
-  const isTitle = ({ height, text }: Fragment) => height > BODY && text === text.toUpperCase()
+  const isTitle = ({ text }: Fragment) => text === text.toUpperCase()
   const words = new Set(
     fragments
       .filter((line) => !isTitle(line))
       .flatMap(({ text }) => text.toLowerCase().match(/\p{L}{5,}/gu) ?? []),
   )
   for (const line of fragments.filter(isTitle))
-    line.text = line.text.replace(/\p{L}{9,}/gu, (word) => {
+    line.text = line.text.replace(/\p{L}{6,}/gu, (word) => {
       const lower = word.toLowerCase()
       if (isWord(lower) || words.has(lower)) return word
-      const last = [...words].find((other) => lower.endsWith(other) && lower.length - other.length > 3)
+      const whole = [...words].find((other) => other.slice(1) === lower)
+      if (whole) return whole.toUpperCase()
+      const last = [...words].find(
+        (other) =>
+          lower.endsWith(other) &&
+          /^(?:\p{L}{4,}|d[eu]s?|l[ae]s?|aux?|et)$/u.test(lower.slice(0, -other.length)),
+      )
       return last ? `${word.slice(0, -last.length)} ${word.slice(-last.length)}` : word
     })
 }

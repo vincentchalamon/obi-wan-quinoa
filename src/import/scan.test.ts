@@ -70,6 +70,9 @@ test.each([
   [', 300 g de tofu', '• 300 g de tofu'],
   ['elle ua lever', 'elle va lever'],
   ['une crème bien lise', 'une crème bien lisse'],
+  ['2,5 1 de lait', '2,5 l de lait'],
+  ["des jaunes d'cufs", "des jaunes d'œufs"],
+  ["un dé d'à peu près l cm", "un dé d'à peu près 1 cm"],
   // Rien à corriger.
   [', 2 fois', ', 2 fois'],
   ['Cuire', 'Cuire'],
@@ -606,4 +609,82 @@ test('un dessin et un encadré entre deux colonnes', () => {
   )
   expect(draft.ingredients).toEqual(['200 g de farine', '3 œufs', 'sel', 'poivre'])
   expect(draft.steps?.join(' ')).toBe('Mélangez la farine et les œufs. Salez, poivrez et servez.')
+})
+
+test('la première étape de la colonne de droite, un peu plus haut que celle de gauche', () => {
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['200 g de farine', '3 œufs', '50 g de noix']),
+    ...column(0.05, 0.45, ['1 • Mélangez la farine', 'et les œufs.', '2 • Pétrissez bien.']),
+    ...column(0.5, 0.444, ['3 • Hachez les noix.', '4 • Ajoutez-les à la', 'pâte et servez.']),
+  )
+  expect(draft.ingredients).toEqual(['200 g de farine', '3 œufs', '50 g de noix'])
+  expect(draft.steps?.join(' ')).toBe(
+    'Mélangez la farine et les œufs. Pétrissez bien. Hachez les noix. Ajoutez-les à la pâte et servez.',
+  )
+})
+
+test('la suite et le début de deux ingrédients, au même interligne', () => {
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['1 c. à soupe d’huile', 'de noix', '12 cl de crème', 'Sel et poivre']),
+    line(0.5, 0.2, 'Préparation', 0.045),
+    line(0.5, 0.26, 'POUR 4 PERSONNES'),
+    ...column(0.5, 0.32, ['Fouettez la crème et l’huile.', 'Salez, poivrez et servez.']),
+  )
+  expect(draft.ingredients).toEqual(["1 c. à soupe d'huile de noix", '120 ml de crème', 'sel', 'poivre'])
+  expect(draft.servings).toBe(4)
+  expect(draft.steps?.join(' ')).toBe("Fouettez la crème et l'huile. Salez, poivrez et servez.")
+})
+
+test('un titre sans son initiale dessinée, sous le nom de la collection', () => {
+  const draft = readFirst(
+    line(0.1, 0.05, 'CUISINE DU JARDIN', 0.03),
+    line(0.1, 0.16, 'OURIANDISE', 0.033),
+    line(0.1, 0.2, 'DESÉSAME', 0.033),
+    line(0.1, 0.26, 'Une gouriandise au goût de sésame.'),
+    line(0.05, 0.36, 'Ingrédients', 0.045),
+    ...column(0.05, 0.42, ['200 g de farine', '3 œufs', '50 g de beurre']),
+    line(0.05, 0.6, 'Préparation : 15 min Cuisson : 1 h 10 environ'),
+    line(0.05, 0.66, 'Préparation', 0.045),
+    ...column(0.05, 0.72, ['Mélangez la farine et les œufs.', 'Ajoutez le beurre.']),
+  )
+  expect(draft.title).toBe('Gouriandise de sésame')
+  expect(draft.minutes).toBe(85)
+})
+
+test("le nom d'origine, après le titre, et un encadré pour servir", () => {
+  const draft = readFirst(
+    line(0.05, 0.08, 'Galettes dorées', 0.08),
+    line(0.07, 0.16, 'aux noix > Galetten', 0.045),
+    line(0.05, 0.25, 'Ingrédients', 0.045),
+    ...column(0.05, 0.31, ['200 g de farine', '3 œufs', '50 g de noix']),
+    line(0.05, 0.5, 'POUR SERVIR —'),
+    ...column(0.05, 0.54, [
+      'Ces galettes se mangent',
+      'avec du miel, dilué dans',
+      '1 cuillerée à café de lait.',
+    ]),
+    line(0.5, 0.25, 'Préparation', 0.045),
+    ...column(0.5, 0.31, ['Mélangez la farine et les œufs.', 'Ajoutez les noix.']),
+  )
+  expect(draft.title).toBe('Galettes dorées aux noix')
+  expect(draft.ingredients).toEqual(['200 g de farine', '3 œufs', '50 g de noix'])
+})
+
+test('des ingrédients en une phrase, puis le détail par partie', () => {
+  const draft = readFirst(
+    line(0.05, 0.08, 'FRAISIER AU TAHIN'),
+    line(0.05, 0.16, '3 œufs, 200 g de farine, 80 g de sucre, 50 g de beurre'),
+    line(0.05, 0.2, '20 cl de lait, 300 g de fraises, 40 g de tahin'),
+    ...column(0.05, 0.28, ['Pour la crème :', '* 20 cl de lait', '* 40 g de tahin']),
+    ...column(0.5, 0.28, ['Pour le biscuit :', '* 3 œufs', '* 200 g de farine']),
+    line(0.05, 0.45, 'PREPARATION'),
+    ...column(0.05, 0.5, ['1) Fouettez les œufs et la farine.', '2) Ajoutez le lait et le tahin.']),
+  )
+  expect(draft.ingredients).toHaveLength(7)
+  expect(draft.type).toBe('DESSERT')
+  expect(draft.steps).toEqual(['Fouettez les œufs et la farine.', 'Ajoutez le lait et le tahin.'])
 })

@@ -61,7 +61,9 @@ function findPairs(lines: ReadLine[]): Pair[] {
   const all = lines.filter(({ text }) => /^[ .…]*[\dlI½¼¾](?:cuil\.|c\.|[^.…]){0,18}$/.test(text))
   const edge = findMiddle(all.map(({ right }) => right))
   // Un numéro d'étape n'est pas au bout des pointillés.
-  const amounts = all.filter(({ text, right }) => !/^\d+$/.test(text) || Math.abs(right - edge) < 0.02)
+  const amounts = all.filter(
+    ({ text, right, height }) => !/^\d+$/.test(text) || Math.abs(right - edge) < Math.max(0.02, height * 1.2),
+  )
   // "Farine ........ 200 g" a déjà la sienne.
   const names = lines.filter((line) => !amounts.includes(line) && !/(?:\.{2}|…).*[\d½¼¾]/.test(line.text))
   const candidates = amounts
@@ -111,5 +113,10 @@ export function addMissing(lines: ReadLine[], found: ReadLine[]): ReadLine[] {
         line.right < right + height &&
         Math.abs(line.start - start) < height * 0.6,
     )
-  return [...lines.filter((line) => !isAgain(line)), ...amounts]
+  // Cherché dans toute la largeur, un chiffre seul n'en prend que le bout.
+  const trimmed = amounts.map((line) => ({
+    ...line,
+    left: Math.max(line.left, line.right - line.text.length * line.height),
+  }))
+  return [...lines.filter((line) => !isAgain(line)), ...trimmed]
 }

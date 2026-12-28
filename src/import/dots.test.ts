@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { addMissing, findMissing, type ReadLine } from './dots'
+import { addMissing, dropDots, findMissing, type ReadLine } from './dots'
 
 /** Une liste bien droite : les produits à gauche, leurs quantités au bout des pointillés. */
 const line = (left: number, right: number, start: number, text: string): ReadLine => ({
@@ -37,4 +37,14 @@ test('ce qui est relu remplace ce qui était lu à moitié', () => {
   expect(addMissing([...LIST, half], [whole])).toEqual([...LIST, whole])
   // Rien trouvé : rien ne change.
   expect(addMissing([...LIST, half], [{ ...whole, text: '....' }])).toEqual([...LIST, half])
+})
+
+test('un chiffre seul, retrouvé au bout des pointillés, rejoint son produit', () => {
+  const [place] = findMissing(LIST)
+  const found = place && { ...place, text: '3', score: 0.9 }
+  const lines = dropDots(addMissing(LIST, found ? [found] : []))
+  expect(lines.map(({ text }) => text)).toContain('Œufs : 3')
+  // Pas plus large que le chiffre : un filet qui traverse la colonne est ignoré.
+  const [digit] = addMissing([], found ? [found] : [])
+  expect((digit?.right ?? 1) - (digit?.left ?? 0)).toBeLessThan((digit?.height ?? 0) * 1.5)
 })

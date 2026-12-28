@@ -23,7 +23,7 @@ const DRINK =
 const SAUCE = /^(?:sauces?|vinaigrette|mayonnaise|pesto|ketchup)\b/
 /** Sucrés, sauf s'ils contiennent du salé : "muffins au bacon". */
 const PASTRY =
-  /\b(?:muffins?|cup-?cakes?|(?:mug|carrot|pan)?-?cakes?|gateaux?|cookies?|biscuits?|sables?|brownies?|madeleines?|financiers?|macarons?|crepes?|pancakes?|gaufres?|beignets?|brioches?|cheesecakes?|tiramisu|clafoutis|crumbles?|charlottes?|eclairs?|meringues?|fondants?|moelleux|tart(?:e|elette)s?|compotes?|glaces?|sorbets?|mousses?|pain d'epices?|foret[- ]noire|banana bread)\b/
+  /\b(?:muffins?|cup-?cakes?|(?:mug|carrot|pan)?-?cakes?|gateaux?|cookies?|biscuits?|sables?|brownies?|madeleines?|financiers?|macarons?|crepes?|pancakes?|gaufres?|beignets?|brioches?|cheesecakes?|tiramisu|clafoutis|fraisiers?|crumbles?|charlottes?|eclairs?|meringues?|fondants?|moelleux|tart(?:e|elette)s?|compotes?|glaces?|sorbets?|mousses?|pain d'epices?|foret[- ]noire|banana bread)\b/
 
 const SWEET =
   /^(?:sucre|cassonade|vergeoise|miel|sirop|chocolat|confiture|pepites? de chocolat|lait concentre sucre)/

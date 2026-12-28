@@ -63,7 +63,7 @@ const FIRST = /^1 ?[.)•·] ?\p{Lu}/u
 const INLINE =
   /^((?:les )?ingr[ée]dients(?: pour [^:]{1,25})?|(?:la )?(?:pr[ée]paration|r[ée]alisation|recette)(?= ?[:.] ?\p{L})) ?[:.] ?(?=.{12})/iu
 const END =
-  /^(notes?|(le)?trucs?|bonasavoir|suggestions?|lesaviezvous|leplus|pourvarier|(le|les|nos)?(conseils?|astuces?)|[vt]ariantes?$|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager)/
+  /^(notes?|(le)?trucs?|bonasavoir|suggestions?|lesaviezvous|leplus|pourvarier|(le|les|nos)?(conseils?|astuces?)|[vt]ariantes?$|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager|pourservir[-–—])/
 const BULLET = /^(?:[•·▪◦‣∙●] ?|\.(?=\d))/
 /** "Recette de financiers :" */
 const NAMED = /^recette (?!.*[.!?])\p{L}.{0,40}$/iu
@@ -280,7 +280,9 @@ function readTitled(lines: Line[], start: Line, step: Line, isBeside: boolean): 
         (isTop(line, title) || (isSameRow(line, title) ? FIRST.test(title.text) : isBefore(title, line))) &&
         (!isBeside || isOnSide(line, title)),
     )
-  const list = under(start).filter((line) => isBeside || isBefore(line, step))
+  // "3. Incorporez", à la hauteur de "1. Préparez", ouvre la colonne d'à côté.
+  const isStep = (line: Line) => FIRST.test(step.text) && isSameRow(line, step)
+  const list = under(start).filter((line) => isBeside || (isBefore(line, step) && !isStep(line)))
   const size = findMiddle(lines.map(({ height }) => height))
   const reading = read(
     until(stack(list, start, size), start, size),
@@ -412,7 +414,8 @@ function readUntitled(lines: Line[]): Reading | undefined {
   if (first && inline) {
     const size = findMiddle(lines.map(({ height }) => height))
     const [title = first] = inline.list
-    return read(inline.list, until(stack(inline.rest, title, size), title, size), first)
+    const steps = inline.rest.slice(inline.rest.findIndex((line) => isHeading(line, STEPS)) + 1)
+    return read(inline.list, until(stack(steps, title, size), title, size), first)
   }
   const all = lines.filter(
     ({ isWhole, text }) =>
@@ -575,7 +578,14 @@ function readInline(lines: Line[]): Texts | undefined {
   if (!lines[0]?.isWhole) return undefined
   const hasQuantity = (text: string) => !!parseIngredient(text).quantity
   const texts: string[] = []
-  const joined = lines.reduce((text, line) => joinWord(text, line.text), '').trim()
+  const joined = lines
+    .reduce((text, line) => {
+      // La virgule du bout de la ligne s'est perdue.
+      const isNext =
+        /\p{L}{3}$/u.test(text) && /^\d/.test(line.text) && hasQuantity(line.text) && !OPEN.test(text)
+      return joinWord(isNext ? `${text},` : text, line.text)
+    }, '')
+    .trim()
   // Une puce perdue : "1 tomate • 1 échalote 1 œuf • ...".
   const isBulleted = joined.split(/[•·]/).length > 3
   const text = isBulleted ? joined.replace(/(\p{L}\)?) (?=[\d½¼¾]+ (?!%))/gu, '$1 • ') : joined
@@ -776,6 +786,9 @@ function joinWraps(lines: Line[], amounts: Line[]): Line[] {
         (Math.abs(other.x - line.x) < line.height ||
           Math.abs(middle(other) - middle(line)) < line.height * 0.5),
     )
+  // "1 poignée", seul entre "10 cl de lait" et "de noix".
+  const isSplit = (from: Line, to: Line) =>
+    amounts.some((amount) => isBefore(from, amount) && isBefore(amount, to) && isOver(amount, to))
   // Nul si aucune quantité ne marque le début d'un ingrédient.
   const usual = findMiddle(
     lines.filter(isStart).flatMap((line) => {
@@ -798,6 +811,11 @@ function joinWraps(lines: Line[], amounts: Line[]): Line[] {
         line.text,
       ) &&
       (/^\P{N}+ : ?[\d½¼¾]+.*\p{L}$/u.test(start.text) ||
+        // "125 g de crème", puis "Sel et poivre".
+        (line.isWhole &&
+          /^\p{Lu}\p{Ll}/u.test(line.text) &&
+          !UNFINISHED.test(start.text) &&
+          !UNCLOSED.test(start.text)) ||
         // "Œufs : 3", puis "Levure : 8 g". Mais "Farine : 250", puis "g".
         (line.isWhole && /: ?[\d½¼¾]+$/.test(start.text)) ||
         // "Huile d'olive", puis "sel" : rien ne reste à finir.
@@ -811,6 +829,8 @@ function joinWraps(lines: Line[], amounts: Line[]): Line[] {
       !isDone &&
       gap < line.height * 2.2 &&
       (UNFINISHED.test(start.text) ||
+        // "1 c. à soupe d'huile", puis "de sésame".
+        (line.isWhole && /^(?:(?:de|du|des|en) |d')/.test(line.text) && !isSplit(start.last, line)) ||
         (gap < usual * 0.9 && (!isStart(line) || UNCLOSED.test(start.text))) ||
         (!isStart(line) &&
           (UNCLOSED.test(start.text) || (gap < line.height * 1.6 && isFull(start.last, line, lines)))))
@@ -860,8 +880,12 @@ function readText(all: Line[]): Texts {
     : all
   const sizes = [...Map.groupBy(lines, ({ height }) => Math.round(height * 2) / 2)]
   const [[size = 0] = []] = sizes.sort(([, a], [, b]) => countLetters(b) - countLetters(a))
-  const isBody = ({ height, text }: Line) =>
-    Math.abs(height - size) < 0.6 && !NUMBER.test(text) && !AD.test(normalize(text))
+  const isBody = ({ height, text, isWhole }: Line) =>
+    Math.abs(height - size) < 0.6 &&
+    !NUMBER.test(text) &&
+    !AD.test(normalize(text)) &&
+    // "POUR 4 PERSONNES", au-dessus des étapes.
+    !(isWhole && /^pour .{0,20}[^.]$/i.test(text) && SERVINGS.test(text))
   const body = lines.filter(isBody)
   const pitch = findPitch(body)
   // Par page : une colonne peut continuer de l'autre côté de la page suivante.
@@ -1025,7 +1049,7 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
       !(line.isWhole && (SERVINGS.test(line.text) || DURATION.test(line.text))) &&
       // Le nom de la collection, au-dessus d'un titre en majuscules.
       (!line.isWhole || isLinked || isUpper(last.text) === isUpper(line.text)) &&
-      line.y - last.y < line.height * 2 &&
+      line.y - last.y < Math.max(line.height, isRest ? last.height * 0.9 : 0) * 2 &&
       (Math.abs(last.x - line.x) < line.height || Math.abs(middle(last) - middle(line)) < 200)
     // Sans titre "Ingrédients", la lecture commence au titre de la recette, qui peut avoir une suite.
     if (isUnder && !(isWrap && (isRest || line.height > 11))) break
@@ -1033,6 +1057,7 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
       titles[titles.indexOf(last)] = {
         ...line,
         height: last.height,
+        measured: Math.max(last.measured ?? 0, line.measured ?? 0),
         // Une virgule, lue comme un point.
         text: `${line.isWhole ? last.text.replace(/\.$/, ',') : last.text} ${isLinked && !isUpper(last.text) ? line.text.toLowerCase() : line.text}`,
       }
@@ -1058,7 +1083,8 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
       )
       .toSorted((a, b) => (b.measured ?? 0) - (a.measured ?? 0))[0]
   const isNamed = words.size > 1 && !(best && share(best))
-  const title = isNamed ? name : (best?.text ?? '')
+  // "Harengs farcis > Haerings" : le nom d'origine.
+  const title = isNamed ? name : (best?.text ?? '').replace(/(.{8}) ?> .*/, '$1')
   return {
     title: title === title.toUpperCase() ? title.charAt(0) + title.slice(1).toLowerCase() : title,
     subtitle: (best && titles[titles.indexOf(best) + 1]?.text) ?? '',
@@ -1090,7 +1116,7 @@ function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings
   // "Pour 10 gâteaux", seul sur sa ligne. Pas "Pour 30 min" ni "Pour 50 cl".
   const pieces = near.find(
     ({ isWhole, text }) =>
-      isWhole && /^pour \d+ \p{L}{4,}/iu.test(text) && text.length < 25 && !DURATION.test(text),
+      isWhole && /^pour \d+ (?:à \d+ )?\p{L}{4,}/iu.test(text) && text.length < 25 && !DURATION.test(text),
   )?.text
   return {
     servings:
@@ -1123,7 +1149,7 @@ function findValue(lines: Line[], label: string, value: RegExp): string {
   for (const line of lines) {
     const [found = ''] = value.exec(line.text) ?? []
     // "1 h 20 + 1 h de repos = 2 h 20", sur nos fiches : le repos n'est pas du temps de recette.
-    if (!isLabel.test(squeeze(line.text.replace(found, '').replace(/[+•·].*/, '')))) continue
+    if (!isLabel.test(squeeze(line.text.replace(found, '').replace(/[+•·].*| environ$/, '')))) continue
     if (found) return found
     const [closest] = lines
       .filter((other) => other.page === line.page && value.test(other.text) && other.text.length < 25)

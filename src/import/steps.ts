@@ -100,7 +100,7 @@ export function tidy(line: string): string {
       return `${Number(value) <= 10 ? Number(value) * 30 : value} °C`
     })
     .trim()
-  const sentence = text.charAt(0).toUpperCase() + text.slice(1)
+  const sentence = text.charAt(0).toUpperCase() + text.slice(1).replace(/,\.?$/, '')
   return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`
 }
 
