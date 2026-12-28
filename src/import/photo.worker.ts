@@ -1,5 +1,5 @@
 import { isSure, openDictionary } from './dictionary'
-import { addMissing, findMissing, type ReadLine } from './dots'
+import { addMissing, findMiddle, findMissing, type ReadLine } from './dots'
 import type { Reader } from './line.worker'
 import { load, run } from './model'
 import detection from './models/detection.onnx?url'
@@ -45,18 +45,18 @@ const ask = (worker: Worker, row: Pixels, reader: Reader = 'careful') =>
 
 /** Relire plus large ces lignes en corrige la plupart. */
 const DOUBTFUL = 0.93
-/** En dessous, la page est peut-être à l'envers. */
-const LEGIBLE = 0.8
+/** En dessous, la page est à l'envers, ou floue. Mesuré : 0,85 et plus à l'endroit, 0,80 au plus à l'envers. */
+const LEGIBLE = 0.82
 
 /**
  * Chaque lecteur prend la ligne suivante dès qu'il a fini. Les plus longues d'abord : aucune n'attend à la fin.
- * `score` : la confiance dans les trois premières. Sous `least`, on s'arrête là.
+ * `score` : la confiance dans les cinq premières, sans qu'un dessin compte. Sous `least`, on s'arrête là.
  */
 async function readLines(page: Pixels, width: number, lines: TextLine[], least = 0) {
   const read: ReadLine[] = []
   const queue = [...lines.entries()].sort(([, a], [, b]) => getLength(b) - getLength(a))
-  const first = queue.slice(0, 3).map(([index]) => index)
-  const getScore = () => first.reduce((sum, index) => sum + (read[index]?.score ?? 1), 0) / first.length
+  const first = queue.slice(0, 5).map(([index]) => index)
+  const getScore = () => findMiddle(first.map((index) => read[index]?.score ?? 1))
   const isWord = await dictionary
   await Promise.all(
     (await workers).map(async (worker) => {
@@ -129,7 +129,7 @@ async function readPage(blob: Blob): Promise<Page> {
   if (isSideways(found.lines)) found = await detect(image, 1)
   let page = getPixels(draw(image, found.turn, LARGE))
   let read = await readLines(page, found.width, found.lines, LEGIBLE)
-  if (read.score < LEGIBLE) {
+  if (found.lines.length > 0 && read.score < LEGIBLE) {
     // À l'envers, les lignes sont trouvées mais ne se lisent pas.
     const flipped = await detect(image, found.turn + 2)
     const other = getPixels(draw(image, flipped.turn, LARGE))
