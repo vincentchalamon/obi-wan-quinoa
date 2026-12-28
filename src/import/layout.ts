@@ -699,6 +699,10 @@ function readAmounts(lines: Line[]): Texts {
       const { text, height } = line
       const part = hasParts && line.isWhole && findPart(text)
       if (part) return `${part[1]}${part[1] ? text.charAt(0).toLowerCase() + text.slice(1) : text} :`
+      // "ÉPAISSISSEMENT", dans une liste en minuscules.
+      const isHeading = line.isWhole && isUpper(text) && /^\p{L}{6,}$/u.test(text) && !isUnderstood(text)
+      if (isHeading && !names.every((name) => isUpper(name.text)))
+        return `Pour ${/^[AEÉÈIOUH]/.test(text) ? "l'" : 'la partie '}${text.toLowerCase()} :`
       return height > size * 1.05 && !isPart(text) && !parseIngredient(text).quantity ? `${text} :` : text
     })
     .filter((text) => !isNoise(text))

@@ -630,11 +630,18 @@ test('la suite et le début de deux ingrédients, au même interligne', () => {
     TITLE,
     line(0.05, 0.2, 'Ingrédients', 0.045),
     ...column(0.05, 0.26, ['1 c. à soupe d’huile', 'de noix', '12 cl de crème', 'Sel et poivre']),
+    ...column(0.05, 0.46, ['ÉPAISSISSEMENT', '20 g de fécule']),
     line(0.5, 0.2, 'Préparation', 0.045),
     line(0.5, 0.26, 'POUR 4 PERSONNES'),
     ...column(0.5, 0.32, ['Fouettez la crème et l’huile.', 'Salez, poivrez et servez.']),
   )
-  expect(draft.ingredients).toEqual(["1 c. à soupe d'huile de noix", '120 ml de crème', 'sel', 'poivre'])
+  expect(draft.ingredients).toEqual([
+    "1 c. à soupe d'huile de noix",
+    '120 ml de crème',
+    'sel',
+    'poivre',
+    "20 g de fécule, pour l'épaississement",
+  ])
   expect(draft.servings).toBe(4)
   expect(draft.steps?.join(' ')).toBe("Fouettez la crème et l'huile. Salez, poivrez et servez.")
 })
