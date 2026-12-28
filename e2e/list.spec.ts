@@ -123,6 +123,8 @@ test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   // Plus rien à effacer : le bouton ne ferme pas le panneau.
   await page.getByRole('button', { name: 'Filtres' }).click()
   for (const all of await panel.getByRole('radio', { name: 'Tout' }).all()) await expect(all).toBeChecked()
+  // Un clic forcé n'attend pas la fin du glissement.
+  await settle(page)
   const clear = panel.getByRole('button', { name: 'Effacer' })
   await expect(clear).toHaveAttribute('aria-disabled', 'true')
   await clear.click({ force: true })
