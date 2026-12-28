@@ -5,13 +5,13 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 ## Périmètre
 
 - Recettes et photos embarquées : tout fonctionne sans connexion.
-- Liste : défilement infini, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
+- Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
 - Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
-- Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Désactivable.
+- Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Retour en haut. Désactivable.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :

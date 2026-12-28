@@ -9,6 +9,7 @@ import { BackToTop } from './BackToTop'
 export function Layout() {
   const { id } = useMatch('/recipes/:id')?.params ?? {}
   const { shopping } = settings.use()
+  const onList = useMatch('/')
   const onShopping = useMatch('/shopping') && shopping
   const cookable = recipes.find((recipe) => recipe.id === id)?.id
 
@@ -18,8 +19,11 @@ export function Layout() {
         <Outlet />
       </div>
       <div className="sticky bottom-0 z-10 print:hidden">
-        {cookable && <BackToTop />}
-        {onShopping && <AddArticle />}
+        {/* Côte à côte : empilés, ils cacheraient les croix des courses. */}
+        <div className="absolute right-4 bottom-full mb-4 flex gap-3">
+          {(onList || cookable || onShopping) && <BackToTop screens={onShopping ? 1 : 2} />}
+          {onShopping && <AddArticle />}
+        </div>
         <div
           className={`peer not-empty:[view-transition-name:dock] not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
         >
