@@ -25,7 +25,7 @@ function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
   scrollToTop()
 }
 
-/** Sur téléphone, la navigation est dans un menu. */
+/** Sur téléphone, la navigation est dans un menu, sur la liste seulement. */
 export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -53,15 +53,15 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
         ref={dialog}
         closedby="any"
         aria-label="Menu"
-        className="m-0 h-full max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60"
+        className="drawer top-0 bottom-0 left-0 m-0 h-full overflow-clip flex-col open:flex max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60 [--away:-100%]"
       >
-        <div className="flex items-center justify-between bg-brand pt-[calc(var(--safe-top)+0.5rem)] pr-2 pb-2 pl-[max(1rem,var(--safe-left))] text-white">
-          <p className="font-semibold text-sun">Obi-Wan Quinoa</p>
+        {/* Mêmes marges que `PageHeader` : la croix prend la place du menu, et le nom ne bouge pas. */}
+        <div className="drawer-still flex shrink-0 items-center gap-1.5 bg-brand px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-3 text-white">
           <button
             type="button"
             aria-label="Fermer le menu"
             onClick={() => dialog.current?.close()}
-            className="flex size-11 items-center justify-center"
+            className="-ml-2.5 flex size-11 shrink-0 items-center justify-center"
           >
             <svg
               aria-hidden="true"
@@ -70,23 +70,28 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
               stroke="currentColor"
               strokeWidth="2.4"
               strokeLinecap="round"
-              className="size-6"
+              className="size-6.5"
             >
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
+          <p className="font-semibold text-sun">Obi-Wan Quinoa</p>
         </div>
         <nav
           aria-label="Navigation principale"
-          className="flex flex-col py-2 pl-(--safe-left) [&>:last-child]:mt-2 [&>:last-child]:border-line [&>:last-child]:border-t"
+          className="flex min-h-0 flex-col overflow-y-auto py-2 pl-(--safe-left) [&>:last-child]:mt-2 [&>:last-child]:border-line [&>:last-child]:border-t"
         >
           {useLinks().map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
+              state={{ fromParent: true }}
               onClick={(event) => {
                 dialog.current?.close()
-                onNavigate(event)
+                if (to !== '/') return
+                // Le menu n'est que sur la liste : "Recettes" remonte en haut, sans perdre les filtres.
+                event.preventDefault()
+                scrollToTop()
               }}
               className="flex min-h-14 items-center px-4 font-semibold text-lg aria-[current=page]:bg-tint aria-[current=page]:font-bold aria-[current=page]:text-accent"
             >
@@ -107,7 +112,8 @@ export function CartLink() {
   return (
     <NavLink
       to="/shopping"
-      className="relative -mr-2.5 flex size-11 shrink-0 items-center justify-center rounded-full aria-[current=page]:bg-brand-raised md:hidden"
+      state={{ fromParent: true }}
+      className="relative -mr-2.5 flex size-11 shrink-0 items-center justify-center md:hidden"
     >
       <CartIcon className="size-6.5" />
       <span className="sr-only">Courses</span>

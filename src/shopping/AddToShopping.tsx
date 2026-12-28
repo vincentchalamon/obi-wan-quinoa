@@ -56,7 +56,11 @@ export function AddToShopping({ recipe, servings }: { recipe: Recipe; servings: 
               >
                 Retirer<span className="sr-only"> des courses</span>
               </button>
-              <Link to="/shopping" className={`${FILLED} flex min-h-11 items-center px-4.5`}>
+              <Link
+                to="/shopping"
+                state={{ fromParent: true }}
+                className={`${FILLED} flex min-h-11 items-center px-4.5`}
+              >
                 Voir<span className="sr-only"> la liste de courses</span>
               </Link>
             </>
