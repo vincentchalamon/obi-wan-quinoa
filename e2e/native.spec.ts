@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 /** L'APK, vu de la page : un faux pont Capacitor note les appels et répond à la place d'Android. */
@@ -15,6 +16,10 @@ type Bridge = {
   ringing: boolean
   /** Nom du document envoyé à l'impression. */
   printed?: string
+  /** Écoute en cours, à laquelle le test répond. */
+  listening?: { resolve(heard: { text?: string }): void; reject(error: { code: string }): void }
+  /** Arrêt demandé, sans perdre ce qui a été dit. */
+  stopped: boolean
   emit(event: string, data: object): void
 }
 const bridge = <T>(page: Page, read: (bridge: Bridge) => T) =>
@@ -33,6 +38,8 @@ test.beforeEach(async ({ page }) => {
       alarms: {} as Record<number, number>,
       ringing: false,
       printed: undefined as string | undefined,
+      listening: undefined as object | undefined,
+      stopped: false,
       emit: (event: string, data: object) => listeners[event]?.(data),
     }
     const calls: Record<string, (options: Options) => unknown> = {
@@ -47,6 +54,14 @@ test.beforeEach(async ({ page }) => {
       cancel: ({ id }) => {
         delete state.alarms[id]
       },
+      isAvailable: () => ({ available: true }),
+      listen: () =>
+        new Promise((resolve, reject) => {
+          state.listening = { resolve, reject }
+        }),
+      stop: () => {
+        state.stopped = true
+      },
       print: ({ name }) => {
         state.printed = name
       },
@@ -60,6 +75,7 @@ test.beforeEach(async ({ page }) => {
         PluginHeaders: [
           { name: 'Timers', methods: [...promise(...Object.keys(calls)), ...events] },
           { name: 'Print', methods: promise('print') },
+          { name: 'Voice', methods: [...promise('isAvailable', 'listen', 'stop', 'cancel'), ...events] },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
         ],
@@ -165,4 +181,80 @@ test("le PDF s'ouvre dans l'aperçu d'Android, au nom de la recette", async ({ p
   await page.goto('/recipes/houmous')
   await button(page, 'Enregistrer en PDF').click()
   expect(await bridge(page, ({ printed }) => printed)).toBe('Houmous')
+})
+
+const search = (page: Page) => page.getByRole('searchbox', { name: 'Rechercher une recette' })
+const cards = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 })
+
+async function dictate(page: Page) {
+  await button(page, 'Dicter la recherche').click()
+  await expect(search(page)).toHaveAttribute('placeholder', 'Je vous écoute...')
+  await expect.poll(() => bridge(page, ({ listening }) => !!listening)).toBe(true)
+}
+
+test("dicter la recherche : la liste suit les mots, l'écoute s'arrête seule", async ({ page }) => {
+  await page.goto('/?type=BREAKFAST')
+  await dictate(page)
+  await bridge(page, ({ emit }) => emit('partial', { text: 'une recette avec des noix' }))
+  await expect(search(page)).toHaveValue('noix')
+  await page.clock.runFor(300)
+  await expect(page).toHaveURL('/?q=noix&type=BREAKFAST')
+
+  await bridge(page, ({ listening }) => listening?.resolve({ text: 'Une recette de pancakes aux noix' }))
+  await expect(button(page, 'Dicter la recherche')).toBeVisible()
+  await page.clock.runFor(300)
+  await expect(page).toHaveURL('/?q=pancakes+noix&type=BREAKFAST')
+  await expect(search(page)).toHaveValue('pancakes noix')
+  await expect(cards(page)).toHaveText(['Pancakes aux noix'])
+})
+
+test('toucher à nouveau le micro arrête, écrire annule', async ({ page }) => {
+  await page.goto('/')
+  await dictate(page)
+  await button(page, "Arrêter l'écoute").click()
+  expect(await bridge(page, ({ stopped }) => stopped)).toBe(true)
+  await bridge(page, ({ listening }) => listening?.resolve({ text: 'houmous' }))
+  await expect(search(page)).toHaveValue('houmous')
+
+  await dictate(page)
+  await search(page).fill('noix')
+  await expect(button(page, 'Dicter la recherche')).toBeVisible()
+  await bridge(page, ({ listening }) => listening?.resolve({ text: 'houmous' }))
+  await page.clock.runFor(300)
+  await expect(page).toHaveURL('/?q=noix')
+  await expect(search(page)).toHaveValue('noix')
+})
+
+test("dictée ratée : le message dit quoi faire, l'ancienne recherche reste", async ({ page }) => {
+  await page.goto('/?q=noix')
+  await dictate(page)
+  await bridge(page, ({ listening }) => listening?.resolve({ text: '' }))
+  await expect(page.getByText('Rien entendu')).toBeVisible()
+  await expect(search(page)).toHaveValue('noix')
+
+  await dictate(page)
+  await expect(page.getByText('Rien entendu')).toBeHidden()
+  await bridge(page, ({ listening }) => listening?.reject({ code: 'DENIED' }))
+  await expect(page.getByText('Micro refusé')).toBeVisible()
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  }
+
+  // L'application est passée derrière : rien à dire.
+  await dictate(page)
+  await bridge(page, ({ listening }) => listening?.resolve({}))
+  await expect(button(page, 'Dicter la recherche')).toBeVisible()
+  await expect(page.getByText('Rien entendu')).toBeHidden()
+  await expect(search(page)).toHaveValue('noix')
+})
+
+test('police à 200 % : le micro laisse de la place au texte', async ({ page }) => {
+  await page.goto('/')
+  await expect(button(page, 'Dicter la recherche')).toBeVisible()
+  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  const width = async () => (await search(page).boundingBox())?.width
+  await expect.poll(width).toBeGreaterThan(55)
+  await page.evaluate(() => window.scrollTo(0, 900))
+  await expect.poll(width).toBeGreaterThan(55)
 })

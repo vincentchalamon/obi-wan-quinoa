@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TimersPlugin.class);
         registerPlugin(PrintPlugin.class);
         registerPlugin(SharePlugin.class);
+        registerPlugin(VoicePlugin.class);
         // Android recrée l'écran avec l'ancien intent : la notification touchée ou le partage a déjà été suivi.
         if (savedInstanceState != null) {
             getIntent().removeExtra("recipeId");

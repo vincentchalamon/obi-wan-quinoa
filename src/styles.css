@@ -59,11 +59,22 @@
   --color-flash: light-dark(#ffe08a, #6b5a1c);
   --animate-added: added 2.4s ease-out;
   --animate-drain: drain linear forwards;
+  --animate-listen: listen 1.4s ease-out infinite;
 
   @keyframes added {
     0%,
     45% {
       background: var(--color-flash);
+    }
+  }
+
+  @keyframes listen {
+    from {
+      box-shadow: 0 0 0 0 var(--color-sun);
+    }
+
+    to {
+      box-shadow: 0 0 0 12px transparent;
     }
   }
 

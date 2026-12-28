@@ -293,3 +293,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 }
+
+test('pas de micro dans un navigateur', async ({ page }) => {
+  await page.goto('/')
+  await expect(search(page)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Dicter la recherche' })).toHaveCount(0)
+})
