@@ -1,6 +1,10 @@
 import { createValue } from '../app/store'
+import { findUsed, sortByFoods } from '../fridge/foods'
 import { totalDuration } from '../recipe/duration'
+import { normalize } from './text'
 import type { Recipe, RecipePage, RecipeQuery } from './types'
+
+export { normalize }
 
 /*
  * Les recettes du catalogue sont des fichiers de `recipes/`, embarqués dans l'application : un JSON et une photo par
@@ -34,13 +38,8 @@ export function findRecipe(id: string): Recipe | undefined {
   return allRecipes().find((recipe) => recipe.id === id)
 }
 
-/** Sans accents ni majuscules, pour que "oeuf" trouve "Œuf". */
-export function normalize(text: string): string {
-  return text.toLowerCase().replaceAll('œ', 'oe').normalize('NFD').replace(/\p{M}/gu, '')
-}
-
 export function matches(recipe: Recipe, query: RecipeQuery): boolean {
-  const { recommended, types, diets, excludedAllergens, seasons, restExcluded } = query
+  const { foods, recommended, types, diets, excludedAllergens, seasons, restExcluded } = query
   const { calories = Number.POSITIVE_INFINITY } = recipe
   const { maxDuration, maxCalories } = query
   const duration = totalDuration(restExcluded ? { duration: recipe.duration } : recipe)
@@ -59,6 +58,7 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
     (seasons.length === 0 || seasons.some((season) => recipe.seasons.includes(season))) &&
     (maxDuration === undefined || duration <= maxDuration * 60) &&
     (maxCalories === undefined || calories <= maxCalories) &&
+    (foods.length === 0 || findUsed(recipe, foods).length > 0) &&
     normalize(query.search)
       .split(/\s+/)
       // Le singulier doit être un mot entier : "pois" ne trouve pas "poivron".
@@ -73,7 +73,10 @@ export function countRecipes(query: RecipeQuery): number {
 }
 
 export async function listRecipes(query: RecipeQuery, page: number): Promise<RecipePage> {
-  const found = allRecipes().filter((recipe) => matches(recipe, query))
+  const found = sortByFoods(
+    allRecipes().filter((recipe) => matches(recipe, query)),
+    query.foods,
+  )
   const end = (page + 1) * PAGE_SIZE
   return { items: found.slice(end - PAGE_SIZE, end), hasNext: found.length > end }
 }

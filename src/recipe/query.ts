@@ -1,4 +1,5 @@
 import { ALLERGENS, DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
+import { toFood } from '../fridge/foods'
 import { formatDuration } from './duration'
 
 /** Crans des échelles : chacun change vraiment le nombre de recettes trouvées. */
@@ -14,6 +15,7 @@ export function parseQuery(params: URLSearchParams): RecipeQuery {
   const seasons = params.getAll('season')
   return {
     search: params.get('q')?.trim() ?? '',
+    foods: [...new Set(params.getAll('with').map(toFood))].filter(Boolean),
     recommended: params.get('recommended') === 'true',
     mine: params.get('mine') === 'true',
     types: RECIPE_TYPES.filter((type) => types.includes(type)),
@@ -29,6 +31,7 @@ export function parseQuery(params: URLSearchParams): RecipeQuery {
 export function toSearchParams(query: RecipeQuery): URLSearchParams {
   const params = new URLSearchParams()
   if (query.search) params.set('q', query.search)
+  for (const food of query.foods) params.append('with', food)
   if (query.recommended) params.set('recommended', 'true')
   if (query.mine) params.set('mine', 'true')
   for (const type of query.types) params.append('type', type)
@@ -43,9 +46,9 @@ export function toSearchParams(query: RecipeQuery): URLSearchParams {
   return params
 }
 
-/** Le texte cherché n'est pas un filtre : il reste. */
-export function clearFilters({ search }: RecipeQuery): RecipeQuery {
-  return { ...parseQuery(new URLSearchParams()), search }
+/** Le texte cherché et les produits du frigo ne sont pas des filtres : ils restent. */
+export function clearFilters({ search, foods }: RecipeQuery): RecipeQuery {
+  return { ...parseQuery(new URLSearchParams()), search, foods }
 }
 
 /** "1 h max, repos exclu". Rien sans limite. */

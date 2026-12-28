@@ -7,14 +7,15 @@ import { scrollToTop } from './BackToTop'
 
 const LINKS = [
   { to: '/', label: 'Recettes' },
+  { to: '/fridge', label: 'Dans mon frigo' },
   { to: '/favorites', label: 'Favoris' },
   { to: '/shopping', label: 'Courses' },
   { to: '/settings', label: 'Réglages' },
 ]
 
 function useLinks() {
-  const { shopping } = settings.use()
-  return LINKS.filter(({ to }) => shopping || to !== '/shopping')
+  const { shopping, fridge } = settings.use()
+  return LINKS.filter(({ to }) => (shopping || to !== '/shopping') && (fridge || to !== '/fridge'))
 }
 
 /** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
@@ -137,7 +138,10 @@ export function CartLink() {
 /** Navigation du haut, dans le bandeau vert, sur écran large. */
 export function TopNav() {
   return (
-    <nav aria-label="Navigation principale" className="hidden gap-7 font-semibold text-[1.0625rem] md:flex">
+    <nav
+      aria-label="Navigation principale"
+      className="hidden gap-5 whitespace-nowrap font-semibold text-[1.0625rem] md:flex lg:gap-7"
+    >
       {useLinks().map(({ to, label }) => (
         <NavLink
           key={to}

@@ -77,6 +77,24 @@ test('une première photo garde de quoi lire les suivantes sans connexion', asyn
   }
 })
 
+test('"Dans mon frigo" est réservé à Android, et ne prend pas de place ici', async ({ page }) => {
+  await page.goto('settings')
+  const option = page.getByRole('switch', { name: 'Dans mon frigo' })
+  await expect(option).toBeDisabled()
+  await expect(option).not.toBeChecked()
+  await expect(page.getByText("Seulement dans l'application Android.")).toBeVisible()
+  await page.goto('fridge')
+  await expect(title(page)).toHaveText('Page introuvable')
+
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  const cached = await page.evaluate(async () => {
+    const caching = (await caches.keys()).map(async (name) => (await caches.open(name)).keys())
+    return (await Promise.all(caching)).flat().map(({ url }) => url)
+  })
+  expect(cached.length).toBeGreaterThan(10)
+  expect(cached.filter((url) => /(vectors|codes)-/.test(url))).toEqual([])
+})
+
 test("l'application est installable", async ({ page, request, baseURL }) => {
   await page.goto('')
   const href = await page.locator('link[rel=manifest]').getAttribute('href')

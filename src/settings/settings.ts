@@ -12,6 +12,8 @@ export const settings = createStore('settings', {
   engine: 'google' as Engine,
   /** Fonctionnalité "Liste de courses". Désactivée, elle n'apparaît nulle part, et la liste est gardée. */
   shopping: true,
+  /** Fonctionnalité "Dans mon frigo", dans l'APK seulement. Désactivée, elle ne prend pas de place. */
+  fridge: false,
 })
 
 export function followTheme() {

@@ -17,7 +17,8 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
-- Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
+- "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Désactivée par défaut : elle télécharge 76 Mo.
+- Exclu : administration, traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
 
@@ -42,6 +43,18 @@ Aucun résultat :
 
 - Si des filtres cachent des recettes, "Voir 3 recettes sans filtre" passe avant Internet. Sans texte cherché, Internet n'est pas proposé.
 - La recherche sur Internet reprend le texte, le type, les régimes et les allergènes à éviter. Elle est toujours végétarienne, ou vegan. Google par défaut, ou DuckDuckGo, au choix dans les réglages.
+
+"Dans mon frigo" :
+
+- Tout se passe sur le téléphone, sans serveur : une photo n'en sort jamais. Seul le premier téléchargement passe par Internet.
+- Une ou plusieurs photos, un à trois produits par photo : les conseils le disent avant la première. Pendant la recherche, un anneau et l'étape en cours.
+- Sûr : le nom s'affiche, et se corrige d'un geste. Dans le doute : jusqu'à trois réponses à toucher, puis "Autre...". Rien de reconnu : la cause (sombre, flou, code-barres illisible, trop de produits, étiquette cachée) et "Reprendre la photo".
+- Un produit mal nommé fausse les recettes : mieux vaut demander que se tromper.
+- Date limite ("à consommer jusqu'au") : lue, jamais devinée (une date de lot ou d'emballage est ignorée), montrée à trois jours ou moins, en petit. "À consommer de préférence" n'en est pas une.
+- Pas de quantités : une photo ne les donne pas.
+- Les produits sont gardés 4 h, sans les photos.
+- "Voir les recettes" ouvre la liste, celles qui utilisent le plus de produits d'abord. Les produits y sont une puce, pas un filtre : "Effacer" les garde. Aucune recette : la recherche sur Internet, avec trois produits.
+- Ailleurs que sur Android, ou sur un téléphone de moins de 6 Go, l'interrupteur est grisé et dit pourquoi.
 
 Fenêtre web, dans l'APK :
 
@@ -129,7 +142,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - `allergens` : parmi les 14 à déclaration obligatoire, tous ceux des ingrédients, même facultatifs ou au choix. Un produit du commerce compte pour ce que l'étiquette des grandes marques annonce souvent : céleri et blé d'un bouillon, blé de la levure chimique, soja du chocolat, moutarde du curry, œufs des lasagnes, sulfites du vin, du vinaigre, de la moutarde, des tomates séchées et de la coco râpée. Dans le doute, le déclarer. Une simple trace ne compte pas. Sans allergène : `[]`, et la fiche le dit. Un ingrédient que le test ne reconnaît pas s'ajoute à `CONTENT_WORDS`, ou à `PLAIN_WORDS` s'il n'en contient aucun (`src/recipe/allergens.ts`).
 - `diets` : tous ceux que les ingrédients permettent, le test les déduit. `LOW_FAT` est le seul à choisir.
 - `seasons` : d'après les ingrédients frais principaux et un calendrier de saison français. Oignon, ail, carotte, pomme de terre, agrumes en petite quantité, conserves, surgelés et produits secs ne comptent pas. Deux ingrédients de saisons différentes : le plus abondant décide. Faisable toute l'année : les quatre saisons. Sert au filtre seulement, jamais affiché sur une recette.
-- Chaque ingrédient a un rayon dans la liste de courses : celui que le test ne reconnaît pas s'ajoute à `RULES` (`src/shopping/aisles.ts`). Un même produit écrit autrement s'ajoute à `SYNONYMS` (`shopping.ts`).
+- Chaque ingrédient a un rayon dans la liste de courses : celui que le test ne reconnaît pas s'ajoute à `RULES` (`src/shopping/aisles.ts`). Un même produit écrit autrement s'ajoute à `SYNONYMS` (`shopping.ts`), et à `FOODS` (`src/fridge/foods.ts`) si une photo le reconnaît.
 - Aucune quantité dans une étape : elle ne suivrait pas les portions. Une température s'écrit "180 °C", l'application la convertit.
 - Chaque ingrédient est cité par son nom dans au moins une étape : c'est ce qui affiche les quantités en mode cuisine. Le même ingrédient deux fois : la précision ("pour la pâte") est reprise dans l'étape.
 - Parmesan, comté, roquefort... contiennent de la présure animale : dans une recette végétarienne, préciser "végétarien".
@@ -151,12 +164,14 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts` et `src/recipe/voice.ts` (`VoicePlugin.java`).
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`) et `src/fridge/engine.ts` (`FridgePlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
 - Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko, et les données des sites visités sont dans un profil à part, exclu (`res/xml/backup.xml`).
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
+- "Dans mon frigo" : modèles, données et réglages sont dans `src/fridge/README.md`. `Vision.java` décrit ce qu'il voit, `decide.ts` répond : c'est là que tout se règle et se teste.
+- `onnxruntime-android` reste en 1.28, exception à "toujours la dernière version" : ensuite, il envoie des mesures à Microsoft.
 - L'appareil photo est celui du téléphone (`capture` sur le champ de fichier, `<queries>` dans le manifeste) : aucune permission.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
@@ -179,7 +194,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Conventions
 
 - Code, identifiants et commits en anglais ; textes affichés et commentaires en français.
-- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`, `src/import/`.
+- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`, `src/import/`, `src/fridge/`.
 - Fonctionnalité désactivable : un booléen dans `settings`, un `Feature` dans les réglages. Désactivée, son lien et ses boutons disparaissent, son adresse répond 404, ses données sont gardées.
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %. Le zoom en pinçant est bloqué (`touch-action`), la taille de police du téléphone ou du navigateur est donc le seul moyen d'agrandir.
