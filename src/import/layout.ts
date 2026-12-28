@@ -148,12 +148,22 @@ function readPart(lines: Line[]): Layout[] {
     isUnderstood(text) &&
     !!parseIngredient(text).quantity &&
     !DURATION.test(text)
-  const list = lines.filter(isIngredient)
   const size = findMiddle(lines.map(({ height }) => height))
-  const others = lines.filter(({ text, height }) => height <= size * 1.2 && text.length > 15)
-  const steps = readText(others.filter((line) => !list.includes(line)))
+  const cards = readCards(lines.filter((line) => !isIngredient(line)))
+  const list = [...lines.filter(isIngredient), ...cards.list].sort(compare)
+  // Une adresse ou un slogan, en bas d'une carte.
+  const isShouted = lines.filter(({ text }) => isUpper(text)).length > lines.length / 2
+  const others = lines.filter(
+    ({ text, height }) =>
+      height <= size * 1.2 &&
+      text.length > 15 &&
+      !(SERVINGS.test(text) && text.length < 25) &&
+      !/^(?:www\.|https?:)/i.test(text) &&
+      (isShouted || !isUpper(text)),
+  )
+  const steps = readText(others.filter((line) => !list.includes(line) && !cards.used.includes(line)))
   if (list.length === 0 && steps.texts.length === 0) return []
-  const used = new Set([...list, ...steps.used].map(({ order }) => order))
+  const used = new Set([...list, ...cards.used, ...steps.used].map(({ order }) => order))
   const last = lines.at(-1) ?? first
   const reading = { ingredients: [], steps: [], used: list, score: 0, from: last, to: last }
   const { title, subtitle } = readTitle(lines, last, '')
@@ -170,6 +180,26 @@ function readPart(lines: Line[]): Layout[] {
       isPartial: true,
     },
   ]
+}
+
+/** Une image par ingrédient, sans titre : "75 g", et "de roquefort" dessous. */
+function readCards(lines: Line[]): { list: Line[]; used: Line[] } {
+  const short = lines.filter(
+    ({ text }) => text.length < 25 && !/[.!:]$/.test(text) && !SERVINGS.test(text) && !DURATION.test(text),
+  )
+  const amounts = short.filter(isAmount)
+  const names: Line[] = []
+  for (const line of short.filter((line) => !isAmount(line) && line.height < 16)) {
+    const last = names.findLast((name) => isOver(name, line) && line.y - name.y < line.height * 3)
+    // "fines tranches", puis "de lard".
+    if (last && /^(?:de |d')/i.test(line.text)) last.text += ` ${line.text}`
+    else names.push({ ...line })
+  }
+  const list = pair(amounts, names, 'BELOW').lines.filter(
+    (line) => !isAmount(line) && (parseIngredient(line.text).quantity || isUnderstood(line.text)),
+  )
+  if (list.filter(({ text }) => parseIngredient(text).quantity).length < 2) return { list: [], used: [] }
+  return { list, used: short.filter(({ text }) => list.some((line) => line.text.includes(text))) }
 }
 
 /** Les morceaux d'une même ligne, recollés. Un grand espace sépare deux colonnes. */
@@ -238,9 +268,14 @@ function readTitled(lines: Line[], start: Line, step: Line, isBeside: boolean): 
   const border = start.isWhole ? findBorder(lines, start, step) : Math.max(start.x, step.x) - 20
   const isOnSide = (line: Line, title: Line) =>
     title.isWhole ? middle(line) > border === middle(title) > border : line.x > border === title.x > border
+  // Un encadré "Astuces" à cheval sur deux colonnes : son titre d'un côté, son texte de l'autre.
+  const tips = lines.filter((line) => line.isWhole && isEnd(line) && line.text.length < 25)
+  const isTip = (line: Line) =>
+    tips.some((tip) => isOver(tip, line) && line.y > tip.y && line.y - tip.y < line.height * 2)
   const under = (title: Line) =>
     lines.filter(
       (line) =>
+        !isTip(line) &&
         // Sans titre, la première étape fait partie du texte, comme le haut de la colonne d'à côté.
         (isTop(line, title) || (isSameRow(line, title) ? FIRST.test(title.text) : isBefore(title, line))) &&
         (!isBeside || isOnSide(line, title)),
@@ -968,29 +1003,39 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
   const titles: Line[] = []
   for (const line of lines) {
     const plain = squeeze(line.text)
-    const last = titles.at(-1)
+    // Sur une photo, la colonne d'à côté passe entre deux lignes du titre.
+    const last =
+      (line.isWhole && line.height > 11 && titles.findLast(({ height }) => height > 11)) || titles.at(-1)
     const isUnder = isBefore(from, line)
     if (!/\p{L}{3}/u.test(line.text) || INGREDIENTS.test(plain) || STEPS.test(plain)) {
       if (isUnder) break
       continue
     }
+    // "Mini toasts", "au lard", "ET ROQUEFORT" : une police par ligne.
+    const isLinked = line.height > 11 && /^(?:et|aux?|à) /i.test(line.text)
     // "Risotto aux légumes", puis "verts" : un mot court se mesure mal.
     const isRest =
       line.isWhole &&
       (UNFINISHED.test(last?.text ?? '') ||
-        (/^\p{Ll}/u.test(line.text) && (line.measured ?? 0) > line.height * 1.2))
+        (/^\p{Ll}/u.test(line.text) && (line.measured ?? 0) > line.height * 1.2) ||
+        isLinked)
     const isWrap =
       last?.page === line.page &&
       (isSameSize(last, line) || isRest) &&
       !(line.isWhole && (SERVINGS.test(line.text) || DURATION.test(line.text))) &&
       // Le nom de la collection, au-dessus d'un titre en majuscules.
-      (!line.isWhole || isUpper(last.text) === isUpper(line.text)) &&
+      (!line.isWhole || isLinked || isUpper(last.text) === isUpper(line.text)) &&
       line.y - last.y < line.height * 2 &&
       (Math.abs(last.x - line.x) < line.height || Math.abs(middle(last) - middle(line)) < 200)
     // Sans titre "Ingrédients", la lecture commence au titre de la recette, qui peut avoir une suite.
     if (isUnder && !(isWrap && (isRest || line.height > 11))) break
     if (last && isWrap)
-      titles[titles.length - 1] = { ...line, height: last.height, text: `${last.text} ${line.text}` }
+      titles[titles.indexOf(last)] = {
+        ...line,
+        height: last.height,
+        // Une virgule, lue comme un point.
+        text: `${line.isWhole ? last.text.replace(/\.$/, ',') : last.text} ${isLinked && !isUpper(last.text) ? line.text.toLowerCase() : line.text}`,
+      }
     else titles.push(line)
   }
   const findWords = (text: string) => new Set(normalize(text).match(/\p{L}{3,}/gu))
@@ -1042,11 +1087,16 @@ function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings
   const yields = /^ingr.*?(?: pour |[•·] ?)(\d+) ?(?:\p{L}|$)/iu.exec(from.text)?.[1]
   // "Pour 1 mug" à côté des durées, ou "POUR 4" au-dessus de "PERSONNES".
   const facts = near.find(({ isFact, text }) => (isFact ? /^pour\P{L}/iu : /^pour \d+$/i).test(text))?.text
+  // "Pour 10 gâteaux", seul sur sa ligne. Pas "Pour 30 min" ni "Pour 50 cl".
+  const pieces = near.find(
+    ({ isWhole, text }) =>
+      isWhole && /^pour \d+ \p{L}{4,}/iu.test(text) && text.length < 25 && !DURATION.test(text),
+  )?.text
   return {
     servings:
       find(SERVINGS) ??
       (Number(yields) || undefined) ??
-      (Number(/\d+/.exec(facts ?? '')?.[0]) || undefined) ??
+      (Number(/\d+/.exec(facts ?? pieces ?? '')?.[0]) || undefined) ??
       (Number(findValue(near, '(?:portion|personne|part)s?', /\d+/)) || undefined),
     calories: find(/(\d+) ?kcal/i),
     minutes: round(
@@ -1077,6 +1127,8 @@ function findValue(lines: Line[], label: string, value: RegExp): string {
     if (found) return found
     const [closest] = lines
       .filter((other) => other.page === line.page && value.test(other.text) && other.text.length < 25)
+      // "2 à 3 heures minimum." finit une étape, sous le titre "Préparation".
+      .filter((other) => !(other.isWhole && /\p{L}{4}\.$/u.test(other.text)))
       .map((other) => ({
         other,
         distance: Math.min(measure(line, other, 'RIGHT'), measure(line, other, 'BELOW')),

@@ -57,6 +57,8 @@ export function tidyRead(text: string): string {
         /(^|[^\p{L}])(b?)(?:[aco]?(?:œ|æ|oe|e|o))[eœæ]?uf(s?)(?!\p{L})/giu,
         (word, before, b, s) => before + matchCase(word, `${b}œuf${s}`),
       )
+      // La ligne entière : "CEu", "Cue".
+      .replace(/^([•·] ?)?(?:c[eé]u|cue|o?[œe]u)(?=\P{L}*$)/iu, '$1Œuf')
       .replace(/(\d)(œufs?)/gi, '$1 $2')
       // "20œufs" en fait deux. "1 0 œufs" en fait peut-être dix : à relire.
       .replace(/^([•·.]? ?[2-9]) ?[o0] ?(?=œuf)/i, '$1 ')
@@ -95,7 +97,13 @@ export function tidyRead(text: string): string {
       .replace(/(\p{Ll}\.)(?=\p{Lu}\p{Ll})/gu, '$1 ')
       .replace(/(\d)à(?= \d)/g, '$1 à')
       .replace(/['’]{2}/g, "'")
-      .replace(/^(?:[.·] |[-–—] ?)(?=\p{Lu}|[\d½¼¾])/u, '• ')
+      .replace(
+        /^(?:[.,·] ?(?=\p{Lu})|[.·] (?=[\d½¼¾])|, ?(?=\d+ ?(?:k?g|[cdm]?l) )|[-–—] ?(?=\p{Lu}|[\d½¼¾]))/u,
+        '• ',
+      )
+      // Des mots qui existent, mais pas en cuisine.
+      .replace(/(^|\P{L})ua(?!\p{L})/gu, '$1va')
+      .replace(/(^|\P{L})lise(s?)(?!\p{L})/gu, '$1lisse$2')
       // "180°c", dont le rond et le zéro se touchent.
       .replace(/(\d\d)[o0]c(?!\p{L})/gu, '$10 °C')
       .replace(/(\d{3}) ?C(?![\p{L}'’.])/gu, '$1 °C')
@@ -151,7 +159,9 @@ export function toFragments(pages: Page[], isWord: Dictionary): Fragment[] {
           /[\p{L}\p{N}%]/u.test(text) &&
           !/^[Oo0]{2,}$/.test(text) &&
           // "-67-" : un numéro de page.
-          !/^[-–] ?\d{1,3} ?[-–]$/.test(text) &&
+          !/^(?:[-–] ?\d{1,3} ?[-–]|\d{1,3} ?[-–])$/.test(text) &&
+          // "H" ou "H0" : un dessin. Plus grande, c'est l'initiale d'un titre.
+          !(/^\p{Lu}\d?$/u.test(text) && height < usual * 1.4) &&
           // Une lettre sur toute une colonne : un filet, un dessin.
           text.length * height * 4 > right - left,
       ),
@@ -176,6 +186,7 @@ export function toFragments(pages: Page[], isWord: Dictionary): Fragment[] {
       isWhole: true,
     }))
     joinTitles(fragments)
+    splitTitles(fragments, isWord)
     return alignMargins(fragments).sort((a, b) => a.y - b.y)
   })
 }
@@ -238,6 +249,23 @@ function joinTitles(fragments: Fragment[]) {
       )
     if (above) line.height = above.height
   }
+}
+
+/** "ROULÉAUTAHIN", dont les lettres se touchent : un mot du texte dit où couper. */
+function splitTitles(fragments: Fragment[], isWord: Dictionary) {
+  const isTitle = ({ height, text }: Fragment) => height > BODY && text === text.toUpperCase()
+  const words = new Set(
+    fragments
+      .filter((line) => !isTitle(line))
+      .flatMap(({ text }) => text.toLowerCase().match(/\p{L}{5,}/gu) ?? []),
+  )
+  for (const line of fragments.filter(isTitle))
+    line.text = line.text.replace(/\p{L}{9,}/gu, (word) => {
+      const lower = word.toLowerCase()
+      if (isWord(lower) || words.has(lower)) return word
+      const last = [...words].find((other) => lower.endsWith(other) && lower.length - other.length > 3)
+      return last ? `${word.slice(0, -last.length)} ${word.slice(-last.length)}` : word
+    })
 }
 
 /** Les nombres à part : "10 cl" est devenu "100 ml". */

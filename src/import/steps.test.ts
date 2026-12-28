@@ -24,6 +24,7 @@ test.each([
   ['Cuire dix minutes.', 'PT10M'],
   ["Ajouter l'aneth 5 minutes avant la fin.", 'PT5M'],
   ['Cuire 1 min 30.', 'PT1M30S'],
+  ['Cuire 1 min 30 au micro-ondes (750 W).', 'PT1M30S'],
   ['Cuire 1min 30s, puis servir.', 'PT1M30S'],
   ['Cuire 5 min 180 °C.', 'PT5M'],
   ['Griller 5 min par face (10 min).', 'PT10M'],

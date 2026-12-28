@@ -70,6 +70,8 @@ export function fixSpelling(texts: string[], isWord: Dictionary): string[] {
       const near = new Set([
         ...known.filter((other) => isMisread(word, other)),
         ...own.filter((other) => isIncomplete(word, other)),
+        // "chimiqu", coupé par des pointillés.
+        ...known.filter((other) => other === `${word}e`),
       ])
       // Entre deux mots possibles, on ne choisit pas.
       const [fixed = word] = near

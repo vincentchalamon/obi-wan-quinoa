@@ -12,6 +12,7 @@ test.each([
   ['un accord juste', ['noix hachées', 'ail haché'], ['noix hachées', 'ail haché']],
   ['un accent qui change le mot', ['un moule à manqué'], ['un moule à manqué']],
   ['un mot rare, écrit deux fois', ['une tarine', 'la tarine'], ['une tarine', 'la tarine']],
+  ['une dernière lettre perdue', ['levure chimiqu'], ['levure chimique']],
   ['un nom propre', ['Tarine'], ['Tarine']],
   ['un espace perdu', ['ajoutez lamoitié du beurre'], ['ajoutez la moitié du beurre']],
   [

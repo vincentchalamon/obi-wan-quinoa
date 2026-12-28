@@ -25,7 +25,7 @@ function writeDurations(text: string): string {
 /** Les durées d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
 function findDurations(text: string): number[] {
   const pattern =
-    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)(?: ?(\d{1,2}) ?(?:secondes?|secs?|s)?(?= ?(?:[.),;]|$)))?|(secondes?|secs?|s))(?![\p{L}\d])/giu
+    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)(?: ?(\d{1,2}) ?(?:secondes?|secs?|s)?(?= ?(?:[.),;]|$|(?:au|à|dans|en|et|puis|sur)(?!\p{L}))))?|(secondes?|secs?|s))(?![\p{L}\d])/giu
   return [...writeDurations(text).matchAll(pattern)].map(
     ([, value, minutes, isMinutes, seconds = 0, isSeconds]) => {
       if (isSeconds) return Number(value)

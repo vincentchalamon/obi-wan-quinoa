@@ -8,6 +8,7 @@ test.each([
   ['beurre, fondu', ['beurre, fondu']],
   ['100 g de fromage, comté', ['100 g de fromage, comté']],
   ['huile ou beurre', ['huile ou beurre']],
+  ['herbes, au choix : persil', ['herbes, au choix : persil']],
   ['épices (sel, poivre, paprika)', ['épices (sel, poivre, paprika)']],
 ])('"%s" : %j', (line, lines) => {
   expect(splitLine(line)).toEqual(lines)

@@ -91,6 +91,8 @@ function clean(line: string): string {
     .replace(/\u00ad/g, '')
     .replace(/[½⅓⅔¼¾⅛]/g, (character) => ` ${FRACTIONS[character]}`)
     .replace(/\s+/g, ' ')
+    // Une longueur n'est pas un nombre de pièces.
+    .replace(/^(\d+(?:[.,]\d+)? cm) (?:de |d')(.+)/i, '1 $2, morceau de $1')
     .replace(/^[\s\-•*–·●]+|[\s.;,]+$/g, '')
   // "3 œuf(s)" : au pluriel à partir de deux.
   const isPlural = (readNumber(simplify(text))?.value ?? 0) >= 2

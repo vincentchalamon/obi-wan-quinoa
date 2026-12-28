@@ -14,7 +14,8 @@ export function splitLine(line: string, answers?: Answers): string[] {
     .split(/, | et | & /i)
     .map((part) => part.trim())
   // "épices (sel, poivre)" : la parenthèse précise un seul produit.
-  return !/[\d(]/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers))
+  // De même pour "herbes, au choix : persil".
+  return !/[\d(]|, .* ?:/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers))
     ? parts
     : [line]
 }

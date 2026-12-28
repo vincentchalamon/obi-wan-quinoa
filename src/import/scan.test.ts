@@ -64,7 +64,15 @@ test.each([
   ['farine de mais', 'farine de maïs'],
   ['5minCUISSON', '5min CUISSON'],
   ['CUISSON 12+10 min', 'CUISSON 12 min 10 min'],
+  ['CEu.....', 'Œuf.....'],
+  ['Cue .... 1', 'Œuf .... 1'],
+  ['.Sel, poivre', '• Sel, poivre'],
+  [', 300 g de tofu', '• 300 g de tofu'],
+  ['elle ua lever', 'elle va lever'],
+  ['une crème bien lise', 'une crème bien lisse'],
   // Rien à corriger.
+  [', 2 fois', ', 2 fois'],
+  ['Cuire', 'Cuire'],
   ['1/2 citron', '1/2 citron'],
   ['1 ½ citron', '1 ½ citron'],
   ['14 crevettes', '14 crevettes'],
@@ -525,4 +533,77 @@ test("un point perdu à la fin d'une ligne", () => {
     ...column(0.05, 0.48, ['Étalez la pâte dans un moule beurré', 'Placez les œufs au centre.']),
   )
   expect(draft.steps?.join(' ')).toBe('Étalez la pâte dans un moule beurré. Placez les œufs au centre.')
+})
+
+test('un nombre de pièces, seul sur sa ligne', () => {
+  const read = (text: string) =>
+    readFirst(
+      TITLE,
+      line(0.05, 0.15, text),
+      line(0.05, 0.2, 'Ingrédients', 0.045),
+      ...column(0.05, 0.26, ['200 g de farine', '3 œufs', '50 g de beurre']),
+      line(0.05, 0.42, 'Préparation', 0.045),
+      ...column(0.05, 0.48, ['Reposer', '1 à 2 heures minimum.', 'Mélangez la farine et les œufs.']),
+    )
+  expect(read('POUR 18 BISCUITS').servings).toBe(18)
+  expect(read('POUR 30 MINUTES').servings).toBeUndefined()
+  // La durée d'une étape n'est pas celle de la recette.
+  expect(read('POUR 18 BISCUITS').minutes).toBeUndefined()
+})
+
+test('un titre dont les mots se touchent, coupé grâce au texte', () => {
+  const read = (step: string) =>
+    readFirst(
+      line(0.05, 0.08, 'KOLOKITHOPITA', 0.07),
+      line(0.05, 0.2, 'Ingrédients', 0.045),
+      ...column(0.05, 0.26, ['200 g de farine', '3 œufs', '50 g de beurre']),
+      line(0.05, 0.42, 'Préparation', 0.045),
+      ...column(0.05, 0.48, ['Mélangez la farine et les œufs.', step]),
+    ).title
+  expect(read('Laissez refroidir le thopita.')).toBe('Koloki thopita')
+  expect(read('Laissez refroidir.')).toBe('Kolokithopita')
+})
+
+test('une image par ingrédient, sans titre', () => {
+  const draft = readFirst(
+    line(0.05, 0.08, 'Tartines', 0.06),
+    line(0.05, 0.14, 'au chèvre, noix', 0.05),
+    line(0.05, 0.2, 'ET MIEL', 0.05),
+    line(0.05, 0.26, 'pour 4 personnes'),
+    line(0.1, 0.4, '80 g'),
+    line(0.08, 0.44, 'de chèvre'),
+    line(0.3, 0.48, '30 g'),
+    line(0.29, 0.52, 'de noix'),
+    line(0.1, 0.6, '15 g'),
+    line(0.08, 0.64, 'de miel'),
+    ...column(0.5, 0.2, [
+      'Coupez le chèvre en rondelles et',
+      'posez-le sur le pain.',
+      'Faites griller 5 minutes au four.',
+      'Ajoutez les noix et le miel.',
+    ]),
+    line(0.5, 0.7, 'www.exemple-de-cuisine.fr'),
+    line(0.5, 0.75, 'LA CUISINE POUR TOUS'),
+  )
+  expect(draft).toMatchObject({ title: 'Tartines au chèvre, noix et miel', servings: 4, isPartial: true })
+  expect(draft.ingredients).toEqual(['80 g de chèvre', '30 g de noix', '15 g de miel'])
+  expect(draft.steps?.join(' ')).toBe(
+    'Coupez le chèvre en rondelles et posez-le sur le pain. Faites griller 5 minutes au four. Ajoutez les noix et le miel.',
+  )
+})
+
+test('un dessin et un encadré entre deux colonnes', () => {
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['• 200 g de farine', '• 3 œufs', '• Sel, poivre']),
+    line(0.3, 0.34, 'H'),
+    line(0.5, 0.2, 'Préparation', 0.045),
+    ...column(0.45, 0.26, ['Mélangez la farine et les œufs.', 'Salez, poivrez et', 'servez.']),
+    line(0.2, 0.36, 'ASTUCES'),
+    line(0.06, 0.4, 'Les œufs se cassent plus facilement sur un plan de travail.'),
+    line(0.06, 0.43, 'Battez-les à part.'),
+  )
+  expect(draft.ingredients).toEqual(['200 g de farine', '3 œufs', 'sel', 'poivre'])
+  expect(draft.steps?.join(' ')).toBe('Mélangez la farine et les œufs. Salez, poivrez et servez.')
 })

@@ -39,13 +39,14 @@ export async function readPhotos(
       pages,
     )
     // Après avoir retrouvé leur place : la photo garde ses mots mal lus.
-    const texts = fixSpelling(
-      [...draft.ingredients, ...draft.steps].map(({ text }) => text),
+    const [title = '', ...texts] = fixSpelling(
+      [draft.title, ...[...draft.ingredients, ...draft.steps].map(({ text }) => text)],
       isWord,
     )
     const count = draft.ingredients.length
     return {
       ...draft,
+      title,
       scans,
       // Une lecture peut se tromper de mot : un produit inconnu est à corriger.
       ingredients: texts.slice(0, count).map((text, index) => ({
