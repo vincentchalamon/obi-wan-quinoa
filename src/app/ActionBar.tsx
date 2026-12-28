@@ -5,7 +5,7 @@ import { TimerDock } from '../cooking/TimerDock'
 export function ActionBar({ children }: { children?: ReactNode }) {
   return (
     <div className="sticky bottom-0 z-10">
-      <div className="rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) not-empty:shadow-panel">
+      <div className="rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) not-empty:shadow-panel not-empty:[view-transition-name:dock]">
         <TimerDock />
       </div>
       {children && (

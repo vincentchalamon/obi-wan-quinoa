@@ -21,7 +21,10 @@ export function importLoader() {
 }
 
 export function ImportPage() {
-  const current = importing.use()
+  const latest = importing.use()
+  // Terminé ou abandonné, l'import reste affiché : la page glisserait vide.
+  const [current, setCurrent] = useState(latest)
+  if (latest && latest !== current) setCurrent(latest)
   const leaving = useLeaving('/', () => importing.get()?.status === 'READY')
 
   function leave() {
@@ -52,7 +55,7 @@ function Status({ current, onLeave }: StatusProps) {
       return (
         <Message title="Vous avez déjà cette recette" onClose={onLeave}>
           <p>{findRecipe(current.id)?.title}</p>
-          <Link to={`/recipes/${current.id}`} replace state={state} className={MAIN}>
+          <Link to={`/recipes/${current.id}`} replace viewTransition state={state} className={MAIN}>
             Voir la recette
           </Link>
         </Message>
@@ -154,13 +157,13 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
     isSaving.current = true
     try {
       const id = await saveDraft(draft)
-      await navigate(`/recipes/${id}`, { replace: true, state })
+      await navigate(`/recipes/${id}`, { replace: true, state, viewTransition: true })
       closeImport()
     } catch (error) {
       console.error(error)
       setFailed(true)
+      isSaving.current = false
     }
-    isSaving.current = false
   }
 
   const failure = hasFailed && (

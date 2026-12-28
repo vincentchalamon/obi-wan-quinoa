@@ -43,7 +43,7 @@ Passage d'une page à l'autre :
 
 - Sur téléphone, la page arrive de la droite et repart à droite. Le panneau des minuteurs reste en place. Sur grand écran, rien ne glisse.
 - Rien ne glisse d'une recette à l'autre en mode cuisine : ce geste y change d'étape.
-- Un nouveau lien vers une page porte `viewTransition`. Jamais une navigation qui reste sur la même page (filtres, portions).
+- Un nouveau lien, ou un `navigate`, vers une page porte `viewTransition`. Jamais une navigation qui reste sur la même page (filtres, portions).
 - Si le téléphone demande moins d'animations, il n'y en a aucune.
 
 Recettes en cours :
