@@ -1,0 +1,26 @@
+import type { RecipeQuery } from '../api/types'
+import { ALLERGEN_LABELS, DIET_LABELS, TYPE_LABELS } from './labels'
+
+/**
+ * Ce que l'utilisateur taperait lui-même : "recette végétarienne ramen sans gluten". Saison, durée et calories n'y sont
+ * pas : un moteur de recherche les comprend mal.
+ */
+export function toWebSearch({ search, types, diets, excludedAllergens }: RecipeQuery): string {
+  const [type, ...otherTypes] = types
+  return [
+    'recette',
+    diets.includes('VEGAN') ? 'vegan' : 'végétarienne',
+    search,
+    // Entrée ou dessert : une page ne dit pas les deux.
+    type && otherTypes.length === 0 ? TYPE_LABELS[type] : '',
+    ...diets.filter((diet) => diet !== 'VEGAN' && diet !== 'VEGETARIAN').map((diet) => DIET_LABELS[diet]),
+    ...excludedAllergens.map((allergen) => `sans ${ALLERGEN_LABELS[allergen]}`),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+}
+
+/** Pour une recette, ce moteur montre la photo, la note et la durée. */
+export const toWebLink = (query: RecipeQuery) =>
+  `https://www.google.com/search?${new URLSearchParams({ q: toWebSearch(query), hl: 'fr' })}`

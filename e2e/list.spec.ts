@@ -43,12 +43,37 @@ test("la recherche filtre pendant la frappe et se garde dans l'adresse", async (
   await expect(cards(page)).toHaveText(['Verrine chocolat framboise'])
 })
 
-test('aucun résultat : un bouton efface tout', async ({ page }) => {
-  await page.goto('/?q=licorne&type=SAUCE')
-  await expect(page.getByText('Aucune recette ne correspond')).toBeVisible()
+test('aucun résultat : la recherche continue sur Internet', async ({ page, context }) => {
+  await context.route('https://www.google.com/**', (route) => route.fulfill({ body: 'Résultats' }))
+  await page.goto('/?q=licorne&type=SAUCE&diet=GLUTEN_FREE')
+  await expect(page.getByText('Aucune recette ne correspond à "licorne".')).toBeVisible()
+  // Les filtres n'y sont pour rien.
+  await expect(page.getByRole('button', { name: /sans filtre|Effacer/ })).toBeHidden()
+
+  const popup = page.waitForEvent('popup')
+  await page.getByRole('link', { name: 'Chercher sur Internet' }).click()
+  const { searchParams } = new URL((await popup).url())
+  expect(searchParams.get('q')).toBe('recette végétarienne licorne sauce sans gluten')
+  // De retour, la recherche est toujours là.
+  await expect(search(page)).toHaveValue('licorne')
+})
+
+test('aucun résultat : les recettes cachées par les filtres passent avant Internet', async ({ page }) => {
+  await page.goto('/?q=houmous&type=DESSERT')
+  await expect(page.getByText('Aucune recette ne correspond à "houmous" avec ces filtres.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Chercher sur Internet' })).toBeVisible()
+  await page.getByRole('button', { name: 'Voir 1 recette sans filtre' }).click()
+  await expect(cards(page)).toHaveText(['Houmous'])
+  await expect(search(page)).toHaveValue('houmous')
+  await expect(page).toHaveURL('/?q=houmous')
+})
+
+test('aucun résultat sans texte : rien à chercher sur Internet', async ({ page }) => {
+  await page.goto('/?mine=true')
+  await expect(page.getByText('Aucune recette ne correspond à ces filtres.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Chercher sur Internet' })).toBeHidden()
   await page.getByRole('button', { name: 'Effacer les filtres' }).click()
   await expect(cards(page).first()).toBeVisible()
-  await expect(search(page)).toHaveValue('')
   await expect(page).toHaveURL('/')
 })
 
@@ -289,6 +314,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     await scrollToEnd(page)
     expect((await new AxeBuilder({ page }).analyze()).violations, 'barre collée').toEqual([])
+    await page.goto('/?q=houmous&type=DESSERT')
+    await expect(page.getByRole('link', { name: 'Chercher sur Internet' })).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations, 'aucun résultat').toEqual([])
     await page.getByRole('button', { name: 'Filtres' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await settle(page)

@@ -6,7 +6,7 @@ import { Choice } from '../app/Choice'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
-import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle, toSearchParams } from './query'
+import { CALORIES, clearFilters, DURATIONS, describeMaxDuration, toggle, toSearchParams } from './query'
 import { Scale } from './Scale'
 
 type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClose: () => void }
@@ -20,8 +20,7 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
   const hasMine = mine.use().length > 0
-  // La recherche n'est pas un filtre du panneau : elle reste.
-  const none = { ...parseQuery(new URLSearchParams()), search: query.search }
+  const none = clearFilters(query)
   const canClear = [query, draft].some(
     (other) => String(toSearchParams(other)) !== String(toSearchParams(none)),
   )
