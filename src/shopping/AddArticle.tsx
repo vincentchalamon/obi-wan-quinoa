@@ -30,7 +30,7 @@ export function AddArticle() {
         type="button"
         aria-label="Ajouter des articles"
         onClick={() => setOpen(true)}
-        className="absolute right-4 bottom-full mb-4 flex size-14 items-center justify-center rounded-full bg-sun text-ink shadow-float"
+        className="flex size-14 items-center justify-center rounded-full bg-sun text-ink shadow-float"
       >
         <svg
           aria-hidden="true"

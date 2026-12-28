@@ -5,16 +5,16 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
 }
 
-/** Bouton rond, après deux écrans de défilement. */
-export function BackToTop() {
+/** Bouton rond, après `screens` écrans de défilement. */
+export function BackToTop({ screens }: { screens: number }) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 2 * window.innerHeight)
+    const update = () => setVisible(window.scrollY > screens * window.innerHeight)
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
-  }, [])
+  }, [screens])
 
   if (!visible) return null
 
@@ -26,7 +26,7 @@ export function BackToTop() {
         scrollToTop()
         document.querySelector('h1')?.focus({ preventScroll: true })
       }}
-      className="absolute right-4 bottom-full mb-4 flex size-14 items-center justify-center rounded-full bg-accent text-ground shadow-float"
+      className="flex size-14 items-center justify-center rounded-full bg-accent text-ground shadow-float"
     >
       <svg
         aria-hidden="true"

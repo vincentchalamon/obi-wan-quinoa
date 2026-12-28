@@ -79,6 +79,20 @@ test('cocher ne déplace rien, puis la prochaine visite ne montre que le reste',
   await expect(article(page, 'lait')).toBeChecked()
 })
 
+test('une longue liste a un retour en haut, à côté du "+"', async ({ page }) => {
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 0, height: 400 })
+  await addBoth(page)
+  const up = button(page, 'Revenir en haut')
+  await expect(up).toBeHidden()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(up).toBeVisible()
+  const [left, right] = [await up.boundingBox(), await button(page, 'Ajouter des articles').boundingBox()]
+  expect(left?.y).toBe(right?.y)
+  expect((left?.x ?? 0) + (left?.width ?? 0)).toBeLessThan(right?.x ?? 0)
+  await up.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+})
+
 test('ajouter des articles : un par ligne, quantités lues', async ({ page }) => {
   await addBoth(page)
   const plus = button(page, 'Ajouter des articles')
