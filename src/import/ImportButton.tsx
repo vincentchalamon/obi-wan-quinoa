@@ -9,7 +9,7 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
   const [choosing, setChoosing] = useState(false)
   const navigate = useNavigate()
 
-  const start = () => navigate('/import', { state: { fromParent: true } })
+  const start = () => navigate('/import', { state: { fromParent: true }, viewTransition: true })
   // Un seul import à la fois : celui qui attend d'être enregistré passe d'abord.
   const open = () => (importing.get()?.status === 'READY' ? start() : setChoosing(true))
 

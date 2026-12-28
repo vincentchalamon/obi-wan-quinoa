@@ -14,6 +14,7 @@ export function PendingImport() {
       </p>
       <Link
         to="/import"
+        viewTransition
         state={{ fromParent: true }}
         className="flex min-h-11 items-center rounded-full bg-accent px-5 font-bold text-ground"
       >
