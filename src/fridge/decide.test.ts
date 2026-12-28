@@ -89,8 +89,22 @@ test.each([
   expect(readUseBy([line(text)], TODAY)).toBe(date)
 })
 
-test('la date peut être sur une autre ligne', () => {
-  expect(readUseBy([line("À consommer jusqu'au"), line('LOT 4512 30/12/26 14:32')], TODAY)).toBe('2026-12-30')
+test.each([
+  [['30/12/26 14:32'], '2026-12-30'],
+  [['30/12/26', '30/12/26'], '2026-12-30'],
+  // Peut-être une autre date que la limite.
+  [['LOT 4512 30/12/26 14:32'], undefined],
+  [['Emballé le 20/12/26', '30/12/26'], '2026-12-30'],
+  [['20/12/26', '30/12/26'], undefined],
+  [['20/12/26'], undefined],
+])('date sur une autre ligne que "jusqu\'au" : %s', (others, date) => {
+  expect(readUseBy([line("À consommer jusqu'au"), ...others.map((text) => line(text))], TODAY)).toBe(date)
+})
+
+test('la date qui suit "jusqu\'au" passe avant les autres', () => {
+  const lines = [line('Emballé le 20/12/26'), line("À consommer jusqu'au 30/12/26 LOT 12"), line('28/12/26')]
+  expect(readUseBy(lines, TODAY)).toBe('2026-12-30')
+  expect(readUseBy([line("jusqu'au : voir couvercle. Emballé le 29/12/26")], TODAY)).toBeUndefined()
 })
 
 test('une date proche est rappelée, une date lointaine non', () => {

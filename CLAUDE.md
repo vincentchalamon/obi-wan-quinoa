@@ -50,7 +50,7 @@ Aucun résultat :
 - Une ou plusieurs photos, un à trois produits par photo : les conseils le disent avant la première. Pendant la recherche, un anneau et l'étape en cours.
 - Sûr : le nom s'affiche, et se corrige d'un geste. Dans le doute : jusqu'à trois réponses à toucher, puis "Autre...". Rien de reconnu : la cause (sombre, flou, code-barres illisible, trop de produits, étiquette cachée) et "Reprendre la photo".
 - Un produit mal nommé fausse les recettes : mieux vaut demander que se tromper.
-- Date limite ("à consommer jusqu'au") : lue, jamais devinée, montrée à trois jours ou moins, en petit. "À consommer de préférence" n'en est pas une.
+- Date limite ("à consommer jusqu'au") : lue, jamais devinée (une date de lot ou d'emballage est ignorée), montrée à trois jours ou moins, en petit. "À consommer de préférence" n'en est pas une.
 - Pas de quantités : une photo ne les donne pas.
 - Les produits sont gardés 4 h, sans les photos.
 - "Voir les recettes" ouvre la liste, celles qui utilisent le plus de produits d'abord. Les produits y sont une puce, pas un filtre : "Effacer" les garde. Aucune recette : la recherche sur Internet, avec trois produits.

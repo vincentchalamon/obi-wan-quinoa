@@ -4,7 +4,11 @@ let knowledge: Promise<Knowledge> | undefined
 
 /** Les 116 produits à comparer (voir README.md). Chargés à la première photo : ils ne servent qu'ici. */
 export function getKnowledge(): Promise<Knowledge> {
-  knowledge ??= load()
+  knowledge ??= load().catch((error) => {
+    // La photo suivante réessaie.
+    knowledge = undefined
+    throw error
+  })
   return knowledge
 }
 

@@ -88,7 +88,7 @@ async function run(added: Job[]) {
 }
 
 async function analyse({ file, target, whole }: Job) {
-  const knowledge = getKnowledge()
+  const knowledge = await getKnowledge()
   const photo = await drawPhoto(file)
   const foods = await look(toBase64(photo), !!whole, (progress) => {
     const current = looking.get()
@@ -101,7 +101,7 @@ async function analyse({ file, target, whole }: Job) {
   }))
   if (target) {
     const [largest] = found.sort((a, b) => b.size - a.size)
-    if (largest) complete(target, largest.view, largest.thumbnail, await knowledge)
+    if (largest) complete(target, largest.view, largest.thumbnail, knowledge)
     return
   }
   last = { id: crypto.randomUUID(), file }
@@ -109,7 +109,7 @@ async function analyse({ file, target, whole }: Job) {
   for (const { view, thumbnail } of found) {
     const id = crypto.randomUUID()
     pictures.set(id, { thumbnail, views: [view] })
-    items.push({ id, photo: last.id, ...answer([view], await knowledge) })
+    items.push({ id, photo: last.id, ...answer([view], knowledge) })
   }
   change([...items, ...fridge.get().items.filter((item) => !whole || item.photo !== whole)])
 }

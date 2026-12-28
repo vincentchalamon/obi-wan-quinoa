@@ -119,25 +119,36 @@ function findAdvice({ light, sharpness, hasBadCode, others }: View): Advice {
 
 const DAY = 24 * 60 * 60 * 1000
 
+/** Une autre date que la limite : lot, fabrication, emballage. */
+const OTHER_DATE = /\blot\b|fabri|emball|condition|produit le|congel/
+
 /**
  * "À consommer jusqu'au 29/12/26", ou "29/12" : un produit frais n'écrit pas toujours l'année. "De préférence avant"
- * n'est pas une limite. Une date douteuse est ignorée. Répond "2026-12-29".
+ * n'est pas une limite. Écrite sur une autre ligne, la date doit être la seule, et à venir. Répond "2026-12-29".
  */
 export function readUseBy(lines: View['lines'], today: Date): string | undefined {
-  const text = normalize(lines.map(({ text }) => text).join(' ; '))
+  const texts = lines.map(({ text }) => normalize(text))
+  const text = texts.join(' ; ')
   if (!/jusqu.{0,2}au\b/.test(text) || /preference/.test(text)) return undefined
-  const full = [...text.matchAll(/(?:^|\D)(\d{2})[/. -](\d{2})[/. -](?:20)?(\d{2})(?!\d)/g)].map(
-    ([, day, month, year]) => toDate(2000 + Number(year), Number(month), Number(day)),
-  )
-  const short = /jusqu.{0,2}au\D{0,12}(\d{2})[/. -](\d{2})(?![\d/.-])/.exec(text)
-  // Fin décembre, "02/01" est dans quelques jours, pas il y a un an.
-  const years = [-1, 0, 1].map((shift) => today.getFullYear() + shift)
-  const near = short ? years.map((year) => toDate(year, Number(short[2]), Number(short[1]))) : []
   const distance = (date: Date) => Math.abs(date.getTime() - today.getTime())
-  const [date] = [...full, ...near.sort((a, b) => distance(a ?? today) - distance(b ?? today))].filter(
-    (date) => date && distance(date) < 90 * DAY,
-  )
-  return date && toIso(date)
+  const isNear = (date?: Date) => !!date && distance(date) < 90 * DAY
+
+  const limit = /jusqu.{0,2}au[^\da-z]{0,6}(\d{2})[/. -](\d{2})(?:[/. -](?:20)?(\d{2}))?(?![\d/])/
+  const next = texts.map((text) => limit.exec(text)).find(Boolean)
+  if (next) {
+    const [, day, month, year] = next
+    // Fin décembre, "02/01" est dans quelques jours, pas il y a un an.
+    const years = year ? [2000 + Number(year)] : [-1, 0, 1].map((shift) => today.getFullYear() + shift)
+    const date = years.map((year) => toDate(year, Number(month), Number(day))).find(isNear)
+    return date && toIso(date)
+  }
+  const dates = texts
+    .filter((text) => !OTHER_DATE.test(text))
+    .flatMap((text) => [...text.matchAll(/(?:^|\D)(\d{2})[/. -](\d{2})[/. -](?:20)?(\d{2})(?!\d)/g)])
+    .map(([, day, month, year]) => toDate(2000 + Number(year), Number(month), Number(day)))
+  const found = new Set(dates.flatMap((date) => (date ? [toIso(date)] : [])))
+  const [date] = dates
+  return found.size === 1 && date && isNear(date) && toIso(date) >= toIso(today) ? toIso(date) : undefined
 }
 
 /** Rien pour un 31 février. */

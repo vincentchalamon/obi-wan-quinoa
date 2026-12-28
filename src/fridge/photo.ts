@@ -23,7 +23,8 @@ export function drawThumbnail(photo: HTMLCanvasElement, [left, top, width, heigh
   const scale = THUMBNAIL / side
   context.rect(0, 0, THUMBNAIL, THUMBNAIL)
   context.rect((left - x) * scale, (top - y) * scale, width * scale, height * scale)
-  context.fillStyle = 'rgb(0 0 0 / 0.65)'
+  context.globalAlpha = 0.65
+  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-ink')
   context.fill('evenodd')
   return thumbnail.toDataURL('image/jpeg', 0.8)
 }
