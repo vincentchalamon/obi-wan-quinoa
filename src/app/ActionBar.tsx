@@ -9,7 +9,7 @@ export function ActionBar({ children }: { children?: ReactNode }) {
         <TimerDock />
       </div>
       {children && (
-        <div className="flex flex-wrap gap-3 border-line border-t bg-surface px-4 pt-3 pb-[calc(var(--safe-bottom)+1rem)] md:justify-end md:px-16">
+        <div className="flex flex-wrap items-center gap-3 border-line border-t bg-surface px-4 pt-3 pb-[calc(var(--safe-bottom)+1rem)] md:justify-end md:px-16">
           {children}
         </div>
       )}
