@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { isNative } from '../app/native'
 import { PageHeader } from '../app/PageHeader'
 import { isAndroid, isInstalled, isIPhone, isPwa } from '../app/pwa'
 import { Segmented } from '../app/Segmented'
+import { engine as fridgeEngine } from '../fridge/engine'
 import { formatQuantity, formatTemperature, type UnitSystem } from '../recipe/quantity'
 import { type Engine, settings, type Theme } from './settings'
 
@@ -31,14 +34,18 @@ const ENGINES: { value: Engine; label: string; hint: string }[] = [
 
 const REPOSITORY = 'https://github.com/vincentchalamon/obi-wan-quinoa'
 
+const FRIDGE = 'Prenez vos produits en photo, et voyez quoi cuisiner.'
+
 const LICENSES = [
   { label: 'Logiciel libre, licence AGPL-3.0', href: `${REPOSITORY}/blob/main/LICENSE` },
   { label: 'Recettes : CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr' },
+  { label: 'Codes-barres : Open Food Facts, ODbL', href: 'https://world.openfoodfacts.org/terms-of-use' },
   { label: 'Code source', href: REPOSITORY },
 ]
 
 export function SettingsPage() {
-  const { units, theme, shopping, engine } = settings.use()
+  const { units, theme, shopping, fridge, engine } = settings.use()
+  const { isAvailable, isReady, size } = fridgeEngine.use()
 
   return (
     <>
@@ -52,6 +59,30 @@ export function SettingsPage() {
               checked={shopping}
               onChange={() => settings.set({ shopping: !shopping })}
             />
+            {isAvailable ? (
+              <Feature
+                label="Dans mon frigo"
+                hint={`${FRIDGE}${isReady ? '' : ` ${Math.round(size / 1_000_000)} Mo à télécharger.`}`}
+                checked={fridge}
+                onChange={() => settings.set({ fridge: !fridge })}
+              />
+            ) : (
+              <Feature
+                label="Dans mon frigo"
+                hint={`${FRIDGE} ${isNative ? 'Pas sur ce téléphone : il faut au moins 6 Go de mémoire.' : "Seulement dans l'application Android."}`}
+                checked={false}
+              />
+            )}
+            {isAvailable && fridge && (
+              <Link
+                to="/fridge"
+                viewTransition
+                state={{ fromParent: true }}
+                className="flex min-h-11 items-center self-start font-bold text-accent underline underline-offset-4"
+              >
+                Ouvrir "Dans mon frigo"
+              </Link>
+            )}
           </Group>
           <Group title="Unités de mesure">
             {UNITS.map(({ value, label }) => (
@@ -150,7 +181,13 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-type FeatureProps = { label: string; hint: string; checked: boolean; onChange: () => void }
+type FeatureProps = {
+  label: string
+  hint: string
+  checked: boolean
+  /** Absent : elle n'existe pas ici, et le texte dit pourquoi. */
+  onChange?: () => void
+}
 
 /** Interrupteur. La position du curseur dit l'état, pas seulement la couleur. */
 function Feature({ label, hint, checked, onChange }: FeatureProps) {
@@ -165,12 +202,13 @@ function Feature({ label, hint, checked, onChange }: FeatureProps) {
         role="switch"
         checked={checked}
         aria-checked={checked}
+        disabled={!onChange}
         onChange={onChange}
-        className="peer absolute inset-0 cursor-pointer opacity-0"
+        className="peer absolute inset-0 cursor-pointer opacity-0 disabled:cursor-default"
       />
       <span
         aria-hidden="true"
-        className="flex h-8 w-14 shrink-0 items-center rounded-full border-2 border-control bg-field px-1 text-control peer-checked:justify-end peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ground"
+        className="flex h-8 w-14 shrink-0 items-center rounded-full border-2 border-control bg-field px-1 text-control peer-checked:justify-end peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ground peer-disabled:opacity-45"
       >
         <span className="size-5 rounded-full bg-current" />
       </span>

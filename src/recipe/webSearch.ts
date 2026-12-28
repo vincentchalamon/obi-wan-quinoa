@@ -4,14 +4,15 @@ import { ALLERGEN_LABELS, DIET_LABELS, TYPE_LABELS } from './labels'
 
 /**
  * Ce que l'utilisateur taperait lui-même : "recette végétarienne ramen sans gluten". Saison, durée et calories n'y sont
- * pas : un moteur de recherche les comprend mal.
+ * pas : un moteur de recherche les comprend mal. Du frigo, trois produits : aucune page ne les aurait tous.
  */
-export function toWebSearch({ search, types, diets, excludedAllergens }: RecipeQuery): string {
+export function toWebSearch({ search, foods, types, diets, excludedAllergens }: RecipeQuery): string {
   const [type, ...otherTypes] = types
   return [
     'recette',
     diets.includes('VEGAN') ? 'vegan' : 'végétarienne',
     search,
+    ...foods.slice(0, 3),
     // Entrée ou dessert : une page ne dit pas les deux.
     type && otherTypes.length === 0 ? TYPE_LABELS[type] : '',
     ...diets.filter((diet) => diet !== 'VEGAN' && diet !== 'VEGETARIAN').map((diet) => DIET_LABELS[diet]),

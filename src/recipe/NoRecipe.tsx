@@ -12,10 +12,11 @@ type Props = { query: RecipeQuery; onChange: (query: RecipeQuery) => void }
 
 /** Rien dans l'application : d'abord ce que les filtres cachent, sinon Internet. */
 export function NoRecipe({ query, onChange }: Props) {
-  const { search } = query
+  const { search, foods } = query
   const hidden = countRecipes(clearFilters(query))
+  const wanted = [search && `"${search}"`, foods.length > 0 && 'vos produits'].filter(Boolean).join(' et à ')
 
-  if (!search)
+  if (!wanted)
     return (
       <Message text="Aucune recette ne correspond à ces filtres.">
         <button type="button" onClick={() => onChange(clearFilters(query))} className={MAIN}>
@@ -26,7 +27,7 @@ export function NoRecipe({ query, onChange }: Props) {
     )
   if (hidden > 0)
     return (
-      <Message text={`Aucune recette ne correspond à "${search}" avec ces filtres.`}>
+      <Message text={`Aucune recette ne correspond à ${wanted} avec ces filtres.`}>
         <button type="button" onClick={() => onChange(clearFilters(query))} className={MAIN}>
           {hidden > 1 ? `Voir ${hidden} recettes sans filtre` : 'Voir 1 recette sans filtre'}
         </button>
@@ -34,7 +35,7 @@ export function NoRecipe({ query, onChange }: Props) {
       </Message>
     )
   return (
-    <Message text={`Aucune recette ne correspond à "${search}".`}>
+    <Message text={`Aucune recette ne correspond à ${wanted}.`}>
       <WebLink query={query} className={MAIN} />
       <ImportButton />
     </Message>

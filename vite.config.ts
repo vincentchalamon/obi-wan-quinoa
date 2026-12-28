@@ -23,8 +23,8 @@ export default defineConfig(({ mode }) => {
   }
 })
 
-/** De quoi lire une photo : 20 Mo, que tout le monde n'utilise pas. */
-const isLarge = (name: string) => /\.(?:onnx|wasm)$/.test(name)
+/** De quoi lire une photo : 20 Mo, que tout le monde n'utilise pas. Et ce que seul l'APK utilise (`src/fridge/`). */
+const isLarge = (name: string) => /\.(?:onnx|wasm|txt)$|\/(?:vectors|codes)-/.test(name)
 
 /** Ajoute au build le service worker, avec la liste des fichiers, et la page 404 de GitHub Pages. */
 function pwa(): Plugin {

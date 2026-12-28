@@ -3,7 +3,7 @@ import type { RecipeSummary } from '../api/types'
 import { toBlocks } from './blocks'
 
 /** Une lettre par recette, en majuscule si elle est recommandée. */
-const layout = (letters: string) =>
+const layout = (letters: string, isRanked = false) =>
   toBlocks(
     [...letters].map(
       (id): RecipeSummary => ({
@@ -11,9 +11,11 @@ const layout = (letters: string) =>
         title: id,
         type: 'DESSERT',
         calories: 100,
+        ingredients: [],
         recommended: id !== id.toLowerCase(),
       }),
     ),
+    isRanked,
   ).map(({ before, featured, after }) =>
     [before, [featured], after].map((recipes) => recipes.map(({ id }) => id).join('')).join('|'),
   )
@@ -21,6 +23,10 @@ const layout = (letters: string) =>
 test('la grande recette est la première recommandée, sinon la première', () => {
   expect(layout('abcde')).toEqual(['|a|bcde'])
   expect(layout('abCDe')).toEqual(['|C|abDe'])
+})
+
+test('recettes triées : la grande est la première, recommandée ou non', () => {
+  expect(layout('abCDe', true)).toEqual(['|a|bCDe'])
 })
 
 test('sa place alterne', () => {

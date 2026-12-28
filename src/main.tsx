@@ -10,6 +10,7 @@ import { prune } from './cooking/cooking'
 import { setUpNotifications } from './cooking/notifications'
 import { keepOpenRecipe, openStep } from './cooking/openStep'
 import { cook } from './cooking/state'
+import { setUpFridge } from './fridge/engine'
 import { setUpShare } from './import/share'
 import { loadDraft, receiveText } from './import/state'
 import { setUpVoice } from './recipe/voice'
@@ -22,6 +23,7 @@ if (!root) throw new Error('#root est absent de index.html')
 followTheme()
 setUpNative()
 setUpVoice()
+setUpFridge()
 setUpPwa()
 
 cook(prune)

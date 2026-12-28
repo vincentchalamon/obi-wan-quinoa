@@ -16,6 +16,12 @@ test('les filtres qui se cherchent suivent', () => {
   )
 })
 
+test('trois produits du frigo au plus', () => {
+  expect(search('with=papaye&with=kiwi&with=melon&with=beurre&diet=VEGAN')).toBe(
+    'recette vegan papaye kiwi melon',
+  )
+})
+
 test('un choix entre deux types, une saison ou une durée ne se cherchent pas', () => {
   expect(search('q=riz&type=DESSERT&type=SNACK&season=WINTER&maxDuration=30&maxCalories=300')).toBe(
     'recette végétarienne riz',
