@@ -17,6 +17,7 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
   return (
     <Link
       to={to}
+      viewTransition
       onClick={useBack()}
       className="flex min-h-11 min-w-0 items-center self-start font-semibold hover:underline"
     >

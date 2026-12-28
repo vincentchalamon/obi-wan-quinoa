@@ -21,7 +21,7 @@ export function Layout() {
         {cookable && <BackToTop />}
         {onShopping && <AddArticle />}
         <div
-          className={`peer not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
+          className={`peer not-empty:[view-transition-name:dock] not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
         >
           <TimerDock recipeId={id} />
         </div>

@@ -36,6 +36,13 @@ Navigation :
 - Sur une recette, un en-tête apparaît quand le titre est sorti de l'écran : flèche de retour et titre, qui n'est pas un lien. "Mode cuisine" est toujours visible : en bas sur téléphone, en haut sur grand écran.
 - Du mode cuisine, le titre et le retour du téléphone ramènent en haut de la fiche. La liste complète des ingrédients est là : chaque étape montre déjà les siens.
 
+Passage d'une page à l'autre :
+
+- Sur téléphone, la page arrive de la droite et repart à droite. Le panneau des minuteurs reste en place. Sur grand écran, rien ne glisse.
+- Rien ne glisse d'une recette à l'autre en mode cuisine : ce geste y change d'étape.
+- Un nouveau lien vers une page porte `viewTransition`. Jamais une navigation qui reste sur la même page (filtres, portions).
+- Si le téléphone demande moins d'animations, il n'y en a aucune.
+
 Recettes en cours :
 
 - Une recette est en cours dès une étape passée ou un minuteur lancé, jusqu'à "Terminer", "Abandonner" ou 12 h sans y toucher.

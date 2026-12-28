@@ -48,7 +48,7 @@ export function PageHeader({ title, documentTitle = title, home, hideMenu }: Pro
 /** Sur téléphone : vers l'écran précédent, ou la liste s'il n'y en a pas. La flèche est à la place du menu. */
 function Back() {
   return (
-    <Link to="/" onClick={useBack()} className="flex min-w-0 items-center gap-1.5 md:hidden">
+    <Link to="/" viewTransition onClick={useBack()} className="flex min-w-0 items-center gap-1.5 md:hidden">
       <span className="-ml-2.5 flex size-11 shrink-0 items-center justify-center">
         <BackArrow />
       </span>

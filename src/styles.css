@@ -197,6 +197,86 @@
   }
 }
 
+/*
+ * Changement de page (`viewTransition` des liens, sens dans `transitions.ts`) : sur téléphone, la page arrive de
+ * la droite, au-dessus de l'ancienne, et repart à droite. Sur grand écran, elle change sans glisser. Les
+ * minuteurs (`dock`) ne glissent pas avec elle.
+ */
+::view-transition {
+  background: var(--color-ink);
+}
+
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-page);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  /* Le menu touché s'en va pendant que la page arrive. */
+  ::view-transition-old(menu) {
+    animation: menu-leave 280ms var(--ease-page) both;
+  }
+
+  :root[data-motion="forward"] {
+    &::view-transition-old(root) {
+      animation: page-under 280ms var(--ease-page) both;
+    }
+
+    &::view-transition-new(root) {
+      animation: page-enter 280ms var(--ease-page) both;
+    }
+  }
+
+  :root[data-motion="back"] {
+    &::view-transition-old(root) {
+      z-index: 1;
+      animation: page-leave 280ms var(--ease-page) both;
+    }
+
+    &::view-transition-new(root) {
+      animation: page-return 280ms var(--ease-page) both;
+    }
+  }
+}
+
+@keyframes page-enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes page-leave {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes page-under {
+  to {
+    transform: translateX(-25%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes page-return {
+  from {
+    transform: translateX(-25%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes menu-leave {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
 /* Une recette sur papier ou en PDF : toujours en clair, et peu d'encre. Le reste est en variantes `print:`. */
 @page {
   size: A4;
@@ -233,5 +313,11 @@
     animation: none;
     transition: none;
     scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

@@ -17,6 +17,8 @@ export function cookLink(from: Location, recipeId: string) {
     to: { pathname: page, search: isCooking || isRecipe ? from.search : '' },
     // Passer d'une recette à l'autre ne s'empile pas : le bouton retour quitte le mode cuisine.
     replace: from.pathname.endsWith('/cook'),
+    // D'une recette à l'autre en mode cuisine, rien ne glisse : ce geste veut déjà dire "étape suivante".
+    viewTransition: !from.pathname.endsWith('/cook'),
     state: isCooking ? from.state : { fromParent: isRecipe },
   }
 }

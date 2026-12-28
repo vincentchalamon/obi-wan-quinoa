@@ -30,7 +30,11 @@ export function FavoritesPage() {
         ) : (
           <div className="flex flex-col items-start gap-5 text-lg">
             <p>Aucun favori pour l'instant. Touchez l'étoile d'une recette pour la garder ici.</p>
-            <Link to="/" className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink">
+            <Link
+              to="/"
+              viewTransition
+              className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink"
+            >
               Voir les recettes
             </Link>
           </div>
@@ -47,6 +51,7 @@ function FavoriteRow({ recipe }: { recipe: Recipe }) {
     <li className="flex flex-wrap items-center gap-3.5">
       <Link
         to={`/recipes/${id}`}
+        viewTransition
         state={{ fromParent: true, fromFavorites: true }}
         className="group flex min-w-0 flex-1 items-center gap-3.5"
       >

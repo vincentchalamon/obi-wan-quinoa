@@ -232,6 +232,7 @@ test("au retour d'une fiche, la position est retrouvée", async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title ?? '')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   await page.goBack()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('On cuisine quoi ?')
   await expect(last).toBeInViewport()
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(2)
 })

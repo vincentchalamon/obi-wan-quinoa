@@ -74,7 +74,11 @@ export function ShoppingPage() {
               Votre liste est vide. Ouvrez une recette, puis touchez "Ajouter aux courses". Pour le reste,
               touchez "+".
             </p>
-            <Link to="/" className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink">
+            <Link
+              to="/"
+              viewTransition
+              className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink"
+            >
               Voir les recettes
             </Link>
           </div>
@@ -301,6 +305,7 @@ function ShoppingRecipe({ recipe, servings }: { recipe: Recipe; servings: number
     <li className="flex flex-wrap items-center justify-end gap-x-3.5 gap-y-2">
       <Link
         to={`/recipes/${id}?servings=${servings}`}
+        viewTransition
         state={{ fromParent: true, fromShopping: true }}
         className={`group flex min-w-0 flex-[1_1_12rem] items-center gap-3.5 ${gone ? 'text-muted' : ''}`}
       >
