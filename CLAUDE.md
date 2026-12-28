@@ -6,6 +6,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 
 - Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
+- Recherche dictée, dans l'APK seulement : sur iPhone, la dictée d'une page installée échoue, et le clavier a déjà son micro.
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
@@ -28,6 +29,13 @@ Filtres :
 - L'écran glisse depuis la droite. Sa flèche, comme le retour du téléphone, le ferme sans rien changer.
 - "Effacer" s'applique aussitôt et ferme l'écran. La recherche écrite est gardée. Il est grisé quand il n'y a rien à effacer.
 - Durée et calories : un curseur qui suit le doigt, tous les crans visibles.
+
+Recherche dictée :
+
+- Un appui sur le micro, puis on parle : les mots s'écrivent, la liste suit, l'écoute s'arrête au silence. Pas d'appui maintenu : la demande d'autorisation d'Android le couperait.
+- Une phrase entière marche : `spoken.ts` retire les mots inutiles, et le champ montre ce qui est cherché.
+- Hors connexion de préférence. Sans le français sur le téléphone, son service vocal passe par Internet.
+- Sans service vocal, pas de micro. Un échec dit quoi faire, et rend la recherche d'avant.
 
 Navigation :
 
@@ -127,7 +135,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts` et `src/import/page.ts`.
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts` et `src/recipe/voice.ts` (`VoicePlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko.

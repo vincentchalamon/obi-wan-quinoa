@@ -47,9 +47,11 @@ export function RecipeListPage() {
         ref={bar}
         className="sticky top-(--safe-top) z-10 bg-brand text-white shadow-[0_1px_0_var(--color-brand),0_-1px_0_var(--color-brand)]"
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 md:px-16">
+        <div className="mx-auto flex max-w-7xl items-start gap-2 px-4 py-2 md:px-16">
           <div className="relative min-w-0 grow md:max-w-125">
-            {stuck && <MenuButton className="absolute top-0.5 -left-0.5 pl-2 text-accent [&_svg]:size-5.5" />}
+            {stuck && (
+              <MenuButton className="absolute top-0.5 -left-0.5 z-1 pl-2 text-accent [&_svg]:size-5.5" />
+            )}
             <SearchField value={query.search} onSearch={(search) => change({ search })} hasMenu={stuck} />
           </div>
           <FilterButton count={count} onClick={() => setFiltering(true)} />
