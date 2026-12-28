@@ -27,6 +27,21 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Une recette introuvable se cherche sur Internet, avec Google ou DuckDuckGo. Sur Android, elle s'ouvre et s'importe sans quitter l'application.
 - Import de ses propres recettes. Sur Android, depuis un site : Partager, puis Obi-Wan Quinoa. Partout, depuis un PDF, par exemple une page web imprimée, ou depuis la photo d'une page de livre, lue sur l'appareil sans rien envoyer. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
 
+## Fiabilité de l'import
+
+Part des ingrédients importés sans erreur : produit, quantité et précision. Mesurée le 28 décembre 2026.
+
+| Source | Essai | Au premier import | Après correction de la lecture |
+| --- | --- | --- | --- |
+| Photo prise dans l'application | 16 pages, 160 ingrédients | 88 % | 98 % |
+| Photo importée | 4 pages, 25 ingrédients | 72 % | 80 % |
+| PDF | 11 documents, 146 ingrédients | non mesuré | 100 % |
+
+- Le premier import dit mieux à quoi s'attendre avec un nouveau livre : les erreurs trouvées ont ensuite servi à corriger la lecture.
+- Une photo importée est lue comme une photo prise dans l'application. L'écart vient de deux pages difficiles : du texte blanc sur fond noir, et une feuille raturée au stylo.
+- Les PDF sont ceux qui ont servi à développer l'import.
+- L'écriture à la main n'est pas lue. Dans tous les cas, la recette se relit avant d'être enregistrée.
+
 ## Dans un navigateur
 
 [vincentchalamon.github.io/obi-wan-quinoa](https://vincentchalamon.github.io/obi-wan-quinoa/), à ajouter à l'écran d'accueil pour l'utiliser sans connexion comme une application. Les minuteurs ne sonnent que si elle reste ouverte.
