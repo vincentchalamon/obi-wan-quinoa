@@ -11,7 +11,6 @@ import {
   LINK,
   paste,
   RECIPE,
-  refuse,
   title,
 } from './importing'
 
@@ -178,15 +177,13 @@ test.describe('menu Partager', () => {
     await expect(title(page)).toHaveText('Aubergines laquées')
   })
 
-  test("pendant un autre import, demande l'accord", async ({ page }) => {
+  test("remplace l'import en attente, sauf un texte sans lien", async ({ page }) => {
     await install(page, { 'https://autre.fr/b': { body: base64(html({ ...RECIPE, name: 'Autre plat' })) } })
     await page.reload()
     await importRecipe(page)
-    await call(page, 'share', 'https://autre.fr/b')
-    await refuse(page)
+    await call(page, 'share', 'Tarte aux pommes')
     await expect(title(page)).toHaveText('Aubergines laquées')
     await call(page, 'share', 'https://autre.fr/b')
-    await dialog(page).getByRole('button', { name: 'Abandonner' }).click()
     await expect(title(page)).toHaveText('Autre plat')
   })
 })
@@ -300,61 +297,20 @@ test.describe('correction', () => {
     await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
     await call(page, 'back')
     await expect(page).toHaveURL('/')
-    await expect(button(page, "Annuler l'abandon")).toBeVisible()
+    await expect(page.getByText('Import à terminer')).toBeHidden()
   })
 })
 
-test("l'abandon s'annule pendant 5 s, par la croix comme par le retour", async ({ page }) => {
-  await page.clock.install()
-  const undo = button(page, "Annuler l'abandon")
-  await importRecipe(page)
-  await button(page, 'Corriger').click()
-  await page.getByLabel('Titre').fill('Aubergines du dimanche')
+test("l'abandon ne demande rien, par la croix comme par le retour", async ({ page }) => {
   for (const leave of [() => button(page, "Abandonner l'import").click(), () => page.goBack()]) {
+    await importRecipe(page)
     await leave()
     await expect(page).toHaveURL('/')
-    await expect(page.getByText('Import abandonné.')).toBeAttached()
     await expect(page.getByText('Import à terminer')).toBeHidden()
-    await undo.click()
-    // Avec ses corrections.
-    await expect(title(page)).toHaveText('Aubergines du dimanche')
+    await page.reload()
+    await expect(title(page)).toHaveText('On cuisine quoi ?')
+    await expect(page.getByText('Import à terminer')).toBeHidden()
   }
-
-  await page.goBack()
-  await undo.focus()
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme })
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  }
-  await page.clock.runFor(5000)
-  await expect(undo).toBeHidden()
-  await expect(button(page, 'Importer une recette')).toBeFocused()
-  await page.reload()
-  await expect(title(page)).toHaveText('On cuisine quoi ?')
-  await expect(page.getByText('Import à terminer')).toBeHidden()
-})
-
-test("un autre import met fin à l'annulation", async ({ page }) => {
-  await install(page, { 'https://autre.fr/b': { body: base64(html({ ...RECIPE, name: 'Autre plat' })) } })
-  await page.goto('/')
-  await importRecipe(page)
-  await button(page, "Abandonner l'import").click()
-  await expect(button(page, "Annuler l'abandon")).toBeVisible()
-  await call(page, 'share', 'https://autre.fr/b')
-  await expect(title(page)).toHaveText('Autre plat')
-  await call(page, 'back')
-  await button(page, "Annuler l'abandon").click()
-  await expect(title(page)).toHaveText('Autre plat')
-})
-
-test("revenir ailleurs qu'à la liste n'abandonne pas l'import", async ({ page }) => {
-  await page.goto('/shopping')
-  await call(page, 'share', LINK)
-  await expect(title(page)).toHaveText('Aubergines laquées')
-  await call(page, 'back')
-  await expect(page).toHaveURL('/shopping')
-  await page.getByRole('link', { name: 'Obi-Wan Quinoa' }).click()
-  await expect(page.getByText('Import à terminer : Aubergines laquées')).toBeVisible()
 })
 
 test('un import interrompu se reprend, avec ses corrections', async ({ page }) => {

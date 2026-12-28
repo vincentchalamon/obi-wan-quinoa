@@ -3,7 +3,6 @@ import { useLocation, useNavigationType } from 'react-router'
 import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
-import { UNDO_DELAY } from '../cooking/state'
 import { createId, type Draft, type ReadingFailure, toMyRecipe } from './draft'
 import { describeSite, findLink } from './link'
 import { type Failure, readLink } from './page'
@@ -22,12 +21,6 @@ export type Import =
   | { status: 'READY'; draft: Draft }
 
 export const importing = createValue<Import | undefined>(undefined)
-
-/** Lien partagé pendant qu'une autre recette attend d'être enregistrée. */
-export const waiting = createValue<string | undefined>(undefined)
-
-/** Dernier import abandonné, tant que cela s'annule. */
-export const givenUp = createValue<{ draft: Draft; at: number } | undefined>(undefined)
 
 /** À attendre avant le premier affichage : Android ferme souvent une application en arrière-plan. */
 export async function loadDraft() {
@@ -96,14 +89,13 @@ function findKnown(link: string | undefined): Import | undefined {
   return link && recipe ? { status: 'KNOWN', id: recipe.id } : undefined
 }
 
-/** Un import à terminer n'est jamais remplacé sans l'accord de l'utilisateur. */
+/** Un lien partagé remplace l'import à terminer. Un texte sans lien, ou le même lien, n'y touche pas. */
 export function receiveText(text: string) {
   const link = findLink(text)
   const current = importing.get()
-  if (current?.status !== 'READY') {
-    if (link) importLink(link)
-    else importing.set({ status: 'NO_LINK' })
-  } else if (link && link !== current.draft.source) waiting.set(link)
+  const isReady = current?.status === 'READY'
+  if (link && !(isReady && link === current.draft.source)) importLink(link)
+  else if (!isReady) importing.set({ status: 'NO_LINK' })
 }
 
 export function changeDraft(changes: Partial<Draft>) {
@@ -120,32 +112,12 @@ export async function saveDraft(draft: Draft): Promise<string> {
   return recipe.id
 }
 
-/** Enregistré, ou rien à perdre. */
+/** Abandonné ou enregistré. */
 export function closeImport() {
   importing.set(undefined)
 }
 
-function giveUp() {
-  const current = importing.get()
-  closeImport()
-  if (current?.status !== 'READY') return
-  const last = { draft: current.draft, at: Date.now() }
-  givenUp.set(last)
-  window.setTimeout(() => {
-    if (givenUp.get() === last) givenUp.set(undefined)
-  }, UNDO_DELAY)
-}
-
-export function undoGiveUp() {
-  const last = givenUp.get()
-  if (last) importing.set({ status: 'READY', draft: last.draft })
-  givenUp.set(undefined)
-}
-
-/**
- * Revenir à la liste, par la croix ou le retour, abandonne l'import : le bouton pour l'annuler y est. Revenir ailleurs
- * ne renonce qu'à une lecture ou à un échec : une recette lue attend sur la liste. Un minuteur qui sonne ne renonce à rien.
- */
+/** Quitter l'import par la croix ou le retour l'abandonne, sans rien demander. Un minuteur qui sonne, non. */
 export function useGiveUp() {
   const { pathname } = useLocation()
   const action = useNavigationType()
@@ -154,10 +126,7 @@ export function useGiveUp() {
   // Avant l'affichage : la liste montrerait un instant l'import à terminer.
   useLayoutEffect(() => {
     const hasLeft = last.current === '/import' && pathname !== '/import'
-    if (hasLeft && pathname === '/') giveUp()
-    else if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
-    // Un autre import a pris sa place : l'annulation le remplacerait.
-    if (pathname === '/import') givenUp.set(undefined)
+    if (hasLeft && (action === 'POP' || pathname === '/')) closeImport()
     last.current = pathname
   }, [pathname, action])
 }

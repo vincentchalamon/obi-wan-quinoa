@@ -47,9 +47,9 @@ test('un import avance, puis recule ou laisse la place à la fiche', async ({ pa
   await button(page, "Abandonner l'import").click()
   await expect(heading(page)).toHaveText('On cuisine quoi ?')
   await expect(page.getByText('Import à terminer')).toBeHidden()
-  await button(page, "Annuler l'abandon").click()
-  await expect(heading(page)).toHaveText('Aubergines laquées')
-  expect(await slides(page)).toEqual(['forward', 'back', 'forward'])
+  expect(await slides(page)).toEqual(['forward', 'back'])
+
+  await importRecipe(page)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
   await button(page, 'Modifier').click()
@@ -61,7 +61,7 @@ test('un import avance, puis recule ou laisse la place à la fiche', async ({ pa
   await dialog(page).getByRole('button', { name: 'Supprimer' }).click()
   await expect(heading(page)).toHaveText('On cuisine quoi ?')
   await expect(page.getByText('Import à terminer')).toBeHidden()
-  expect((await slides(page)).slice(3)).toEqual(['forward', 'forward', 'back', 'forward', 'back'])
+  expect((await slides(page)).slice(2)).toEqual(['forward', 'forward', 'forward', 'back', 'forward', 'back'])
   expect((await leaving(page)).filter((title) => !title)).toEqual([])
 })
 

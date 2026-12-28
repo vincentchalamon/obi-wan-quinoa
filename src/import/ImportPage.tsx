@@ -6,7 +6,6 @@ import { ActionBar } from '../app/ActionBar'
 import { IconButton } from '../app/IconButton'
 import { useBackButton } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
-import { Confirm } from '../app/Sheet'
 import { useLeaving } from '../app/useLeaving'
 import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
@@ -14,7 +13,7 @@ import { DraftEditor } from './DraftEditor'
 import { type Draft, findProblem, type ReadingFailure, toMyRecipe } from './draft'
 import { FileButtons, LinkField } from './ImportButton'
 import { describeSite } from './link'
-import { changeDraft, closeImport, type Import, importing, importLink, saveDraft, waiting } from './state'
+import { changeDraft, closeImport, type Import, importing, importLink, saveDraft } from './state'
 
 export function importLoader() {
   return importing.get() ? null : redirect('/')
@@ -127,7 +126,6 @@ function Ready({ draft, onLeave }: ReadyProps) {
   const [isEditing, setEditing] = useState(isDocument)
   const [hasFailed, setFailed] = useState(false)
   const isSaving = useRef(false)
-  const next = waiting.use()
   const { state } = useLocation()
   const navigate = useNavigate()
   // Une réponse sur un produit inconnu change les allergènes.
@@ -216,19 +214,6 @@ function Ready({ draft, onLeave }: ReadyProps) {
             </button>
           </ActionBar>
         </>
-      )}
-      {next && (
-        <Confirm
-          title="Abandonner l'import ?"
-          action="Abandonner"
-          onConfirm={() => {
-            waiting.set(undefined)
-            importLink(next)
-          }}
-          onClose={() => waiting.set(undefined)}
-        >
-          "{draft.title}" n'est pas enregistrée. Un nouveau lien, de {describeSite(next)}, attend d'être lu.
-        </Confirm>
       )}
     </>
   )

@@ -74,7 +74,6 @@ test('une première photo garde de quoi lire les suivantes sans connexion', asyn
     await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin', { timeout: 30_000 })
     await button(page, "Abandonner l'import").click()
     await expect(title(page)).toHaveText('On cuisine quoi ?')
-    await expect(button(page, 'Importer une recette')).toBeVisible({ timeout: 6000 })
   }
 })
 

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, call, choosePdf, importRecipe, install, print, title } from './importing'
+import { button, choosePdf, importRecipe, install, print, title } from './importing'
 
 test.beforeEach(async ({ page }) => {
   await install(page)
@@ -71,9 +71,6 @@ test('un document se relit avant sa fiche, avec les lignes laissées de côté',
   // Rouverte, la recette reste à relire.
   await page.waitForTimeout(500)
   await page.reload()
-  await expect(title(page)).toHaveText('Relire la recette')
-  await call(page, 'back')
-  await button(page, "Annuler l'abandon").click()
   await expect(title(page)).toHaveText('Relire la recette')
   await button(page, 'Enregistrer').click()
   await expect(title(page)).toHaveText('Crêpes au sarrasin')
