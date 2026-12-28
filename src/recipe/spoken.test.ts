@@ -8,6 +8,8 @@ test.each([
   ["s'il te plaît, trouve-moi un gâteau au chocolat", 'gâteau chocolat'],
   ['riz au lait', 'riz lait'],
   ['un plat', 'un plat'],
+  ['un plat de lentilles', 'lentilles'],
+  ['une recette avec un plat à gratin', 'plat gratin'],
   ['', ''],
 ])('"%s" cherche "%s"', (spoken, search) => {
   expect(toSearch(spoken)).toBe(search)

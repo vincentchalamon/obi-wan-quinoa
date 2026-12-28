@@ -9,12 +9,17 @@ const FILLERS = new Set(
   ).split(' '),
 )
 
+/** Le contenant, pas le plat que l'on cuisine. */
+const isDish = (text: string) => /^plat a (?:gratin|four)$/.test(normalize(text))
+
 /**
  * Phrase dictée, réduite aux mots à chercher : la recherche les veut tous. "Une recette avec des pois chiches"
  * cherche "pois chiches". Une phrase sans mot utile est gardée telle quelle.
  */
 export function toSearch(spoken: string): string {
   const words = spoken.split(/[\s,.;:!?'’-]+/).filter(Boolean)
-  const useful = words.filter((word) => !FILLERS.has(normalize(word)))
+  const useful = words.filter(
+    (word, index) => !FILLERS.has(normalize(word)) || isDish(words.slice(index, index + 3).join(' ')),
+  )
   return (useful.length > 0 ? useful : words).join(' ')
 }
