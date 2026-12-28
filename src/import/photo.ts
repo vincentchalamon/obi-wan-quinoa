@@ -1,7 +1,10 @@
+import { openDictionary } from './dictionary'
 import { readDocument } from './document'
 import type { Draft, ReadingFailure } from './draft'
+import words from './models/words.bin?url'
 import type { Answer } from './photo.worker'
-import { findExcerpts, isPrinted, toFragments } from './scan'
+import { findExcerpts, findFailure, toFragments } from './scan'
+import { fixSpelling } from './spelling'
 
 /* Chargé à la demande, comme le lecteur de PDF. */
 
@@ -22,9 +25,11 @@ export async function readPhotos(
   if ('error' in answer) throw new Error(answer.error)
 
   const { pages } = answer
-  if (!isPrinted(pages)) return { failure: 'UNREADABLE_PHOTO' }
+  const isWord = openDictionary(new Uint8Array(await (await fetch(words)).arrayBuffer()))
+  const failure = findFailure(pages, isWord)
+  if (failure) return { failure }
   const scans = pages.map(({ image, ratio }) => ({ image, ratio }))
-  const drafts = readDocument(toFragments(pages)).map((draft) => {
+  const drafts = readDocument(toFragments(pages, isWord)).map((draft) => {
     const ingredients = findExcerpts(
       draft.ingredients.map(({ text }) => text),
       pages,
@@ -33,16 +38,23 @@ export async function readPhotos(
       draft.steps.map(({ text }) => text),
       pages,
     )
+    // Après avoir retrouvé leur place : la photo garde ses mots mal lus.
+    const [title = '', ...texts] = fixSpelling(
+      [draft.title, ...[...draft.ingredients, ...draft.steps].map(({ text }) => text)],
+      isWord,
+    )
+    const count = draft.ingredients.length
     return {
       ...draft,
+      title,
       scans,
       // Une lecture peut se tromper de mot : un produit inconnu est à corriger.
-      ingredients: draft.ingredients.map(({ text }, index) => ({
+      ingredients: texts.slice(0, count).map((text, index) => ({
         text,
         exact: false,
         excerpt: ingredients[index],
       })),
-      steps: draft.steps.map((step, index) => ({ ...step, excerpt: steps[index] })),
+      steps: texts.slice(count).map((text, index) => ({ text, excerpt: steps[index] })),
     }
   })
   return drafts.length > 0 ? { drafts } : { failure: 'UNREADABLE_PHOTO' }

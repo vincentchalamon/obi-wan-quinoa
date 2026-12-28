@@ -3,7 +3,8 @@ import type { Draft } from './draft'
 import { isElided, parseIngredient } from './ingredient'
 import { type Fragment, readLayout } from './layout'
 import { splitSteps } from './steps'
-import { readIngredients, readType, tidyTitle } from './structured'
+import { readIngredients, tidyTitle } from './structured'
+import { guessType, readType } from './type'
 
 const RECIPE_OF = /^recette (?:des? |d')?/i
 
@@ -19,7 +20,7 @@ export function readDocument(fragments: Fragment[], name = ''): Draft[] {
     title: tidyTitle(title.replace(RECIPE_OF, '').replace(/ ?:$/, '')).replace(/^\p{Ll}/u, (letter) =>
       letter.toUpperCase(),
     ),
-    type: readType(normalize(subtitle).slice(0, 40)),
+    type: readType(normalize(subtitle).slice(0, 40)) ?? guessType(title, ingredients),
     ingredients: readIngredients(ingredients),
     steps: splitSteps(steps.map((step) => dropQuantities(step, ingredients))).map((text) => ({ text })),
   }))

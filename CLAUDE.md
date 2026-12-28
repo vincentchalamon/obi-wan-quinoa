@@ -100,7 +100,7 @@ Recettes importées :
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
-- Un PDF ou une photo dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire.
+- Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire. Une photo imprimée s'ouvre toujours, même lue en partie : la page le dit, et ce qui n'a pas été reconnu reste dans les lignes laissées de côté.
 - La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner, ou de la garder sans sauvegarde (PWA). Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
 - Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
 
@@ -173,7 +173,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - iPhone : la barre d'état prend la couleur de fond de `<html>`, donc le vert des bandeaux. Un fond sur `<body>` la remplacerait : celui de l'application est sur `#root`.
 - iPhone : aucun SVG dans le manifeste, iOS pourrait le choisir et afficher une lettre à la place de l'icône.
 - La lecture d'un PDF (`src/import/pdf.ts`, `pdfjs-dist`) est chargée à la demande, mais gardée sur l'appareil avec le reste : importer marche sans connexion.
-- Les modèles qui lisent une photo (`src/import/models/`, 20 Mo avec `onnxruntime-web`) ne sont pris qu'à la première photo, puis gardés.
+- Les modèles et le dictionnaire qui lisent une photo (`src/import/models/`, 24 Mo avec `onnxruntime-web`) ne sont pris qu'à la première photo, puis gardés.
 - Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions

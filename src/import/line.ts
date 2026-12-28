@@ -14,7 +14,8 @@ export function splitLine(line: string, answers?: Answers): string[] {
     .split(/, | et | & /i)
     .map((part) => part.trim())
   // "épices (sel, poivre)" : la parenthèse précise un seul produit.
-  return !/[\d(]/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers))
+  // De même pour "herbes, au choix : persil".
+  return !/[\d(]|, .* ?:/.test(line) && parts.every((part) => isKnown(parseIngredient(part), answers))
     ? parts
     : [line]
 }
@@ -43,6 +44,7 @@ export function suggest(line: string, answers?: Answers): Suggestion[] {
   const several = splitSum(line)
   if (several.length > 1) return [{ label: 'En faire deux lignes ?', lines: several }]
   if (!name) return []
+  if (!quantity && /^œuf$/i.test(name)) return [{ label: '1 œuf ?', lines: ['1 œuf'] }]
 
   const [, spoon, product = ''] = /^(cuill\p{L}*\.?|c\.) (?:de |d')?(.+)/iu.exec(name) ?? []
   if (quantity && spoon)
@@ -60,6 +62,24 @@ export function suggest(line: string, answers?: Answers): Suggestion[] {
         parseIngredient(writeIngredient({ ...ingredient, name: [spelled, ...rest].join(' ') })),
       )
       return [{ label: `${fixed} ?`, lines: [fixed] }]
+    }
+    const misread = String(quantity.value)
+    // "1/2 courgette" sans sa barre : douze seraient au pluriel.
+    if (/^(?:1[2-4]|23|34)$/.test(misread) && /^\p{L}+[^\P{L}sxz](?!\p{L})/iu.test(name)) {
+      const line = writeIngredient(parseIngredient(`${misread.replace(/^./, '$&/')} ${name}`))
+      return [{ label: `${line} ?`, lines: [line] }]
+    }
+    // Une lettre lue comme un chiffre : "21 de lait" pour 2 l, "20 œufs" pour 2.
+    if (/^[1-9][01]$/.test(misread) && quantity.value >= 20) {
+      const value = Number(misread.charAt(0))
+      const fixed =
+        misread.endsWith('1') && LIQUID.test(name)
+          ? { value: value * 1000, unit: 'MILLILITER' as const }
+          : /^œufs/.test(name) && { value, unit: 'PIECE' as const }
+      if (fixed) {
+        const line = writeIngredient({ ...ingredient, quantity: fixed })
+        return [{ label: `${line} ?`, lines: [line] }]
+      }
     }
     if (quantity.value >= 20 && isKnown(ingredient, answers)) {
       const grams = { ...quantity, unit: 'GRAM' as const }
@@ -88,6 +108,8 @@ export function splitSum(line: string): string[] {
     return writeIngredient(part)
   })
 }
+
+const LIQUID = /^(?:eau|lait|bouillon|vin|cidre|bière|jus|crème|huile)(?!\p{L})/iu
 
 const UNIT_WORDS = ['gramme', 'cuillère', 'litre', 'gousse', 'tranche', 'pincée', 'sachet']
 

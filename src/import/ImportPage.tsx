@@ -109,8 +109,16 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
     text: 'Il contient des images de pages. Prenez-les en photo, ou choisissez leurs photos.',
   },
   UNREADABLE_PHOTO: {
-    title: 'Impossible de déchiffrer cette recette',
-    text: "L'application ne lit que les pages imprimées. Reprenez la photo de plus près, à plat et sans ombre.",
+    title: 'Aucune recette sur la photo',
+    text: "L'application n'y reconnaît ni ingrédients ni étapes. Reprenez-la de plus près, à plat, avec toute la recette.",
+  },
+  HANDWRITTEN: {
+    title: 'La recette semble écrite à la main',
+    text: "L'application ne lit que les pages imprimées. Si la vôtre l'est, reprenez-la de plus près, à plat et sans ombre.",
+  },
+  BLURRED: {
+    title: 'La photo est floue',
+    text: 'Reprenez-la avec plus de lumière, en tenant le téléphone immobile le temps de la mise au point.',
   },
   UNREADABLE: {
     title: 'Impossible de déchiffrer cette recette',
@@ -171,11 +179,13 @@ function Ready({ draft, onLeave }: ReadyProps) {
         <DraftEditor
           heading={isDocument ? 'Relire la recette' : 'Corriger la recette'}
           notice={
-            draft.scans
-              ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
-              : isDocument
-                ? 'Comparez avec le document : il peut manquer une ligne.'
-                : undefined
+            draft.isPartial
+              ? "La photo n'a été lue qu'en partie. Complétez la recette, ou recommencez avec une photo plus nette."
+              : draft.scans
+                ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
+                : isDocument
+                  ? 'Comparez avec le document : il peut manquer une ligne.'
+                  : undefined
           }
           draft={draft}
           onChange={changeDraft}
