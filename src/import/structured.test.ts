@@ -115,6 +115,8 @@ describe('formes rencontrées sur les sites', () => {
     expect(read('/a-225x225.webp', '/a-320x180.webp', '/a.webp')).toBe('https://exemple.fr/a.webp')
     expect(read('/a.jpg?resize=768,700', '/a.jpg?resize=1366,1246')).toMatch('1366')
     expect(read('/1200x900/a.jpg', '/1200x675/a.jpg')).toMatch('1200x900')
+    // Un numéro, pas une taille.
+    expect(read('/900x600/a.jpg', '/12345x678/a.jpg')).toMatch('12345x678')
     // Deux photos différentes : le site a mis la meilleure en premier.
     expect(read('/1739872138577.webp', '/1739872170738.webp')).toMatch('1739872138577')
   })

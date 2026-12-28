@@ -149,7 +149,7 @@ function readImage(json: Json | undefined, url: string): string | undefined {
 
 /** "plat-225x225.webp", "?resize=768,700". Sans taille dans l'adresse, c'est presque toujours l'original. */
 function readWidth(address: string): number {
-  const [, width] = /(?<!\d)(\d{2,4})[x,]\d{2,4}(?!\d)/.exec(address) ?? []
+  const [, width] = /(?:^|\D)(\d{2,4})[x,]\d{2,4}(?!\d)/.exec(address) ?? []
   return width ? Number(width) : 10_000
 }
 
