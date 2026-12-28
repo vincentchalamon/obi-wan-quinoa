@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Profile 1" : les sites ouverts par WebPagePlugin.java. Avec eux, plus de 25 Mo : Android ne sauvegarderait plus rien. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="app_webview/Profile 1" />
+    </cloud-backup>
+</data-extraction-rules>

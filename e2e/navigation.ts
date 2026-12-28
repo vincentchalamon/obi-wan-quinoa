@@ -8,10 +8,13 @@ export async function openMenu(page: Page) {
   if (await menu.isVisible()) await menu.click()
 }
 
-/** Attend la fin des glissements, avant une mesure ou une analyse d'accessibilité. */
+/** Attend la fin des glissements, avant une mesure ou une analyse d'accessibilité. Un chargement tourne sans fin. */
 export async function settle(page: Page) {
   await page.evaluate(async () => {
     await document.activeViewTransition?.finished
-    await Promise.allSettled(document.getAnimations().map(({ finished }) => finished))
+    const animations = document
+      .getAnimations()
+      .filter(({ effect }) => effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY)
+    await Promise.allSettled(animations.map(({ finished }) => finished))
   })
 }

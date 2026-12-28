@@ -23,3 +23,13 @@ export function findLink(text: string): string | undefined {
 
 /** "marmiton.org" */
 export const describeSite = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+/** "marmiton.org/recettes/..." : le site d'abord, le reste se coupe. */
+export function describeAddress(url: string): string {
+  const address = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  try {
+    return decodeURI(address)
+  } catch {
+    return address
+  }
+}

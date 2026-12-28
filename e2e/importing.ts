@@ -41,10 +41,15 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
     const listeners: Record<string, (data: object) => void> = {}
     const calls: string[] = []
     const alarms: Record<number, number> = {}
+    const webCalls: { method: string; options: object }[] = []
     Object.assign(window, {
       calls,
       alarms,
       sites,
+      webCalls,
+      // Des pages déjà lues avant celle affichée.
+      webHistory: 0,
+      browse: (event: string, page: object) => listeners[event]?.(page),
       share: (text: string) => listeners.receive?.({ text }),
       back: () => listeners.backButton?.({ canGoBack: true }),
       CapacitorCustomPlatform: { name: 'android', plugins: {} },
@@ -54,6 +59,10 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
           { name: 'SharedText', methods: events },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
+          {
+            name: 'WebPage',
+            methods: [...promise('show', 'capture', 'hide', 'back', 'reload', 'close'), ...events],
+          },
           {
             name: 'Timers',
             methods: [...promise('checkPermissions', 'requestPermissions', 'schedule', 'cancel'), ...events],
@@ -66,6 +75,12 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
         ) => {
           if (method === 'schedule') alarms[options.id] = options.step + 1
           if (method === 'cancel') delete alarms[options.id]
+          if (plugin === 'WebPage') {
+            webCalls.push({ method, options })
+            const count = Reflect.get(window, 'webHistory')
+            if (method === 'back') Reflect.set(window, 'webHistory', Math.max(0, count - 1))
+            return { done: count > 0 }
+          }
           if (plugin !== 'CapacitorHttp') return { notifications: 'granted' }
           calls.push(options.url)
           const site = sites[options.url]

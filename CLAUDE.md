@@ -16,7 +16,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
-- Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application.
+- Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -42,6 +42,14 @@ Aucun résultat :
 
 - Si des filtres cachent des recettes, "Voir 3 recettes sans filtre" passe avant Internet. Sans texte cherché, Internet n'est pas proposé.
 - La recherche sur Internet reprend le texte, le type, les régimes et les allergènes à éviter. Elle est toujours végétarienne, ou vegan. Google par défaut, ou DuckDuckGo, au choix dans les réglages.
+
+Fenêtre web, dans l'APK :
+
+- Elle glisse depuis la droite. Une seule barre, en bas, sous le pouce : la croix qui ferme tout, l'adresse, le bouton d'import. Le retour du téléphone recule d'une page.
+- Le bouton d'import est toujours visible. Grisé, il ne se touche pas et ne dit rien : la page n'a pas de recette complète (ingrédients et étapes). Un anneau tourne pendant la lecture, dès l'appui sur un lien. Jaune, il importe.
+- Seule la fiche cachée du site (JSON-LD) est lue : elle est exacte. Le texte de la page ne l'est pas : il manquerait des lignes sans que rien ne le dise.
+- La photo est la plus grande version de celle de la recette, sinon l'image de partage de la page. Sans photo : l'aplat des recettes qui n'en ont pas.
+- Abandonner l'import ramène à la page qu'on lisait. L'enregistrer ferme la fenêtre.
 
 Navigation :
 
@@ -142,10 +150,11 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts` et `src/recipe/voice.ts` (`VoicePlugin.java`).
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts` et `src/recipe/voice.ts` (`VoicePlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
-- Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko.
+- La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
+- Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko, et les données des sites visités sont dans un profil à part, exclu (`res/xml/backup.xml`).
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - L'appareil photo est celui du téléphone (`capture` sur le champ de fichier, `<queries>` dans le manifeste) : aucune permission.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.

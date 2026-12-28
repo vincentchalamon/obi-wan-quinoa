@@ -18,7 +18,8 @@ export function setUpNative() {
 
   App.addListener('backButton', ({ canGoBack }) => {
     const dialog = document.querySelector<HTMLDialogElement>('dialog[open]')
-    if (dialog) dialog.close()
+    // Un panneau peut garder le retour pour lui : la page web recule d'abord d'une page.
+    if (dialog) dialog.dispatchEvent(new Event('cancel', { cancelable: true })) && dialog.close()
     else if (onBack()) return
     else if (canGoBack) window.history.back()
     else App.minimizeApp()
