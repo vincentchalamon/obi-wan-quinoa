@@ -156,6 +156,8 @@ export function useGiveUp() {
     const hasLeft = last.current === '/import' && pathname !== '/import'
     if (hasLeft && pathname === '/') giveUp()
     else if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
+    // Un autre import a pris sa place : l'annulation le remplacerait.
+    if (pathname === '/import') givenUp.set(undefined)
     last.current = pathname
   }, [pathname, action])
 }

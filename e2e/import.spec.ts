@@ -334,6 +334,19 @@ test("l'abandon s'annule pendant 5 s, par la croix comme par le retour", async (
   await expect(page.getByText('Import à terminer')).toBeHidden()
 })
 
+test("un autre import met fin à l'annulation", async ({ page }) => {
+  await install(page, { 'https://autre.fr/b': { body: base64(html({ ...RECIPE, name: 'Autre plat' })) } })
+  await page.goto('/')
+  await importRecipe(page)
+  await button(page, "Abandonner l'import").click()
+  await expect(button(page, "Annuler l'abandon")).toBeVisible()
+  await call(page, 'share', 'https://autre.fr/b')
+  await expect(title(page)).toHaveText('Autre plat')
+  await call(page, 'back')
+  await button(page, "Annuler l'abandon").click()
+  await expect(title(page)).toHaveText('Autre plat')
+})
+
 test("revenir ailleurs qu'à la liste n'abandonne pas l'import", async ({ page }) => {
   await page.goto('/shopping')
   await call(page, 'share', LINK)
