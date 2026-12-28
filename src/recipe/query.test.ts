@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest'
-import { describeMaxDuration, parseQuery, toggle, toSearchParams } from './query'
+import { clearFilters, describeMaxDuration, parseQuery, toggle, toSearchParams } from './query'
 
 const roundTrip = (search: string) => toSearchParams(parseQuery(new URLSearchParams(search))).toString()
 
 test("les filtres font l'aller-retour avec l'adresse", () => {
   const search =
-    'q=riz&recommended=true&type=DESSERT&type=SNACK&diet=VEGAN&without=MILK&without=NUTS&season=SPRING&season=WINTER&maxDuration=60&rest=excluded&maxCalories=300'
+    'q=riz&with=beurre&with=tempeh&recommended=true&type=DESSERT&type=SNACK&diet=VEGAN&without=MILK&without=NUTS&season=SPRING&season=WINTER&maxDuration=60&rest=excluded&maxCalories=300'
   expect(roundTrip(search)).toBe(search)
   expect(roundTrip('')).toBe('')
 })
@@ -14,6 +14,12 @@ test('les valeurs inconnues ou vides sont ignorées', () => {
   expect(
     roundTrip('q=+&type=PIZZA&diet=&without=KIWI&season=ETE&maxDuration=50&maxCalories=350&recommended=1'),
   ).toBe('')
+})
+
+test('les produits du frigo : un seul nom chacun, et ce ne sont pas des filtres', () => {
+  expect(roundTrip('with=Tomates&with=tomate&with=')).toBe('with=tomate')
+  const query = parseQuery(new URLSearchParams('q=riz&with=beurre&type=DESSERT'))
+  expect(toSearchParams(clearFilters(query)).toString()).toBe('q=riz&with=beurre')
 })
 
 test('le repos ne compte que si une durée est choisie', () => {

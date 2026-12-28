@@ -1,6 +1,7 @@
 import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'react-router'
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
+import { FridgePage, fridgeLoader } from '../fridge/FridgePage'
 import { EditPage, editLoader } from '../import/EditPage'
 import { ImportPage, importLoader } from '../import/ImportPage'
 import { useGiveUp } from '../import/state'
@@ -75,6 +76,7 @@ export function createRouter() {
             element: <EditPage />,
             errorElement: <ErrorPage />,
           },
+          { path: '/fridge', loader: fridgeLoader, element: <FridgePage />, errorElement: <ErrorPage /> },
           {
             path: '/import',
             loader: importLoader,

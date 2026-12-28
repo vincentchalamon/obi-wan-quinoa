@@ -98,11 +98,13 @@ export type Recipe = {
 
 export type RecipeSummary = Pick<
   Recipe,
-  'id' | 'title' | 'type' | 'calories' | 'image' | 'recommended' | 'mine'
+  'id' | 'title' | 'type' | 'calories' | 'image' | 'recommended' | 'mine' | 'ingredients'
 >
 
 export type RecipeQuery = {
   search: string
+  /** Produits du frigo : au moins un. Les recettes qui en utilisent le plus viennent en premier. */
+  foods: string[]
   recommended: boolean
   /** Importées seulement. */
   mine: boolean

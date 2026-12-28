@@ -24,6 +24,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Plusieurs minuteurs en même temps. Sur Android, ils sonnent même téléphone verrouillé.
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
 - Favoris, thème clair ou sombre, recette en PDF.
+- Sur Android, "Dans mon frigo" : prenez vos produits en photo, l'application les reconnaît et propose les recettes qui les utilisent. Tout se passe sur le téléphone, aucune photo n'est envoyée. À activer dans les réglages : 76 Mo à télécharger une fois, et 6 Go de mémoire au moins.
 - Une recette introuvable se cherche sur Internet, avec Google ou DuckDuckGo. Sur Android, elle s'ouvre et s'importe sans quitter l'application.
 - Import de ses propres recettes. Sur Android, depuis un site : Partager, puis Obi-Wan Quinoa. Partout, depuis un PDF, par exemple une page web imprimée, ou depuis la photo d'une page de livre, lue sur l'appareil sans rien envoyer. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
 
@@ -81,3 +82,4 @@ La version 1 proposait aussi des menus de la semaine. Son code est dans le tag [
 - **Photos** : chacune garde la sienne (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette.
 - **Lecture des photos** : modèles [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR), sous licence Apache-2.0, et dictionnaire [Grammalecte](https://github.com/wooorm/dictionaries/tree/main/dictionaries/fr), sous licence MPL-2.0. [Détails](src/import/models/README.md).
 - **Polices** : Bricolage Grotesque et Figtree, sous licence OFL 1.1.
+- **"Dans mon frigo"** : modèles [D-FINE](https://github.com/Peterande/D-FINE) et [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224), et lecteur de codes-barres [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp), sous licence Apache-2.0. Moteur [ONNX Runtime](https://github.com/microsoft/onnxruntime), sous licence MIT. Les codes-barres (`src/fridge/codes.json`) viennent d'[Open Food Facts](https://fr.openfoodfacts.org/), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).

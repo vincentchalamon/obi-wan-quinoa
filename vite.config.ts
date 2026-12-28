@@ -49,7 +49,7 @@ function pwa(): Plugin {
         VERSION: `quinoa-${hash.digest('hex').slice(0, 12)}`,
         HOME: base,
         FILES: names
-          .filter((name) => !isLarge(name))
+          .filter((name) => !isLarge(name) && !isForApk(name))
           .map((name) => base + (name === 'index.html' ? '' : name)),
         MODELS: names.filter(isLarge).map((name) => base + name),
       }
@@ -62,3 +62,6 @@ function pwa(): Plugin {
     },
   }
 }
+
+/** Ce que seul l'APK utilise (`src/fridge/`). */
+const isForApk = (name: string) => /\/(?:vectors|codes)-/.test(name)

@@ -1,11 +1,13 @@
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { unreadable } from '../api/mine'
 import { mine } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
+import { CameraIcon } from '../fridge/CameraIcon'
 import { PendingImport } from '../import/PendingImport'
+import { settings } from '../settings/settings'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
@@ -30,7 +32,7 @@ export function RecipeListPage() {
       { replace: true, preventScrollReset: true },
     )
   }
-  const { recommended, types, diets, excludedAllergens, seasons, maxDuration, maxCalories } = query
+  const { foods, recommended, types, diets, excludedAllergens, seasons, maxDuration, maxCalories } = query
   const count =
     [types, diets, excludedAllergens, seasons].flat().length +
     [recommended, query.mine, maxDuration, maxCalories].filter(Boolean).length
@@ -57,7 +59,7 @@ export function RecipeListPage() {
           <FilterButton count={count} onClick={() => setFiltering(true)} />
         </div>
       </div>
-      <div className="bg-brand text-white">
+      <section aria-label="Filtres" className="bg-brand text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pt-1 pb-5 md:gap-3 md:px-16 md:pb-8">
           <Chip pressed={recommended} onClick={() => change({ recommended: !recommended })}>
             Recommandées
@@ -66,6 +68,17 @@ export function RecipeListPage() {
             <Chip pressed={query.mine} onClick={() => change({ mine: !query.mine })}>
               Mes recettes
             </Chip>
+          )}
+          {settings.use().fridge && (
+            <Link to="/fridge" viewTransition state={{ fromParent: true }} className={CHIP}>
+              <CameraIcon className="size-5" />
+              Dans mon frigo
+            </Link>
+          )}
+          {foods.length > 0 && (
+            <ActiveFilter onRemove={() => change({ foods: [] })}>
+              Avec {foods.length > 2 ? `${foods.length} produits` : foods.join(' ou ')}
+            </ActiveFilter>
           )}
           {query.types.map((type) => (
             <ActiveFilter key={type} onRemove={() => change({ types: toggle(query.types, type) })}>
@@ -101,7 +114,7 @@ export function RecipeListPage() {
             </ActiveFilter>
           )}
         </div>
-      </div>
+      </section>
       {filtering && <FilterPanel query={query} onApply={change} onClose={() => setFiltering(false)} />}
       <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-24 md:px-16 lg:gap-10 lg:pt-10">
         <PendingImport />
@@ -110,8 +123,8 @@ export function RecipeListPage() {
             Vos recettes importées n'ont pas pu être lues. Fermez l'application, puis rouvrez-la.
           </p>
         )}
-        {toBlocks(recipes).map((block) => (
-          <BlockGrid key={block.featured.id} block={block} />
+        {toBlocks(recipes, foods.length > 0).map((block) => (
+          <BlockGrid key={block.featured.id} block={block} foods={foods} />
         ))}
         {recipes.length === 0 && <NoRecipe query={query} onChange={change} />}
         <p role="status" className="sr-only">
@@ -186,7 +199,7 @@ function FilterButton({ count, onClick }: { count: number; onClick: () => void }
 }
 
 /** Deux colonnes sur un téléphone, une seule si le texte est agrandi. */
-function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
+function BlockGrid({ block: { before, featured, after }, foods }: { block: Block; foods: string[] }) {
   return (
     <ul
       className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(8rem,40%)),1fr))] gap-x-4 gap-y-6.5 lg:gap-x-6 lg:gap-y-8 ${
@@ -195,7 +208,7 @@ function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
     >
       {before.map((recipe) => (
         <li key={recipe.id} className="min-w-0">
-          <RecipeCard recipe={recipe} />
+          <RecipeCard recipe={recipe} foods={foods} />
         </li>
       ))}
       <li
@@ -203,11 +216,11 @@ function BlockGrid({ block: { before, featured, after } }: { block: Block }) {
           before.length > 0 ? 'lg:col-start-3 lg:row-start-1' : ''
         }`}
       >
-        <RecipeCard recipe={featured} featured />
+        <RecipeCard recipe={featured} featured foods={foods} />
       </li>
       {after.map((recipe) => (
         <li key={recipe.id} className="min-w-0">
-          <RecipeCard recipe={recipe} />
+          <RecipeCard recipe={recipe} foods={foods} />
         </li>
       ))}
     </ul>
@@ -243,16 +256,14 @@ function LoadMore({ count, onLoad }: LoadMoreProps) {
   )
 }
 
+const CHIP =
+  'flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-brand-line px-3.5 font-semibold text-[0.9375rem] aria-pressed:border-sun aria-pressed:bg-sun aria-pressed:text-ink md:min-h-12 md:px-5 md:text-base'
+
 type ChipProps = { pressed?: boolean; onClick: () => void; children: ReactNode }
 
 function Chip({ pressed, onClick, children }: ChipProps) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className="min-h-11 rounded-full border-[1.5px] border-brand-line px-3.5 font-semibold text-[0.9375rem] aria-pressed:border-sun aria-pressed:bg-sun aria-pressed:text-ink md:min-h-12 md:px-5 md:text-base"
-    >
+    <button type="button" aria-pressed={pressed} onClick={onClick} className={CHIP}>
       {children}
     </button>
   )
