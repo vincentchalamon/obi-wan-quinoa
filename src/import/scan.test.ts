@@ -1,15 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
+import { openDictionary } from './dictionary'
 import { readDocument } from './document'
-import {
-  findExcerpts,
-  hasText,
-  isBlurred,
-  isPrinted,
-  type Page,
-  type ReadLine,
-  tidyRead,
-  toFragments,
-} from './scan'
+import { findExcerpts, findFailure, type Page, type ReadLine, tidyRead, toFragments } from './scan'
+
+const isWord = openDictionary(readFileSync('src/import/models/words.bin'))
 
 test.each([
   ['• 15o g de beurre', '• 150 g de beurre'],
@@ -45,7 +40,14 @@ test.each([
   ['pendant 4S min', 'pendant 45 min'],
   ["écrasezl'ail", "écrasez l'ail"],
   ['Pelezles poires', 'Pelez les poires'],
+  ['·3 0eufs', '·3 œufs'],
+  ['2oufs', '2 œufs'],
+  ['½2 sachet', '½ sachet'],
+  ['2½/2 cuil. à soupe', '2½ cuil. à soupe'],
+  ['Beurre (11/2 cuil. à soupe)', 'Beurre (1½ cuil. à soupe)'],
   // Rien à corriger.
+  ['1/2 citron', '1/2 citron'],
+  ['du bœuf', 'du bœuf'],
   ['21 biscuits', '21 biscuits'],
   ['INGRÉDIENTS • 8 biscuits', 'INGRÉDIENTS • 8 biscuits'],
   ['pourtant', 'pourtant'],
@@ -100,7 +102,7 @@ const BOOK = page([
 ])
 
 test('une page de livre penchée devient un brouillon', () => {
-  const [draft, ...others] = readDocument(toFragments([BOOK]))
+  const [draft, ...others] = readDocument(toFragments([BOOK], isWord))
   expect(others).toEqual([])
   expect(draft?.title).toBe('Sablés au sésame')
   expect(draft?.servings).toBe(6)
@@ -132,16 +134,18 @@ test('chaque ligne retrouve sa place sur la photo, même écrite deux fois', () 
   expect(nothing).toBeUndefined()
 })
 
-test("l'écriture à la main se lit avec moins de confiance", () => {
-  const write = (score: number) => page(BOOK.lines.map((line) => ({ ...line, score })))
-  expect(isPrinted([BOOK])).toBe(true)
-  expect(isPrinted([write(0.84)])).toBe(false)
-  expect(isPrinted([page([])])).toBe(false)
-  expect(hasText([write(0.84)])).toBe(true)
-  expect(hasText([page(BOOK.lines.slice(0, 3))])).toBe(false)
-  expect(isBlurred([write(0.84)])).toBe(false)
-  expect(isBlurred([write(0.6)])).toBe(true)
-  expect(isBlurred([page([])])).toBe(false)
+test('une photo floue, écrite à la main ou sans texte est refusée', () => {
+  const write = (score: number, text?: string) =>
+    page(BOOK.lines.map((line) => ({ ...line, score, text: text ?? line.text })))
+  expect(findFailure([write(0.98)], isWord)).toBeUndefined()
+  // Mal éclairée, mais ses mots existent.
+  expect(findFailure([write(0.85)], isWord)).toBeUndefined()
+  // Une autre langue.
+  expect(findFailure([write(0.98, 'Whisk the eggs with sugar')], isWord)).toBeUndefined()
+  expect(findFailure([write(0.9, 'Afaurer le vin blene, le niveou')], isWord)).toBe('HANDWRITTEN')
+  expect(findFailure([write(0.7, 'Afaurer le vin blene, le niveou')], isWord)).toBe('BLURRED')
+  expect(findFailure([page(BOOK.lines.slice(0, 3))], isWord)).toBe('UNREADABLE_PHOTO')
+  expect(findFailure([page([])], isWord)).toBe('UNREADABLE_PHOTO')
 })
 
 /** Des titres à peine plus grands que le texte, et des numéros dans un rond, plus ou moins bien lus. */
@@ -167,7 +171,7 @@ const CARD = page([
 ])
 
 test('des titres de la taille du texte et des numéros dans un rond', () => {
-  const [draft, ...others] = readDocument(toFragments([CARD]))
+  const [draft, ...others] = readDocument(toFragments([CARD], isWord))
   expect(others).toEqual([])
   expect(draft?.title).toBe('Biscuit au miel')
   expect(draft?.servings).toBe(8)
@@ -188,7 +192,7 @@ test('une garniture au milieu des étapes ne devient pas des étapes', () => {
   const texts = ['Mélangez le miel avec', '2 Oranges pressées et', '4 Citrons pressés, puis versez.']
   const lines = CARD.lines.filter(({ start }) => start < 0.67)
   const steps = texts.map((text, index) => line(0.02, 0.68 + index * 0.04, text))
-  const [draft] = readDocument(toFragments([page([...lines, ...steps])]))
+  const [draft] = readDocument(toFragments([page([...lines, ...steps])], isWord))
   expect(draft?.steps.map(({ text }) => text)).toEqual([
     'Mélangez le miel avec 2 Oranges pressées et 4 Citrons pressés, puis versez.',
   ])
@@ -216,7 +220,7 @@ const DOTS = page([
 ])
 
 test('des pointillés séparent les produits de leurs quantités', () => {
-  const [draft, ...others] = readDocument(toFragments([DOTS]))
+  const [draft, ...others] = readDocument(toFragments([DOTS], isWord))
   expect(others).toEqual([])
   expect(draft).toMatchObject({ title: 'Cake au citron', servings: 1, minutes: 40 })
   expect(draft?.ingredients.map(({ text }) => text)).toEqual([
@@ -239,7 +243,7 @@ test("un conseil au bas d'une colonne ne coupe pas les autres", () => {
   const tip = [line(0.38, 0.47, 'Conseil', 0.045), line(0.36, 0.52, 'Une noix par part.')]
   const lines = COLUMNS.lines.filter(({ start }) => start < 0.6)
   const more = [line(0.72, 0.55, '5. Laissez refroidir.')]
-  const [draft] = readDocument(toFragments([page([...lines, ...tip, ...more])]))
+  const [draft] = readDocument(toFragments([page([...lines, ...tip, ...more])], isWord))
   expect(draft?.steps.map(({ text }) => text).slice(-2)).toEqual([
     'Enfournez pendant 45 minutes.',
     'Laissez refroidir.',
@@ -249,7 +253,7 @@ test("un conseil au bas d'une colonne ne coupe pas les autres", () => {
 test("le titre d'une partie entre deux puces, et un produit sans quantité ni majuscule", () => {
   const lines = COLUMNS.lines.filter(({ text }) => !/^(?:·1|de noix|\. Sel)/.test(text))
   const part = [line(0.07, 0.42, 'La croûte'), line(0.07, 0.46, '.2 œufs'), line(0.07, 0.5, '.90 g de miel')]
-  const [crust] = readDocument(toFragments([page([...lines, ...part])]))
+  const [crust] = readDocument(toFragments([page([...lines, ...part])], isWord))
   expect(crust?.ingredients.map(({ text }) => text)).toEqual([
     '200 g de farine',
     '100 ml de lait',
@@ -260,7 +264,7 @@ test("le titre d'une partie entre deux puces, et un produit sans quantité ni ma
   const names = ['Farine : 2 cuil. à soupe', 'Sucre : 3 cuil. à soupe', 'œuf', 'Lait : 1 cuil. à soupe']
   const list = names.map((text, index) => line(0.02, 0.4 + index * 0.04, text))
   const others = DOTS.lines.filter(({ left, start }) => left > 0.4 || start < 0.35)
-  const [cake] = readDocument(toFragments([page([...others, ...list])]))
+  const [cake] = readDocument(toFragments([page([...others, ...list])], isWord))
   expect(cake?.ingredients.map(({ text }) => text)).toContain('œuf')
   expect(cake?.type).toBe('DESSERT')
 })
@@ -295,7 +299,7 @@ const COLUMNS = page([
 ])
 
 test("des étapes sur deux colonnes se lisent l'une après l'autre", () => {
-  const [draft, ...others] = readDocument(toFragments([COLUMNS]))
+  const [draft, ...others] = readDocument(toFragments([COLUMNS], isWord))
   expect(others).toEqual([])
   expect(draft).toMatchObject({ title: "Pain d'épices au lait", servings: 4 })
   expect(draft?.ingredients.map(({ text }) => text)).toEqual([
@@ -338,7 +342,7 @@ const WIDE = page([
 ])
 
 test('des ingrédients sur trois colonnes et des étapes sans titre', () => {
-  const [draft, ...others] = readDocument(toFragments([WIDE]))
+  const [draft, ...others] = readDocument(toFragments([WIDE], isWord))
   expect(others).toEqual([])
   // La cuisson est illisible : pas de durée trop courte.
   expect(draft).toMatchObject({ title: 'Crêpes aux noix', servings: 6, minutes: undefined })
@@ -359,7 +363,9 @@ test('des ingrédients sur trois colonnes et des étapes sans titre', () => {
 })
 
 test("la moitié d'une recette reste à compléter", () => {
-  const [list, ...none] = readDocument(toFragments([page(CARD.lines.filter(({ start }) => start < 0.6))]))
+  const [list, ...none] = readDocument(
+    toFragments([page(CARD.lines.filter(({ start }) => start < 0.6))], isWord),
+  )
   expect(none).toEqual([])
   expect(list).toMatchObject({ title: 'Biscuit au miel', isPartial: true })
   expect(list?.ingredients.map(({ text }) => text)).toContain('120 g de farine')
@@ -367,12 +373,14 @@ test("la moitié d'une recette reste à compléter", () => {
   const alone = ['120 g de beurre', '90 g de sésame', '2 œufs'].map((text, index) =>
     line(0.1, 0.3 + index * 0.04, text),
   )
-  const [short] = readDocument(toFragments([page([line(0.1, 0.1, 'Sablés au sésame', 0.06), ...alone])]))
+  const [short] = readDocument(
+    toFragments([page([line(0.1, 0.1, 'Sablés au sésame', 0.06), ...alone])], isWord),
+  )
   expect(short).toMatchObject({ title: 'Sablés au sésame', steps: [], isPartial: true })
 
-  const [steps] = readDocument(toFragments([page(CARD.lines.filter(({ start }) => start > 0.66))]))
+  const [steps] = readDocument(toFragments([page(CARD.lines.filter(({ start }) => start > 0.66))], isWord))
   expect(steps).toMatchObject({ ingredients: [], isPartial: true })
   expect(steps?.steps.length).toBeGreaterThan(2)
 
-  expect(readDocument(toFragments([page([line(0.1, 0.1, 'Sortie')])]))).toEqual([])
+  expect(readDocument(toFragments([page([line(0.1, 0.1, 'Sortie')])], isWord))).toEqual([])
 })

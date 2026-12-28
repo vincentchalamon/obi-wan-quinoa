@@ -107,12 +107,12 @@ const getMargin = ({ height }: TextLine) => (height * GROWTH) / (1 + GROWTH) / 2
 /** Hauteur attendue par le modèle de lecture. */
 const ROW = 48
 
-/** La ligne, redressée. `scale` : de l'image où elle a été trouvée à `page`, plus grande. */
-export function straighten(page: Pixels, line: TextLine, scale: number): Pixels {
+/** La ligne, redressée. `scale` : de l'image où elle a été trouvée à `page`, plus grande. `stretch` : élargie. */
+export function straighten(page: Pixels, line: TextLine, scale: number, stretch = 1): Pixels {
   const height = line.height * scale
   const left = line.left * scale
   const length = (line.right - line.left) * scale
-  const width = Math.max(16, Math.round((length * ROW) / height))
+  const width = Math.max(16, Math.round((stretch * length * ROW) / height))
   const step = length / width
   const margin = getMargin(line)
   const core = line.right - line.left - 2 * margin

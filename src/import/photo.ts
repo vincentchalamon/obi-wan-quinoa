@@ -1,7 +1,9 @@
+import { openDictionary } from './dictionary'
 import { readDocument } from './document'
 import type { Draft, ReadingFailure } from './draft'
+import words from './models/words.bin?url'
 import type { Answer } from './photo.worker'
-import { findExcerpts, hasText, isBlurred, isPrinted, toFragments } from './scan'
+import { findExcerpts, findFailure, toFragments } from './scan'
 import { fixSpelling } from './spelling'
 
 /* Chargé à la demande, comme le lecteur de PDF. */
@@ -23,10 +25,11 @@ export async function readPhotos(
   if ('error' in answer) throw new Error(answer.error)
 
   const { pages } = answer
-  if (isBlurred(pages)) return { failure: 'BLURRED' }
-  if (!isPrinted(pages)) return { failure: hasText(pages) ? 'HANDWRITTEN' : 'UNREADABLE_PHOTO' }
+  const isWord = openDictionary(new Uint8Array(await (await fetch(words)).arrayBuffer()))
+  const failure = findFailure(pages, isWord)
+  if (failure) return { failure }
   const scans = pages.map(({ image, ratio }) => ({ image, ratio }))
-  const drafts = readDocument(toFragments(pages)).map((draft) => {
+  const drafts = readDocument(toFragments(pages, isWord)).map((draft) => {
     const ingredients = findExcerpts(
       draft.ingredients.map(({ text }) => text),
       pages,
@@ -36,7 +39,10 @@ export async function readPhotos(
       pages,
     )
     // Après avoir retrouvé leur place : la photo garde ses mots mal lus.
-    const texts = fixSpelling([...draft.ingredients, ...draft.steps].map(({ text }) => text))
+    const texts = fixSpelling(
+      [...draft.ingredients, ...draft.steps].map(({ text }) => text),
+      isWord,
+    )
     const count = draft.ingredients.length
     return {
       ...draft,

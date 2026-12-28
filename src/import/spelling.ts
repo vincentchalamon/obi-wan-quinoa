@@ -1,7 +1,8 @@
-import { recipes } from '../api/recipes'
+import { normalize, recipes } from '../api/recipes'
 import { VOCABULARY } from '../recipe/allergens'
+import type { Dictionary } from './dictionary'
 
-/* Les fautes de lecture d'une photo : un mot inconnu, à une lettre d'un mot connu. */
+/* Les fautes de lecture d'une photo. Un mot du dictionnaire n'est jamais touché. */
 
 /** Les lettres que le modèle prend l'une pour l'autre. */
 const ALIKE = ['ft', 'gq', 'ce', 'vy', 'uv', 'il', 'lt', 'nu']
@@ -16,30 +17,65 @@ const WORDS = new Set([
   ...VOCABULARY,
 ])
 
+/** "auec" et "pouuoir" : dans certaines polices, un "v" se lit "u". */
+export const fixLetters = (text: string, isWord: Dictionary) =>
+  text.replace(/\p{L}*u\p{L}*/giu, (word) => {
+    const lower = word.toLowerCase()
+    if (word.slice(1) !== lower.slice(1) || isWord(lower) || WORDS.has(lower)) return word
+    const fixed = replaceEach(lower).find((other) => other !== lower && !UNSOUND.test(other) && isWord(other))
+    return fixed ? (word === lower ? fixed : fixed.charAt(0).toUpperCase() + fixed.slice(1)) : word
+  })
+
+/** Un "v" français touche une voyelle ou un "r". */
+const UNSOUND = /[^aeiouyàâéèêëîïôûrlnsdb]v|v[^aeiouyàâéèêëîïôûr]|v$/
+
+/** Toutes les façons de changer des "u" en "v". */
+const replaceEach = (word: string): string[] => {
+  const index = word.indexOf('u')
+  if (index < 0) return [word]
+  const before = word.slice(0, index)
+  return replaceEach(word.slice(index + 1)).flatMap((after) => [`${before}u${after}`, `${before}v${after}`])
+}
+
+/** "lamoitié", "marronà" : l'espace s'est perdu. */
+function splitWord(word: string, isWord: Dictionary): string | undefined {
+  const [, first = '', rest = ''] =
+    /^(les?|la|des?|du|une?|et|au|en|sur|dans|pour|avec|à)(\p{L}{4,})$/u.exec(word) ?? []
+  if (rest && isWord(rest)) return `${first} ${rest}`
+  const [, start = '', last = ''] = /^(\p{L}{4,}?)(les?|la|des?|du|et|en|à)$/u.exec(word) ?? []
+  return start && isWord(start) ? `${start} ${last}` : undefined
+}
+
 /** `texts` : toute la recette. Un mot écrit deux fois pareil est juste, même s'il est rare. */
-export function fixSpelling(texts: string[]): string[] {
+export function fixSpelling(texts: string[], isWord: Dictionary): string[] {
   const words = texts.flatMap(findWords)
   const repeated = new Set(words.filter((word, index) => words.indexOf(word) < index))
   const isKnown = (word: string) =>
-    repeated.has(word) || [word, `${word}s`, word.replace(/s$/, '')].some((form) => WORDS.has(form))
+    isWord(word) ||
+    repeated.has(word) ||
+    [word, `${word}s`, word.replace(/s$/, '')].some((form) => WORDS.has(form))
   const known = [...new Set([...WORDS, ...repeated])]
   const own = [...new Set(words)].filter(isKnown)
   return texts.map((text) =>
     text.replace(/\p{L}{5,}/gu, (word) => {
       if (/\p{Lu}/u.test(word) || isKnown(word)) return word
-      const near = [
+      const split = splitWord(word, isWord)
+      if (split) return split
+      const near = new Set([
         ...known.filter((other) => isMisread(word, other)),
         ...own.filter((other) => isIncomplete(word, other)),
-      ]
+      ])
       // Entre deux mots possibles, on ne choisit pas.
-      return near.length === 1 ? (near[0] ?? word) : word
+      const [fixed = word] = near
+      return near.size === 1 ? fixed : word
     }),
   )
 }
 
-/** Une lettre prise pour une autre. */
+/** Un accent, ou une lettre prise pour une autre. */
 function isMisread(word: string, known: string): boolean {
   if (word.length !== known.length) return false
+  if (normalize(word) === normalize(known)) return true
   const wrong = [...word].map((letter, index) => letter + known[index]).filter(([a, b]) => a !== b)
   const [[read = '', real = ''] = ''] = wrong
   return wrong.length === 1 && ALIKE.some((pair) => pair.includes(read) && pair.includes(real))
