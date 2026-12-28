@@ -6,7 +6,6 @@ import { ActionBar } from '../app/ActionBar'
 import { IconButton } from '../app/IconButton'
 import { useBackButton } from '../app/native'
 import { PageTitle } from '../app/PageTitle'
-import { Confirm } from '../app/Sheet'
 import { useLeaving } from '../app/useLeaving'
 import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
@@ -14,7 +13,7 @@ import { DraftEditor } from './DraftEditor'
 import { type Draft, findProblem, type ReadingFailure, toMyRecipe } from './draft'
 import { FileButtons, LinkField } from './ImportButton'
 import { describeSite } from './link'
-import { changeDraft, closeImport, type Import, importing, importLink, saveDraft, waiting } from './state'
+import { changeDraft, closeImport, type Import, importing, importLink, saveDraft } from './state'
 
 export function importLoader() {
   return importing.get() ? null : redirect('/')
@@ -25,16 +24,11 @@ export function ImportPage() {
   // Terminé ou abandonné, l'import reste affiché : la page glisserait vide.
   const [current, setCurrent] = useState(latest)
   if (latest && latest !== current) setCurrent(latest)
-  const leaving = useLeaving('/', () => importing.get()?.status === 'READY')
-
-  function leave() {
-    closeImport()
-    leaving.leave()
-  }
+  const { leave } = useLeaving('/')
 
   if (!current) return null
   if (current.status === 'READY')
-    return <Ready key={current.draft.source} draft={current.draft} leaving={leaving} onLeave={leave} />
+    return <Ready key={current.draft.source} draft={current.draft} onLeave={leave} />
   return (
     <div className="flex min-h-dvh flex-col">
       <Status current={current} onLeave={leave} />
@@ -124,15 +118,14 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
   },
 }
 
-type ReadyProps = { draft: Draft; leaving: ReturnType<typeof useLeaving>; onLeave: () => void }
+type ReadyProps = { draft: Draft; onLeave: () => void }
 
 /** La fiche, puis sa correction. Un document se relit d'abord. Rien n'est gardé avant "Enregistrer". */
-function Ready({ draft, leaving, onLeave }: ReadyProps) {
+function Ready({ draft, onLeave }: ReadyProps) {
   const isDocument = !!draft.ignored
   const [isEditing, setEditing] = useState(isDocument)
   const [hasFailed, setFailed] = useState(false)
   const isSaving = useRef(false)
-  const next = waiting.use()
   const { state } = useLocation()
   const navigate = useNavigate()
   // Une réponse sur un produit inconnu change les allergènes.
@@ -186,7 +179,7 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
           }
           draft={draft}
           onChange={changeDraft}
-          close={{ label: "Abandonner l'import", act: () => leaving.ask() }}
+          close={{ label: "Abandonner l'import", act: onLeave }}
           onSave={save}
           failure={failure}
         />
@@ -197,11 +190,7 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
             top={
               <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold">Pas encore enregistrée</p>
-                <IconButton
-                  label="Abandonner l'import"
-                  path="M6 6l12 12M18 6L6 18"
-                  onClick={() => leaving.ask()}
-                />
+                <IconButton label="Abandonner l'import" path="M6 6l12 12M18 6L6 18" onClick={onLeave} />
               </div>
             }
           />
@@ -225,29 +214,6 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
             </button>
           </ActionBar>
         </>
-      )}
-      {leaving.isAsking && (
-        <Confirm
-          title="Abandonner l'import ?"
-          action="Abandonner"
-          onConfirm={onLeave}
-          onClose={() => leaving.stay()}
-        >
-          La recette ne sera pas enregistrée.
-        </Confirm>
-      )}
-      {next && (
-        <Confirm
-          title="Abandonner l'import ?"
-          action="Abandonner"
-          onConfirm={() => {
-            waiting.set(undefined)
-            importLink(next)
-          }}
-          onClose={() => waiting.set(undefined)}
-        >
-          "{draft.title}" n'est pas enregistrée. Un nouveau lien, de {describeSite(next)}, attend d'être lu.
-        </Confirm>
       )}
     </>
   )

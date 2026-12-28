@@ -45,7 +45,6 @@ test('un import avance, puis recule ou laisse la place à la fiche', async ({ pa
   await page.goto('/')
   await importRecipe(page)
   await button(page, "Abandonner l'import").click()
-  await dialog(page).getByRole('button', { name: 'Abandonner' }).click()
   await expect(heading(page)).toHaveText('On cuisine quoi ?')
   await expect(page.getByText('Import à terminer')).toBeHidden()
   expect(await slides(page)).toEqual(['forward', 'back'])

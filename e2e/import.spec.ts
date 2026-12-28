@@ -11,7 +11,6 @@ import {
   LINK,
   paste,
   RECIPE,
-  refuse,
   title,
 } from './importing'
 
@@ -178,15 +177,13 @@ test.describe('menu Partager', () => {
     await expect(title(page)).toHaveText('Aubergines laquées')
   })
 
-  test("pendant un autre import, demande l'accord", async ({ page }) => {
+  test("remplace l'import en attente, sauf un texte sans lien", async ({ page }) => {
     await install(page, { 'https://autre.fr/b': { body: base64(html({ ...RECIPE, name: 'Autre plat' })) } })
     await page.reload()
     await importRecipe(page)
-    await call(page, 'share', 'https://autre.fr/b')
-    await refuse(page)
+    await call(page, 'share', 'Tarte aux pommes')
     await expect(title(page)).toHaveText('Aubergines laquées')
     await call(page, 'share', 'https://autre.fr/b')
-    await dialog(page).getByRole('button', { name: 'Abandonner' }).click()
     await expect(title(page)).toHaveText('Autre plat')
   })
 })
@@ -292,39 +289,28 @@ test.describe('correction', () => {
     await expect(page.getByText('kcal')).toBeHidden()
   })
 
-  test("le retour d'Android ferme l'éditeur, puis la correction, puis demande", async ({ page }) => {
+  test("le retour d'Android ferme l'éditeur, puis la correction, puis abandonne", async ({ page }) => {
     await button(page, /Badigeonner/).click()
     await call(page, 'back')
     await expect(dialog(page)).toBeHidden()
     await call(page, 'back')
     await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
     await call(page, 'back')
-    await expect(dialog(page)).toContainText("Abandonner l'import ?")
-    await call(page, 'back')
-    await expect(dialog(page)).toBeHidden()
-    await expect(page).toHaveURL('/import')
+    await expect(page).toHaveURL('/')
+    await expect(page.getByText('Import à terminer')).toBeHidden()
   })
 })
 
-test("l'abandon se confirme toujours, par la croix comme par le retour", async ({ page }) => {
-  await importRecipe(page)
-  await button(page, "Abandonner l'import").click()
-  await refuse(page)
-  await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
-  await page.goBack()
-  await refuse(page)
-  await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
-  await page.goBack()
-  await button(page, 'Abandonner').click()
-  await expect(page).toHaveURL('/')
-  await expect(page.getByText('Import à terminer')).toBeHidden()
-
-  await importRecipe(page)
-  await button(page, "Abandonner l'import").click()
-  await button(page, 'Abandonner').click()
-  await expect(page).toHaveURL('/')
-  await page.reload()
-  await expect(page.getByText('Import à terminer')).toBeHidden()
+test("l'abandon ne demande rien, par la croix comme par le retour", async ({ page }) => {
+  for (const leave of [() => button(page, "Abandonner l'import").click(), () => page.goBack()]) {
+    await importRecipe(page)
+    await leave()
+    await expect(page).toHaveURL('/')
+    await expect(page.getByText('Import à terminer')).toBeHidden()
+    await page.reload()
+    await expect(title(page)).toHaveText('On cuisine quoi ?')
+    await expect(page.getByText('Import à terminer')).toBeHidden()
+  }
 })
 
 test('un import interrompu se reprend, avec ses corrections', async ({ page }) => {
@@ -337,8 +323,6 @@ test('un import interrompu se reprend, avec ses corrections', async ({ page }) =
   await expect(page.getByText('Import à terminer : Aubergines du dimanche')).toBeVisible()
   await button(page, 'Importer une recette').click()
   await expect(title(page)).toHaveText('Aubergines du dimanche')
-  await page.goBack()
-  await refuse(page)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
 })
@@ -472,9 +456,6 @@ async function visit(page: Page, check: (screen: string) => Promise<void>) {
   await button(page, 'Ajouter une étape').click()
   await check('étape')
   await button(page, 'Fermer').click()
-  await button(page, "Abandonner l'import").click()
-  await check('abandon')
-  await refuse(page)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
   await check('enregistrée')

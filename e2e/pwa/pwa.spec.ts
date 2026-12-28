@@ -73,7 +73,6 @@ test('une première photo garde de quoi lire les suivantes sans connexion', asyn
     await chooseFiles(page, [photo])
     await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin', { timeout: 30_000 })
     await button(page, "Abandonner l'import").click()
-    await button(page, 'Abandonner').click()
     await expect(title(page)).toHaveText('On cuisine quoi ?')
   }
 })
