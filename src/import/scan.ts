@@ -1,22 +1,11 @@
 import { normalize } from '../api/recipes'
 import type { Dictionary } from './dictionary'
+import { dropDots, findMiddle, type ReadLine } from './dots'
 import type { ReadingFailure } from './draft'
 import type { Fragment } from './layout'
 import { fixLetters } from './spelling'
 
 /* Des lignes lues sur une photo, vers des textes placés comme dans un PDF. */
-
-/** Une ligne lue. Distances en largeurs de page. `start` et `end` : le milieu de la ligne à ses deux bouts. */
-export type ReadLine = {
-  text: string
-  /** De 0 à 1 : la confiance du modèle. */
-  score: number
-  left: number
-  right: number
-  height: number
-  start: number
-  end: number
-}
 
 /** `image` : la page à l'endroit, pour comparer. `ratio` : sa hauteur pour une largeur de 1. */
 export type Page = { lines: ReadLine[]; ratio: number; image: Blob }
@@ -35,7 +24,8 @@ const PRINTED = 0.93
 /** Des mots mal lus sont crédibles mais faux : mieux vaut refuser, et dire pourquoi. */
 export function findFailure(pages: Page[], isWord: Dictionary): ReadingFailure | undefined {
   const lines = pages.flatMap((page) => page.lines).filter(({ text }) => text.length > 5)
-  if (lines.length < 6) return 'UNREADABLE_PHOTO'
+  // Trois ingrédients seulement, ou la photo d'autre chose : trop peu pour juger, `readDocument` le dira.
+  if (lines.length < 6) return undefined
   const score = lines.reduce((sum, { score }) => sum + score, 0) / lines.length
   const words = lines.flatMap(({ text }) => text.toLowerCase().match(/\p{L}{4,}/gu) ?? [])
   if (score > PRINTED || words.filter(isWord).length > words.length * KNOWN) return undefined
@@ -80,12 +70,16 @@ export function tidyRead(text: string): string {
         /(^|\P{L})(l['’]?)?(?:c?œ|ce|oe)il(?!\p{L})/giu,
         (word, before, l) => before + matchCase(word, `${l ? "l'" : ''}œil`),
       )
-      // "1/2" lu "½2", et "1 1/2" lu "11/2".
-      .replace(/(^|\D)1½2(?!\d)/g, '$1½')
+      // "1/2" lu "½2", "1/1/2" ou "1/", et "1 1/2" lu "11/2".
+      .replace(/(^|\D)1 ?\/ ?(?=1\/[2-8])/g, '$1')
+      .replace(/(^|\D)1\/ ?(?=c\. ?à|cuil)/g, '$1½ ')
+      .replace(/(^|\D)(?:1½2|1?\/½2?)(?!\d)/g, '$1½')
       .replace(/½ ?\/?2(?!\d)/g, '½')
+      .replace(/(^|\D)1?½([348])(?!\d)/g, '$11/$2')
       // "1/4 de cuillère" sans sa barre : personne n'en compte 14.
       .replace(/(^|\D)([13])4(?= ?(?:c\. ?à|cuil))/g, '$1$2/4')
       .replace(/(^|\D)(\d)1\/(?:2(?!\d)|(?= ))/g, '$1$2½')
+      .replace(/((?:\d|^I|: I) )pin[ce]?ée(?=s?(?!\p{L}))/gu, '$1pincée')
       // "2v½", "1 pincée" et "1 min" lus avec une lettre.
       .replace(/(\d) ?[vV√] ?(?=[½¼¾])/g, '$1')
       .replace(/(^|\P{N} )[lI](?= (?:min|h|mug|pincée|cuil|moule|sachet))/gu, '$11')
@@ -111,12 +105,14 @@ export function tidyRead(text: string): string {
       .replace(/(^|\P{L})àl['’]+(?=\p{L})/gu, "$1à l'")
       // Un titre écrit comme à la main, ou coupé par le bord.
       .replace(/^i?ngr\p{L}{1,2}dients?$/iu, 'Ingrédients')
+      // "5minCUISSON", et "12+ min" ou "12+10 min".
+      .replace(/(\d ?(?:min|h))(?=\p{Lu}{3})/gu, '$1 ')
+      .replace(/(\d)\+ ?(?=(?:\d+ ?)?min)/g, '$1 min ')
       // Et l'inverse : "I'huile".
       .replace(/(^|\P{L})I(?=['’]\p{Ll})/gu, '$1l')
-      .replace(/(d['’])l(?= ?(?:cm|kg|g|l|min|h)(?!p{L}))/g, '$11')
+      .replace(/(d['’])l(?= ?(?:cm|kg|g|l|min|h)(?!\p{L}))/gu, '$11')
       .replace(/(\d)\.(?=\d+ ?(?:k?g|[cdm]?l|cm)(?!\p{L}))/gu, '$1,')
       .replace(/^([•·] ?)?(\d+) c (?=de |d['’])/, '$1$2 cl ')
-      .replace(/(\d )pin[ce]?ée(?=s?(?!\p{L}))/gu, '$1pincée')
       .replace(/(^|\P{L})de mais(?!\p{L})/giu, '$1de maïs')
       // Un 1 lu comme une lettre.
       .replace(/(^|\P{L})I(?=[\doO]{1,2} ?(?:°|min))/gu, '$11')
@@ -131,8 +127,6 @@ export function tidyRead(text: string): string {
   )
 }
 
-const findMiddle = (values: number[]) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0
-
 /** Le corps du texte, en points : `layout.ts` compte sur les tailles d'une page A4. */
 const BODY = 10
 
@@ -146,12 +140,15 @@ function roundSize(measured: number, text: string): number {
 /** Une page penchée, courbée ou vue de travers retrouve des lignes droites, des marges et des tailles nettes. */
 export function toFragments(pages: Page[], isWord: Dictionary): Fragment[] {
   return pages.flatMap(({ lines: all }, index) => {
+    const usual = findMiddle(all.map(({ height }) => height))
     const lines = dropEdges(
       all.filter(
         ({ text, score, left, right, height }) =>
           score > TEXT &&
+          // Le bord de la page, lu comme un 1.
+          !(text.length < 3 && height > usual * 5) &&
           // Des pointillés seuls, parfois lus "OO".
-          /[\p{L}\p{N}]/u.test(text) &&
+          /[\p{L}\p{N}%]/u.test(text) &&
           !/^[Oo0]{2,}$/.test(text) &&
           // "-67-" : un numéro de page.
           !/^[-–] ?\d{1,3} ?[-–]$/.test(text) &&
@@ -204,61 +201,6 @@ function joinCapitals(lines: ReadLine[], size: number): ReadLine[] {
     if (!capital) return line
     const link = /^[LD]$/.test(capital.text) && /^[AEÉÈÊIOŒUYH]/.test(line.text) ? "'" : ''
     return { ...line, text: capital.text + link + line.text, left: capital.left, height: capital.height }
-  })
-}
-
-/** "Farine ........ 200 g" : les pointillés d'une liste, pris pour des puces ou des points. */
-function dropDots(lines: ReadLine[]): ReadLine[] {
-  const DOTS = /\p{L}[ )）]*(?:\.{2,}|…)/u
-  if (lines.filter(({ text }) => DOTS.test(text)).length < 3) return lines
-  // "...gousse" : le 1 s'est perdu dedans.
-  const ALONE = /^[ .…]*(?=(?:gousse|pincée|sachet|tranche|feuille|branche|botte)$)/
-  const whole = lines.map((line) => ({ ...line, text: line.text.replace(ALONE, '1 ') }))
-  return joinDots(whole).map((line) => ({
-    ...line,
-    text: line.text
-      .replace(/^[ .…]+(?=[\d½¼¾]|[lI] )/, '')
-      .replace(/ ?(?:\.{2,}|…)[ .…]*(?=[\d½¼¾]|[lI] )/, ' : ')
-      .replace(/ ?(?:\.{2,}|…)[ .…]*$| \.$/, '')
-      // La queue du "g".
-      .replace(/(\d ?)[aq]$/, '$1g')
-      // Des pointillés pas lus : "Salade verte30 g".
-      .replace(/(\p{L})\.?(?=\d+(?:,\d+)? ?(?:k?g|[cdm]?l)$)/u, '$1 : '),
-  }))
-}
-
-/** Le produit à gauche, sa quantité au bout des pointillés : la même ligne, avant de redresser la page. */
-function joinDots(lines: ReadLine[]): ReadLine[] {
-  const all = lines.filter(({ text }) => /^[ .…]*[\dlI½¼¾](?:cuil\.|c\.|[^.…]){0,18}$/.test(text))
-  const edge = findMiddle(all.map(({ right }) => right))
-  // Un numéro d'étape n'est pas au bout des pointillés.
-  const amounts = all.filter(({ text, right }) => !/^\d+$/.test(text) || Math.abs(right - edge) < 0.02)
-  // "Farine ........ 200 g" a déjà la sienne.
-  const names = lines.filter((line) => !amounts.includes(line) && !/(?:\.{2}|…).*[\d½¼¾]/.test(line.text))
-  const pairs = amounts
-    .flatMap((amount) => names.map((name) => ({ amount, name, gap: Math.abs(name.end - amount.start) })))
-    .filter(
-      ({ amount, name, gap }) =>
-        Math.abs(amount.left - name.right - 0.18) < 0.21 && gap < Math.max(amount.height, name.height) * 0.6,
-    )
-    .sort((a, b) => a.gap - b.gap)
-  const joined = new Map<ReadLine, ReadLine>()
-  const used = new Set<ReadLine>()
-  for (const { amount, name } of pairs) {
-    if (joined.has(name) || used.has(amount)) continue
-    joined.set(name, amount)
-    used.add(amount)
-  }
-  return lines.flatMap((line) => {
-    const amount = joined.get(line)
-    if (!amount) return used.has(line) ? [] : line
-    const { text, right, end } = amount
-    return {
-      ...line,
-      text: `${line.text.replace(/[ .…]+$/, '')} ... ${text.replace(/^[ .…]+/, '')}`,
-      right,
-      end,
-    }
   })
 }
 

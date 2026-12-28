@@ -62,8 +62,13 @@ export function suggest(line: string, answers?: Answers): Suggestion[] {
       )
       return [{ label: `${fixed} ?`, lines: [fixed] }]
     }
-    // Une lettre lue comme un chiffre : "21 de lait" pour 2 l, "20 œufs" pour 2.
     const misread = String(quantity.value)
+    // "1/2 courgette" sans sa barre : douze seraient au pluriel.
+    if (/^(?:1[2-4]|23|34)$/.test(misread) && /^\p{L}+[^\P{L}sxz](?!\p{L})/iu.test(name)) {
+      const line = writeIngredient(parseIngredient(`${misread.replace(/^./, '$&/')} ${name}`))
+      return [{ label: `${line} ?`, lines: [line] }]
+    }
+    // Une lettre lue comme un chiffre : "21 de lait" pour 2 l, "20 œufs" pour 2.
     if (/^[1-9][01]$/.test(misread) && quantity.value >= 20) {
       const value = Number(misread.charAt(0))
       const fixed =

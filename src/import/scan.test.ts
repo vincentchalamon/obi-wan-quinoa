@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { openDictionary } from './dictionary'
 import { readDocument } from './document'
-import { findExcerpts, findFailure, type Page, type ReadLine, tidyRead, toFragments } from './scan'
+import type { ReadLine } from './dots'
+import { findExcerpts, findFailure, type Page, tidyRead, toFragments } from './scan'
 
 const isWord = openDictionary(readFileSync('src/import/models/words.bin'))
 
@@ -43,10 +44,31 @@ test.each([
   ['·3 0eufs', '·3 œufs'],
   ['2oufs', '2 œufs'],
   ['½2 sachet', '½ sachet'],
+  ['½4 oignon', '1/4 oignon'],
   ['2½/2 cuil. à soupe', '2½ cuil. à soupe'],
   ['Beurre (11/2 cuil. à soupe)', 'Beurre (1½ cuil. à soupe)'],
+  ['2 OEUFS', '2 ŒUFS'],
+  ['1½2 cuil. à café', '½ cuil. à café'],
+  ['1/1/2 citron', '1/2 citron'],
+  ['1/ c. à soupe', '½ c. à soupe'],
+  ['14 c. à café', '1/4 c. à café'],
+  ['- 200 g de riz', '• 200 g de riz'],
+  ['four à 180 C', 'four à 180 °C'],
+  ["I'huile", "l'huile"],
+  ["un rond d'l cm", "un rond d'1 cm"],
+  ["un peu d'l huile", "un peu d'l huile"],
+  ['7.5 g de sel', '7,5 g de sel'],
+  ['20 c de lait', '20 cl de lait'],
+  ['1 pinée de sel', '1 pincée de sel'],
+  ['Levure : I pinée', 'Levure : 1 pincée'],
+  ['farine de mais', 'farine de maïs'],
+  ['5minCUISSON', '5min CUISSON'],
+  ['CUISSON 12+10 min', 'CUISSON 12 min 10 min'],
   // Rien à corriger.
   ['1/2 citron', '1/2 citron'],
+  ['1 ½ citron', '1 ½ citron'],
+  ['14 crevettes', '14 crevettes'],
+  ['mais pas trop', 'mais pas trop'],
   ['du bœuf', 'du bœuf'],
   ['21 biscuits', '21 biscuits'],
   ['INGRÉDIENTS • 8 biscuits', 'INGRÉDIENTS • 8 biscuits'],
@@ -134,7 +156,7 @@ test('chaque ligne retrouve sa place sur la photo, même écrite deux fois', () 
   expect(nothing).toBeUndefined()
 })
 
-test('une photo floue, écrite à la main ou sans texte est refusée', () => {
+test('une photo floue ou écrite à la main est refusée', () => {
   const write = (score: number, text?: string) =>
     page(BOOK.lines.map((line) => ({ ...line, score, text: text ?? line.text })))
   expect(findFailure([write(0.98)], isWord)).toBeUndefined()
@@ -144,8 +166,8 @@ test('une photo floue, écrite à la main ou sans texte est refusée', () => {
   expect(findFailure([write(0.98, 'Whisk the eggs with sugar')], isWord)).toBeUndefined()
   expect(findFailure([write(0.9, 'Afaurer le vin blene, le niveou')], isWord)).toBe('HANDWRITTEN')
   expect(findFailure([write(0.7, 'Afaurer le vin blene, le niveou')], isWord)).toBe('BLURRED')
-  expect(findFailure([page(BOOK.lines.slice(0, 3))], isWord)).toBe('UNREADABLE_PHOTO')
-  expect(findFailure([page([])], isWord)).toBe('UNREADABLE_PHOTO')
+  // Trop peu de lignes pour juger.
+  expect(findFailure([page(BOOK.lines.slice(0, 3))], isWord)).toBeUndefined()
 })
 
 /** Des titres à peine plus grands que le texte, et des numéros dans un rond, plus ou moins bien lus. */
@@ -383,4 +405,124 @@ test("la moitié d'une recette reste à compléter", () => {
   expect(steps?.steps.length).toBeGreaterThan(2)
 
   expect(readDocument(toFragments([page([line(0.1, 0.1, 'Sortie')])], isWord))).toEqual([])
+})
+
+/** `texts` : une ligne par texte, l'une sous l'autre. */
+const column = (x: number, y: number, texts: string[], pitch = 0.04) =>
+  texts.map((text, index) => line(x, y + index * pitch, text))
+const readFirst = (...lines: ReadLine[]) => {
+  const [draft, ...others] = readDocument(toFragments([page(lines)], isWord))
+  expect(others).toEqual([])
+  return {
+    ...draft,
+    ingredients: draft?.ingredients.map(({ text }) => text),
+    steps: draft?.steps.map(({ text }) => text),
+  }
+}
+const TITLE = line(0.05, 0.1, 'Galettes au sarrasin', 0.06)
+
+test('des ingrédients en un seul paragraphe, avec ou sans titre', () => {
+  const ingredients = ['200 g de farine de sarrasin', '3 œufs battus', '50 g de beurre', 'sel', 'poivre']
+  const steps = ['Mélangez la farine et les œufs.', 'Ajoutez le beurre, puis salez et poivrez.']
+  const titled = readFirst(
+    TITLE,
+    ...column(0.05, 0.2, [
+      'Ingrédients : 200 g de farine de sarrasin, 3 œufs',
+      '(battus), 50 g de beurre, sel, poivre.',
+    ]),
+    ...column(0.05, 0.36, [
+      'Préparation : Mélangez la farine et les œufs.',
+      'Ajoutez le beurre, puis salez et poivrez.',
+    ]),
+  )
+  expect(titled.ingredients).toEqual([ingredients[0], '3 œufs, battus', ...ingredients.slice(2)])
+  expect(titled.steps?.join(' ')).toBe(steps.join(' '))
+
+  const bulleted = readFirst(
+    TITLE,
+    ...column(0.05, 0.2, ['200 g de farine de sarrasin • 3 œufs battus • 50 g', 'de beurre • sel • poivre']),
+    ...column(0.05, 0.36, steps),
+  )
+  expect(bulleted).toMatchObject({ title: 'Galettes au sarrasin', ingredients })
+  expect(bulleted.steps?.join(' ')).toBe(steps.join(' '))
+})
+
+test('des étapes dont la colonne commence plus haut ou plus bas que les ingrédients', () => {
+  for (const [top, title] of [
+    [0.2, 'Marche à suivre'],
+    [0.34, "Mode d'emploi"],
+  ] as const) {
+    const draft = readFirst(
+      TITLE,
+      line(0.05, 0.27, 'Il vous faut', 0.045),
+      ...column(0.05, 0.33, ['200 g de farine', '3 œufs', '50 g de beurre', '10 cl de lait']),
+      line(0.45, top, title, 0.045),
+      ...column(0.45, top + 0.06, ['Étape 1', 'Mélangez la farine et les œufs.'], 0.04),
+      ...column(0.45, top + 0.16, ['Étape 2', 'Ajoutez le beurre et le lait.'], 0.04),
+    )
+    expect(draft.ingredients).toEqual(['200 g de farine', '3 œufs', '50 g de beurre', '100 ml de lait'])
+    expect(draft.steps).toEqual(['Mélangez la farine et les œufs.', 'Ajoutez le beurre et le lait.'])
+  }
+})
+
+test('les parties sans "Pour la", et un texte centré', () => {
+  const center = (y: number, text: string) => line(0.65 - text.length * 0.00675, y, text)
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['Pâte', '200 g de farine', '3 œufs', 'Garniture', '50 g de noix', '1 poire']),
+    line(0.6, 0.2, 'Préparation', 0.045),
+    center(0.26, 'Mélangez la farine et les œufs dans'),
+    center(0.3, 'un grand bol.'),
+    center(0.34, 'Coupez la poire et hachez'),
+    center(0.38, 'les noix, puis garnissez.'),
+  )
+  expect(draft.ingredients).toEqual([
+    '200 g de farine, pour la pâte',
+    '3 œufs, pour la pâte',
+    '50 g de noix, pour la garniture',
+    '1 poire, pour la garniture',
+  ])
+  expect(draft.steps?.join(' ')).toBe(
+    'Mélangez la farine et les œufs dans un grand bol. Coupez la poire et hachez les noix, puis garnissez.',
+  )
+})
+
+test('un titre sur deux lignes, sans titre au-dessus des ingrédients', () => {
+  const draft = readFirst(
+    line(0.05, 0.08, 'Galettes au sarrasin et aux', 0.06),
+    line(0.05, 0.15, 'noix', 0.06),
+    // La première puce n'a pas été lue.
+    ...column(0.05, 0.25, ['200 g de farine de sarrasin', '• 3 œufs', '• 50 g de noix', '• 10 cl de lait']),
+    ...column(0.55, 0.25, ['Mélangez la farine, les œufs et le', 'lait.', 'Ajoutez les noix.']),
+  )
+  expect(draft.title).toBe('Galettes au sarrasin et aux noix')
+  expect(draft.ingredients).toEqual([
+    '200 g de farine de sarrasin',
+    '3 œufs',
+    '50 g de noix',
+    '100 ml de lait',
+  ])
+})
+
+test("une étape ne s'arrête pas sur un mot en suspens", () => {
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['200 g de farine', '3 œufs', '50 g de beurre']),
+    line(0.05, 0.42, 'Préparation', 0.045),
+    ...column(0.05, 0.48, ['Pétrissez la pâte.', 'Les galettes cuisent à', '180 °C pendant 15 min.']),
+  )
+  expect(draft.steps?.join(' ')).toBe('Pétrissez la pâte. Les galettes cuisent à 180 °C pendant 15 min.')
+})
+
+test("un point perdu à la fin d'une ligne", () => {
+  const draft = readFirst(
+    TITLE,
+    line(0.05, 0.2, 'Ingrédients', 0.045),
+    ...column(0.05, 0.26, ['200 g de farine', '3 œufs', '50 g de beurre']),
+    line(0.05, 0.42, 'Préparation', 0.045),
+    ...column(0.05, 0.48, ['Étalez la pâte dans un moule beurré', 'Placez les œufs au centre.']),
+  )
+  expect(draft.steps?.join(' ')).toBe('Étalez la pâte dans un moule beurré. Placez les œufs au centre.')
 })

@@ -34,3 +34,19 @@ export const openDictionary =
   (word) =>
     word.length < 2 ||
     findPoints(word, bits.length * 8).every((point) => (bits[point >> 3] ?? 0) & (1 << (point & 7)))
+
+/**
+ * Une ligne lue par le petit modèle, à garder telle quelle : tous ses mots existent. Une ligne courte avec un chiffre
+ * est un ingrédient, dont la quantité compte trop. "ou6", "bol, Puis" ou "2 Dans" (pour "②") sont à relire.
+ */
+export function isSure({ text, score }: { text: string; score: number }, isWord: Dictionary): boolean {
+  if (score < 0.95 || (/\d/.test(text) && text.length < 40)) return false
+  if (/[½¼¾/]|\p{L}\d|,(?:\p{L}| \p{Lu})|^\d+ ?\p{Lu}/u.test(text)) return false
+  // Le début d'un mot coupé en fin de ligne n'est pas un mot.
+  const words = text.replace(/\p{L}+-$/u, '').match(/\p{L}+['’]?/gu) ?? []
+  return words.every((word) => {
+    const letters = word.replace(/['’]$/, '').toLowerCase()
+    // "l'", "d'" : une lettre seule est une élision, ou une faute.
+    return letters.length > 1 ? isWord(letters) : letters !== word.toLowerCase() || /[aày]/.test(letters)
+  })
+}

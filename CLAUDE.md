@@ -173,7 +173,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - iPhone : la barre d'état prend la couleur de fond de `<html>`, donc le vert des bandeaux. Un fond sur `<body>` la remplacerait : celui de l'application est sur `#root`.
 - iPhone : aucun SVG dans le manifeste, iOS pourrait le choisir et afficher une lettre à la place de l'icône.
 - La lecture d'un PDF (`src/import/pdf.ts`, `pdfjs-dist`) est chargée à la demande, mais gardée sur l'appareil avec le reste : importer marche sans connexion.
-- Les modèles qui lisent une photo (`src/import/models/`, 20 Mo avec `onnxruntime-web`) ne sont pris qu'à la première photo, puis gardés.
+- Les modèles et le dictionnaire qui lisent une photo (`src/import/models/`, 24 Mo avec `onnxruntime-web`) ne sont pris qu'à la première photo, puis gardés.
 - Une adresse interne ne suppose jamais que l'application est à la racine : `import.meta.env.BASE_URL`.
 
 ## Conventions

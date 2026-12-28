@@ -13,6 +13,9 @@ test.each([
   ['un accent qui change le mot', ['un moule à manqué'], ['un moule à manqué']],
   ['un mot rare, écrit deux fois', ['une tarine', 'la tarine'], ['une tarine', 'la tarine']],
   ['un nom propre', ['Tarine'], ['Tarine']],
+  ['un espace perdu', ['ajoutez lamoitié du beurre'], ['ajoutez la moitié du beurre']],
+  ['un verbe collé', ['Préchauffezlefour'], ['Préchauffez le four']],
+  ['un mot qui commence comme un article', ['la laitue et une dessert'], ['la laitue et une dessert']],
 ])('%s', (_, texts, expected) => {
   expect(fixSpelling(texts, isWord)).toEqual(expected)
 })

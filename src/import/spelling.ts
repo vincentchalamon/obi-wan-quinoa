@@ -42,6 +42,9 @@ function splitWord(word: string, isWord: Dictionary): string | undefined {
   const [, first = '', rest = ''] =
     /^(les?|la|des?|du|une?|et|au|en|sur|dans|pour|avec|à)(\p{L}{4,})$/u.exec(word) ?? []
   if (rest && isWord(rest)) return `${first} ${rest}`
+  // "Préchauffezlefour"
+  const [, verb = '', article = '', noun = ''] = /^(\p{L}{3,}ez)(les?|la)(\p{L}{3,})$/u.exec(word) ?? []
+  if (noun && isWord(verb) && isWord(noun)) return `${verb} ${article} ${noun}`
   const [, start = '', last = ''] = /^(\p{L}{4,}?)(les?|la|des?|du|et|en|à)$/u.exec(word) ?? []
   return start && isWord(start) ? `${start} ${last}` : undefined
 }
@@ -58,9 +61,11 @@ export function fixSpelling(texts: string[], isWord: Dictionary): string[] {
   const own = [...new Set(words)].filter(isKnown)
   return texts.map((text) =>
     text.replace(/\p{L}{5,}/gu, (word) => {
-      if (/\p{Lu}/u.test(word) || isKnown(word)) return word
-      const split = splitWord(word, isWord)
-      if (split) return split
+      const lower = word.toLowerCase()
+      if (word.slice(1) !== lower.slice(1) || isKnown(lower)) return word
+      const split = splitWord(lower, isWord)
+      if (split) return word.charAt(0) + split.slice(1)
+      if (word !== lower) return word
       const near = new Set([
         ...known.filter((other) => isMisread(word, other)),
         ...own.filter((other) => isIncomplete(word, other)),

@@ -64,5 +64,5 @@ La version 1 proposait aussi des menus de la semaine. Son code est dans le tag [
 - **Code** : [AGPL-3.0](LICENSE). Une version modifiée, distribuée ou mise en ligne, doit rester libre, avec son code source.
 - **Textes des recettes** : [CC BY-SA 4.0](recipes/LICENSE).
 - **Photos** : chacune garde la sienne (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette.
-- **Lecture des photos** : modèles [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR), sous licence Apache-2.0.
+- **Lecture des photos** : modèles [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR), sous licence Apache-2.0, et dictionnaire [Grammalecte](https://github.com/wooorm/dictionaries/tree/main/dictionaries/fr), sous licence MPL-2.0. [Détails](src/import/models/README.md).
 - **Polices** : Bricolage Grotesque et Figtree, sous licence OFL 1.1.

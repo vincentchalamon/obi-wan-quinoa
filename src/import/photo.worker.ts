@@ -1,6 +1,10 @@
+import { isSure, openDictionary } from './dictionary'
+import { addMissing, findMissing, type ReadLine } from './dots'
+import type { Reader } from './line.worker'
 import { load, run } from './model'
 import detection from './models/detection.onnx?url'
-import type { Page, ReadLine } from './scan'
+import words from './models/words.bin?url'
+import type { Page } from './scan'
 import { findTextLines, isSideways, type Pixels, straighten, type TextLine } from './textLines'
 
 /* Lit une photo, dans un fil à part : "Annuler" doit répondre pendant les quelques secondes que cela prend. */
@@ -14,41 +18,62 @@ const KEPT = 1200
 const SCALE = { mean: [0.406, 0.456, 0.485], deviation: [0.225, 0.224, 0.229] }
 
 const detector = load(detection)
+const dictionary = fetch(words)
+  .then((response) => response.arrayBuffer())
+  .then((bits) => openDictionary(new Uint8Array(bits)))
 
 type Reading = { text: string; score: number }
 
-/** Lire les lignes est le plus long : autant de lecteurs que de coeurs rapides. */
-const readers = Array.from(
-  { length: 4 },
-  () => new Worker(new URL('./line.worker.ts', import.meta.url), { type: 'module' }),
+/**
+ * Lire les lignes est le plus long. Mesuré sur un téléphone à quatre coeurs rapides : un quatrième lecteur ne gagne rien.
+ * Ils se chargent pendant la recherche des lignes, une fois son modèle prêt : tous ensemble, ils se ralentissent.
+ */
+const workers = detector.then(() =>
+  Array.from(
+    { length: 3 },
+    () => new Worker(new URL('./line.worker.ts', import.meta.url), { type: 'module' }),
+  ),
 )
 
-const ask = (reader: Worker, row: Pixels) =>
+const ask = (worker: Worker, row: Pixels, reader: Reader = 'careful') =>
   new Promise<Reading>((resolve, reject) => {
-    reader.onmessage = ({ data }: MessageEvent<Reading | { error: string }>) =>
+    worker.onmessage = ({ data }: MessageEvent<Reading | { error: string }>) =>
       'error' in data ? reject(new Error(data.error)) : resolve(data)
-    reader.onerror = reject
-    reader.postMessage(row, [row.data.buffer])
+    worker.onerror = reject
+    worker.postMessage({ row, reader }, [row.data.buffer])
   })
 
-/** Une ligne sur vingt : la relire plus large en corrige la plupart. */
+/** Relire plus large ces lignes en corrige la plupart. */
 const DOUBTFUL = 0.93
+/** En dessous, la page est peut-être à l'envers. */
+const LEGIBLE = 0.8
 
-/** Chaque lecteur prend la ligne suivante dès qu'il a fini. Les plus longues d'abord : aucune n'attend à la fin. */
-async function readLines(page: Pixels, width: number, lines: TextLine[]): Promise<ReadLine[]> {
+/**
+ * Chaque lecteur prend la ligne suivante dès qu'il a fini. Les plus longues d'abord : aucune n'attend à la fin.
+ * `score` : la confiance dans les trois premières. Sous `least`, on s'arrête là.
+ */
+async function readLines(page: Pixels, width: number, lines: TextLine[], least = 0) {
   const read: ReadLine[] = []
   const queue = [...lines.entries()].sort(([, a], [, b]) => getLength(b) - getLength(a))
+  const first = queue.slice(0, 3).map(([index]) => index)
+  const getScore = () => first.reduce((sum, index) => sum + (read[index]?.score ?? 1), 0) / first.length
+  const isWord = await dictionary
   await Promise.all(
-    readers.map(async (reader) => {
+    (await workers).map(async (worker) => {
       for (let next = queue.shift(); next; next = queue.shift()) {
         const [index, line] = next
         const { left, right, height, start, slope, bend } = line
-        const scale = page.width / width
-        let reading = await ask(reader, straighten(page, line, scale))
-        // Des lettres trop serrées se perdent : "2 cuil." au bout de pointillés.
-        if (reading.score < DOUBTFUL) {
-          const wider = await ask(reader, straighten(page, line, scale, 1.3))
-          if (wider.score > reading.score) reading = wider
+        const cut = (stretch?: number) => straighten(page, line, page.width / width, stretch)
+        let reading = await ask(worker, cut(), 'quick')
+        if (!isSure(reading, isWord)) {
+          reading = await ask(worker, cut())
+          // Des lettres trop serrées se perdent : "2 cuil." au bout de pointillés, ou "1/2" lu "1½".
+          for (const stretch of [1.3, 1.45]) {
+            const isHalf = reading.text.includes('1½')
+            if (!isHalf && (stretch > 1.3 || reading.score > DOUBTFUL)) break
+            const wider = await ask(worker, cut(stretch))
+            if (isHalf ? !wider.text.includes('1½') : wider.score > reading.score) reading = wider
+          }
         }
         read[index] = {
           ...reading,
@@ -58,10 +83,11 @@ async function readLines(page: Pixels, width: number, lines: TextLine[]): Promis
           start: start / width,
           end: (start + slope + bend) / width,
         }
+        if (getScore() < least) queue.length = 0
       }
     }),
   )
-  return read
+  return { lines: read, score: getScore() }
 }
 
 const getLength = ({ left, right, height }: TextLine) => (right - left) / height
@@ -102,26 +128,32 @@ async function readPage(blob: Blob): Promise<Page> {
   let found = await detect(image, 0)
   if (isSideways(found.lines)) found = await detect(image, 1)
   let page = getPixels(draw(image, found.turn, LARGE))
-  const measure = async ({ lines, width }: typeof found, page: Pixels) => {
-    const longest = lines.toSorted((a, b) => b.right - b.left - (a.right - a.left)).slice(0, 3)
-    const read = await readLines(page, width, longest)
-    return read.reduce((sum, { score }) => sum + score, 0) / read.length
-  }
-  // À l'envers, les lignes sont trouvées mais ne se lisent pas.
-  const score = await measure(found, page)
-  if (score < 0.8) {
+  let read = await readLines(page, found.width, found.lines, LEGIBLE)
+  if (read.score < LEGIBLE) {
+    // À l'envers, les lignes sont trouvées mais ne se lisent pas.
     const flipped = await detect(image, found.turn + 2)
     const other = getPixels(draw(image, flipped.turn, LARGE))
-    if ((await measure(flipped, other)) > score) {
+    const again = await readLines(other, flipped.width, flipped.lines, read.score)
+    if (again.score > read.score) {
       found = flipped
       page = other
-    }
+      read = again
+    } else read = await readLines(page, found.width, found.lines)
   }
 
-  const lines = await readLines(page, found.width, found.lines)
+  const { lines } = read
+  const missing = findMissing(lines).map(({ left, right, height, start, end }) => ({
+    left: left * found.width,
+    right: right * found.width,
+    height: height * found.width,
+    start: start * found.width,
+    slope: (end - start) * found.width,
+    bend: 0,
+  }))
+  const { lines: amounts } = await readLines(page, found.width, missing)
   const { canvas: kept } = draw(image, found.turn, KEPT)
   return {
-    lines,
+    lines: addMissing(lines, amounts),
     ratio: kept.height / kept.width,
     image: await kept.convertToBlob({ type: 'image/jpeg', quality: 0.7 }),
   }
