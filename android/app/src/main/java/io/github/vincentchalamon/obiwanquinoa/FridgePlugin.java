@@ -25,6 +25,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.DigestInputStream;
 import java.security.MessageDigest;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -283,6 +284,8 @@ public class FridgePlugin extends Plugin {
 
     private static BarcodeReader createBarcodeReader() {
         BarcodeReader reader = new BarcodeReader();
+        // Ceux des produits alimentaires. Les autres se "trouvent" dans un dessin.
+        reader.getOptions().setFormats(Set.of(BarcodeReader.Format.EAN_13, BarcodeReader.Format.EAN_8, BarcodeReader.Format.UPC_A));
         reader.getOptions().setTryHarder(true);
         reader.getOptions().setTryRotate(true);
         reader.getOptions().setTryDownscale(true);

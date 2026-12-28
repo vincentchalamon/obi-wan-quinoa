@@ -122,7 +122,7 @@ test('une date proche est rappelée, une date lointaine non', () => {
 
 test('les données embarquées se relisent', async () => {
   const { vectors, codes } = await getKnowledge()
-  expect(vectors.size).toBe(117)
+  expect(vectors.size).toBe(118)
   for (const vector of vectors.values()) {
     expect(vector).toHaveLength(768)
     expect(Math.hypot(...vector)).toBeCloseTo(1)

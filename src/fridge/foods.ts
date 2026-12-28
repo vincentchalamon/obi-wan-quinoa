@@ -53,7 +53,8 @@ export const FOODS: Record<string, Food> = {
   navet: {},
   panais: {},
   maïs: { label: /\bmais\b/ },
-  citron: { label: /citron/, also: /^jus de citron\b/, except: /citron (vert|confit)/ },
+  // "Citron" seul est souvent un parfum : thé, yaourt, confiture.
+  citron: { label: /jus de citron/, also: /^jus de citron\b/, except: /citron (vert|confit)/ },
   'citron vert': { also: /^jus de citron vert\b/ },
   orange: { also: /^jus orange\b/ },
   mandarines: { also: /^clementine\b/ },
@@ -98,6 +99,7 @@ export const FOODS: Record<string, Food> = {
     except: /soja|vegetal/,
   },
   crème: { label: /\bcreme\b/, except: /soja|coco|vegetal|amande|marron|patissiere|tartre/ },
+  margarine: { label: /margarine/ },
   beurre: { label: /\b(beurre|butter)\b(?! de cacah)/, except: /cacahuete|amande|cacao/ },
   fromage: {
     label:
@@ -161,7 +163,6 @@ export const FOODS: Record<string, Food> = {
   "lait d'amande": {},
   'lait de coco': {},
   'levure chimique': {},
-  margarine: {},
   mascarpone: {},
   'pâte brisée': {},
   'pâte feuilletée': {},

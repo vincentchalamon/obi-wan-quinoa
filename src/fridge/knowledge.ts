@@ -2,7 +2,7 @@ import type { Knowledge } from './decide'
 
 let knowledge: Promise<Knowledge> | undefined
 
-/** Les 117 produits à comparer (voir README.md). Chargés à la première photo : ils ne servent qu'ici. */
+/** Les 118 produits à comparer (voir README.md). Chargés à la première photo : ils ne servent qu'ici. */
 export function getKnowledge(): Promise<Knowledge> {
   knowledge ??= load().catch((error) => {
     // La photo suivante réessaie.

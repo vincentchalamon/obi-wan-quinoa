@@ -87,6 +87,7 @@ const NAMES = {
   'jus de fruits': 'a carton of fruit juice',
   yaourt: 'yogurt',
   crème: 'cream',
+  margarine: 'margarine',
   beurre: 'butter',
   fromage: 'cheese',
   feta: 'feta cheese',
