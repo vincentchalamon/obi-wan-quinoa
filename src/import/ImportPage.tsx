@@ -187,19 +187,15 @@ function Ready({ draft, onLeave }: ReadyProps) {
         <>
           <RecipeView
             recipe={toRecipe(toMyRecipe(draft, 'import'))}
-            top={
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-semibold">Pas encore enregistrée</p>
-                <IconButton label="Abandonner l'import" path="M6 6l12 12M18 6L6 18" onClick={onLeave} />
-              </div>
-            }
+            top={<p className="font-semibold">Pas encore enregistrée</p>}
           />
           <ActionBar>
             {failure}
+            <IconButton label="Abandonner l'import" path="M6 6l12 12M18 6L6 18" onClick={onLeave} />
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="min-h-14 flex-[1_1_8rem] rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem] md:flex-none md:px-7"
+              className="min-h-14 flex-[1_1_6rem] rounded-full border-[1.5px] border-control px-3 font-semibold text-[1.0625rem] md:flex-none md:px-7"
             >
               Corriger
             </button>
@@ -208,7 +204,7 @@ function Ready({ draft, onLeave }: ReadyProps) {
               onClick={() =>
                 findProblem(draft, products.get().answers) === undefined ? save() : setEditing(true)
               }
-              className="min-h-14 flex-[1_1_8rem] rounded-full bg-accent px-5 font-bold text-ground text-lg md:flex-none md:px-7"
+              className="min-h-14 flex-[1_1_7rem] rounded-full bg-accent px-3 font-bold text-ground text-lg md:flex-none md:px-7"
             >
               Enregistrer
             </button>
