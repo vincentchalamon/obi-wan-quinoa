@@ -46,7 +46,7 @@ export function Scale({ name, stops, value, format, onChange }: Props) {
       onPointerMove={follow}
       onPointerUp={release}
       onPointerCancel={release}
-      className="@container relative isolate -mx-1 grid flex-[1_1_100%] touch-pan-y select-none auto-cols-fr grid-flow-col pb-1"
+      className="@container relative isolate -mx-2.5 grid flex-[1_1_100%] touch-pan-y select-none auto-cols-fr grid-flow-col pb-1"
     >
       <span
         aria-hidden="true"

@@ -164,6 +164,8 @@ for (const [name, last] of [
     await page.getByRole('button', { name: 'Filtres' }).click()
     const scale = page.getByRole('group', { name })
     await settle(page)
+    // Le plus petit téléphone : chaque cran garde 44 px.
+    if (test.info().project.name === 'small-phone') await page.setViewportSize({ width: 320, height: 568 })
     const stops = await scale.locator('label').evaluateAll((labels) =>
       labels.map((label) => {
         const { left, right, width, height } = label.getBoundingClientRect()
