@@ -12,6 +12,7 @@ import { keepOpenRecipe, openStep } from './cooking/openStep'
 import { cook } from './cooking/state'
 import { setUpShare } from './import/share'
 import { loadDraft, receiveText } from './import/state'
+import { setUpVoice } from './recipe/voice'
 import { followTheme } from './settings/settings'
 import './styles.css'
 
@@ -20,6 +21,7 @@ if (!root) throw new Error('#root est absent de index.html')
 
 followTheme()
 setUpNative()
+setUpVoice()
 setUpPwa()
 
 cook(prune)
