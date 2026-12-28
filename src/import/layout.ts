@@ -166,15 +166,20 @@ function readTitled(lines: Line[], start: Line, step: Line): Reading | undefined
         (!isBeside || line.x > border === title.x > border),
     )
   const list = under(start).filter((line) => isBeside || isBefore(line, step))
-  return read(until(list, start), until(under(step), step), start)
+  const size = findMiddle(lines.map(({ height }) => height))
+  return read(until(list, start, size), until(under(step), step, size), start)
 }
 
-/** Jusqu'au titre suivant : aussi grand que celui de la partie, sauf une étape ou une sous-partie. */
-function until(lines: Line[], title: Line): Line[] {
+/**
+ * Jusqu'au titre suivant : aussi grand que celui de la partie, sauf une étape ou une sous-partie. `size` : celle du
+ * texte. Sur une photo, un titre à peine plus grand a la même : il faut alors plus grand que lui.
+ */
+function until(lines: Line[], title: Line, size: number): Line[] {
+  const least = title.isWhole && title.height <= size ? size * 1.2 : title.height * 0.95
   const end = lines.findIndex(
     ({ text, height }) =>
       END.test(squeeze(text)) ||
-      (height > title.height * 0.95 &&
+      (height > least &&
         !/^([\d½⅓⅔¼¾⅛]|pour )/i.test(text) &&
         !SERVINGS.test(text) &&
         !INGREDIENTS.test(squeeze(text))),
@@ -429,7 +434,7 @@ function measure(amount: Line, name: Line, direction: Direction): number {
 }
 
 const UNCLOSED = /\([^)]*$/
-const UNFINISHED = /(?:^| )(?:de|d'|du|des|ou|à|et|en|avec|pour|sans|la|le|les|au|aux)$|[,'-]$|: ?\d+$/iu
+const UNFINISHED = /(?:^| )(?:de|d'|du|des|ou|à|et|en|avec|pour|sans|une?|la|le|les|au|aux)$|[,'-]$|: ?\d+$/iu
 
 /** Un ingrédient coupé en deux lignes : plus serrées que deux ingrédients, ou phrase laissée en suspens. */
 function joinWraps(lines: Line[], amounts: Line[]): Line[] {
@@ -484,6 +489,8 @@ function isFull(line: Line, next: Line, lines: Line[]): boolean {
 
 const NUMBER = /^(?:[ée]tape ?)?\d{1,2} ?[.):]?$/i
 const NUMBERED = /^\d{1,2} ?[.):] ?\p{L}/u
+/** "② Dans un saladier", ou "3 Battez" quand le rond n'a pas été lu. */
+const CIRCLED = /^(?:([①-⑳])|(\d{1,2})) ?(?=\p{Lu}\p{Ll})/u
 const SENTENCE_END = /[.!?:)]$/
 
 /** "Montage", "Pour le biscuit" : le titre d'une partie, pas une étape. */
@@ -494,7 +501,12 @@ const isSection = (text: string) =>
       normalize(text),
     ))
 
-function readText(lines: Line[]): Texts {
+function readText(all: Line[]): Texts {
+  // Une seule ne dit rien : "2 Oranges" n'est pas une étape.
+  const isCircled = all.filter(({ text }) => CIRCLED.test(text)).length > 1
+  const lines = isCircled
+    ? all.map((line) => ({ ...line, text: line.text.replace(CIRCLED, writeNumber) }))
+    : all
   const sizes = [...Map.groupBy(lines, ({ height }) => Math.round(height * 2) / 2)]
   const [[size = 0] = []] = sizes.sort(([, a], [, b]) => countLetters(b) - countLetters(a))
   const isBody = ({ height, text }: Line) =>
@@ -558,6 +570,9 @@ function readText(lines: Line[]): Texts {
   while (isLabel(steps.at(-1)?.text) && SENTENCE_END.test(steps.at(-2)?.text ?? '')) steps.pop()
   return { texts: steps.map(({ text }) => text), used: steps.flatMap(({ lines }) => lines) }
 }
+
+const writeNumber = (_: string, circled: string | undefined, digits: string) =>
+  `${circled ? circled.charCodeAt(0) - 0x245f : digits}. `
 
 /** La première ligne de chaque étape. Son numéro est à côté ou au-dessus, ou au milieu de la hauteur de l'étape. */
 function findNumbered(numbers: Line[], body: Line[]): Set<Line | undefined> {
@@ -640,8 +655,13 @@ function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings
   const minutes = (label: string) => readMinutes(findValue(near, label, DURATION))
   const preparation = minutes('(?:tempsde)?prep(?:aration|\\.)')
   const parts = preparation + minutes('(?:tempsde)?cuisson') + minutes('(?:tempsde)?(?:repos|attente)')
+  // "Ingrédients pour 12 mini cakes"
+  const yields = /^ingr.*? pour (\d+) \p{L}/iu.exec(from.text)?.[1]
   return {
-    servings: find(SERVINGS) ?? (Number(findValue(near, '(?:portion|personne|part)s?', /\d+/)) || undefined),
+    servings:
+      find(SERVINGS) ??
+      (Number(yields) || undefined) ??
+      (Number(findValue(near, '(?:portion|personne|part)s?', /\d+/)) || undefined),
     calories: find(/(\d+) ?kcal/i),
     minutes: minutes('(?:tempstotal|dureetotale|duree|total)') || (preparation && parts) || undefined,
   }

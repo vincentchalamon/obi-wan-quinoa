@@ -16,7 +16,12 @@ test.each([
   ["2 jaunes d'eufs", "2 jaunes d'œufs"],
   ['1/₂ gousse', '1/2 gousse'],
   ['puís 7 ou S minutes', 'puis 7 ou 8 minutes'],
+  ['2 0 œufs', '2 œufs'],
+  ['beurre pourles moules', 'beurre pour les moules'],
+  ['un sirop«lisse»(110 °C)', 'un sirop «lisse» (110 °C)'],
+  ['la crème: fouettez', 'la crème : fouettez'],
   // Rien à corriger.
+  ['pourtant', 'pourtant'],
   ['1 oignon', '1 oignon'],
   ['2 œufs', '2 œufs'],
   ['un neuf', 'un neuf'],
@@ -104,4 +109,44 @@ test("l'écriture à la main se lit avec moins de confiance", () => {
   expect(isPrinted([BOOK])).toBe(true)
   expect(isPrinted([write(0.84)])).toBe(false)
   expect(isPrinted([page([])])).toBe(false)
+})
+
+/** Des titres à peine plus grands que le texte, et des numéros dans un rond, plus ou moins bien lus. */
+const CARD = page([
+  line(0.25, 0.1, 'BISCUIT', 0.06),
+  line(0.3, 0.16, 'AU MIEL', 0.06),
+  line(0.02, 0.3, 'Ce biscuit se garde longtemps dans une boîte.'),
+  line(0.02, 0.4, 'Ingrédients pour 8 petits biscuits :', 0.036),
+  line(0.02, 0.44, '9Og de miel (miel tiédi à feu doux dans une'),
+  line(0.02, 0.48, 'petite casserole)'),
+  line(0.02, 0.52, '12Og de farine'),
+  line(0.02, 0.56, '2 œufs'),
+  line(0.02, 0.64, 'Préparation:', 0.036),
+  line(0.02, 0.68, '0Préchauffez le four à 170°C.'),
+  line(0.02, 0.72, '② Dans un saladier, mélangez la farine et'),
+  line(0.05, 0.76, 'le miel.'),
+  line(0.02, 0.8, '3 Ajoutez les œufs battus avec une pincée'),
+  line(0.05, 0.84, 'de sel.'),
+  line(0.03, 0.88, '4'),
+  line(0.05, 0.88, 'Versez dans un moule, puis enfournez'),
+  line(0.05, 0.92, 'pendant 25 minutes.'),
+  line(0.02, 0.96, 'Astuce: servez ce biscuit encore tiède.'),
+])
+
+test('des titres de la taille du texte et des numéros dans un rond', () => {
+  const [draft, ...others] = readDocument(toFragments([CARD]))
+  expect(others).toEqual([])
+  expect(draft?.title).toBe('Biscuit au miel')
+  expect(draft?.servings).toBe(8)
+  expect(draft?.ingredients.map(({ text }) => text)).toEqual([
+    '90 g de miel, miel tiédi à feu doux dans une petite casserole',
+    '120 g de farine',
+    '2 œufs',
+  ])
+  expect(draft?.steps.map(({ text }) => text)).toEqual([
+    'Préchauffez le four à 170 °C.',
+    'Dans un saladier, mélangez la farine et le miel.',
+    'Ajoutez les œufs battus avec une pincée de sel.',
+    'Versez dans un moule, puis enfournez pendant 25 minutes.',
+  ])
 })

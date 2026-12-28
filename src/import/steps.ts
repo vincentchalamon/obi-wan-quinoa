@@ -90,12 +90,12 @@ export function tidy(line: string): string {
       return `${Math.round((Number(value) - 32) / 18) * 10} °C`
     })
     .replace(/(\d{2,3}) ?(?:[°º] ?C?|degrés?(?: celsius)?)(?!\p{L})/giu, '$1 °C')
-    .replace(/ ?\((?:th\.?|thermostat) ?\d[^)]*\)/giu, '')
+    .replace(/ ?\((?:th(?:erm)?\.?|thermostat) ?\d[^)]*\)/giu, '')
     .replace(
-      /\b(?:th\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
+      /\b(?:th(?:erm)?\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
       '$1',
     )
-    .replace(/\b(?:th\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
+    .replace(/\b(?:th(?:erm)?\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
       // Un thermostat va de 1 à 10 : au-delà, ce sont déjà des degrés.
       return `${Number(value) <= 10 ? Number(value) * 30 : value} °C`
     })

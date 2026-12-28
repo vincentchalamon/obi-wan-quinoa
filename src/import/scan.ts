@@ -52,6 +52,12 @@ export function tidyRead(text: string): string {
       .replace(new RegExp(`(\\d ${UNIT})(?=de |d['’])`, 'giu'), '$1 ')
       .replace(/(^|[^\p{L}])(?:c?œe?|[ao]?œ|c?oe?œ|ce|oe|e)uf(s?)(?!\p{L})/giu, '$1œuf$2')
       .replace(/(\d)(œufs?)/gi, '$1 $2')
+      .replace(/^([•·]? ?\d) [o0] (?=œuf)/i, '$1 ')
+      // Des espaces perdus.
+      .replace(/(^|\P{L})pour(les?|la)(?!\p{L})/giu, '$1pour $2')
+      .replace(/(\p{L})([«“])/gu, '$1 $2')
+      .replace(/([»”])(?=[\p{L}(])/gu, '$1 ')
+      .replace(/(\p{Ll}): ?(?=\p{Ll})/gu, '$1 : ')
       .replace(/[°º]*℃|[°º]{2,} ?C/g, '°C')
       .replace(/[₀-₉]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0x2080 + 0x30))
       .replace(/(\d) ?\/ ?(\d)/g, '$1/$2')
