@@ -130,6 +130,7 @@ export const FOODS: Record<string, Food> = {
   miel: { label: /\bmiel\b/ },
   "sirop d'érable": { label: /\berable\b|maple/ },
   confiture: { label: /confiture/ },
+  compote: { label: /compote/ },
   chocolat: { label: /chocolat|cacao|\bnoir \d/, except: /blanc/ },
   'noix ou noisettes': {
     label: /\b(noix|noisettes?|cajou)\b/,

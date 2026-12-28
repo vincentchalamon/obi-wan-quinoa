@@ -92,22 +92,16 @@ function readLabel(views: View[]): Map<string, number> {
   return found
 }
 
-/** Le code-barres, sinon les chiffres imprimés dessous. Le premier, à part, manque souvent : on essaie les dix. */
+/**
+ * Le code-barres, sinon les chiffres imprimés dessous. Le premier, à part, manque souvent, et d'autres peuvent suivre :
+ * on essaie tout, seul un code connu compte.
+ */
 function readCodes({ codes, lines }: View): number[] {
   const printed = lines
-    .map(({ text }) => text.replace(/[\s"'<>]/g, ''))
-    .filter((digits) => /^\d{12,13}$/.test(digits))
-    .flatMap((digits) => (digits.length === 13 ? [digits] : [...'0123456789'].map((first) => first + digits)))
-    .filter(hasValidKey)
+    .map(({ text }) => text.replace(/[\s"'<>-]/g, ''))
+    .flatMap((text) => [...text.matchAll(/(?=(\d{12}))/g)].map(([, digits]) => digits))
+    .flatMap((digits) => [...'0123456789'].map((first) => first + digits))
   return [...codes, ...printed].map(Number)
-}
-
-function hasValidKey(code: string): boolean {
-  const sum = [...code.slice(0, 12)].reduce(
-    (sum, digit, index) => sum + Number(digit) * (index % 2 ? 3 : 1),
-    0,
-  )
-  return (10 - (sum % 10)) % 10 === Number(code[12])
 }
 
 function findAdvice({ light, sharpness, hasBadCode, others }: View): Advice {

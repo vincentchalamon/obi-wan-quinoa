@@ -243,13 +243,12 @@ public class FridgePlugin extends Plugin {
         JSArray foods = new JSArray();
         for (Vision.Box box : boxes) {
             notifyListeners("look", new JSObject().put("food", foods.length() + 1).put("foods", boxes.size()));
-            foods.put(describe(vision, bitmap, box, Vision.crop(image, box)));
+            foods.put(describe(vision, box, Vision.crop(image, box)));
         }
         return foods;
     }
 
-    private static JSObject describe(Vision vision, Bitmap bitmap, Vision.Box box, Vision.Image product)
-        throws Exception {
+    private static JSObject describe(Vision vision, Vision.Box box, Vision.Image product) throws Exception {
         JSArray vector = new JSArray();
         for (float value : vision.describe(product)) vector.put(value);
         JSArray lines = new JSArray();
@@ -258,10 +257,18 @@ public class FridgePlugin extends Plugin {
         }
         JSArray codes = new JSArray();
         boolean hasBadCode = false;
-        Rect rect = new Rect(box.x(), box.y(), box.x() + box.width(), box.y() + box.height());
-        for (BarcodeReader.Result code : createBarcodeReader().read(bitmap, rect, 0)) {
-            if (code.getError() != null) hasBadCode = true;
-            else if (code.getText() != null && code.getText().matches("\\d{8,14}")) codes.put(code.getText());
+        Bitmap picture = Bitmap.createBitmap(product.pixels(), product.width(), product.height(), Bitmap.Config.ARGB_8888);
+        // Un code illisible en grand se lit souvent en plus petit.
+        for (float scale : new float[] { 1, .75f, .5f }) {
+            int width = Math.max(1, Math.round(product.width() * scale));
+            int height = Math.max(1, Math.round(product.height() * scale));
+            Bitmap scaled = Bitmap.createScaledBitmap(picture, width, height, true);
+            for (BarcodeReader.Result code : createBarcodeReader().read(scaled, new Rect(0, 0, width, height), 0)) {
+                // En petit, un dessin passe pour un code illisible.
+                if (code.getError() != null) hasBadCode |= scale == 1;
+                else if (code.getText() != null && code.getText().matches("\\d{8,14}")) codes.put(code.getText());
+            }
+            if (codes.length() > 0) break;
         }
         Vision.Quality quality = Vision.measure(product);
         return new JSObject()
@@ -269,7 +276,7 @@ public class FridgePlugin extends Plugin {
             .put("vector", vector)
             .put("lines", lines)
             .put("codes", codes)
-            .put("hasBadCode", hasBadCode)
+            .put("hasBadCode", hasBadCode && codes.length() == 0)
             .put("light", quality.light())
             .put("sharpness", quality.sharpness());
     }

@@ -10,7 +10,7 @@ import { openMenu, settle } from './navigation'
 type Food = { vector: number[]; codes: string[]; lines: object[]; hasBadCode: boolean; light: number }
 type Bridge = {
   status: { isAvailable: boolean; isReady: boolean; size: number }
-  looks: { isWhole: boolean; image: string }[]
+  looks: { isWhole: boolean; image: string; finder: string; reader: string; characters: string }[]
   cleared: number
   answer?: { resolve(result: object): void; reject(error: object): void }
   emit(event: string, data: object): void
@@ -185,6 +185,11 @@ test('une photo, plusieurs produits, puis les recettes qui les utilisent le mieu
   await takePhoto(page)
   await expect(page.getByText('Recherche des produits...').last()).toBeVisible()
   await expect.poll(() => bridge(page, ({ looks }) => looks.length)).toBe(1)
+  // Android ouvre ces fichiers lui-même : pas de contenu intégré au code.
+  for (const file of await bridge(page, ({ looks }) =>
+    looks.flatMap((look) => [look.finder, look.reader, look.characters]),
+  ))
+    expect(file).toMatch(/^\/assets\//)
   await bridge(page, ({ emit }) => emit('look', { food: 2, foods: 3 }))
   await expect(page.getByText('Produit 2 sur 3...').last()).toBeVisible()
   await checkAccessibility(page)

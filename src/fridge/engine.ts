@@ -1,7 +1,7 @@
 import { type PluginListenerHandle, registerPlugin } from '@capacitor/core'
 import { isNative } from '../app/native'
 import { createValue } from '../app/store'
-import characters from '../import/models/characters.txt?url'
+import characters from '../import/models/characters.txt?url&no-inline'
 import finder from '../import/models/detection.onnx?url'
 import reader from '../import/models/recognition.onnx?url'
 import { settings } from '../settings/settings'
@@ -17,6 +17,7 @@ type Status = {
 }
 /** `box` : gauche, haut, largeur, hauteur. */
 export type Food = Omit<View, 'others'> & { box: [number, number, number, number] }
+/** Des adresses de fichiers, qu'Android ouvre lui-même : jamais un fichier intégré au code (`no-inline`). */
 type Look = { image: string; isWhole: boolean; finder: string; reader: string; characters: string }
 
 /** Code natif : android/app/src/main/java/.../FridgePlugin.java */

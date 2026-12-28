@@ -48,9 +48,10 @@ final class Vision implements AutoCloseable {
     private static final double LOWEST_SCORE = 0.18;
     /**
      * Ce que le modèle nomme et qui n'est jamais un produit : personne, chaussures, table, meuble, sac, bracelet,
-     * livre, caisse, serviette, évier, couteau, cuillère, horloge, produit de toilette, réfrigérateur, four.
+     * caisse, serviette, évier, couteau, cuillère, horloge, produit de toilette, réfrigérateur, four. Un livre, si : c'est
+     * ainsi qu'il voit une brique ou un paquet couverts de texte.
      */
-    private static final Set<Integer> IGNORED = Set.of(1, 4, 10, 13, 14, 15, 19, 21, 23, 70, 82, 85, 94, 95, 106, 134, 135);
+    private static final Set<Integer> IGNORED = Set.of(1, 4, 10, 13, 14, 15, 19, 23, 70, 82, 85, 94, 95, 106, 134, 135);
     /** En dessous, l'image est floue. */
     private static final double LOWEST_SHARPNESS = 25;
 
@@ -86,11 +87,11 @@ final class Vision implements AutoCloseable {
 
     /** Un cadre par produit, le plus sûr d'abord. La photo entière si aucun ne se détache. */
     List<Box> findProducts(Image image) throws OrtException {
-        List<Box> boxes = keepSubject(findObjects(image), image);
-        // Un fond flou derrière un produit net n'est pas un autre produit.
+        List<Box> objects = findObjects(image);
+        // Un fond flou n'est pas un produit, et ne doit pas faire paraître petits ceux qui sont nets.
         List<Box> sharp = new ArrayList<>();
-        for (Box box : boxes) if (measure(crop(image, box)).sharpness() >= LOWEST_SHARPNESS) sharp.add(box);
-        if (!sharp.isEmpty()) return sharp;
+        for (Box box : objects) if (measure(crop(image, box)).sharpness() >= LOWEST_SHARPNESS) sharp.add(box);
+        List<Box> boxes = keepSubject(sharp.isEmpty() ? objects : sharp, image);
         return boxes.isEmpty() ? List.of(whole(image)) : boxes;
     }
 

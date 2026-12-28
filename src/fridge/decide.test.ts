@@ -63,6 +63,11 @@ test('un code-barres connu suffit, même lu dans ses chiffres', () => {
   expect(answer(view(scores, { lines: [line('3 250391 422593')] }))).toEqual(['SURE', 'pâtes'])
   expect(answer(view(scores, { lines: [line('250391422593')] }))).toEqual(['SURE', 'pâtes'])
   expect(answer(view(scores, { codes: ['3250391422594'] }))[1]).toBe('beurre')
+  // Le premier chiffre manque, et d'autres suivent.
+  expect(answer(view(scores, { lines: [{ text: '250391-42259307>', height: 0.02 }] }))).toEqual([
+    'SURE',
+    'pâtes',
+  ])
 })
 
 test('le conseil dit ce qui gêne le plus, sur la dernière photo', () => {
@@ -117,12 +122,12 @@ test('une date proche est rappelée, une date lointaine non', () => {
 
 test('les données embarquées se relisent', async () => {
   const { vectors, codes } = await getKnowledge()
-  expect(vectors.size).toBe(116)
+  expect(vectors.size).toBe(117)
   for (const vector of vectors.values()) {
     expect(vector).toHaveLength(768)
     expect(Math.hypot(...vector)).toBeCloseTo(1)
   }
-  expect(codes.size).toBeGreaterThan(8000)
+  expect(codes.size).toBeGreaterThan(14000)
   expect(Math.min(...codes.keys())).toBeGreaterThan(0)
   expect(Math.max(...codes.keys())).toBeLessThan(10 ** 13)
 })

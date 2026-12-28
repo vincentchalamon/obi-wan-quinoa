@@ -107,6 +107,7 @@ const NAMES = {
   miel: 'honey',
   "sirop d'érable": 'maple syrup',
   confiture: 'jam',
+  compote: 'a jar of applesauce',
   chocolat: 'chocolate bar',
   'noix ou noisettes': 'nuts',
   amandes: 'almonds',
