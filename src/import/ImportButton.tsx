@@ -2,8 +2,9 @@ import { type ChangeEvent, type SyntheticEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { isNative } from '../app/native'
 import { closeSheet, Sheet } from '../app/Sheet'
+import { UndoDelay } from '../cooking/UndoDelay'
 import { findLink } from './link'
-import { importFiles, importing, importLink } from './state'
+import { givenUp, importFiles, importing, importLink, undoGiveUp } from './state'
 
 export function ImportButton({ floating = false }: { floating?: boolean }) {
   const [choosing, setChoosing] = useState(false)
@@ -12,29 +13,48 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
   const start = () => navigate('/import', { state: { fromParent: true }, viewTransition: true })
   // Un seul import à la fois : celui qui attend d'être enregistré passe d'abord.
   const open = () => (importing.get()?.status === 'READY' ? start() : setChoosing(true))
+  const last = givenUp.use()
+
+  function undo() {
+    undoGiveUp()
+    start()
+  }
 
   return (
     <>
       {floating ? (
-        <button
-          type="button"
-          aria-label="Importer une recette"
-          title="Importer une recette"
-          onClick={open}
-          className="flex size-14 items-center justify-center rounded-full bg-sun text-ink shadow-float"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            className="size-6.5"
+        <>
+          {/* Le même bouton importe et annule : le focus n'est pas perdu. */}
+          <button
+            type="button"
+            aria-label={last ? undefined : 'Importer une recette'}
+            title={last ? undefined : 'Importer une recette'}
+            onClick={last ? undo : open}
+            className={`relative flex min-h-14 min-w-14 items-center justify-center overflow-hidden rounded-full shadow-float ${last ? 'bg-brand-deep px-6 font-bold text-sun leading-tight' : 'bg-sun text-ink'}`}
           >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </button>
+            {last ? (
+              <>
+                <UndoDelay at={last.at} className="bg-brand-raised" />
+                <span className="relative">Annuler l'abandon</span>
+              </>
+            ) : (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                className="size-6.5"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            )}
+          </button>
+          <p aria-live="polite" className="sr-only">
+            {last && 'Import abandonné.'}
+          </p>
+        </>
       ) : (
         <button
           type="button"

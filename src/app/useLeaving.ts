@@ -2,10 +2,10 @@ import { useRef, useState } from 'react'
 import { useBlocker, useLocation, useNavigate } from 'react-router'
 
 /**
- * Quitter une page demande un accord, par la croix comme par le retour. `isNeeded` : ce qui serait perdu.
+ * Quitter une page demande un accord, par la croix comme par le retour, si `isNeeded` : ce qui serait perdu.
  * `parent` : où aller si on n'en vient pas.
  */
-export function useLeaving(parent: string, isNeeded: () => boolean) {
+export function useLeaving(parent: string, isNeeded = () => false) {
   const [isAsking, setAsking] = useState(false)
   const isAllowed = useRef(false)
   const { state } = useLocation()

@@ -25,16 +25,11 @@ export function ImportPage() {
   // Terminé ou abandonné, l'import reste affiché : la page glisserait vide.
   const [current, setCurrent] = useState(latest)
   if (latest && latest !== current) setCurrent(latest)
-  const leaving = useLeaving('/', () => importing.get()?.status === 'READY')
-
-  function leave() {
-    closeImport()
-    leaving.leave()
-  }
+  const { leave } = useLeaving('/')
 
   if (!current) return null
   if (current.status === 'READY')
-    return <Ready key={current.draft.source} draft={current.draft} leaving={leaving} onLeave={leave} />
+    return <Ready key={current.draft.source} draft={current.draft} onLeave={leave} />
   return (
     <div className="flex min-h-dvh flex-col">
       <Status current={current} onLeave={leave} />
@@ -124,10 +119,10 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
   },
 }
 
-type ReadyProps = { draft: Draft; leaving: ReturnType<typeof useLeaving>; onLeave: () => void }
+type ReadyProps = { draft: Draft; onLeave: () => void }
 
 /** La fiche, puis sa correction. Un document se relit d'abord. Rien n'est gardé avant "Enregistrer". */
-function Ready({ draft, leaving, onLeave }: ReadyProps) {
+function Ready({ draft, onLeave }: ReadyProps) {
   const isDocument = !!draft.ignored
   const [isEditing, setEditing] = useState(isDocument)
   const [hasFailed, setFailed] = useState(false)
@@ -186,7 +181,7 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
           }
           draft={draft}
           onChange={changeDraft}
-          close={{ label: "Abandonner l'import", act: () => leaving.ask() }}
+          close={{ label: "Abandonner l'import", act: onLeave }}
           onSave={save}
           failure={failure}
         />
@@ -197,11 +192,7 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
             top={
               <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold">Pas encore enregistrée</p>
-                <IconButton
-                  label="Abandonner l'import"
-                  path="M6 6l12 12M18 6L6 18"
-                  onClick={() => leaving.ask()}
-                />
+                <IconButton label="Abandonner l'import" path="M6 6l12 12M18 6L6 18" onClick={onLeave} />
               </div>
             }
           />
@@ -225,16 +216,6 @@ function Ready({ draft, leaving, onLeave }: ReadyProps) {
             </button>
           </ActionBar>
         </>
-      )}
-      {leaving.isAsking && (
-        <Confirm
-          title="Abandonner l'import ?"
-          action="Abandonner"
-          onConfirm={onLeave}
-          onClose={() => leaving.stay()}
-        >
-          La recette ne sera pas enregistrée.
-        </Confirm>
       )}
       {next && (
         <Confirm

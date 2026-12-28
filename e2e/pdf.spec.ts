@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, call, choosePdf, dialog, importRecipe, install, print, refuse, title } from './importing'
+import { button, call, choosePdf, importRecipe, install, print, title } from './importing'
 
 test.beforeEach(async ({ page }) => {
   await install(page)
@@ -73,8 +73,8 @@ test('un document se relit avant sa fiche, avec les lignes laissées de côté',
   await page.reload()
   await expect(title(page)).toHaveText('Relire la recette')
   await call(page, 'back')
-  await expect(dialog(page)).toContainText("Abandonner l'import ?")
-  await refuse(page)
+  await button(page, "Annuler l'abandon").click()
+  await expect(title(page)).toHaveText('Relire la recette')
   await button(page, 'Enregistrer').click()
   await expect(title(page)).toHaveText('Crêpes au sarrasin')
   await expect(page.getByText('Beurrer la poêle avant chaque crêpe.')).toBeVisible()
@@ -91,7 +91,6 @@ test("un document de deux recettes demande laquelle, et l'abandon ramène à la 
   await expect(page.getByLabel('Titre')).toHaveValue('Galettes au miel')
   await expect(button(page, /miel/)).toBeVisible()
   await button(page, "Abandonner l'import").click()
-  await button(page, 'Abandonner').click()
   await expect(page).toHaveURL('/')
 })
 

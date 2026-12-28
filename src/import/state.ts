@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
 import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
+import { UNDO_DELAY } from '../cooking/state'
 import { createId, type Draft, type ReadingFailure, toMyRecipe } from './draft'
 import { describeSite, findLink } from './link'
 import { type Failure, readLink } from './page'
@@ -24,6 +25,9 @@ export const importing = createValue<Import | undefined>(undefined)
 
 /** Lien partagé pendant qu'une autre recette attend d'être enregistrée. */
 export const waiting = createValue<string | undefined>(undefined)
+
+/** Dernier import abandonné, tant que cela s'annule. */
+export const givenUp = createValue<{ draft: Draft; at: number } | undefined>(undefined)
 
 /** À attendre avant le premier affichage : Android ferme souvent une application en arrière-plan. */
 export async function loadDraft() {
@@ -116,20 +120,42 @@ export async function saveDraft(draft: Draft): Promise<string> {
   return recipe.id
 }
 
-/** Abandonné ou enregistré. */
+/** Enregistré, ou rien à perdre. */
 export function closeImport() {
   importing.set(undefined)
 }
 
-/** Revenir en arrière pendant la lecture, ou après un échec, y renonce. Un minuteur qui sonne, non. */
+function giveUp() {
+  const current = importing.get()
+  closeImport()
+  if (current?.status !== 'READY') return
+  const last = { draft: current.draft, at: Date.now() }
+  givenUp.set(last)
+  window.setTimeout(() => {
+    if (givenUp.get() === last) givenUp.set(undefined)
+  }, UNDO_DELAY)
+}
+
+export function undoGiveUp() {
+  const last = givenUp.get()
+  if (last) importing.set({ status: 'READY', draft: last.draft })
+  givenUp.set(undefined)
+}
+
+/**
+ * Revenir à la liste, par la croix ou le retour, abandonne l'import : le bouton pour l'annuler y est. Revenir ailleurs
+ * ne renonce qu'à une lecture ou à un échec : une recette lue attend sur la liste. Un minuteur qui sonne ne renonce à rien.
+ */
 export function useGiveUp() {
   const { pathname } = useLocation()
   const action = useNavigationType()
   const last = useRef(pathname)
 
-  useEffect(() => {
+  // Avant l'affichage : la liste montrerait un instant l'import à terminer.
+  useLayoutEffect(() => {
     const hasLeft = last.current === '/import' && pathname !== '/import'
-    if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
+    if (hasLeft && pathname === '/') giveUp()
+    else if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
     last.current = pathname
   }, [pathname, action])
 }
