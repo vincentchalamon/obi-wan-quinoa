@@ -6,6 +6,7 @@ import { createValue } from '../app/store'
 import { createId, type Draft, type ReadingFailure, toMyRecipe } from './draft'
 import { describeSite, findLink } from './link'
 import { type Failure, readLink } from './page'
+import type { Found } from './web'
 
 /** Un seul import à la fois. */
 export type Import =
@@ -57,6 +58,16 @@ export async function importLink(link: string) {
   if (importing.get() !== reading) return
   if ('failure' in result) return importing.set({ status: 'FAILED', reason: result.failure, link })
   importing.set(findKnown(result.draft.source) ?? { status: 'READY', draft: result.draft })
+}
+
+/** Une page affichée dans l'application : sa recette est déjà lue. */
+export async function importFound({ draft, photo }: Found) {
+  const known = findKnown(draft.source)
+  if (known) return importing.set(known)
+  const reading: Import = { status: 'READING', from: describeSite(draft.source ?? '') }
+  importing.set(reading)
+  const ready: Import = { status: 'READY', draft: { ...draft, photo: await photo } }
+  if (importing.get() === reading) importing.set(ready)
 }
 
 /** Un PDF, ou une photo par page. */

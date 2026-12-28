@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { describeSite, findLink } from './link'
+import { describeAddress, describeSite, findLink } from './link'
 
 describe("le lien d'un texte", () => {
   test.each([
@@ -25,4 +25,12 @@ describe("le lien d'un texte", () => {
 
 test('le nom du site', () => {
   expect(describeSite('https://www.exemple.fr/gateau')).toBe('exemple.fr')
+})
+
+test.each([
+  ['https://www.exemple.fr/', 'exemple.fr'],
+  ['https://exemple.fr/g%C3%A2teau?id=3', 'exemple.fr/gâteau?id=3'],
+  ['https://exemple.fr/100%', 'exemple.fr/100%'],
+])("l'adresse affichée : %s", (url, address) => {
+  expect(describeAddress(url)).toBe(address)
 })

@@ -2,6 +2,7 @@ import { Outlet, useMatch } from 'react-router'
 import { findRecipe } from '../api/recipes'
 import { TimerDock } from '../cooking/TimerDock'
 import { ImportButton } from '../import/ImportButton'
+import { web } from '../import/web'
 import { CookBar } from '../recipe/RecipeBars'
 import { settings } from '../settings/settings'
 import { AddArticle } from '../shopping/AddArticle'
@@ -13,6 +14,8 @@ export function Layout() {
   const onList = useMatch('/')
   const onShopping = useMatch('/shopping') && shopping
   const cookable = id && findRecipe(id)?.id
+  // La page web a ses propres minuteurs, par-dessus : un seul des deux reste en place d'une page à l'autre.
+  const isCovered = !!web.use()
 
   return (
     <div className="flex min-h-dvh flex-col print:block">
@@ -27,7 +30,7 @@ export function Layout() {
           {onShopping && <AddArticle />}
         </div>
         <div
-          className={`peer not-empty:[view-transition-name:dock] not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
+          className={`peer ${isCovered ? '' : 'not-empty:[view-transition-name:dock]'} not-empty:shadow-panel rounded-t-3xl bg-brand-deep pr-(--safe-right) pl-(--safe-left) ${cookable ? 'md:not-empty:pb-(--safe-bottom)' : 'not-empty:pb-(--safe-bottom)'}`}
         >
           <TimerDock recipeId={id} />
         </div>

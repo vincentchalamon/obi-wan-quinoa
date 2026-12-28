@@ -4,6 +4,7 @@ import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
 import { EditPage, editLoader } from '../import/EditPage'
 import { ImportPage, importLoader } from '../import/ImportPage'
 import { useGiveUp } from '../import/state'
+import { WebWindow } from '../import/WebWindow'
 import { listLoader } from '../recipe/list'
 import { RecipeListPage } from '../recipe/RecipeListPage'
 import { RecipePage, recipeLoader, recipeShouldRevalidate } from '../recipe/RecipePage'
@@ -26,6 +27,7 @@ function Root() {
   return (
     <>
       <Outlet />
+      <WebWindow />
       <ScrollRestoration getKey={scrollKey} />
     </>
   )
