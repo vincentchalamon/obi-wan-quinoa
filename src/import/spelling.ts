@@ -62,10 +62,11 @@ export function fixSpelling(texts: string[], isWord: Dictionary): string[] {
   return texts.map((text) =>
     text.replace(/\p{L}{5,}/gu, (word) => {
       const lower = word.toLowerCase()
-      if (word.slice(1) !== lower.slice(1) || isKnown(lower)) return word
-      const split = splitWord(lower, isWord)
+      if (word.slice(1) !== lower.slice(1)) return word
+      // Même écrit plusieurs fois : "pour lamarinade" vient d'un titre, repris à chaque ingrédient.
+      const split = !isWord(lower) && !WORDS.has(lower) && splitWord(lower, isWord)
       if (split) return word.charAt(0) + split.slice(1)
-      if (word !== lower) return word
+      if (word !== lower || isKnown(word)) return word
       const near = new Set([
         ...known.filter((other) => isMisread(word, other)),
         ...own.filter((other) => isIncomplete(word, other)),

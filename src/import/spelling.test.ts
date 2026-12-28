@@ -14,6 +14,11 @@ test.each([
   ['un mot rare, écrit deux fois', ['une tarine', 'la tarine'], ['une tarine', 'la tarine']],
   ['un nom propre', ['Tarine'], ['Tarine']],
   ['un espace perdu', ['ajoutez lamoitié du beurre'], ['ajoutez la moitié du beurre']],
+  [
+    'un espace perdu dans un titre',
+    ['ail, pour lamarinade', 'miel, pour lamarinade'],
+    ['ail, pour la marinade', 'miel, pour la marinade'],
+  ],
   ['un verbe collé', ['Préchauffezlefour'], ['Préchauffez le four']],
   ['un mot qui commence comme un article', ['la laitue et une dessert'], ['la laitue et une dessert']],
 ])('%s', (_, texts, expected) => {
