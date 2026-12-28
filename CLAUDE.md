@@ -4,7 +4,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 
 ## Périmètre
 
-- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien.
+- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien et la recherche sur Internet.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recherche dictée, dans l'APK seulement : sur iPhone, la dictée d'une page installée échoue, et le clavier a déjà son micro.
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
@@ -16,6 +16,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
+- Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application.
 - Exclu : administration, "Dans mon frigo", traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -36,6 +37,11 @@ Recherche dictée :
 - Une phrase entière marche : `spoken.ts` retire les mots inutiles, et le champ montre ce qui est cherché.
 - Hors connexion de préférence. Sans le français sur le téléphone, son service vocal passe par Internet.
 - Sans service vocal, pas de micro. Un échec dit quoi faire, et rend la recherche d'avant.
+
+Aucun résultat :
+
+- Si des filtres cachent des recettes, "Voir 3 recettes sans filtre" passe avant Internet. Sans texte cherché, Internet n'est pas proposé.
+- La recherche sur Internet reprend le texte, le type, les régimes et les allergènes à éviter. Elle est toujours végétarienne, ou vegan.
 
 Navigation :
 

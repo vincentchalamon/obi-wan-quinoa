@@ -43,6 +43,11 @@ export function toSearchParams(query: RecipeQuery): URLSearchParams {
   return params
 }
 
+/** Le texte cherché n'est pas un filtre : il reste. */
+export function clearFilters({ search }: RecipeQuery): RecipeQuery {
+  return { ...parseQuery(new URLSearchParams()), search }
+}
+
 /** "1 h max, repos exclu". Rien sans limite. */
 export function describeMaxDuration({ maxDuration, restExcluded }: RecipeQuery): string | undefined {
   if (!maxDuration) return undefined

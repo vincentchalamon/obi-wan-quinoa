@@ -2,7 +2,7 @@
 
 > Que la graine soit avec toi, padawan.
 
-Application de recettes végétariennes, sur Android ou dans un navigateur. Elle fonctionne sans connexion (sauf pour importer une recette depuis un site), sans compte et sans publicité.
+Application de recettes végétariennes, sur Android ou dans un navigateur. Elle fonctionne sans connexion (sauf pour chercher une recette sur Internet ou l'importer depuis un site), sans compte et sans publicité.
 
 <table>
 <tr>
