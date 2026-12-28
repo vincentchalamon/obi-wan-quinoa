@@ -1,15 +1,16 @@
 import { type FormEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { countRecipes } from '../api/recipes'
 import { ALLERGENS, DIETS, RECIPE_TYPES, type RecipeQuery, SEASONS } from '../api/types'
+import { BackArrow } from '../app/BackLink'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
-import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle } from './query'
+import { CALORIES, DURATIONS, describeMaxDuration, parseQuery, toggle, toSearchParams } from './query'
 import { Scale } from './Scale'
 
 type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClose: () => void }
 
-/** Les choix ne s'appliquent qu'avec "Voir les recettes". */
+/** Les choix ne s'appliquent qu'avec "Voir les recettes". "Effacer" s'applique aussitôt. */
 export function FilterPanel({ query, onApply, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(query)
@@ -17,6 +18,11 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
     draft
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
+  // La recherche n'est pas un filtre du panneau : elle reste.
+  const none = { ...parseQuery(new URLSearchParams()), search: query.search }
+  const canClear = [query, draft].some(
+    (other) => String(toSearchParams(other)) !== String(toSearchParams(none)),
+  )
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
 
   // Ouvert avant les effets des enfants : l'échelle a besoin de sa largeur pour se placer.
@@ -26,31 +32,42 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
 
   function apply(event: FormEvent) {
     event.preventDefault()
-    if (count === 0) return
-    onApply(draft)
+    if (count > 0) close(draft)
+  }
+
+  /** Fermé, le panneau reste affiché le temps de sortir de l'écran. */
+  async function leave() {
+    const animations = dialog.current?.getAnimations({ subtree: true }) ?? []
+    await Promise.allSettled(animations.map(({ finished }) => finished))
+    onClose()
+  }
+
+  function close(next: RecipeQuery) {
+    onApply(next)
     dialog.current?.close()
   }
 
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      onClose={leave}
       closedby="any"
       aria-labelledby="filters-title"
-      className="m-0 size-full max-h-none max-w-none bg-ground text-text backdrop:bg-ink/60 md:ml-auto md:max-w-md"
+      className="drawer inset-y-0 right-0 left-auto m-0 size-full max-h-none max-w-none bg-ground text-text backdrop:bg-ink/60 md:max-w-md [--away:100%]"
     >
       <form onSubmit={apply} className="flex min-h-full flex-col">
-        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-y-2 bg-brand px-4 pt-[calc(var(--safe-top)+0.625rem)] pb-2.5 text-white">
+        <div className="sticky top-0 z-10 flex min-h-17 items-center gap-1.5 bg-brand px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-3 text-white">
+          <button
+            type="button"
+            aria-label="Revenir sans changer les filtres"
+            onClick={() => dialog.current?.close()}
+            className="-ml-2.5 flex size-11 shrink-0 items-center justify-center"
+          >
+            <BackArrow />
+          </button>
           <h2 id="filters-title" className="font-extrabold font-title text-[1.75rem] leading-none">
             Filtres
           </h2>
-          <button
-            type="button"
-            onClick={() => dialog.current?.close()}
-            className="min-h-11 rounded-full border-[1.5px] border-brand-line px-4 font-semibold"
-          >
-            Fermer
-          </button>
         </div>
         <div className="flex grow flex-col gap-6.5 px-4 py-5.5">
           <Group title="Sélection">
@@ -141,8 +158,9 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
         <div className="sticky bottom-0 flex flex-wrap gap-3 border-line border-t bg-surface px-4 pt-3 pb-[calc(var(--safe-bottom)+1rem)]">
           <button
             type="button"
-            onClick={() => setDraft({ ...parseQuery(new URLSearchParams()), search: query.search })}
-            className="min-h-14 rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem]"
+            aria-disabled={!canClear}
+            onClick={canClear ? () => close(none) : undefined}
+            className="min-h-14 rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem] aria-disabled:opacity-40"
           >
             Effacer
           </button>

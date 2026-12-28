@@ -7,3 +7,8 @@ export async function openMenu(page: Page) {
   await expect(menu.or(page.getByRole('link', { name: 'Réglages' }))).toBeVisible()
   if (await menu.isVisible()) await menu.click()
 }
+
+/** Attend la fin des glissements, avant une mesure ou une analyse d'accessibilité. */
+export async function settle(page: Page) {
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map(({ finished }) => finished)))
+}

@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { settle } from './navigation'
 
 const cards = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 })
 const search = (page: Page) => page.getByRole('searchbox', { name: 'Rechercher une recette' })
@@ -116,9 +117,42 @@ test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   await expect(panel).toBeVisible()
 
   await panel.getByRole('button', { name: 'Effacer' }).click()
-  for (const all of await panel.getByRole('radio', { name: 'Tout' }).all()) await expect(all).toBeChecked()
-  await panel.getByRole('button', { name: /^Voir \d+ recettes$/ }).click()
+  await expect(panel).toBeHidden()
   await expect(page).toHaveURL('/?q=chocolat')
+
+  // Plus rien à effacer : le bouton ne ferme pas le panneau.
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  for (const all of await panel.getByRole('radio', { name: 'Tout' }).all()) await expect(all).toBeChecked()
+  const clear = panel.getByRole('button', { name: 'Effacer' })
+  await expect(clear).toHaveAttribute('aria-disabled', 'true')
+  await clear.click({ force: true })
+  await expect(panel).toBeVisible()
+})
+
+test('le curseur suit le doigt, cran par cran', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const scale = page.getByRole('group', { name: 'Durée' })
+  await settle(page)
+  await scale.scrollIntoViewIfNeeded()
+  const center = async (index: number) => {
+    const { x, y, width } = (await scale.locator('label').nth(index).boundingBox()) ?? {
+      x: 0,
+      y: 0,
+      width: 0,
+    }
+    return { x: x + width / 2, y: y + 18 }
+  }
+  const [from, to] = [await center(6), await center(1)]
+  const client = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: { x: number; y: number }[]) =>
+    client.send('Input.dispatchTouchEvent', { type, touchPoints: points })
+  await touch('touchStart', [from])
+  for (let i = 1; i <= 8; i++)
+    await touch('touchMove', [{ x: from.x + ((to.x - from.x) * i) / 8, y: from.y }])
+  await expect(page.getByRole('group', { name: 'Durée 30 min max' })).toBeVisible()
+  await touch('touchEnd', [])
+  await expect(scale.getByRole('radio', { name: '30 min' })).toBeChecked()
 })
 
 for (const [name, last] of [
@@ -129,6 +163,7 @@ for (const [name, last] of [
     await page.goto('/')
     await page.getByRole('button', { name: 'Filtres' }).click()
     const scale = page.getByRole('group', { name })
+    await settle(page)
     const stops = await scale.locator('label').evaluateAll((labels) =>
       labels.map((label) => {
         const { left, right, width, height } = label.getBoundingClientRect()
@@ -171,7 +206,7 @@ test('fermer le panneau ne change rien et rend le focus', async ({ page }) => {
   await open.click()
   const panel = page.getByRole('dialog', { name: 'Filtres' })
   await panel.getByRole('checkbox', { name: 'Dessert' }).check()
-  await page.keyboard.press('Escape')
+  await panel.getByRole('button', { name: 'Revenir sans changer les filtres' }).click()
   await expect(panel).toBeHidden()
   await expect(page).toHaveURL('/?type=SAUCE')
   await expect(open).toBeFocused()
@@ -179,6 +214,8 @@ test('fermer le panneau ne change rien et rend le focus', async ({ page }) => {
   await open.click()
   await expect(panel.getByRole('checkbox', { name: 'Dessert' })).not.toBeChecked()
   await expect(panel.getByRole('checkbox', { name: 'Sauce' })).toBeChecked()
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
 })
 
 test("au retour d'une fiche, la position est retrouvée", async ({ page }) => {
@@ -237,6 +274,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations, 'barre collée').toEqual([])
     await page.getByRole('button', { name: 'Filtres' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
+    await settle(page)
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 }

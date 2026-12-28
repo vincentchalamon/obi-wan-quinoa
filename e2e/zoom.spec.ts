@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { settle } from './navigation'
 
 const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - window.screen.width)
@@ -33,8 +34,9 @@ test('police à 200 % : rien ne dépasse en largeur', async ({ page }) => {
 
   await page.goto('/?maxDuration=120&maxCalories=1000')
   await page.getByRole('button', { name: 'Filtres' }).click()
+  await settle(page)
   expect(await overflow(page), 'filtres').toBeLessThanOrEqual(0)
-  // Les échelles, elles, défilent : elles s'ouvrent sur le cran choisi.
+  // Tous les crans des échelles restent à l'écran.
   for (const name of ['2 h', '1000']) {
     const box = await page.getByRole('radio', { name, exact: true }).boundingBox()
     expect(box?.x).toBeGreaterThanOrEqual(0)

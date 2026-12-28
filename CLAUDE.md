@@ -20,6 +20,12 @@ Règles d'affichage :
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
 - L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
 
+Filtres :
+
+- L'écran glisse depuis la droite. Sa flèche, comme le retour du téléphone, le ferme sans rien changer.
+- "Effacer" s'applique aussitôt et ferme l'écran. La recherche écrite est gardée. Il est grisé quand il n'y a rien à effacer.
+- Durée et calories : un curseur qui suit le doigt, tous les crans visibles.
+
 Navigation :
 
 - Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste, les favoris, les courses et les réglages : une recette n'a que son retour. Pas de barre d'onglets.
