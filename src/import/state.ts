@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
 import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
@@ -21,9 +21,6 @@ export type Import =
   | { status: 'READY'; draft: Draft }
 
 export const importing = createValue<Import | undefined>(undefined)
-
-/** Lien partagé pendant qu'une autre recette attend d'être enregistrée. */
-export const waiting = createValue<string | undefined>(undefined)
 
 /** À attendre avant le premier affichage : Android ferme souvent une application en arrière-plan. */
 export async function loadDraft() {
@@ -92,14 +89,13 @@ function findKnown(link: string | undefined): Import | undefined {
   return link && recipe ? { status: 'KNOWN', id: recipe.id } : undefined
 }
 
-/** Un import à terminer n'est jamais remplacé sans l'accord de l'utilisateur. */
+/** Un lien partagé remplace l'import à terminer. Un texte sans lien, ou le même lien, n'y touche pas. */
 export function receiveText(text: string) {
   const link = findLink(text)
   const current = importing.get()
-  if (current?.status !== 'READY') {
-    if (link) importLink(link)
-    else importing.set({ status: 'NO_LINK' })
-  } else if (link && link !== current.draft.source) waiting.set(link)
+  const isReady = current?.status === 'READY'
+  if (link && !(isReady && link === current.draft.source)) importLink(link)
+  else if (!isReady) importing.set({ status: 'NO_LINK' })
 }
 
 export function changeDraft(changes: Partial<Draft>) {
@@ -121,15 +117,16 @@ export function closeImport() {
   importing.set(undefined)
 }
 
-/** Revenir en arrière pendant la lecture, ou après un échec, y renonce. Un minuteur qui sonne, non. */
+/** Quitter l'import par la croix ou le retour l'abandonne, sans rien demander. Un minuteur qui sonne, non. */
 export function useGiveUp() {
   const { pathname } = useLocation()
   const action = useNavigationType()
   const last = useRef(pathname)
 
-  useEffect(() => {
+  // Avant l'affichage : la liste montrerait un instant l'import à terminer.
+  useLayoutEffect(() => {
     const hasLeft = last.current === '/import' && pathname !== '/import'
-    if (hasLeft && action === 'POP' && importing.get()?.status !== 'READY') closeImport()
+    if (hasLeft && (action === 'POP' || pathname === '/')) closeImport()
     last.current = pathname
   }, [pathname, action])
 }
