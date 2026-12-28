@@ -53,7 +53,7 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
         ref={dialog}
         closedby="any"
         aria-label="Menu"
-        className="drawer top-0 bottom-0 left-0 m-0 h-full overflow-clip flex-col open:flex max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60 [--away:-100%]"
+        className="drawer top-0 bottom-0 left-0 m-0 h-full overflow-clip flex-col open:flex max-h-none w-72 max-w-[85vw] bg-surface text-text backdrop:bg-ink/60 [--away:-100%] [view-transition-name:menu]"
       >
         {/* Mêmes marges que `PageHeader` : la croix prend la place du menu, et le nom ne bouge pas. */}
         <div className="drawer-still flex shrink-0 items-center gap-1.5 bg-brand px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-3 text-white">
@@ -86,6 +86,7 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
               key={to}
               to={to}
               state={{ fromParent: true }}
+              viewTransition
               onClick={(event) => {
                 dialog.current?.close()
                 if (to !== '/') return
@@ -113,6 +114,7 @@ export function CartLink() {
     <NavLink
       to="/shopping"
       state={{ fromParent: true }}
+      viewTransition
       className="relative -mr-2.5 flex size-11 shrink-0 items-center justify-center md:hidden"
     >
       <CartIcon className="size-6.5" />

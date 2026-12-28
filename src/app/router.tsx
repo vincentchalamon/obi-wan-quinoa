@@ -8,6 +8,7 @@ import { SettingsPage } from '../settings/SettingsPage'
 import { ShoppingPage, shoppingLoader } from '../shopping/ShoppingPage'
 import { ErrorPage } from './ErrorPage'
 import { Layout } from './Layout'
+import { followDirection } from './transitions'
 
 /** Du mode cuisine, on revient en haut de la fiche, pas là où on l'avait quittée. Ailleurs, la position est retrouvée. */
 function scrollKey({ key, pathname }: Location): string {
@@ -61,3 +62,5 @@ export const router = createBrowserRouter(
   ],
   { basename: import.meta.env.BASE_URL },
 )
+
+followDirection(router)

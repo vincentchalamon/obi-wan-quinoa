@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { settle } from './navigation'
 
 const servings = (page: Page) => page.getByRole('status')
 /** Assez petit pour que le titre sorte de l'écran, même sur tablette. */
@@ -81,6 +82,8 @@ test('changer les portions garde la position, puis le retour retrouve la liste f
   await page.goto('/?type=DESSERT')
   await page.getByRole('link', { name: 'Riz au lait' }).click()
   const more = page.getByRole('button', { name: 'Une portion de plus' })
+  await more.waitFor()
+  await settle(page)
   await more.evaluate((element) => element.scrollIntoView({ block: 'center' }))
   const before = await page.evaluate(() => window.scrollY)
   await more.click()

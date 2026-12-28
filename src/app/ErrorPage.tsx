@@ -15,7 +15,11 @@ export function ErrorPage() {
             ? "Cette page n'existe pas, ou n'existe plus."
             : "Quelque chose s'est mal passé. Fermez l'application, puis rouvrez-la."}
         </p>
-        <Link to="/" className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink">
+        <Link
+          to="/"
+          viewTransition
+          className="flex min-h-12 items-center rounded-full bg-sun px-6 font-bold text-ink"
+        >
           Voir les recettes
         </Link>
       </main>

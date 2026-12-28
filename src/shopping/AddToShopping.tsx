@@ -59,6 +59,7 @@ export function AddToShopping({ recipe, servings }: { recipe: Recipe; servings: 
               <Link
                 to="/shopping"
                 state={{ fromParent: true }}
+                viewTransition
                 className={`${FILLED} flex min-h-11 items-center px-4.5`}
               >
                 Voir<span className="sr-only"> la liste de courses</span>

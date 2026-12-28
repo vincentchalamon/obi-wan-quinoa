@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { settle } from './navigation'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const article = (page: Page, name: string | RegExp) => page.getByRole('checkbox', { name })
@@ -20,6 +21,7 @@ async function addBoth(page: Page) {
   await add(page, 'cake-a-la-banane', 8)
   await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Courses')
+  await settle(page)
 }
 
 test('les ingrédients partent aux quantités affichées, additionnés et rangés par rayon', async ({ page }) => {

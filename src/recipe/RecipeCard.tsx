@@ -11,6 +11,7 @@ export function RecipeCard({ recipe, featured = false }: Props) {
   return (
     <Link
       to={`/recipes/${id}`}
+      viewTransition
       state={{ fromParent: true }}
       className={`group flex h-full flex-col ${featured ? 'gap-3' : 'gap-2'} hover:text-accent`}
     >

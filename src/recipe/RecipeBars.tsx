@@ -12,6 +12,7 @@ export function CookLink({ id, className }: { id: string; className: string }) {
     <Link
       to={{ pathname: `/recipes/${id}/cook`, search }}
       state={{ fromParent: true }}
+      viewTransition
       className={`items-center justify-center rounded-full bg-sun py-2 text-center font-bold text-ink ${className}`}
     >
       {session ? `Reprendre à l'étape ${session.step + 1}` : 'Mode cuisine'}
@@ -58,6 +59,7 @@ export function RecipeTopBar({ recipe: { id, title }, back }: TopBarProps) {
       <div className="flex min-h-14 items-center pr-[max(1rem,var(--safe-right))] pl-[max(1rem,var(--safe-left))] md:px-16">
         <Link
           to={back.to}
+          viewTransition
           onClick={onBack}
           aria-label={back.label}
           className="-ml-2.5 flex size-11 shrink-0 items-center justify-center"

@@ -10,5 +10,8 @@ export async function openMenu(page: Page) {
 
 /** Attend la fin des glissements, avant une mesure ou une analyse d'accessibilité. */
 export async function settle(page: Page) {
-  await page.evaluate(() => Promise.allSettled(document.getAnimations().map(({ finished }) => finished)))
+  await page.evaluate(async () => {
+    await document.activeViewTransition?.finished
+    await Promise.allSettled(document.getAnimations().map(({ finished }) => finished))
+  })
 }
