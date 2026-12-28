@@ -4,6 +4,8 @@
     <!-- allowBackup : réglages, favoris et recettes importées sont repris sur un nouveau téléphone. -->
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/backup"
+        android:fullBackupContent="@xml/backup_android_11"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"

@@ -21,8 +21,7 @@ export async function readLink(link: string): Promise<{ draft: Draft } | { failu
     // L'adresse finale : un lien court ou suivi y a mené.
     const found = readPage(decode(page.bytes, page.type), findLink(page.url) ?? link)
     if (!found) return { failure: 'NO_RECIPE' }
-    const photo = found.image ? await readPhoto(found.image) : undefined
-    return { draft: { ...found.draft, photo } }
+    return { draft: { ...found.draft, photo: await readPhoto(found.image) } }
   } catch (error) {
     console.error(error)
     return { failure: 'OFFLINE' }
@@ -66,7 +65,8 @@ function decode(bytes: Uint8Array<ArrayBuffer>, type: string): string {
 }
 
 /** Une photo manquante n'empêche pas d'importer. */
-async function readPhoto(url: string): Promise<Blob | undefined> {
+export async function readPhoto(url: string | undefined): Promise<Blob | undefined> {
+  if (!url) return undefined
   try {
     const image = await download(url)
     return image && (await shrink(new Blob([image.bytes])))

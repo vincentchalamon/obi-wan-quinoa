@@ -3,6 +3,7 @@ import { countRecipes } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { isNative } from '../app/native'
 import { ImportButton } from '../import/ImportButton'
+import { openWeb } from '../import/web'
 import { settings } from '../settings/settings'
 import { clearFilters } from './query'
 import { toWebLink } from './webSearch'
@@ -53,37 +54,44 @@ function Message({ text, children }: { text: string; children: ReactNode }) {
   )
 }
 
+/** Dans l'APK, les pages s'affichent dans l'application, qui sait les lire. Ailleurs, dans le navigateur. */
 function WebLink({ query, className }: { query: RecipeQuery; className: string }) {
   const { engine } = settings.use()
+  const link = toWebLink(query, engine)
 
+  if (isNative)
+    return (
+      <button type="button" onClick={() => openWeb(link)} className={className}>
+        <Globe />
+        Chercher sur Internet
+      </button>
+    )
   return (
     <>
-      <a
-        href={toWebLink(query, engine)}
-        target="_blank"
-        rel="noreferrer"
-        aria-describedby="web-hint"
-        className={className}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          className="size-5.5 shrink-0"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18" />
-        </svg>
+      <a href={link} target="_blank" rel="noreferrer" aria-describedby="web-hint" className={className}>
+        <Globe />
         Chercher sur Internet
       </a>
       <p id="web-hint" className="-mt-2 text-[0.9375rem] text-muted">
-        {isNative
-          ? 'Pour garder une recette trouvée : touchez Partager, puis Obi-Wan Quinoa.'
-          : 'Pour garder une recette trouvée : imprimez la page en PDF, puis importez-la ici.'}
+        Pour garder une recette trouvée : imprimez la page en PDF, puis importez-la ici.
       </p>
     </>
+  )
+}
+
+function Globe() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      className="size-5.5 shrink-0"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18" />
+    </svg>
   )
 }

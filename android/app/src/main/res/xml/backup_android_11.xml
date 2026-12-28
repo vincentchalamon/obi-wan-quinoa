@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Comme backup.xml, jusqu'à Android 11. -->
+<full-backup-content>
+    <exclude domain="root" path="app_webview/Profile 1" />
+</full-backup-content>
