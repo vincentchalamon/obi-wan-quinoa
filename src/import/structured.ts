@@ -31,7 +31,7 @@ export function readPage(html: string, url: string): Page | undefined {
   for (const recipe of recipes) {
     const draft = readRecipe(recipe, url)
     if (draft.ingredients.length > 0 && draft.steps.length > 0)
-      return { draft, image: readImage(recipe.image, url) }
+      return { draft, image: readImage(recipe.image, url) ?? readSharedImage(html, url) }
   }
   return undefined
 }
@@ -134,10 +134,29 @@ function readMinutes(json: Json | undefined): number {
   return Math.ceil((Number(days) * 1440 + Number(hours) * 60 + Number(minutes)) / 5) * 5
 }
 
+/** Souvent la même photo en plusieurs tailles, parfois la vignette d'abord : la plus large. */
 function readImage(json: Json | undefined, url: string): string | undefined {
-  const [image] = toList(json)
-  const address = isNode(image) ? (image.url ?? image.contentUrl) : image
-  if (typeof address !== 'string' || !URL.canParse(address, url)) return undefined
+  const [largest] = toList(json)
+    .map((image) => toAddress(isNode(image) ? (image.url ?? image.contentUrl) : image, url))
+    .filter((address) => address !== undefined)
+    .sort((a, b) => readWidth(b) - readWidth(a))
+  return largest
+}
+
+/** "plat-225x225.webp", "?resize=768,700". Sans taille dans l'adresse, c'est presque toujours l'original. */
+function readWidth(address: string): number {
+  const [, width] = /(?<!\d)(\d{2,4})[x,]\d{2,4}(?!\d)/.exec(address) ?? []
+  return width ? Number(width) : 10_000
+}
+
+/** Sans photo dans la recette : celle que la page montre une fois partagée. */
+function readSharedImage(html: string, url: string): string | undefined {
+  const [tag = ''] = /<meta[^>]+["']og:image["'][^>]*>/i.exec(html) ?? []
+  return toAddress(toText(/content=(["'])(.*?)\1/i.exec(tag)?.[2]), url)
+}
+
+function toAddress(address: Json | undefined, url: string): string | undefined {
+  if (typeof address !== 'string' || !address || !URL.canParse(address, url)) return undefined
   return new URL(address, url).href.replace(/^http:/, 'https:')
 }
 

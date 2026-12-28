@@ -101,6 +101,22 @@ describe('formes rencontrées sur les sites', () => {
     expect(readPage(page({ ...RECIPE, image: undefined }), URL)?.image).toBeUndefined()
     expect(readPage(page({ ...RECIPE, image: 'https://' }), URL)).toMatchObject({ image: undefined })
   })
+
+  test('la même photo en plusieurs tailles : la plus large', () => {
+    const read = (...image: string[]) => readPage(page({ ...RECIPE, image }), URL)?.image
+    expect(read('/a-225x225.webp', '/a-320x180.webp', '/a.webp')).toBe('https://exemple.fr/a.webp')
+    expect(read('/a.jpg?resize=768,700', '/a.jpg?resize=1366,1246')).toMatch('1366')
+    expect(read('/1200x900/a.jpg', '/1200x675/a.jpg')).toMatch('1200x900')
+    // Deux photos différentes : le site a mis la meilleure en premier.
+    expect(read('/1739872138577.webp', '/1739872170738.webp')).toMatch('1739872138577')
+  })
+
+  test('sans photo dans la recette, celle du partage', () => {
+    const shared = '<meta property="og:image" content="/partage.jpg">'
+    const read = (image?: string) => readPage(shared + page({ ...RECIPE, image }), URL)?.image
+    expect(read()).toBe('https://exemple.fr/partage.jpg')
+    expect(read('/a.jpg')).toBe('https://exemple.fr/a.jpg')
+  })
 })
 
 test('sans recette complète, rien', () => {
