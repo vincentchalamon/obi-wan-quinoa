@@ -8,6 +8,7 @@ test.each([
   ['beurre, fondu', ['beurre, fondu']],
   ['100 g de fromage, comté', ['100 g de fromage, comté']],
   ['huile ou beurre', ['huile ou beurre']],
+  ['herbes, au choix : persil', ['herbes, au choix : persil']],
   ['épices (sel, poivre, paprika)', ['épices (sel, poivre, paprika)']],
 ])('"%s" : %j', (line, lines) => {
   expect(splitLine(line)).toEqual(lines)
@@ -32,7 +33,15 @@ test.each([
   ['50 g de buerre', ['50 g de beurre']],
   ['3 oipnons', ['3 oignons']],
   ['framage râpé', ['fromage râpé']],
+  ['21 bouillon de légumes', ['2 l de bouillon de légumes']],
+  ['20 œufs', ['2 œufs']],
+  ['œuf', ['1 œuf']],
+  ['20 beurre', ['20 g de beurre']],
+  ['12 courgette', ['½ courgette']],
+  ['34 citron', ['¾ citron']],
+  ['12 courgettes', []],
   ['3 œufs', []],
+  ['12 œufs', []],
   ['50 g de beurre', []],
   ['lorem ipsum', []],
 ])('"%s" propose %j', (line, lines) => {

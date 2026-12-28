@@ -63,8 +63,17 @@ test('une page photographiée couchée est redressée', async ({ page }) => {
 
 test('une photo sans recette le dit, et propose de recommencer', async ({ page }) => {
   await chooseFiles(page, [await photograph(page, '')])
-  await expect(title(page)).toHaveText('Impossible de déchiffrer cette recette', reading)
+  await expect(title(page)).toHaveText('Aucune recette sur la photo', reading)
   await expect(button(page, 'Prendre une photo')).toBeVisible()
+})
+
+test('une photo lue en partie se complète', async ({ page }) => {
+  const list = '<h1>Sablés au sésame</h1>120 g de beurre<br>90 g de sésame<br>2 œufs'
+  await chooseFiles(page, [await photograph(page, list)])
+  await expect(title(page)).toHaveText('Relire la recette', reading)
+  await expect(page.getByText("La photo n'a été lue qu'en partie.")).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Ingrédients' }).getByRole('listitem')).toHaveCount(3)
+  await expect(button(page, 'Ajouter une étape')).toBeVisible()
 })
 
 test('un PDF avec des photos est refusé, sans rien ignorer en silence', async ({ page }) => {

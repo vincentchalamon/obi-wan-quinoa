@@ -1,25 +1,14 @@
 import { normalize } from '../api/recipes'
-import type { RecipeType } from '../api/types'
 import type { Draft } from './draft'
 import { parseIngredient, writeIngredient } from './ingredient'
 import { splitLine } from './line'
 import { splitSteps, tidyText } from './steps'
+import { guessType, readType } from './type'
 
 /* La recette qu'un site décrit pour les moteurs de recherche : https://schema.org/Recipe, en JSON-LD. */
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 type Node = { [key: string]: Json }
-
-const TYPES: [RecipeType, RegExp][] = [
-  ['MAIN_COURSE', /\b(plats?|main)\b/],
-  ['SAUCE', /\bsauces?\b/],
-  ['DRINK', /\b(boissons?|cocktails?|drinks?|smoothies?)\b/],
-  ['BREAKFAST', /\b(petit[- ]dejeuner|breakfast|brunch)\b/],
-  ['SNACK', /\b(gouters?|snacks?|en-cas)\b/],
-  ['DESSERT', /\b(desserts?|gateaux?|patisseries?|biscuits?|cakes?|confiserie|douceurs?)\b/],
-  ['SIDE_DISH', /\b(accompagnements?|side dish)\b/],
-  ['STARTER', /\b(entrees?|aperitifs?|amuse|starters?|appetizers?|soupes?)\b/],
-]
 
 /** `image` : adresse de la photo du plat. */
 export type Page = { draft: Draft; image?: string }
@@ -67,13 +56,15 @@ function readRecipe(recipe: Node, source: string): Draft {
   const calories = Math.round(
     Number(/^\d+[.,]\d{1,2}$/.test(found) ? found.replace(',', '.') : found.replace(/\D/g, '')),
   )
+  const title = tidyTitle(toText(recipe.name))
+  const lines = readLines(recipe.recipeIngredient ?? recipe.ingredients)
   return {
-    title: tidyTitle(toText(recipe.name)),
-    type: readType(readWords(recipe.recipeCategory), readWords(recipe.keywords)),
+    title,
+    type: readType(readWords(recipe.recipeCategory), readWords(recipe.keywords)) ?? guessType(title, lines),
     servings: servings >= 1 && servings <= 50 ? servings : undefined,
     minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
     calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
-    ingredients: readIngredients(readLines(recipe.recipeIngredient ?? recipe.ingredients)),
+    ingredients: readIngredients(lines),
     steps: splitSteps(readInstructions(recipe.recipeInstructions)).map((text) => ({ text })),
     source,
   }
@@ -87,12 +78,6 @@ const readLines = (json: Json | undefined): string[] =>
   toList(json).flatMap((item) => (isNode(item) ? Object.values(item).map(toText) : toText(item)))
 
 const readWords = (json: Json | undefined) => normalize(toList(json).map(toText).join(' '))
-
-/** Une catégorie peut ne rien dire ("Bio et veggie") : les mots-clés distinguent au moins un dessert. */
-export function readType(category: string, keywords = ''): RecipeType {
-  const type = TYPES.find(([, words]) => words.test(category))?.[0]
-  return type ?? (/\bdesserts?\b/.test(keywords) ? 'DESSERT' : 'MAIN_COURSE')
-}
 
 /** "Pour la pâte :" devient la précision des lignes suivantes. */
 export function readIngredients(texts: string[]): Draft['ingredients'] {

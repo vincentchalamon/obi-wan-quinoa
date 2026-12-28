@@ -96,7 +96,8 @@ describe('formes rencontrées sur les sites', () => {
     expect(read({ recipeCategory: ['Plats', 'Sauce'] })?.type).toBe('MAIN_COURSE')
     expect(read({ recipeCategory: 'Entrées' })?.type).toBe('STARTER')
     expect(read({ recipeCategory: 'Chocolat', keywords: 'hiver, dessert de Noël' })?.type).toBe('DESSERT')
-    expect(read({ recipeCategory: undefined, keywords: 'sauce tomate' })?.type).toBe('MAIN_COURSE')
+    // Le site n'en dit rien : le titre et les ingrédients.
+    expect(read({ recipeCategory: 'Chocolat', keywords: 'hiver' })?.type).toBe('DESSERT')
   })
 
   test('le titre, sans les mots pour les moteurs de recherche', () => {

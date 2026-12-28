@@ -25,7 +25,7 @@ function writeDurations(text: string): string {
 /** Les durées d'un texte, en secondes. "20 à 25 min" : 20, il vaut mieux vérifier trop tôt. */
 function findDurations(text: string): number[] {
   const pattern =
-    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)(?: ?(\d{1,2}) ?(?:secondes?|secs?|s)?(?= ?(?:[.),;]|$)))?|(secondes?|secs?|s))(?![\p{L}\d])/giu
+    /(\d+)(?: ?(?:à|a|-|ou) ?\d+)? ?(?:h(?:eures?)?(?: ?(\d{1,2})(?! ?°)(?: ?(?:minutes?|mins?|mn))?)?|(minutes?|mins?|mn)(?: ?(\d{1,2}) ?(?:secondes?|secs?|s)?(?= ?(?:[.),;]|$|(?:au|à|dans|en|et|puis|sur)(?!\p{L}))))?|(secondes?|secs?|s))(?![\p{L}\d])/giu
   return [...writeDurations(text).matchAll(pattern)].map(
     ([, value, minutes, isMinutes, seconds = 0, isSeconds]) => {
       if (isSeconds) return Number(value)
@@ -90,17 +90,17 @@ export function tidy(line: string): string {
       return `${Math.round((Number(value) - 32) / 18) * 10} °C`
     })
     .replace(/(\d{2,3}) ?(?:[°º] ?C?|degrés?(?: celsius)?)(?!\p{L})/giu, '$1 °C')
-    .replace(/ ?\((?:th\.?|thermostat) ?\d[^)]*\)/giu, '')
+    .replace(/ ?\((?:th(?:erm)?\.?|thermostat) ?\d[^)]*\)/giu, '')
     .replace(
-      /\b(?:th\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
+      /\b(?:th(?:erm)?\.?|thermostat) ?(?:\d{1,2}(?!\d)(?: ?[-/] ?\d{1,2}(?!\d))? ?)?\(?(\d{2,3} °C)\)?/giu,
       '$1',
     )
-    .replace(/\b(?:th\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
+    .replace(/\b(?:th(?:erm)?\.?|thermostat) ?(\d{1,3})(?: ?[-/] ?\d{1,2})?(?!\d)/giu, (_, value) => {
       // Un thermostat va de 1 à 10 : au-delà, ce sont déjà des degrés.
       return `${Number(value) <= 10 ? Number(value) * 30 : value} °C`
     })
     .trim()
-  const sentence = text.charAt(0).toUpperCase() + text.slice(1)
+  const sentence = text.charAt(0).toUpperCase() + text.slice(1).replace(/,\.?$/, '')
   return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`
 }
 

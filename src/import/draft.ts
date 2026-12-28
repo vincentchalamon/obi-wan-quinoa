@@ -21,15 +21,18 @@ export type Draft = {
   photo?: Blob
   /** Document : les lignes que la lecture a laissées de côté. */
   ignored?: string[]
+  /** Photo : une partie seulement a été lue. */
+  isPartial?: boolean
   /** Photos : les pages, à l'endroit, pour comparer. `ratio` : leur hauteur pour une largeur de 1. */
   scans?: { image: Blob; ratio: number }[]
 }
 
 /**
  * `BROKEN` : pas un PDF, ou protégé. `NO_TEXT` : un PDF d'images. `UNREADABLE` : aucune recette reconnue. `CRASHED` : la
- * lecture elle-même. `MIXED` : un PDF avec d'autres fichiers.
+ * lecture elle-même. `BLURRED` : une photo bougée. `HANDWRITTEN` : écrite à la main. `MIXED` : un PDF avec d'autres fichiers.
  */
-export type ReadingFailure = 'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'CRASHED' | 'MIXED'
+export type ReadingFailure =
+  'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'BLURRED' | 'HANDWRITTEN' | 'CRASHED' | 'MIXED'
 
 /** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
 export type DraftStep = { text: string; from?: number; excerpt?: Excerpt }

@@ -1,19 +1,11 @@
 import { normalize } from '../api/recipes'
+import type { Dictionary } from './dictionary'
+import { dropDots, findMiddle, type ReadLine } from './dots'
+import type { ReadingFailure } from './draft'
 import type { Fragment } from './layout'
+import { fixLetters } from './spelling'
 
 /* Des lignes lues sur une photo, vers des textes placés comme dans un PDF. */
-
-/** Une ligne lue. Distances en largeurs de page. `start` et `end` : le milieu de la ligne à ses deux bouts. */
-export type ReadLine = {
-  text: string
-  /** De 0 à 1 : la confiance du modèle. */
-  score: number
-  left: number
-  right: number
-  height: number
-  start: number
-  end: number
-}
 
 /** `image` : la page à l'endroit, pour comparer. `ratio` : sa hauteur pour une largeur de 1. */
 export type Page = { lines: ReadLine[]; ratio: number; image: Blob }
@@ -23,15 +15,26 @@ export type Excerpt = { page: number; left: number; top: number; width: number; 
 
 /** Sous ce score, un dessin ou un logo. */
 const TEXT = 0.6
-/** Écriture à la main : 0,72 à 0,84. Imprimé : 0,93 et plus. */
-const PRINTED = 0.88
+/** Des mots de quatre lettres ou plus qui existent. Imprimé : 0,87 et plus. Écrit à la main ou flou : 0,34 au plus. */
+const KNOWN = 0.6
+/** La confiance moyenne. Flou : 0,70. Écrit à la main : 0,85 à 0,91. Imprimé : 0,95 et plus, même dans une autre langue. */
+const CLEAR = 0.77
+const PRINTED = 0.93
 
-/** Une écriture à la main donne des mots crédibles mais faux : mieux vaut refuser. */
-export function isPrinted(pages: Page[]): boolean {
+/** Des mots mal lus sont crédibles mais faux : mieux vaut refuser, et dire pourquoi. */
+export function findFailure(pages: Page[], isWord: Dictionary): ReadingFailure | undefined {
   const lines = pages.flatMap((page) => page.lines).filter(({ text }) => text.length > 5)
-  const total = lines.reduce((sum, { score }) => sum + score, 0)
-  return total / lines.length > PRINTED
+  // Trois ingrédients seulement, ou la photo d'autre chose : trop peu pour juger, `readDocument` le dira.
+  if (lines.length < 6) return undefined
+  const score = lines.reduce((sum, { score }) => sum + score, 0) / lines.length
+  const words = lines.flatMap(({ text }) => text.toLowerCase().match(/\p{L}{4,}/gu) ?? [])
+  if (score > PRINTED || words.filter(isWord).length > words.length * KNOWN) return undefined
+  return score < CLEAR ? 'BLURRED' : 'HANDWRITTEN'
 }
+
+/** Tout en majuscules, ou tout en minuscules. */
+const matchCase = (word: string, fixed: string) =>
+  word === word.toUpperCase() ? fixed.toUpperCase() : fixed.toLowerCase()
 
 const UNIT = '(?:k?gr?|[dcm]?l|min|mn|cm|h)'
 
@@ -50,27 +53,121 @@ export function tidyRead(text: string): string {
       )
       .replace(new RegExp(`(\\d)(${UNIT})(?=de |d['’]|\\P{L}|$)`, 'giu'), '$1 $2')
       .replace(new RegExp(`(\\d ${UNIT})(?=de |d['’])`, 'giu'), '$1 ')
-      .replace(/(^|[^\p{L}])(?:c?œe?|[ao]?œ|c?oe?œ|ce|oe|e)uf(s?)(?!\p{L})/giu, '$1œuf$2')
+      .replace(
+        /(^|[^\p{L}])(b?)(?:[aco]?(?:œ|æ|oe|e|o))[eœæ]?uf(s?)(?!\p{L})/giu,
+        (word, before, b, s) => before + matchCase(word, `${b}œuf${s}`),
+      )
+      // La ligne entière : "CEu", "Cue".
+      .replace(/^([•·] ?)?(?:c[eé]u|cue|o?[œe]u)(?=\P{L}*$)/iu, '$1Œuf')
       .replace(/(\d)(œufs?)/gi, '$1 $2')
-      .replace(/[°º]*℃|[°º]{2,} ?C/g, '°C')
+      // "20œufs" en fait deux. "1 0 œufs" en fait peut-être dix : à relire.
+      .replace(/^([•·.]? ?[2-9]) ?[o0] ?(?=œuf)/i, '$1 ')
+      // "2 l de bouillon".
+      .replace(/^([•·.]? ?\d)1 (?=de |d['’])/i, '$1 l ')
+      .replace(
+        /(^|\P{L})c(?:oœ|æ|ce)ur(s?)(?!\p{L})/giu,
+        (word, before, s) => before + matchCase(word, `cœur${s}`),
+      )
+      .replace(
+        /(^|\P{L})(l['’]?)?(?:c?œ|ce|oe)il(?!\p{L})/giu,
+        (word, before, l) => before + matchCase(word, `${l ? "l'" : ''}œil`),
+      )
+      .replace(/(\d[,.]\d) ?1 (?=de |d['’])/g, '$1 l ')
+      .replace(/(d['’])c?e?u[fi]s(?!\p{L})/gu, '$1œufs')
+      // "1/2" lu "½2", "1/1/2" ou "1/", et "1 1/2" lu "11/2".
+      .replace(/(^|\D)1 ?\/ ?(?=1\/[2-8])/g, '$1')
+      .replace(/(^|\D)1\/ ?(?=c\. ?à|cuil)/g, '$1½ ')
+      .replace(/(^|\D)(?:1½2|1?\/½2?)(?!\d)/g, '$1½')
+      .replace(/½ ?\/?2(?!\d)/g, '½')
+      .replace(/(^|\D)1?½([348])(?!\d)/g, '$11/$2')
+      // "1/4 de cuillère" sans sa barre : personne n'en compte 14.
+      .replace(/(^|\D)([13])4(?= ?(?:c\. ?à|cuil))/g, '$1$2/4')
+      .replace(/(^|\D)(\d)1\/(?:2(?!\d)|(?= ))/g, '$1$2½')
+      .replace(/((?:\d|^I|: I) )pin[ce]?ée(?=s?(?!\p{L}))/gu, '$1pincée')
+      // "2v½", "1 pincée" et "1 min" lus avec une lettre.
+      .replace(/(\d) ?[vV√] ?(?=[½¼¾])/g, '$1')
+      .replace(/(^|\P{N} )[lI](?= (?:min|h|cm|mug|pincée|cuil|moule|sachet))/gu, '$11')
+      .replace(/(\d)S(?= ?min)/g, '$15')
+      .replace(/(^| )lou(?= |$)/g, '$1(ou')
+      // Des espaces perdus.
+      .replace(/(\p{L}|,)(l['’])(?=\p{L})/gu, '$1 $2')
+      .replace(/(\p{Ll}{2}ez)(les?|la)(?!\p{L})/gu, '$1 $2')
+      .replace(/(^|\P{L})pour(les?|la)(?!\p{L})/giu, '$1pour $2')
+      .replace(/(\p{L})([«“])/gu, '$1 $2')
+      .replace(/([»”])(?=[\p{L}(])/gu, '$1 ')
+      .replace(/(\p{Ll}): ?(?=[\p{Ll}\d])/gu, '$1 : ')
+      .replace(/(\p{Ll}\.)(?=\p{Lu}\p{Ll})/gu, '$1 ')
+      .replace(/(\d)à(?= \d)/g, '$1 à')
+      .replace(/['’]{2}/g, "'")
+      .replace(
+        /^(?:[.,·] ?(?=\p{Lu})|[.·] (?=[\d½¼¾])|, ?(?=\d+ ?(?:k?g|[cdm]?l) )|[-–—] ?(?=\p{Lu}|[\d½¼¾]))/u,
+        '• ',
+      )
+      // Des mots qui existent, mais pas en cuisine.
+      .replace(/(^|\P{L})ua(?!\p{L})/gu, '$1va')
+      .replace(/(^|\P{L})lise(s?)(?!\p{L})/gu, '$1lisse$2')
+      // "180°c", dont le rond et le zéro se touchent.
+      .replace(/(\d\d)[o0]c(?!\p{L})/gu, '$10 °C')
+      .replace(/(\d{3}) ?C(?![\p{L}'’.])/gu, '$1 °C')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/[°º]*℃|[°º]{2,} ?C|[°º] ?[ćĆ]/g, '°C')
+      .replace(/(^|\P{L})àl['’]+(?=\p{L})/gu, "$1à l'")
+      // Un titre écrit comme à la main, ou coupé par le bord.
+      .replace(/^i?ngr\p{L}{1,2}dients?$/iu, 'Ingrédients')
+      // "5minCUISSON", et "12+ min" ou "12+10 min".
+      .replace(/(\d ?(?:min|h))(?=\p{Lu}{3})/gu, '$1 ')
+      .replace(/(\d)\+ ?(?=(?:\d+ ?)?min)/g, '$1 min ')
+      // Et l'inverse : "I'huile".
+      .replace(/(^|\P{L})I(?=['’]\p{Ll})/gu, '$1l')
+      .replace(/(d['’])l(?= ?(?:cm|kg|g|l|min|h)(?!\p{L}))/gu, '$11')
+      .replace(/(\d)\.(?=\d+ ?(?:k?g|[cdm]?l|cm)(?!\p{L}))/gu, '$1,')
+      .replace(/^([•·] ?)?(\d+) c (?=de |d['’])/, '$1$2 cl ')
+      .replace(/(^|\P{L})de mais(?!\p{L})/giu, '$1de maïs')
+      // Un 1 lu comme une lettre.
+      .replace(/(^|\P{L})I(?=[\doO]{1,2} ?(?:°|min))/gu, '$11')
+      .replace(/(\d)O(?= ?min)/g, '$10')
+      .replace(/^pour [lI] (?=\p{L})/iu, 'Pour 1 ')
+      // "1poignée", "3-4cuillers", "2 clde".
+      .replace(/^((?:\d-)?\d)(?=\p{Ll}{4})/u, '$1 ')
+      // "1 • Faites mariner".
+      .replace(/^(\d{1,2}) ?[•·] ?(?=\p{Lu}\p{Ll})/u, '$1. ')
       .replace(/[₀-₉]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0x2080 + 0x30))
       .replace(/(\d) ?\/ ?(\d)/g, '$1/$2')
   )
 }
 
-const findMiddle = (values: number[]) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0
-
 /** Le corps du texte, en points : `layout.ts` compte sur les tailles d'une page A4. */
 const BODY = 10
 
 /** La hauteur mesurée varie d'une ligne à l'autre : tout le texte courant a la même taille, le reste va par paliers. */
-const roundSize = (ratio: number) =>
-  ratio > 0.7 && ratio < 1.4 ? 1 : 1.25 ** Math.round(Math.log(ratio) / Math.log(1.25))
+function roundSize(measured: number, text: string): number {
+  // Un mot court paraît plus haut : "Sel".
+  const ratio = measured / (measured > 1 && text.length < 7 ? 1.25 : 1)
+  return ratio > 0.7 && ratio < 1.4 ? 1 : 1.25 ** Math.round(Math.log(ratio) / Math.log(1.25))
+}
 
 /** Une page penchée, courbée ou vue de travers retrouve des lignes droites, des marges et des tailles nettes. */
-export function toFragments(pages: Page[]): Fragment[] {
+export function toFragments(pages: Page[], isWord: Dictionary): Fragment[] {
   return pages.flatMap(({ lines: all }, index) => {
-    const lines = all.filter(({ text, score }) => text && score > TEXT)
+    const usual = findMiddle(all.map(({ height }) => height))
+    const lines = dropEdges(
+      all.filter(
+        ({ text, score, left, right, height }) =>
+          score > TEXT &&
+          // Le bord de la page, lu comme un 1.
+          !(text.length < 3 && height > usual * 5) &&
+          // Des pointillés seuls, parfois lus "OO".
+          /[\p{L}\p{N}%]/u.test(text) &&
+          !/^[Oo0]{2,}$/.test(text) &&
+          // "-67-" : un numéro de page.
+          !/^(?:[-–] ?\d{1,3} ?[-–]|\d{1,3} ?[-–])$/.test(text) &&
+          // "H" ou "H0" : un dessin. Plus grande, c'est l'initiale d'un titre.
+          !(/^\p{Lu}\d?$/u.test(text) && height < usual * 1.4) &&
+          // Une lettre sur toute une colonne : un filet, un dessin.
+          text.length * height * 4 > right - left,
+      ),
+    )
     const angle = Math.atan(
       findMiddle(
         lines
@@ -80,16 +177,43 @@ export function toFragments(pages: Page[]): Fragment[] {
     )
     const size = findMiddle(lines.map(({ height }) => height)) || 1
     const scale = BODY / size
-    const fragments = lines.map(({ text, left, right, start, height }) => ({
+    const fragments = dropDots(joinCapitals(lines, size)).map(({ text, left, right, start, height }) => ({
       page: index + 1,
       x: (left * Math.cos(angle) + start * Math.sin(angle)) * scale,
       y: (start * Math.cos(angle) - left * Math.sin(angle)) * scale,
       width: ((right - left) / Math.cos(angle)) * scale,
-      height: BODY * roundSize(height / size),
-      text: tidyRead(text),
+      height: BODY * roundSize(height / size, text),
+      measured: height * scale,
+      text: fixLetters(tidyRead(text), isWord),
       isWhole: true,
     }))
+    joinTitles(fragments)
+    splitTitles(fragments, isWord)
     return alignMargins(fragments).sort((a, b) => a.y - b.y)
+  })
+}
+
+/** Le bord de la page voisine : des bouts de lignes, coupés par le bord de la photo. */
+function dropEdges(lines: ReadLine[]): ReadLine[] {
+  const isCut = ({ left, right }: ReadLine) => (left < 0.005 || right > 0.995) && right - left < 0.12
+  const cut = lines.filter(isCut)
+  return cut.length < 3 ? lines : lines.filter((line) => !cut.includes(line))
+}
+
+/** Une grande initiale est lue à part : "P", puis "AIN D'ÉPICES". */
+function joinCapitals(lines: ReadLine[], size: number): ReadLine[] {
+  const capitals = lines.filter(({ text, height }) => /^\p{Lu}$/u.test(text) && height > size * 1.4)
+  return lines.flatMap((line) => {
+    if (capitals.includes(line)) return []
+    const capital = capitals.find(
+      ({ right, start, height }) =>
+        /^\p{Lu}{2}/u.test(line.text) &&
+        Math.abs(line.left - right) < height &&
+        Math.abs(line.start - start) < height,
+    )
+    if (!capital) return line
+    const link = /^[LD]$/.test(capital.text) && /^[AEÉÈÊIOŒUYH]/.test(line.text) ? "'" : ''
+    return { ...line, text: capital.text + link + line.text, left: capital.left, height: capital.height }
   })
 }
 
@@ -99,25 +223,60 @@ function alignMargins(fragments: Fragment[]): Fragment[] {
   for (const fragment of fragments.toSorted((a, b) => a.y - b.y)) {
     const margin = margins.find((lines) => {
       const last = lines.at(-1)
-      return last && fragment.y - last.y < BODY * 6 && Math.abs(fragment.x - last.x) < BODY * 1.2
+      const down = last ? fragment.y - last.y : 0
+      // Sur la même ligne, ce sont deux colonnes : "3" et "carottes".
+      return last && down > BODY * 0.4 && down < BODY * 6 && Math.abs(fragment.x - last.x) < BODY * 1.2
     })
     if (margin) margin.push(fragment)
     else margins.push([fragment])
   }
   return margins.flatMap((lines) => {
-    joinTitles(lines)
     const x = findMiddle(lines.map((line) => line.x))
     return lines.map((line) => ({ ...line, x, width: line.width + line.x - x }))
   })
 }
 
-/** Un titre sur deux lignes a deux fois la même taille. */
-function joinTitles(lines: Fragment[]) {
-  for (const [index, line] of lines.entries()) {
-    const previous = lines[index - 1]
-    if (previous && Math.min(line.height, previous.height) > BODY && line.y - previous.y < line.height * 2.5)
-      line.height = previous.height
+/** Un titre sur plusieurs lignes a la même taille partout. */
+function joinTitles(fragments: Fragment[]) {
+  const titles = fragments.filter(({ height }) => height > BODY).sort((a, b) => a.y - b.y)
+  for (const [index, line] of titles.entries()) {
+    const above = titles
+      .slice(0, index)
+      .findLast(
+        (other) =>
+          line.y - other.y < line.height * 2.5 &&
+          other.x < line.x + line.width &&
+          line.x < other.x + other.width &&
+          Math.min(line.height, other.height) / Math.max(line.height, other.height) > 0.6,
+      )
+    if (above) line.height = above.height
   }
+}
+
+/**
+ * "ROULÉAUTAHIN", dont les lettres se touchent, ou "MELETTE", dont l'initiale est un dessin : les mots du texte disent
+ * quoi écrire.
+ */
+function splitTitles(fragments: Fragment[], isWord: Dictionary) {
+  const isTitle = ({ text }: Fragment) => text === text.toUpperCase()
+  const words = new Set(
+    fragments
+      .filter((line) => !isTitle(line))
+      .flatMap(({ text }) => text.toLowerCase().match(/\p{L}{5,}/gu) ?? []),
+  )
+  for (const line of fragments.filter(isTitle))
+    line.text = line.text.replace(/\p{L}{6,}/gu, (word) => {
+      const lower = word.toLowerCase()
+      if (isWord(lower) || words.has(lower)) return word
+      const whole = [...words].find((other) => other.slice(1) === lower)
+      if (whole) return whole.toUpperCase()
+      const last = [...words].find(
+        (other) =>
+          lower.endsWith(other) &&
+          /^(?:\p{L}{4,}|d[eu]s?|l[ae]s?|aux?|et)$/u.test(lower.slice(0, -other.length)),
+      )
+      return last ? `${word.slice(0, -last.length)} ${word.slice(-last.length)}` : word
+    })
 }
 
 /** Les nombres à part : "10 cl" est devenu "100 ml". */
