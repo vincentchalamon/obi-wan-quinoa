@@ -71,7 +71,7 @@ export function SettingsPage() {
               value={engine}
               onChange={(value) => settings.set({ engine: value })}
             />
-            <p className="text-[0.9375rem] text-muted">
+            <p aria-live="polite" className="text-[0.9375rem] text-muted">
               {ENGINES.find(({ value }) => value === engine)?.hint}
             </p>
           </Group>

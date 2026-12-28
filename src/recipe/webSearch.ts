@@ -25,7 +25,7 @@ export function toWebSearch({ search, types, diets, excludedAllergens }: RecipeQ
 /** `hl`, `kl` : des résultats en français. */
 export function toWebLink(query: RecipeQuery, engine: Engine): string {
   const q = toWebSearch(query)
-  return engine === 'google'
-    ? `https://www.google.com/search?${new URLSearchParams({ q, hl: 'fr' })}`
-    : `https://duckduckgo.com/?${new URLSearchParams({ q, kl: 'fr-fr' })}`
+  return engine === 'duckduckgo'
+    ? `https://duckduckgo.com/?${new URLSearchParams({ q, kl: 'fr-fr' })}`
+    : `https://www.google.com/search?${new URLSearchParams({ q, hl: 'fr' })}`
 }
