@@ -20,7 +20,16 @@ test.each([
   ['beurre pourles moules', 'beurre pour les moules'],
   ['un sirop«lisse»(110 °C)', 'un sirop «lisse» (110 °C)'],
   ['la crème: fouettez', 'la crème : fouettez'],
+  ['1poignée de noix', '1 poignée de noix'],
+  ['3-4cuillers de miel', '3-4 cuillers de miel'],
+  ['four à I8o° (th.6)', 'four à 180° (th.6)'],
+  ['four chaud (18oc)', 'four chaud (180 °C)'],
+  ['Pour l mug', 'Pour 1 mug'],
+  ["battez àl'’aide d'un fouet", "battez à l'aide d'un fouet"],
+  ['laissez reposer.Ajoutez', 'laissez reposer. Ajoutez'],
+  ['1 • Faites chauffer', '1. Faites chauffer'],
   // Rien à corriger.
+  ['INGRÉDIENTS • 8 biscuits', 'INGRÉDIENTS • 8 biscuits'],
   ['pourtant', 'pourtant'],
   ['1 0 œufs', '1 0 œufs'],
   ['1 oignon', '1 oignon'],
@@ -159,5 +168,139 @@ test('une garniture au milieu des étapes ne devient pas des étapes', () => {
   const [draft] = readDocument(toFragments([page([...lines, ...steps])]))
   expect(draft?.steps.map(({ text }) => text)).toEqual([
     'Mélangez le miel avec 2 Oranges pressées et 4 Citrons pressés, puis versez.',
+  ])
+})
+
+/** Des titres au milieu de leur colonne, et des pointillés jusqu'aux quantités. */
+const DOTS = page([
+  line(0.2, 0.1, 'CAKE AU CITRON', 0.07),
+  line(0.1, 0.2, 'Pour l moule Préparation : 8 min Cuisson : 3O min Difficulté : facile'),
+  line(0.12, 0.3, 'INGRÉDIENTS', 0.05),
+  line(0.65, 0.3, 'Recette', 0.05),
+  line(0.02, 0.4, 'Farine de blé.......2oo g', 0.03),
+  line(0.02, 0.44, 'Sucre ..'),
+  line(0.26, 0.44, '.1 cuil. à soupe', 0.025),
+  line(0.02, 0.48, 'Sel, poivre'),
+  line(0.02, 0.52, 'Lait.…'),
+  line(0.3, 0.52, '..40 cl'),
+  line(0.02, 0.56, 'Beurre fondu...'),
+  line(0.34, 0.56, '..30 q'),
+  line(0.02, 0.6, 'Citrons non traités.. 2'),
+  line(0.5, 0.4, 'Mélangez la farine et le sucre auec'),
+  line(0.5, 0.44, 'le lait. Salez et poiurez.'),
+  line(0.5, 0.52, 'Ajoutez le beurre et le jus des citrons.'),
+  line(0.5, 0.6, 'Enfournez pendant 30 minutes.'),
+])
+
+test('des pointillés séparent les produits de leurs quantités', () => {
+  const [draft, ...others] = readDocument(toFragments([DOTS]))
+  expect(others).toEqual([])
+  expect(draft).toMatchObject({ title: 'Cake au citron', servings: 1, minutes: 40 })
+  expect(draft?.ingredients.map(({ text }) => text)).toEqual([
+    '200 g de farine de blé',
+    '1 c. à soupe de sucre',
+    'sel',
+    'poivre',
+    '400 ml de lait',
+    '30 g de beurre fondu',
+    '2 citrons non traités',
+  ])
+  expect(draft?.steps.map(({ text }) => text)).toEqual([
+    'Mélangez la farine et le sucre avec le lait. Salez et poivrez.',
+    'Ajoutez le beurre et le jus des citrons.',
+    'Enfournez pendant 30 minutes.',
+  ])
+})
+
+/** Une grande initiale, les étapes sur deux colonnes, et le bord de la page voisine. */
+const COLUMNS = page([
+  line(0.1, 0.1, 'P', 0.07),
+  line(0.135, 0.105, "AIN D'ÉPICES AU LAIT", 0.035),
+  line(0, 0.2, 'ate'),
+  line(0, 0.3, 'fre'),
+  line(0, 0.4, 'une'),
+  line(0.08, 0.2, 'INGRÉDIENTS', 0.045),
+  line(0.1, 0.25, 'POUR 4', 0.035),
+  line(0.09, 0.29, 'PERSONNES'),
+  line(0.07, 0.34, '.200 g de farine'),
+  line(0.07, 0.38, '.10 cl de lait'),
+  line(0.07, 0.42, '·1poignée'),
+  line(0.08, 0.45, 'de noix'),
+  line(0.07, 0.49, '. Sel'),
+  line(0.55, 0.22, 'PRÉPARATION', 0.045),
+  line(0.36, 0.3, '1. Tamisez la farine (uoir'),
+  line(0.36, 0.33, 'astuces plus bas), puis'),
+  line(0.36, 0.36, 'versez le lait en mélan-'),
+  line(0.36, 0.39, 'geant.'),
+  line(0.36, 0.43, '2. Hachez les noix.'),
+  line(0.72, 0.3, '3. Ajoutez les noix et'),
+  line(0.72, 0.33, 'le sel.'),
+  line(0.72, 0.37, '4. Enfournez pendant'),
+  line(0.72, 0.4, '45 minutes.'),
+  line(0.55, 0.6, 'ASTUCES', 0.045),
+  line(0.4, 0.66, 'Une farine tamisée ne fait pas de grumeaux, même vite.'),
+])
+
+test("des étapes sur deux colonnes se lisent l'une après l'autre", () => {
+  const [draft, ...others] = readDocument(toFragments([COLUMNS]))
+  expect(others).toEqual([])
+  expect(draft).toMatchObject({ title: "Pain d'épices au lait", servings: 4 })
+  expect(draft?.ingredients.map(({ text }) => text)).toEqual([
+    '200 g de farine',
+    '100 ml de lait',
+    '1 poignée de noix',
+    'sel',
+  ])
+  expect(draft?.steps.map(({ text }) => text)).toEqual([
+    'Tamisez la farine (voir astuces plus bas), puis versez le lait en mélangeant.',
+    'Hachez les noix.',
+    'Ajoutez les noix et le sel.',
+    'Enfournez pendant 45 minutes.',
+  ])
+})
+
+/** Les ingrédients sur trois colonnes, et des étapes sans titre. */
+const WIDE = page([
+  line(0.2, 0.08, 'Les goûters du jeudi', 0.05),
+  line(0.2, 0.14, 'CRÊPES AUX NOIX', 0.05),
+  line(0.05, 0.22, 'NIVEAU : facile-POUR : 6 personnes-PRÉPARATION : 20 min-CUISSON : (O min'),
+  line(0.4, 0.3, 'Ingridients', 0.05),
+  line(0.05, 0.36, '3 œufs'),
+  line(0.05, 0.4, '30 cl de lait'),
+  line(0.05, 0.44, '150 g de farine'),
+  line(0.4, 0.36, 'POUR LA GARNITURE'),
+  line(0.4, 0.4, '100 g de noix'),
+  line(0.4, 0.44, '50 g de miel'),
+  line(0.75, 0.36, 'POUR SERVIR'),
+  line(0.75, 0.4, '1 citron'),
+  line(0.75, 0.44, '20 g de sucre'),
+  line(0.4, 0.52, 'Matériel', 0.05),
+  line(0.4, 0.58, 'Une poêle'),
+  line(0.05, 0.66, '1 • Fouettez les œufs, le lait et la'),
+  line(0.05, 0.7, 'farine.'),
+  line(0.05, 0.74, '2 • Mélangez les noix et le miel dans'),
+  line(0.55, 0.66, 'un bol.'),
+  line(0.55, 0.7, '3 • Faites cuire les crêpes, puis'),
+  line(0.55, 0.74, 'servez avec le citron et le sucre.'),
+])
+
+test('des ingrédients sur trois colonnes et des étapes sans titre', () => {
+  const [draft, ...others] = readDocument(toFragments([WIDE]))
+  expect(others).toEqual([])
+  // La cuisson est illisible : pas de durée trop courte.
+  expect(draft).toMatchObject({ title: 'Crêpes aux noix', servings: 6, minutes: undefined })
+  expect(draft?.ingredients.map(({ text }) => text)).toEqual([
+    '3 œufs',
+    '300 ml de lait',
+    '150 g de farine',
+    '100 g de noix, pour la garniture',
+    '50 g de miel, pour la garniture',
+    '1 citron, pour servir',
+    '20 g de sucre, pour servir',
+  ])
+  expect(draft?.steps.map(({ text }) => text)).toEqual([
+    'Fouettez les œufs, le lait et la farine.',
+    'Mélangez les noix et le miel dans un bol.',
+    'Faites cuire les crêpes, puis servez avec le citron et le sucre.',
   ])
 })

@@ -1,4 +1,4 @@
-import { normalize } from '../api/recipes'
+import { normalize, recipes } from '../api/recipes'
 import type { Fragment } from './layout'
 
 /* Des lignes lues sur une photo, vers des textes placés comme dans un PDF. */
@@ -58,8 +58,27 @@ export function tidyRead(text: string): string {
       .replace(/(^|\P{L})pour(les?|la)(?!\p{L})/giu, '$1pour $2')
       .replace(/(\p{L})([«“])/gu, '$1 $2')
       .replace(/([»”])(?=[\p{L}(])/gu, '$1 ')
-      .replace(/(\p{Ll}): ?(?=\p{Ll})/gu, '$1 : ')
-      .replace(/[°º]*℃|[°º]{2,} ?C/g, '°C')
+      .replace(/(\p{Ll}): ?(?=[\p{Ll}\d])/gu, '$1 : ')
+      .replace(/(\p{Ll}\.)(?=\p{Lu}\p{Ll})/gu, '$1 ')
+      .replace(/(\d)à(?= \d)/g, '$1 à')
+      .replace(/['’]{2}/g, "'")
+      .replace(/^[.·] (?=\p{Lu}|\d)/u, '• ')
+      // "180°c", dont le rond et le zéro se touchent.
+      .replace(/(\d\d)[o0]c(?!\p{L})/gu, '$10 °C')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/[°º]*℃|[°º]{2,} ?C|[°º] ?[ćĆ]/g, '°C')
+      .replace(/(^|\P{L})àl['’]+(?=\p{L})/gu, "$1à l'")
+      // Un titre écrit comme à la main, ou coupé par le bord.
+      .replace(/^i?ngr\p{L}{1,2}dients?$/iu, 'Ingrédients')
+      // Un 1 lu comme une lettre.
+      .replace(/(^|\P{L})I(?=[\doO]{1,2} ?(?:°|min))/gu, '$11')
+      .replace(/(\d)O(?= ?min)/g, '$10')
+      .replace(/^pour l (?=\p{L})/iu, 'Pour 1 ')
+      // "1poignée", "3-4cuillers", "2 clde".
+      .replace(/^((?:\d-)?\d)(?=\p{Ll}{4})/u, '$1 ')
+      // "1 • Faites mariner".
+      .replace(/^(\d{1,2}) ?[•·] ?(?=\p{Lu}\p{Ll})/u, '$1. ')
       .replace(/[₀-₉]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0x2080 + 0x30))
       .replace(/(\d) ?\/ ?(\d)/g, '$1/$2')
   )
@@ -77,7 +96,7 @@ const roundSize = (ratio: number) =>
 /** Une page penchée, courbée ou vue de travers retrouve des lignes droites, des marges et des tailles nettes. */
 export function toFragments(pages: Page[]): Fragment[] {
   return pages.flatMap(({ lines: all }, index) => {
-    const lines = all.filter(({ text, score }) => text && score > TEXT)
+    const lines = dropEdges(all.filter(({ text, score }) => text && score > TEXT))
     const angle = Math.atan(
       findMiddle(
         lines
@@ -87,18 +106,70 @@ export function toFragments(pages: Page[]): Fragment[] {
     )
     const size = findMiddle(lines.map(({ height }) => height)) || 1
     const scale = BODY / size
-    const fragments = lines.map(({ text, left, right, start, height }) => ({
+    const fragments = dropDots(joinCapitals(lines, size)).map(({ text, left, right, start, height }) => ({
       page: index + 1,
       x: (left * Math.cos(angle) + start * Math.sin(angle)) * scale,
       y: (start * Math.cos(angle) - left * Math.sin(angle)) * scale,
       width: ((right - left) / Math.cos(angle)) * scale,
       height: BODY * roundSize(height / size),
-      text: tidyRead(text),
+      text: fixWords(tidyRead(text)),
       isWhole: true,
     }))
+    joinTitles(fragments)
     return alignMargins(fragments).sort((a, b) => a.y - b.y)
   })
 }
+
+/** Le bord de la page voisine : des bouts de lignes, coupés par le bord de la photo. */
+function dropEdges(lines: ReadLine[]): ReadLine[] {
+  const isCut = ({ left, right }: ReadLine) => (left < 0.005 || right > 0.995) && right - left < 0.12
+  const cut = lines.filter(isCut)
+  return cut.length < 3 ? lines : lines.filter((line) => !cut.includes(line))
+}
+
+/** Une grande initiale est lue à part : "P", puis "AIN D'ÉPICES". */
+function joinCapitals(lines: ReadLine[], size: number): ReadLine[] {
+  const capitals = lines.filter(({ text, height }) => /^\p{Lu}$/u.test(text) && height > size * 1.4)
+  return lines.flatMap((line) => {
+    if (capitals.includes(line)) return []
+    const capital = capitals.find(
+      ({ right, start, height }) =>
+        /^\p{Lu}{2}/u.test(line.text) &&
+        Math.abs(line.left - right) < height &&
+        Math.abs(line.start - start) < height,
+    )
+    if (!capital) return line
+    const link = /^[LD]$/.test(capital.text) && /^[AEÉÈÊIOŒUYH]/.test(line.text) ? "'" : ''
+    return { ...line, text: capital.text + link + line.text, left: capital.left, height: capital.height }
+  })
+}
+
+/** "Farine ........ 200 g" : les pointillés d'une liste, pris pour des puces ou des points. */
+function dropDots(lines: ReadLine[]): ReadLine[] {
+  const DOTS = /\p{L}[ )）]*(?:\.{2,}|…)/u
+  if (lines.filter(({ text }) => DOTS.test(text)).length < 3) return lines
+  return lines.map((line) => ({
+    ...line,
+    text: line.text
+      .replace(/^[ .…]+(?=[\d½¼¾])/, '')
+      .replace(/ ?(?:\.{2,}|…)[ .…]*(?=[\d½¼¾])/, ' : ')
+      .replace(/ ?(?:\.{2,}|…)[ .…]*$| \.$/, '')
+      // La queue du "g".
+      .replace(/(\d ?)[aq]$/, '$1g'),
+  }))
+}
+
+/** Dans certaines polices, un "v" se lit "u" : "auec", "seruir". Corrigé si le catalogue connaît le mot ainsi. */
+const fixWords = (text: string) =>
+  text.replace(/\p{L}*u\p{L}*/giu, (word) => {
+    const fixed = word.replace(/u(?=[aeiouéèêr])/g, 'v')
+    return !STARTS.has(findStart(word)) && (STARTS.has(findStart(fixed)) || /^uoi/.test(word)) ? fixed : word
+  })
+
+const findStart = (word: string) => normalize(word).slice(0, 4)
+const STARTS = new Set(
+  recipes.flatMap(({ steps }) => steps.flatMap(({ text }) => text.match(/\p{L}+/gu) ?? [])).map(findStart),
+)
 
 /** De ligne en ligne, une marge qui penche reste une marge : toutes ses lignes prennent la même. */
 function alignMargins(fragments: Fragment[]): Fragment[] {
@@ -112,18 +183,25 @@ function alignMargins(fragments: Fragment[]): Fragment[] {
     else margins.push([fragment])
   }
   return margins.flatMap((lines) => {
-    joinTitles(lines)
     const x = findMiddle(lines.map((line) => line.x))
     return lines.map((line) => ({ ...line, x, width: line.width + line.x - x }))
   })
 }
 
-/** Un titre sur deux lignes a deux fois la même taille. */
-function joinTitles(lines: Fragment[]) {
-  for (const [index, line] of lines.entries()) {
-    const previous = lines[index - 1]
-    if (previous && Math.min(line.height, previous.height) > BODY && line.y - previous.y < line.height * 2.5)
-      line.height = previous.height
+/** Un titre sur plusieurs lignes a la même taille partout. */
+function joinTitles(fragments: Fragment[]) {
+  const titles = fragments.filter(({ height }) => height > BODY).sort((a, b) => a.y - b.y)
+  for (const [index, line] of titles.entries()) {
+    const above = titles
+      .slice(0, index)
+      .findLast(
+        (other) =>
+          line.y - other.y < line.height * 2.5 &&
+          other.x < line.x + line.width &&
+          line.x < other.x + other.width &&
+          Math.min(line.height, other.height) / Math.max(line.height, other.height) > 0.6,
+      )
+    if (above) line.height = above.height
   }
 }
 
