@@ -17,7 +17,8 @@ export function followDirection(router: ReturnType<typeof createBrowserRouter>) 
   router.subscribe(({ location, historyAction }) => {
     if (location === current) return
     // L'adresse d'une page commence par celle de sa parente : "/" pour toutes, la fiche pour son mode cuisine.
-    const back = historyAction === 'POP' || current.pathname.startsWith(location.pathname)
+    const parent = location.pathname.replace(/\/?$/, '/')
+    const back = historyAction === 'POP' || `${current.pathname}/`.startsWith(parent)
     document.documentElement.dataset.motion = drawnByBrowser ? 'none' : back ? 'back' : 'forward'
     drawnByBrowser = false
     current = location
