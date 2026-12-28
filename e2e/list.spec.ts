@@ -50,8 +50,10 @@ test('aucun résultat : la recherche continue sur Internet', async ({ page, cont
   // Les filtres n'y sont pour rien.
   await expect(page.getByRole('button', { name: /sans filtre|Effacer/ })).toBeHidden()
 
+  const link = page.getByRole('link', { name: 'Chercher sur Internet' })
+  await expect(link).toHaveAccessibleDescription(/^Pour garder une recette trouvée/)
   const popup = page.waitForEvent('popup')
-  await page.getByRole('link', { name: 'Chercher sur Internet' }).click()
+  await link.click()
   const { searchParams } = new URL((await popup).url())
   expect(searchParams.get('q')).toBe('recette végétarienne licorne sauce sans gluten')
   // De retour, la recherche est toujours là.

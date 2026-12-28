@@ -55,7 +55,13 @@ function Message({ text, children }: { text: string; children: ReactNode }) {
 function WebLink({ query, className }: { query: RecipeQuery; className: string }) {
   return (
     <>
-      <a href={toWebLink(query)} target="_blank" rel="noreferrer" className={className}>
+      <a
+        href={toWebLink(query)}
+        target="_blank"
+        rel="noreferrer"
+        aria-describedby="web-hint"
+        className={className}
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -70,7 +76,7 @@ function WebLink({ query, className }: { query: RecipeQuery; className: string }
         </svg>
         Chercher sur Internet
       </a>
-      <p className="-mt-2 text-[0.9375rem] text-muted">
+      <p id="web-hint" className="-mt-2 text-[0.9375rem] text-muted">
         {isNative
           ? 'Pour garder une recette trouvée : touchez Partager, puis Obi-Wan Quinoa.'
           : 'Pour garder une recette trouvée : imprimez la page en PDF, puis importez-la ici.'}
