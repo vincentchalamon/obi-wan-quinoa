@@ -181,6 +181,20 @@
       }
     }
   }
+
+  /* Ne bouge pas à l'écran : le bord du panneau passe dessus. */
+  .drawer-still {
+    translate: calc(-1 * var(--away));
+    transition: translate 240ms var(--ease-page);
+
+    [open] > & {
+      translate: 0;
+
+      @starting-style {
+        translate: calc(-1 * var(--away));
+      }
+    }
+  }
 }
 
 /* Une recette sur papier ou en PDF : toujours en clair, et peu d'encre. Le reste est en variantes `print:`. */

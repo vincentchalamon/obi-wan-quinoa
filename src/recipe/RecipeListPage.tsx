@@ -34,7 +34,7 @@ export function RecipeListPage() {
     <>
       {/* Sorti de l'écran, il laisse son menu à la barre : un seul bouton pour le clavier et les lecteurs d'écran. */}
       <div ref={header}>
-        <PageHeader title="On cuisine quoi ?" documentTitle="Recettes" flat hideMenu={stuck} />
+        <PageHeader title="On cuisine quoi ?" documentTitle="Recettes" home hideMenu={stuck} />
       </div>
       {/* La barre reste sous l'heure et la batterie : ce qui défile n'apparaît pas derrière elles. */}
       <div className="fixed inset-x-0 top-0 z-10 h-(--safe-top) bg-brand" />

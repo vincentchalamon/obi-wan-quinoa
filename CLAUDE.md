@@ -28,7 +28,9 @@ Filtres :
 
 Navigation :
 
-- Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste, les favoris, les courses et les réglages : une recette n'a que son retour. Pas de barre d'onglets.
+- Sur téléphone : un menu en haut à gauche et un panier en haut à droite, avec ce qu'il reste à prendre. Seulement sur la liste. Pas de barre d'onglets.
+- Favoris, courses et réglages ont une flèche à la place du menu : elle ramène à l'écran précédent (la liste s'il n'y en a pas), avec ses filtres et sa position.
+- Le menu glisse depuis la gauche. Sa croix et "Obi-Wan Quinoa" sont à la place exacte de ceux de la liste : le nom ne bouge pas.
 - Sur écran large : les liens sont visibles en haut, sans menu ni panier.
 - Sur la liste, la recherche et les filtres restent en haut quand on défile. Le menu prend alors la place de la loupe.
 - Sur une recette, un en-tête apparaît quand le titre est sorti de l'écran : flèche de retour et titre, qui n'est pas un lien. "Mode cuisine" est toujours visible : en bas sur téléphone, en haut sur grand écran.
