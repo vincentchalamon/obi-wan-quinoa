@@ -52,7 +52,8 @@ export function tidyRead(text: string): string {
       .replace(new RegExp(`(\\d ${UNIT})(?=de |d['’])`, 'giu'), '$1 ')
       .replace(/(^|[^\p{L}])(?:c?œe?|[ao]?œ|c?oe?œ|ce|oe|e)uf(s?)(?!\p{L})/giu, '$1œuf$2')
       .replace(/(\d)(œufs?)/gi, '$1 $2')
-      .replace(/^([•·]? ?\d) [o0] (?=œuf)/i, '$1 ')
+      // "1 0 œufs" en fait peut-être dix : à relire.
+      .replace(/^([•·]? ?[2-9]) [o0] (?=œuf)/i, '$1 ')
       // Des espaces perdus.
       .replace(/(^|\P{L})pour(les?|la)(?!\p{L})/giu, '$1pour $2')
       .replace(/(\p{L})([«“])/gu, '$1 $2')

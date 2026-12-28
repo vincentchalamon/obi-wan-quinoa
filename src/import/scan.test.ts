@@ -22,6 +22,7 @@ test.each([
   ['la crème: fouettez', 'la crème : fouettez'],
   // Rien à corriger.
   ['pourtant', 'pourtant'],
+  ['1 0 œufs', '1 0 œufs'],
   ['1 oignon', '1 oignon'],
   ['2 œufs', '2 œufs'],
   ['un neuf', 'un neuf'],
@@ -148,5 +149,15 @@ test('des titres de la taille du texte et des numéros dans un rond', () => {
     'Dans un saladier, mélangez la farine et le miel.',
     'Ajoutez les œufs battus avec une pincée de sel.',
     'Versez dans un moule, puis enfournez pendant 25 minutes.',
+  ])
+})
+
+test('une garniture au milieu des étapes ne devient pas des étapes', () => {
+  const texts = ['Mélangez le miel avec', '2 Oranges pressées et', '4 Citrons pressés, puis versez.']
+  const lines = CARD.lines.filter(({ start }) => start < 0.67)
+  const steps = texts.map((text, index) => line(0.02, 0.68 + index * 0.04, text))
+  const [draft] = readDocument(toFragments([page([...lines, ...steps])]))
+  expect(draft?.steps.map(({ text }) => text)).toEqual([
+    'Mélangez le miel avec 2 Oranges pressées et 4 Citrons pressés, puis versez.',
   ])
 })

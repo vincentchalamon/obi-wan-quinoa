@@ -502,10 +502,9 @@ const isSection = (text: string) =>
     ))
 
 function readText(all: Line[]): Texts {
-  // Une seule ne dit rien : "2 Oranges" n'est pas une étape.
-  const isCircled = all.filter(({ text }) => CIRCLED.test(text)).length > 1
+  const isCircled = areNumbers(all.flatMap(({ text }) => readNumber(text) ?? []))
   const lines = isCircled
-    ? all.map((line) => ({ ...line, text: line.text.replace(CIRCLED, writeNumber) }))
+    ? all.map((line) => ({ ...line, text: line.text.replace(CIRCLED, `${readNumber(line.text)}. `) }))
     : all
   const sizes = [...Map.groupBy(lines, ({ height }) => Math.round(height * 2) / 2)]
   const [[size = 0] = []] = sizes.sort(([, a], [, b]) => countLetters(b) - countLetters(a))
@@ -571,8 +570,15 @@ function readText(all: Line[]): Texts {
   return { texts: steps.map(({ text }) => text), used: steps.flatMap(({ lines }) => lines) }
 }
 
-const writeNumber = (_: string, circled: string | undefined, digits: string) =>
-  `${circled ? circled.charCodeAt(0) - 0x245f : digits}. `
+function readNumber(text: string): number | undefined {
+  const [, circled, digits] = CIRCLED.exec(text) ?? []
+  return circled ? circled.charCodeAt(0) - 0x245f : digits ? Number(digits) : undefined
+}
+
+/** Des étapes se suivent : 2, 3, 5. "2 Oranges" puis "4 Citrons" sont une garniture. */
+const areNumbers = (numbers: number[]) =>
+  numbers.every((number, index) => index === 0 || number > (numbers[index - 1] ?? 0)) &&
+  numbers.some((number) => numbers.includes(number + 1))
 
 /** La première ligne de chaque étape. Son numéro est à côté ou au-dessus, ou au milieu de la hauteur de l'étape. */
 function findNumbered(numbers: Line[], body: Line[]): Set<Line | undefined> {

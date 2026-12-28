@@ -38,6 +38,7 @@ test.each([
   ['préchauffer le four à 180°C', 'Préchauffer le four à 180 °C.'],
   ['Préchauffer le four à 180° (th. 6).', 'Préchauffer le four à 180 °C.'],
   ['Préchauffer le four th. 6 (180 °C).', 'Préchauffer le four 180 °C.'],
+  ['Préchauffez le four à 180 °C (therm. 6).', 'Préchauffez le four à 180 °C.'],
   ['Préchauffer le four, thermostat 7.', 'Préchauffer le four, 210 °C.'],
   ['Préchauffer le four th5-6 (160°C).', 'Préchauffer le four 160 °C.'],
   ['Préchauffer le four thermostat 180°C.', 'Préchauffer le four 180 °C.'],
