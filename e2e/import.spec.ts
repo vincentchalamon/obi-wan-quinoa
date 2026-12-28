@@ -386,7 +386,8 @@ test('une quantité écrite dans une étape ne suit pas les portions, et la fich
   await button(page, 'Enregistrer').click()
   await button(page, 'Une portion de plus').click()
   await expect(page.getByText('ni les quantités écrites dans les étapes')).toBeVisible()
-  await page.getByRole('link', { name: 'Mode cuisine' }).click()
+  // Deux fois sur grand écran, quand l'en-tête apparaît.
+  await page.getByRole('link', { name: 'Mode cuisine' }).filter({ visible: true }).first().click()
   await expect(title(page)).toContainText('Préchauffer')
   await expect(page.getByText('Quantités du texte')).toBeHidden()
   await button(page, 'Suivante').click()

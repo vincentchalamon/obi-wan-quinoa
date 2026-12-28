@@ -79,7 +79,7 @@ export function EditPage() {
     leaving.allow()
     // La fiche n'existe plus : elle est sautée.
     if (state?.fromList) navigate(-2)
-    else navigate('/', { replace: true })
+    else navigate('/', { replace: true, viewTransition: true })
   }
 
   return (

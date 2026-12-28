@@ -78,6 +78,7 @@ export function RecipePage() {
               onClick={() =>
                 navigate(`/recipes/${id}/edit`, {
                   state: { fromParent: true, fromList: !!state?.fromParent },
+                  viewTransition: true,
                 })
               }
             />

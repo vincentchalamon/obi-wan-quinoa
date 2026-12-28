@@ -37,7 +37,8 @@ Promise.all([loadMine(), loadDraft()]).then(() => {
     const { pathname } = router.state.location
     keepOpenRecipe(router.state.location)
     receiveText(text)
-    if (pathname !== '/import') router.navigate('/import', { state: { fromParent: pathname === '/' } })
+    if (pathname !== '/import')
+      router.navigate('/import', { state: { fromParent: pathname === '/' }, viewTransition: true })
   })
 
   createRoot(root).render(

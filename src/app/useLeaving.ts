@@ -19,10 +19,12 @@ export function useLeaving(parent: string, isNeeded: () => boolean) {
   )
 
   function leave() {
+    // Un double appui reculerait de deux pages.
+    if (isAllowed.current) return
     isAllowed.current = true
     if (blocker.state === 'blocked') blocker.proceed()
     else if (state?.fromParent) navigate(-1)
-    else navigate(parent, { replace: true })
+    else navigate(parent, { replace: true, viewTransition: true })
   }
 
   return {
