@@ -17,8 +17,6 @@ const calls = (page: Page, method: string) =>
     method,
   )
 const take = (page: Page) => button(page, 'Importer la recette')
-// La liste, dessous, a le même.
-const undo = (page: Page) => dialog(page).getByRole('button', { name: "Annuler l'abandon" })
 const status = (page: Page) => dialog(page).getByRole('status')
 
 async function open(page: Page) {
@@ -37,7 +35,7 @@ test.beforeEach(async ({ page }) => {
   await install(page)
 })
 
-test('une recette trouvée sur Internet : importée, abandonnée, reprise, enregistrée', async ({ page }) => {
+test('une recette trouvée sur Internet : importée, abandonnée, enregistrée', async ({ page }) => {
   await open(page)
   const [first] = await calls(page, 'show')
   expect(first?.url).toBe(RESULTS)
@@ -56,37 +54,25 @@ test('une recette trouvée sur Internet : importée, abandonnée, reprise, enreg
   expect(await calls(page, 'hide')).toHaveLength(1)
   expect(await calls(page, 'close')).toHaveLength(0)
 
-  // Le retour ramène à la page qu'on lisait, où l'abandon s'annule.
+  // Le retour, comme la croix, ramène à la page qu'on lisait, encore prête à importer.
   await call(page, 'back')
-  await expect(undo(page)).toBeVisible()
-  await expect(status(page)).toHaveText('Import abandonné.')
-  await undo(page).click()
-  await expect(title(page)).toHaveText('Aubergines laquées')
+  await expect(take(page)).toBeEnabled()
+  await take(page).click()
   await button(page, "Abandonner l'import").click()
-  await expect(undo(page)).toBeVisible()
-  await expect(take(page)).toBeEnabled({ timeout: 6000 })
+  await expect(take(page)).toBeEnabled()
+  await button(page, 'Fermer et revenir aux recettes').click()
+  await expect(title(page)).toBeFocused()
+  await expect(page.getByText('Import à terminer')).toBeHidden()
 
+  await button(page, 'Chercher sur Internet').click()
+  await visit(page)
   await take(page).click()
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
-  expect(await calls(page, 'close')).toHaveLength(1)
+  expect(await calls(page, 'close')).toHaveLength(2)
   await page.goBack()
   await expect(page).toHaveURL('/?q=introuvable')
   await expect(dialog(page)).toBeHidden()
-})
-
-test("un abandon ne s'annule plus une fois sur une autre page", async ({ page }) => {
-  await open(page)
-  await visit(page)
-  await take(page).click()
-  await expect(title(page)).toHaveText('Aubergines laquées')
-  await call(page, 'back')
-  await expect(undo(page)).toBeVisible()
-  await browse(page, 'start', { url: 'https://exemple.fr/tarte' })
-  await expect(undo(page)).toBeHidden()
-  await expect(take(page)).toBeDisabled()
-  await button(page, 'Fermer et revenir aux recettes').click()
-  await expect(title(page)).toBeFocused()
 })
 
 test("la croix ferme tout, le retour d'Android recule d'une page", async ({ page }) => {
@@ -120,7 +106,7 @@ test('une page qui ne répond pas se réessaie', async ({ page }) => {
   await expect(take(page)).toBeEnabled()
 })
 
-test("pendant un autre import, demande l'accord", async ({ page }) => {
+test("remplace l'import en attente", async ({ page }) => {
   await page.goto('/')
   await importRecipe(page)
   // Écrit peu après.
@@ -128,7 +114,7 @@ test("pendant un autre import, demande l'accord", async ({ page }) => {
   await open(page)
   await visit(page, 'https://exemple.fr/tarte', { ...RECIPE, name: 'Tarte' })
   await take(page).click()
-  await expect(dialog(page)).toContainText('"Aubergines laquées" n\'est pas enregistrée.')
+  await expect(title(page)).toHaveText('Tarte')
 })
 
 test('la page web laisse la place à la barre et aux minuteurs', async ({ page }) => {
@@ -164,17 +150,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-test('police à 200 % : rien ne dépasse, le bouton garde sa place', async ({ page }) => {
+test('police à 200 % : les boutons gardent leur place', async ({ page }) => {
   await open(page)
   await visit(page)
-  await take(page).click()
-  await expect(title(page)).toHaveText('Aubergines laquées')
-  await call(page, 'back')
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%'
   })
-  for (const control of [undo(page), button(page, 'Fermer et revenir aux recettes')]) {
+  for (const control of [take(page), button(page, 'Fermer et revenir aux recettes')]) {
     await expect(control).toBeInViewport({ ratio: 1 })
   }
-  await expect(take(page)).toBeInViewport({ ratio: 1, timeout: 6000 })
 })

@@ -62,8 +62,6 @@ export async function importLink(link: string) {
 
 /** Une page affichée dans l'application : sa recette est déjà lue. */
 export async function importFound({ draft, photo }: Found) {
-  // Un autre import attend d'être enregistré : l'écran demande lequel garder.
-  if (importing.get()?.status === 'READY') return waiting.set(draft.source)
   const known = findKnown(draft.source)
   if (known) return importing.set(known)
   const reading: Import = { status: 'READING', from: describeSite(draft.source ?? '') }

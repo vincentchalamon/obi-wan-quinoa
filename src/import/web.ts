@@ -2,7 +2,6 @@ import { registerPlugin } from '@capacitor/core'
 import { createValue } from '../app/store'
 import { findLink } from './link'
 import { readPhoto } from './page'
-import { givenUp } from './state'
 import { type Page, readPage } from './structured'
 
 /* Les pages web affichées dans l'application. L'APK seulement : un navigateur interdit de lire la page d'un autre site. */
@@ -51,10 +50,7 @@ export function closeWeb(duration = 0) {
 
 function listen() {
   WebPage.addListener('start', ({ url }) => {
-    if (!web.get()) return
-    web.set({ url, status: 'READING' })
-    // Le bouton redevient celui de la nouvelle page.
-    givenUp.set(undefined)
+    if (web.get()) web.set({ url, status: 'READING' })
   })
   // Une première fois dès que la page est là, une dernière quand elle ne change plus.
   WebPage.addListener('read', ({ url, html, isLast }) => {
