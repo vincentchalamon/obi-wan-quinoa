@@ -11,7 +11,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
-- Favoris et réglages (fonctionnalités, unités, thème), gardés sur l'appareil.
+- Favoris et réglages (fonctionnalités, unités, moteur de recherche, thème), gardés sur l'appareil.
 - Liste de courses : les ingrédients d'une recette, aux portions choisies, plus des articles ajoutés à la main. Retour en haut. Désactivable.
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
@@ -41,7 +41,7 @@ Recherche dictée :
 Aucun résultat :
 
 - Si des filtres cachent des recettes, "Voir 3 recettes sans filtre" passe avant Internet. Sans texte cherché, Internet n'est pas proposé.
-- La recherche sur Internet reprend le texte, le type, les régimes et les allergènes à éviter. Elle est toujours végétarienne, ou vegan.
+- La recherche sur Internet reprend le texte, le type, les régimes et les allergènes à éviter. Elle est toujours végétarienne, ou vegan. Google par défaut, ou DuckDuckGo, au choix dans les réglages.
 
 Navigation :
 

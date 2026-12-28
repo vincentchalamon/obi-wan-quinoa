@@ -3,6 +3,7 @@ import { countRecipes } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { isNative } from '../app/native'
 import { ImportButton } from '../import/ImportButton'
+import { settings } from '../settings/settings'
 import { clearFilters } from './query'
 import { toWebLink } from './webSearch'
 
@@ -53,10 +54,12 @@ function Message({ text, children }: { text: string; children: ReactNode }) {
 }
 
 function WebLink({ query, className }: { query: RecipeQuery; className: string }) {
+  const { engine } = settings.use()
+
   return (
     <>
       <a
-        href={toWebLink(query)}
+        href={toWebLink(query, engine)}
         target="_blank"
         rel="noreferrer"
         aria-describedby="web-hint"

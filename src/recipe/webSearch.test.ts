@@ -23,6 +23,13 @@ test('un choix entre deux types, une saison ou une durée ne se cherchent pas', 
 })
 
 test('le lien garde les accents et les signes', () => {
-  const link = new URL(toWebLink(parseQuery(new URLSearchParams({ q: 'pâtes & chou' }))))
-  expect(link.searchParams.get('q')).toBe('recette végétarienne pâtes & chou')
+  const query = parseQuery(new URLSearchParams({ q: 'pâtes & chou' }))
+  for (const [engine, host] of [
+    ['google', 'www.google.com'],
+    ['duckduckgo', 'duckduckgo.com'],
+  ] as const) {
+    const link = new URL(toWebLink(query, engine))
+    expect(link.host).toBe(host)
+    expect(link.searchParams.get('q')).toBe('recette végétarienne pâtes & chou')
+  }
 })
