@@ -3,7 +3,7 @@ import { PageHeader } from '../app/PageHeader'
 import { isAndroid, isInstalled, isIPhone, isPwa } from '../app/pwa'
 import { Segmented } from '../app/Segmented'
 import { formatQuantity, formatTemperature, type UnitSystem } from '../recipe/quantity'
-import { settings, type Theme } from './settings'
+import { type Engine, settings, type Theme } from './settings'
 
 const UNITS: { value: UnitSystem; label: string }[] = [
   { value: 'metric', label: 'Métrique' },
@@ -16,6 +16,19 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Sombre' },
 ]
 
+const ENGINES: { value: Engine; label: string; hint: string }[] = [
+  {
+    value: 'google',
+    label: 'Google',
+    hint: 'Montre la photo, la note et la durée des recettes. Demande une fois votre choix sur les cookies.',
+  },
+  {
+    value: 'duckduckgo',
+    label: 'DuckDuckGo',
+    hint: 'Ne demande rien sur les cookies, mais ne montre pas de photo.',
+  },
+]
+
 const REPOSITORY = 'https://github.com/vincentchalamon/obi-wan-quinoa'
 
 const LICENSES = [
@@ -25,7 +38,7 @@ const LICENSES = [
 ]
 
 export function SettingsPage() {
-  const { units, theme, shopping } = settings.use()
+  const { units, theme, shopping, engine } = settings.use()
 
   return (
     <>
@@ -50,6 +63,17 @@ export function SettingsPage() {
                 onChange={() => settings.set({ units: value })}
               />
             ))}
+          </Group>
+          <Group title="Recherche sur Internet">
+            <Segmented
+              name="engine"
+              options={ENGINES}
+              value={engine}
+              onChange={(value) => settings.set({ engine: value })}
+            />
+            <p className="text-[0.9375rem] text-muted">
+              {ENGINES.find(({ value }) => value === engine)?.hint}
+            </p>
           </Group>
           <Group title="Thème">
             <Segmented
