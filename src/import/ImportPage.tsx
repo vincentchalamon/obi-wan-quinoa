@@ -112,6 +112,10 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
     title: 'Impossible de déchiffrer cette recette',
     text: "L'application ne lit que les pages imprimées. Reprenez la photo de plus près, à plat et sans ombre.",
   },
+  BLURRED: {
+    title: 'La photo est floue',
+    text: 'Reprenez-la avec plus de lumière, en tenant le téléphone immobile le temps de la mise au point.',
+  },
   UNREADABLE: {
     title: 'Impossible de déchiffrer cette recette',
     text: "L'application n'y reconnaît pas assez d'ingrédients ou d'étapes. Vérifiez que le PDF contient bien une recette, en entier.",

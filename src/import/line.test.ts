@@ -32,7 +32,12 @@ test.each([
   ['50 g de buerre', ['50 g de beurre']],
   ['3 oipnons', ['3 oignons']],
   ['framage râpé', ['fromage râpé']],
+  ['21 bouillon de légumes', ['2 l de bouillon de légumes']],
+  ['20 œufs', ['2 œufs']],
+  ['œuf', ['1 œuf']],
+  ['20 beurre', ['20 g de beurre']],
   ['3 œufs', []],
+  ['12 œufs', []],
   ['50 g de beurre', []],
   ['lorem ipsum', []],
 ])('"%s" propose %j', (line, lines) => {

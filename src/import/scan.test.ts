@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { readDocument } from './document'
-import { findExcerpts, isPrinted, type Page, type ReadLine, tidyRead, toFragments } from './scan'
+import { findExcerpts, isBlurred, isPrinted, type Page, type ReadLine, tidyRead, toFragments } from './scan'
 
 test.each([
   ['• 15o g de beurre', '• 150 g de beurre'],
@@ -28,7 +28,16 @@ test.each([
   ["battez àl'’aide d'un fouet", "battez à l'aide d'un fouet"],
   ['laissez reposer.Ajoutez', 'laissez reposer. Ajoutez'],
   ['1 • Faites chauffer', '1. Faites chauffer'],
+  ['20œufs', '2 œufs'],
+  ['21 de bouillon', '2 l de bouillon'],
+  ['un cceur fondant', 'un cœur fondant'],
+  ['2v½ cuil. à soupe', '2½ cuil. à soupe'],
+  ['l pincée de sel', '1 pincée de sel'],
+  ['pendant 4S min', 'pendant 45 min'],
+  ["écrasezl'ail", "écrasez l'ail"],
+  ['Pelezles poires', 'Pelez les poires'],
   // Rien à corriger.
+  ['21 biscuits', '21 biscuits'],
   ['INGRÉDIENTS • 8 biscuits', 'INGRÉDIENTS • 8 biscuits'],
   ['pourtant', 'pourtant'],
   ['1 0 œufs', '1 0 œufs'],
@@ -119,6 +128,9 @@ test("l'écriture à la main se lit avec moins de confiance", () => {
   expect(isPrinted([BOOK])).toBe(true)
   expect(isPrinted([write(0.84)])).toBe(false)
   expect(isPrinted([page([])])).toBe(false)
+  expect(isBlurred([write(0.84)])).toBe(false)
+  expect(isBlurred([write(0.6)])).toBe(true)
+  expect(isBlurred([page([])])).toBe(false)
 })
 
 /** Des titres à peine plus grands que le texte, et des numéros dans un rond, plus ou moins bien lus. */
@@ -210,6 +222,36 @@ test('des pointillés séparent les produits de leurs quantités', () => {
     'Ajoutez le beurre et le jus des citrons.',
     'Enfournez pendant 30 minutes.',
   ])
+})
+
+test("un conseil au bas d'une colonne ne coupe pas les autres", () => {
+  const tip = [line(0.38, 0.47, 'Conseil', 0.045), line(0.36, 0.52, 'Une noix par part.')]
+  const lines = COLUMNS.lines.filter(({ start }) => start < 0.6)
+  const more = [line(0.72, 0.55, '5. Laissez refroidir.')]
+  const [draft] = readDocument(toFragments([page([...lines, ...tip, ...more])]))
+  expect(draft?.steps.map(({ text }) => text).slice(-2)).toEqual([
+    'Enfournez pendant 45 minutes.',
+    'Laissez refroidir.',
+  ])
+})
+
+test("le titre d'une partie entre deux puces, et un produit sans quantité ni majuscule", () => {
+  const lines = COLUMNS.lines.filter(({ text }) => !/^(?:·1|de noix|\. Sel)/.test(text))
+  const part = [line(0.07, 0.42, 'La croûte'), line(0.07, 0.46, '.2 œufs'), line(0.07, 0.5, '.90 g de miel')]
+  const [crust] = readDocument(toFragments([page([...lines, ...part])]))
+  expect(crust?.ingredients.map(({ text }) => text)).toEqual([
+    '200 g de farine',
+    '100 ml de lait',
+    '2 œufs, pour la croûte',
+    '90 g de miel, pour la croûte',
+  ])
+
+  const names = ['Farine : 2 cuil. à soupe', 'Sucre : 3 cuil. à soupe', 'œuf', 'Lait : 1 cuil. à soupe']
+  const list = names.map((text, index) => line(0.02, 0.4 + index * 0.04, text))
+  const others = DOTS.lines.filter(({ left, start }) => left > 0.4 || start < 0.35)
+  const [cake] = readDocument(toFragments([page([...others, ...list])]))
+  expect(cake?.ingredients.map(({ text }) => text)).toContain('œuf')
+  expect(cake?.type).toBe('DESSERT')
 })
 
 /** Une grande initiale, les étapes sur deux colonnes, et le bord de la page voisine. */

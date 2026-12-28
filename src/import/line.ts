@@ -43,6 +43,7 @@ export function suggest(line: string, answers?: Answers): Suggestion[] {
   const several = splitSum(line)
   if (several.length > 1) return [{ label: 'En faire deux lignes ?', lines: several }]
   if (!name) return []
+  if (!quantity && /^œuf$/i.test(name)) return [{ label: '1 œuf ?', lines: ['1 œuf'] }]
 
   const [, spoon, product = ''] = /^(cuill\p{L}*\.?|c\.) (?:de |d')?(.+)/iu.exec(name) ?? []
   if (quantity && spoon)
@@ -60,6 +61,19 @@ export function suggest(line: string, answers?: Answers): Suggestion[] {
         parseIngredient(writeIngredient({ ...ingredient, name: [spelled, ...rest].join(' ') })),
       )
       return [{ label: `${fixed} ?`, lines: [fixed] }]
+    }
+    // Une lettre lue comme un chiffre : "21 de lait" pour 2 l, "20 œufs" pour 2.
+    const misread = String(quantity.value)
+    if (/^[1-9][01]$/.test(misread) && quantity.value >= 20) {
+      const value = Number(misread.charAt(0))
+      const fixed =
+        misread.endsWith('1') && LIQUID.test(name)
+          ? { value: value * 1000, unit: 'MILLILITER' as const }
+          : /^œufs/.test(name) && { value, unit: 'PIECE' as const }
+      if (fixed) {
+        const line = writeIngredient({ ...ingredient, quantity: fixed })
+        return [{ label: `${line} ?`, lines: [line] }]
+      }
     }
     if (quantity.value >= 20 && isKnown(ingredient, answers)) {
       const grams = { ...quantity, unit: 'GRAM' as const }
@@ -88,6 +102,8 @@ export function splitSum(line: string): string[] {
     return writeIngredient(part)
   })
 }
+
+const LIQUID = /^(?:eau|lait|bouillon|vin|cidre|bière|jus|crème|huile)(?!\p{L})/iu
 
 const UNIT_WORDS = ['gramme', 'cuillère', 'litre', 'gousse', 'tranche', 'pincée', 'sachet']
 

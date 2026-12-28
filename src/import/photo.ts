@@ -1,7 +1,8 @@
 import { readDocument } from './document'
 import type { Draft, ReadingFailure } from './draft'
 import type { Answer } from './photo.worker'
-import { findExcerpts, isPrinted, toFragments } from './scan'
+import { findExcerpts, isBlurred, isPrinted, toFragments } from './scan'
+import { fixSpelling } from './spelling'
 
 /* Chargé à la demande, comme le lecteur de PDF. */
 
@@ -22,6 +23,7 @@ export async function readPhotos(
   if ('error' in answer) throw new Error(answer.error)
 
   const { pages } = answer
+  if (isBlurred(pages)) return { failure: 'BLURRED' }
   if (!isPrinted(pages)) return { failure: 'UNREADABLE_PHOTO' }
   const scans = pages.map(({ image, ratio }) => ({ image, ratio }))
   const drafts = readDocument(toFragments(pages)).map((draft) => {
@@ -33,16 +35,19 @@ export async function readPhotos(
       draft.steps.map(({ text }) => text),
       pages,
     )
+    // Après avoir retrouvé leur place : la photo garde ses mots mal lus.
+    const texts = fixSpelling([...draft.ingredients, ...draft.steps].map(({ text }) => text))
+    const count = draft.ingredients.length
     return {
       ...draft,
       scans,
       // Une lecture peut se tromper de mot : un produit inconnu est à corriger.
-      ingredients: draft.ingredients.map(({ text }, index) => ({
+      ingredients: texts.slice(0, count).map((text, index) => ({
         text,
         exact: false,
         excerpt: ingredients[index],
       })),
-      steps: draft.steps.map((step, index) => ({ ...step, excerpt: steps[index] })),
+      steps: texts.slice(count).map((text, index) => ({ text, excerpt: steps[index] })),
     }
   })
   return drafts.length > 0 ? { drafts } : { failure: 'UNREADABLE_PHOTO' }

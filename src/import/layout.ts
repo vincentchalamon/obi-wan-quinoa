@@ -56,7 +56,7 @@ const TIMED = /^preparation[•·]?\d/
 /** "1 • Faites mariner" : des étapes sans titre. */
 const FIRST = /^1 ?[.)•·] ?\p{Lu}/u
 const END =
-  /^(notes?|(le|les|nos)?(conseils?|astuces?)|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager)/
+  /^(notes?|(le|les|nos)?(conseils?|astuces?)|[vt]ariantes?$|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager)/
 const BULLET = /^(?:[•·▪◦‣∙●] ?|\.(?=\d))/
 /** "Recette de financiers :" */
 const NAMED = /^recette (?!.*[.!?])\p{L}.{0,40}$/iu
@@ -253,8 +253,7 @@ function findGaps(lines: Line[]) {
 function stack(all: Line[], title: Line, size: number): Line[] {
   if (!title.isWhole) return all
   const isTitle = ({ height }: Line) => height > size * 1.2 && height > title.height * 0.95
-  const end = all.findIndex((line) => isTitle(line) && END.test(squeeze(line.text)))
-  const lines = end < 0 ? all : all.slice(0, end)
+  const lines = dropEnd(all, isTitle)
   const text = lines.filter((line) => !isTitle(line))
   const [gap] = findGaps(text)
     .filter(({ x, crossing, before }) => {
@@ -295,6 +294,19 @@ function stack(all: Line[], title: Line, size: number): Line[] {
       bottom = moved.at(-1)?.y ?? bottom
       return moved
     })
+}
+
+/** "Conseil", en bas d'une colonne : ce qui suit s'en va, sauf la suite des autres colonnes. */
+function dropEnd(lines: Line[], isTitle: (line: Line) => boolean): Line[] {
+  const index = lines.findIndex((line) => isTitle(line) && END.test(squeeze(line.text)))
+  const end = lines[index]
+  if (!end) return lines
+  const above = lines.slice(0, index)
+  const below = lines.slice(index + 1)
+  const isOther = ({ x }: Line) =>
+    above.some((line) => line.x === x) &&
+    below.every((line) => line.x !== x || right(line) < end.x || line.x > right(end))
+  return [...above, ...below.filter(isOther)]
 }
 
 /**
@@ -442,6 +454,8 @@ const OPEN = /(?:[,+(]| (?:ou|et|de|à|soit|environ)| d['’])$/i
 /** Une puce commence un ingrédient. Le reste le continue, nomme une partie, ou n'en est pas un : "Cuisson : 20 min". */
 function readBullets(lines: Line[]): Texts | undefined {
   const isIngredient = ({ text }: Line) => isUnderstood(text) && !!parseIngredient(text).quantity
+  // "Cacao en poudre", sans puce lue ni quantité.
+  const isAlone = ({ isWhole, text }: Line) => isWhole && /^\p{Lu}\p{Ll}/u.test(text) && isUnderstood(text)
   const bullets = lines.filter(({ isBullet }) => isBullet)
   const plain = lines.filter((line) => !line.isBullet && isIngredient(line) && !DURATION.test(line.text))
   if (bullets.filter(isIngredient).length < 3 || plain.length > bullets.length) return undefined
@@ -454,8 +468,13 @@ function readBullets(lines: Line[]): Texts | undefined {
     // "1 œuf entier", puis "+ 2 jaunes d'œufs"
     const added = /^\+ ?(?=\d)/.exec(line.text)
     // La puce n'a pas été lue. Pas après "300 g de chocolat ou".
-    const isNew = /^\d/.test(line.text) && isIngredient(line) && !OPEN.test(previous?.text ?? '')
-    if (line.isBullet || added || (isNear && isNew))
+    const isOpen = OPEN.test(previous?.text ?? '') || UNCLOSED.test(previous?.text ?? '')
+    const isNew = !isOpen && (/^\d/.test(line.text) ? isIngredient(line) : isAlone(line))
+    // "La croûte" entre deux ingrédients : le titre d'une partie.
+    const heading = !isOpen && line.isWhole && /^(?:La|Le|Les) \S+( \S+)?$/.test(line.text)
+    if (heading && !line.isBullet)
+      items.push({ text: line.text.replace(/^L/, 'Pour l'), last: line, isPart: true })
+    else if (line.isBullet || added || (isNear && isNew))
       items.push({ text: line.text.slice(added?.[0].length ?? 0), last: line })
     else if (previous?.isPart && isNear && isUpper(previous.text) === isUpper(line.text)) {
       previous.text += ` ${line.text}`
@@ -600,8 +619,11 @@ function joinWraps(lines: Line[], amounts: Line[]): Line[] {
     const other = above(line)
     const start = joined.find(({ last }) => last === other)
     const gap = other ? line.y - other.y : Number.POSITIVE_INFINITY
+    // "Sucre : 2 cuil. à soupe", puis "œuf" : la quantité finit la ligne.
+    const isDone = !!start && /^\P{N}+ : ?[\d½¼¾]+.*\p{L}$/u.test(start.text) && isUnderstood(line.text)
     const isWrap =
       !!start &&
+      !isDone &&
       gap < line.height * 2.2 &&
       (UNFINISHED.test(start.text) ||
         (gap < usual * 0.9 && (!isStart(line) || UNCLOSED.test(start.text))) ||
@@ -846,7 +868,8 @@ function splitFacts(line: Line): Line[] {
   const parts = line.text.split(
     /[ .•·-]+(?=(?:pour|pr[ée]p(?:aration|\.)|cuisson|repos|attente|temps total|difficult[ée]|niveau|co[uû]t) ?[:•·])/iu,
   )
-  if (!line.isWhole || parts.filter((part) => DURATION.test(part)).length < 2) return [line]
+  const count = parts.filter((part) => DURATION.test(part)).length
+  if (!line.isWhole || count < (parts.length > 2 ? 1 : 2)) return [line]
   return parts.map((text) => ({ ...line, text, isFact: true }))
 }
 

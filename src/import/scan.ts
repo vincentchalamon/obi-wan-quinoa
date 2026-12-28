@@ -26,13 +26,21 @@ const TEXT = 0.6
 /** Écriture à la main : 0,79 à 0,85. Imprimé : 0,94 et plus. */
 const PRINTED = 0.87
 
+/** Rien n'est net, même imprimé. */
+const CLEAR = 0.72
+
+/** Une photo bougée : à reprendre, sans soupçonner une écriture à la main. */
+export const isBlurred = (pages: Page[]) =>
+  measure(pages.flatMap((page) => page.lines).filter(({ text }) => text.length > 5)) < CLEAR
+
+const measure = (lines: ReadLine[]) => lines.reduce((sum, { score }) => sum + score, 0) / lines.length
+
 /** Une écriture à la main donne des mots crédibles mais faux : mieux vaut refuser. */
 export function isPrinted(pages: Page[]): boolean {
   const lines = pages
     .flatMap((page) => page.lines)
     .filter(({ text, score }) => text.length > 5 && score > TEXT)
-  const total = lines.reduce((sum, { score }) => sum + score, 0)
-  return total / lines.length > PRINTED
+  return measure(lines) > PRINTED
 }
 
 const UNIT = '(?:k?gr?|[dcm]?l|min|mn|cm|h)'
@@ -54,9 +62,19 @@ export function tidyRead(text: string): string {
       .replace(new RegExp(`(\\d ${UNIT})(?=de |d['’])`, 'giu'), '$1 ')
       .replace(/(^|[^\p{L}])(?:c?œe?|[ao]?œ|c?oe?œ|ce|oe|e)uf(s?)(?!\p{L})/giu, '$1œuf$2')
       .replace(/(\d)(œufs?)/gi, '$1 $2')
-      // "1 0 œufs" en fait peut-être dix : à relire.
-      .replace(/^([•·]? ?[2-9]) [o0] (?=œuf)/i, '$1 ')
+      // "20œufs" en fait deux. "1 0 œufs" en fait peut-être dix : à relire.
+      .replace(/^([•·.]? ?[2-9]) ?[o0] ?(?=œuf)/i, '$1 ')
+      // "2 l de bouillon".
+      .replace(/^([•·.]? ?\d)1 (?=de |d['’])/i, '$1 l ')
+      .replace(/(^|\P{L})c(?:oœ|æ|ce)ur(s?)(?!\p{L})/giu, '$1cœur$2')
+      // "2v½", "1 pincée" et "1 min" lus avec une lettre.
+      .replace(/(\d) ?[vV√] ?(?=[½¼¾])/g, '$1')
+      .replace(/(^|\P{N} )[lI](?= (?:min|h|mug|pincée|cuil|moule|sachet))/gu, '$11')
+      .replace(/(\d)S(?= ?min)/g, '$15')
+      .replace(/(^| )lou(?= |$)/g, '$1(ou')
       // Des espaces perdus.
+      .replace(/(\p{L}|,)(l['’])(?=\p{L})/gu, '$1 $2')
+      .replace(/(\p{Ll}{2}ez)(les?|la)(?!\p{L})/gu, '$1 $2')
       .replace(/(^|\P{L})pour(les?|la)(?!\p{L})/giu, '$1pour $2')
       .replace(/(\p{L})([«“])/gu, '$1 $2')
       .replace(/([»”])(?=[\p{L}(])/gu, '$1 ')
@@ -76,7 +94,7 @@ export function tidyRead(text: string): string {
       // Un 1 lu comme une lettre.
       .replace(/(^|\P{L})I(?=[\doO]{1,2} ?(?:°|min))/gu, '$11')
       .replace(/(\d)O(?= ?min)/g, '$10')
-      .replace(/^pour l (?=\p{L})/iu, 'Pour 1 ')
+      .replace(/^pour [lI] (?=\p{L})/iu, 'Pour 1 ')
       // "1poignée", "3-4cuillers", "2 clde".
       .replace(/^((?:\d-)?\d)(?=\p{Ll}{4})/u, '$1 ')
       // "1 • Faites mariner".
@@ -98,7 +116,10 @@ const roundSize = (ratio: number) =>
 /** Une page penchée, courbée ou vue de travers retrouve des lignes droites, des marges et des tailles nettes. */
 export function toFragments(pages: Page[]): Fragment[] {
   return pages.flatMap(({ lines: all }, index) => {
-    const lines = dropEdges(all.filter(({ text, score }) => text && score > TEXT))
+    // "-67-" : un numéro de page.
+    const lines = dropEdges(
+      all.filter(({ text, score }) => text && score > TEXT && !/^[-–] ?\d{1,3} ?[-–]$/.test(text)),
+    )
     const angle = Math.atan(
       findMiddle(
         lines
@@ -150,22 +171,58 @@ function joinCapitals(lines: ReadLine[], size: number): ReadLine[] {
 function dropDots(lines: ReadLine[]): ReadLine[] {
   const DOTS = /\p{L}[ )）]*(?:\.{2,}|…)/u
   if (lines.filter(({ text }) => DOTS.test(text)).length < 3) return lines
-  return lines.map((line) => ({
+  return joinDots(lines).map((line) => ({
     ...line,
     text: line.text
-      .replace(/^[ .…]+(?=[\d½¼¾])/, '')
-      .replace(/ ?(?:\.{2,}|…)[ .…]*(?=[\d½¼¾])/, ' : ')
+      .replace(/^[ .…]+(?=[\d½¼¾]|[lI] )/, '')
+      .replace(/ ?(?:\.{2,}|…)[ .…]*(?=[\d½¼¾]|[lI] )/, ' : ')
       .replace(/ ?(?:\.{2,}|…)[ .…]*$| \.$/, '')
       // La queue du "g".
       .replace(/(\d ?)[aq]$/, '$1g'),
   }))
 }
 
+/** Le produit à gauche, sa quantité au bout des pointillés : la même ligne, avant de redresser la page. */
+function joinDots(lines: ReadLine[]): ReadLine[] {
+  const amounts = lines.filter(
+    ({ text }) => /^[ .…]*[\dlI½¼¾](?:cuil\.|[^.…]){0,18}$/.test(text) && !/^\d+$/.test(text),
+  )
+  // "Farine ........ 200 g" a déjà la sienne.
+  const names = lines.filter((line) => !amounts.includes(line) && !/(?:\.{2}|…).*[\d½¼¾]/.test(line.text))
+  const pairs = amounts
+    .flatMap((amount) => names.map((name) => ({ amount, name, gap: Math.abs(name.end - amount.start) })))
+    .filter(
+      ({ amount, name, gap }) =>
+        Math.abs(amount.left - name.right - 0.18) < 0.21 && gap < Math.max(amount.height, name.height) * 0.6,
+    )
+    .sort((a, b) => a.gap - b.gap)
+  const joined = new Map<ReadLine, ReadLine>()
+  const used = new Set<ReadLine>()
+  for (const { amount, name } of pairs) {
+    if (joined.has(name) || used.has(amount)) continue
+    joined.set(name, amount)
+    used.add(amount)
+  }
+  return lines.flatMap((line) => {
+    const amount = joined.get(line)
+    if (!amount) return used.has(line) ? [] : line
+    const { text, right, end } = amount
+    return {
+      ...line,
+      text: `${line.text.replace(/[ .…]+$/, '')} ... ${text.replace(/^[ .…]+/, '')}`,
+      right,
+      end,
+    }
+  })
+}
+
 /** Dans certaines polices, un "v" se lit "u" : "auec", "seruir". Corrigé si le catalogue connaît le mot ainsi. */
 const fixWords = (text: string) =>
   text.replace(/\p{L}*u\p{L}*/giu, (word) => {
+    // Aucun mot français ne s'écrit ainsi.
+    if (/^u[ao]|iu[aeio]|uu/.test(word)) return word.replace(/^u/, 'v').replace(/(i|u)u/, '$1v')
     const fixed = word.replace(/u(?=[aeiouéèêr])/g, 'v')
-    return !STARTS.has(findStart(word)) && (STARTS.has(findStart(fixed)) || /^uoi/.test(word)) ? fixed : word
+    return !STARTS.has(findStart(word)) && STARTS.has(findStart(fixed)) ? fixed : word
   })
 
 const findStart = (word: string) => normalize(word).slice(0, 4)
