@@ -171,11 +171,13 @@ function Ready({ draft, onLeave }: ReadyProps) {
         <DraftEditor
           heading={isDocument ? 'Relire la recette' : 'Corriger la recette'}
           notice={
-            draft.scans
-              ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
-              : isDocument
-                ? 'Comparez avec le document : il peut manquer une ligne.'
-                : undefined
+            draft.isPartial
+              ? "La photo n'a été lue qu'en partie. Complétez la recette, ou recommencez avec une photo plus nette."
+              : draft.scans
+                ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
+                : isDocument
+                  ? 'Comparez avec le document : il peut manquer une ligne.'
+                  : undefined
           }
           draft={draft}
           onChange={changeDraft}

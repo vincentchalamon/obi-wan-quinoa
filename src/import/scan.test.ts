@@ -304,3 +304,22 @@ test('des ingrédients sur trois colonnes et des étapes sans titre', () => {
     'Faites cuire les crêpes, puis servez avec le citron et le sucre.',
   ])
 })
+
+test("la moitié d'une recette reste à compléter", () => {
+  const [list, ...none] = readDocument(toFragments([page(CARD.lines.filter(({ start }) => start < 0.6))]))
+  expect(none).toEqual([])
+  expect(list).toMatchObject({ title: 'Biscuit au miel', isPartial: true })
+  expect(list?.ingredients.map(({ text }) => text)).toContain('120 g de farine')
+
+  const alone = ['120 g de beurre', '90 g de sésame', '2 œufs'].map((text, index) =>
+    line(0.1, 0.3 + index * 0.04, text),
+  )
+  const [short] = readDocument(toFragments([page([line(0.1, 0.1, 'Sablés au sésame', 0.06), ...alone])]))
+  expect(short).toMatchObject({ title: 'Sablés au sésame', steps: [], isPartial: true })
+
+  const [steps] = readDocument(toFragments([page(CARD.lines.filter(({ start }) => start > 0.66))]))
+  expect(steps).toMatchObject({ ingredients: [], isPartial: true })
+  expect(steps?.steps.length).toBeGreaterThan(2)
+
+  expect(readDocument(toFragments([page([line(0.1, 0.1, 'Sortie')])]))).toEqual([])
+})

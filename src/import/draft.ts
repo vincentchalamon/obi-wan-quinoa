@@ -21,6 +21,8 @@ export type Draft = {
   photo?: Blob
   /** Document : les lignes que la lecture a laissées de côté. */
   ignored?: string[]
+  /** Photo : une partie seulement a été lue. */
+  isPartial?: boolean
   /** Photos : les pages, à l'endroit, pour comparer. `ratio` : leur hauteur pour une largeur de 1. */
   scans?: { image: Blob; ratio: number }[]
 }

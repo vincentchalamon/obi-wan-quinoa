@@ -23,12 +23,14 @@ export type Excerpt = { page: number; left: number; top: number; width: number; 
 
 /** Sous ce score, un dessin ou un logo. */
 const TEXT = 0.6
-/** Écriture à la main : 0,72 à 0,84. Imprimé : 0,93 et plus. */
-const PRINTED = 0.88
+/** Écriture à la main : 0,79 à 0,85. Imprimé : 0,94 et plus. */
+const PRINTED = 0.87
 
 /** Une écriture à la main donne des mots crédibles mais faux : mieux vaut refuser. */
 export function isPrinted(pages: Page[]): boolean {
-  const lines = pages.flatMap((page) => page.lines).filter(({ text }) => text.length > 5)
+  const lines = pages
+    .flatMap((page) => page.lines)
+    .filter(({ text, score }) => text.length > 5 && score > TEXT)
   const total = lines.reduce((sum, { score }) => sum + score, 0)
   return total / lines.length > PRINTED
 }

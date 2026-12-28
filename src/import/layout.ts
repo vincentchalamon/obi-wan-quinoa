@@ -28,6 +28,8 @@ export type Layout = {
   ingredients: string[]
   steps: string[]
   ignored: string[]
+  /** Photo lue en partie seulement : à compléter. */
+  isPartial?: boolean
 }
 
 /** `order` : son rang dans le document, qui suit en général l'ordre de lecture. */
@@ -67,7 +69,7 @@ const PART = /^(?:pour (?:la|le|les|l'|un|une|servir))\b/i
 const SERVINGS =
   /(\d+)(?: ?(?:à|-) ?\d+)? ?(?:pers(?:onnes?)?|parts?|portions?|convives?|couverts?|pi[èe]ces?)(?!\p{L})/iu
 
-/** En dessous, la source est trop mal lue pour valoir une correction. */
+/** En dessous, la source est trop mal lue. Une photo s'ouvre quand même : elle reste à côté pour corriger. */
 const READABLE = 0.7
 
 /** Une par recette, dans l'ordre du document. `name` : le titre du document, s'il en a un. */
@@ -89,6 +91,7 @@ export function readLayout(fragments: Fragment[], name = ''): Layout[] {
     const isApart = kept.every(({ from, to }) => isBefore(to, reading.from) || isBefore(reading.to, from))
     if (isApart && (kept.length === 0 || reading.score >= 3)) kept.push(reading)
   }
+  if (kept.length === 0) return lines.some(({ isWhole }) => isWhole) ? readPart(lines) : []
   return kept
     .sort((a, b) => compare(a.from, b.from))
     .flatMap((reading, index) => {
@@ -99,15 +102,53 @@ export function readLayout(fragments: Fragment[], name = ''): Layout[] {
       )
       const { ingredients, steps } = reading
       const products = ingredients.filter((text) => !isPart(text))
-      if (products.filter(isUnderstood).length < products.length * READABLE) return []
+      const isPartial = products.filter(isUnderstood).length < products.length * READABLE
+      if (isPartial && !reading.from.isWhole) return []
       return {
         ...readTitle(own, reading.from, name),
         ...readFacts(own, reading),
         ingredients,
         steps,
         ignored: findIgnored(own, reading),
+        isPartial: isPartial || undefined,
       }
     })
+}
+
+/** Une photo sans recette reconnue, ou la moitié d'une recette : ce qui ressemble à un ingrédient ou à une étape. */
+function readPart(lines: Line[]): Layout[] {
+  const [first] = lines
+  if (!first) return []
+  // "3 Ajoutez les œufs" est une étape.
+  const isNumbered = areNumbers(lines.flatMap(({ text }) => readNumber(text) ?? []))
+  const isIngredient = ({ text }: Line) =>
+    !(isNumbered && CIRCLED.test(text)) &&
+    text.length < 50 &&
+    isUnderstood(text) &&
+    !!parseIngredient(text).quantity &&
+    !DURATION.test(text)
+  const list = lines.filter(isIngredient)
+  const size = findMiddle(lines.map(({ height }) => height))
+  const others = lines.filter(({ text, height }) => height <= size * 1.2 && text.length > 15)
+  const steps = readText(others.filter((line) => !list.includes(line)))
+  if (list.length === 0 && steps.texts.length === 0) return []
+  const used = new Set([...list, ...steps.used].map(({ order }) => order))
+  const last = lines.at(-1) ?? first
+  const reading = { ingredients: [], steps: [], used: list, score: 0, from: last, to: last }
+  const { title, subtitle } = readTitle(lines, last, '')
+  return [
+    {
+      title,
+      subtitle,
+      ...readFacts(lines, reading),
+      ingredients: list.map(({ text }) => text),
+      steps: steps.texts,
+      ignored: lines
+        .filter(({ order, text }) => !used.has(order) && /\p{L}{3}/u.test(text) && text !== title)
+        .map(({ text }) => text),
+      isPartial: true,
+    },
+  ]
 }
 
 /** Les morceaux d'une même ligne, recollés. Un grand espace sépare deux colonnes. */
@@ -290,7 +331,9 @@ function readUntitled(lines: Line[]): Reading | undefined {
   const to = Math.max(...amounts.map(right))
   const isInColumn = (line: Line) =>
     middle(line) > from && middle(line) < to && line.width < (to - from) * 1.5
-  const others = lines.filter((line) => !isInColumn(line))
+  // Une photo de la seule liste : son titre n'est pas une étape.
+  const size = findMiddle(lines.map(({ height }) => height))
+  const others = lines.filter((line) => !isInColumn(line) && !(line.isWhole && line.height > size * 1.2))
   // Le texte de la recette, sans les colonnes voisines : durées, contact.
   const columns = [...Map.groupBy(others, ({ x }) => Math.round(x / 10)).values()]
   const [widest, ...rest] = columns.sort((a, b) => countLetters(b) - countLetters(a))
@@ -359,7 +402,7 @@ function read(list: Line[], text: Line[], from: Line): Reading | undefined {
 function findIgnored(lines: Line[], { from, to, used }: Reading): string[] {
   const kept = new Set(used.map(({ order }) => order))
   const inside = lines.filter((line) => isBefore(from, line) && !isBefore(to, line) && !kept.has(line.order))
-  const after = lines.filter((line) => isBefore(to, line)).slice(0, 8)
+  const after = lines.filter((line) => isBefore(to, line)).slice(0, from.isWhole ? undefined : 8)
   const isTitle = (text: string) => [INGREDIENTS, STEPS, END].some((title) => title.test(squeeze(text)))
   return [...inside, ...after]
     .map(({ text }) => text)
