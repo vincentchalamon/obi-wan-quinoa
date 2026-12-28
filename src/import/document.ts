@@ -1,10 +1,10 @@
 import { normalize, recipes } from '../api/recipes'
-import type { RecipeType } from '../api/types'
 import type { Draft } from './draft'
 import { isElided, parseIngredient } from './ingredient'
 import { type Fragment, readLayout } from './layout'
 import { splitSteps } from './steps'
-import { readIngredients, readType, tidyTitle } from './structured'
+import { readIngredients, tidyTitle } from './structured'
+import { guessType, readType } from './type'
 
 const RECIPE_OF = /^recette (?:des? |d')?/i
 
@@ -20,31 +20,11 @@ export function readDocument(fragments: Fragment[], name = ''): Draft[] {
     title: tidyTitle(title.replace(RECIPE_OF, '').replace(/ ?:$/, '')).replace(/^\p{Ll}/u, (letter) =>
       letter.toUpperCase(),
     ),
-    type: findType(normalize(subtitle).slice(0, 40), ingredients),
+    type: readType(normalize(subtitle).slice(0, 40)) ?? guessType(title, ingredients),
     ingredients: readIngredients(ingredients),
     steps: splitSteps(steps.map((step) => dropQuantities(step, ingredients))).map((text) => ({ text })),
   }))
 }
-
-const SWEET = /^(?:sucre|cassonade|miel|sirop|chocolat)/
-const SALTY =
-  /\b(?:poivre|oignon|ail|echalote|tomate|soja|moutarde|viande|poulet|dinde|porc|canard|veau|agneau|lardon|bacon|jambon|saumon|thon|crevette|bouillon|parmesan|emmental|mozzarella|feta|legume|pommes? de terre|courge|aubergine|cumin|curry)|b(?:oe|œ)uf/
-
-/** Un document dit rarement son type. Assez de sucre, et rien de salé : un dessert. */
-function findType(subtitle: string, lines: string[]): RecipeType {
-  const type = readType(subtitle)
-  if (type !== 'MAIN_COURSE' || /\bplats?\b/.test(subtitle)) return type
-  const ingredients = lines
-    .map(parseIngredient)
-    .map(({ name, quantity }) => ({ name: normalize(name), quantity }))
-  const isSweet = ingredients.some(
-    ({ name, quantity }) =>
-      SWEET.test(name) && !!quantity && quantity.value >= (LARGE_UNITS.includes(quantity.unit) ? 40 : 2),
-  )
-  return isSweet && !ingredients.some(({ name }) => SALTY.test(name)) ? 'DESSERT' : type
-}
-
-const LARGE_UNITS = ['GRAM', 'MILLILITER', 'PIECE']
 
 /**
  * Un ingrédient recopié tel quel dans une étape perd sa quantité : elle ne suivrait pas les portions, et le mode cuisine

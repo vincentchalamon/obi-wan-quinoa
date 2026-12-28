@@ -63,7 +63,7 @@ test('une page photographiée couchée est redressée', async ({ page }) => {
 
 test('une photo sans recette le dit, et propose de recommencer', async ({ page }) => {
   await chooseFiles(page, [await photograph(page, '')])
-  await expect(title(page)).toHaveText('Impossible de déchiffrer cette recette', reading)
+  await expect(title(page)).toHaveText('Aucune recette sur la photo', reading)
   await expect(button(page, 'Prendre une photo')).toBeVisible()
 })
 

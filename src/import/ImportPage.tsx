@@ -109,8 +109,12 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
     text: 'Il contient des images de pages. Prenez-les en photo, ou choisissez leurs photos.',
   },
   UNREADABLE_PHOTO: {
-    title: 'Impossible de déchiffrer cette recette',
-    text: "L'application ne lit que les pages imprimées. Reprenez la photo de plus près, à plat et sans ombre.",
+    title: 'Aucune recette sur la photo',
+    text: "L'application n'y reconnaît ni ingrédients ni étapes. Reprenez-la de plus près, à plat, avec toute la recette.",
+  },
+  HANDWRITTEN: {
+    title: 'La recette semble écrite à la main',
+    text: "L'application ne lit que les pages imprimées. Si la vôtre l'est, reprenez-la de plus près, à plat et sans ombre.",
   },
   BLURRED: {
     title: 'La photo est floue',

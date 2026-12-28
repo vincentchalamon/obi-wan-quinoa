@@ -1,6 +1,15 @@
 import { expect, test } from 'vitest'
 import { readDocument } from './document'
-import { findExcerpts, isBlurred, isPrinted, type Page, type ReadLine, tidyRead, toFragments } from './scan'
+import {
+  findExcerpts,
+  hasText,
+  isBlurred,
+  isPrinted,
+  type Page,
+  type ReadLine,
+  tidyRead,
+  toFragments,
+} from './scan'
 
 test.each([
   ['• 15o g de beurre', '• 150 g de beurre'],
@@ -128,6 +137,8 @@ test("l'écriture à la main se lit avec moins de confiance", () => {
   expect(isPrinted([BOOK])).toBe(true)
   expect(isPrinted([write(0.84)])).toBe(false)
   expect(isPrinted([page([])])).toBe(false)
+  expect(hasText([write(0.84)])).toBe(true)
+  expect(hasText([page(BOOK.lines.slice(0, 3))])).toBe(false)
   expect(isBlurred([write(0.84)])).toBe(false)
   expect(isBlurred([write(0.6)])).toBe(true)
   expect(isBlurred([page([])])).toBe(false)

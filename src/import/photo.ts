@@ -1,7 +1,7 @@
 import { readDocument } from './document'
 import type { Draft, ReadingFailure } from './draft'
 import type { Answer } from './photo.worker'
-import { findExcerpts, isBlurred, isPrinted, toFragments } from './scan'
+import { findExcerpts, hasText, isBlurred, isPrinted, toFragments } from './scan'
 import { fixSpelling } from './spelling'
 
 /* Chargé à la demande, comme le lecteur de PDF. */
@@ -24,7 +24,7 @@ export async function readPhotos(
 
   const { pages } = answer
   if (isBlurred(pages)) return { failure: 'BLURRED' }
-  if (!isPrinted(pages)) return { failure: 'UNREADABLE_PHOTO' }
+  if (!isPrinted(pages)) return { failure: hasText(pages) ? 'HANDWRITTEN' : 'UNREADABLE_PHOTO' }
   const scans = pages.map(({ image, ratio }) => ({ image, ratio }))
   const drafts = readDocument(toFragments(pages)).map((draft) => {
     const ingredients = findExcerpts(

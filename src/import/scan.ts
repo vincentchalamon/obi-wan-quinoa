@@ -35,6 +35,10 @@ export const isBlurred = (pages: Page[]) =>
 
 const measure = (lines: ReadLine[]) => lines.reduce((sum, { score }) => sum + score, 0) / lines.length
 
+/** Assez de lignes pour une recette : le reste est une photo d'autre chose. */
+export const hasText = (pages: Page[]) =>
+  pages.flatMap((page) => page.lines).filter(({ text, score }) => text.length > 5 && score > TEXT).length > 5
+
 /** Une écriture à la main donne des mots crédibles mais faux : mieux vaut refuser. */
 export function isPrinted(pages: Page[]): boolean {
   const lines = pages
