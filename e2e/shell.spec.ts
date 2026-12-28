@@ -13,7 +13,7 @@ test('la navigation mène à chaque page', async ({ page }) => {
     await expect(page.getByRole('dialog')).toBeHidden()
     // Sur grand écran, les liens restent là. Sur téléphone, une flèche ramène à la liste.
     const back = page.getByRole('link', { name: 'Retour, Obi-Wan Quinoa' })
-    if (await back.isVisible()) {
+    if ((page.viewportSize()?.width ?? 0) < 768) {
       await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden()
       await back.click()
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('On cuisine quoi ?')
@@ -30,6 +30,8 @@ test("la flèche ramène à l'écran précédent, là où on l'avait laissé", a
   const top = () => page.evaluate(() => window.scrollY)
   await page.evaluate(() => window.scrollTo(0, 500))
   await expect.poll(top).toBe(500)
+  // Le menu passe dans la barre de recherche, qui reste en haut.
+  await expect(menu).toBeInViewport({ ratio: 1 })
   // Un vrai toucher : `click()` ferait d'abord défiler la page.
   const box = await menu.boundingBox()
   await page.touchscreen.tap((box?.x ?? 0) + 22, (box?.y ?? 0) + 22)
