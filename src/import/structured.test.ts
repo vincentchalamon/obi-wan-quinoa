@@ -38,6 +38,14 @@ test('une recette complète', () => {
   })
 })
 
+test('des ingrédients numérotés', () => {
+  const numbered = { ...RECIPE, recipeIngredient: [{ 0: '1 pot de yaourt', 1: '3 œufs' }] }
+  expect(readPage(page(numbered), URL)?.draft.ingredients.map(({ text }) => text)).toEqual([
+    '1 pot de yaourt',
+    '3 œufs',
+  ])
+})
+
 describe('formes rencontrées sur les sites', () => {
   const read = (changes: object) => readPage(page({ ...RECIPE, ...changes }), URL)?.draft
 

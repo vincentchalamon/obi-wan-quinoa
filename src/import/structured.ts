@@ -73,7 +73,7 @@ function readRecipe(recipe: Node, source: string): Draft {
     servings: servings >= 1 && servings <= 50 ? servings : undefined,
     minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
     calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
-    ingredients: readIngredients(toList(recipe.recipeIngredient ?? recipe.ingredients).map(toText)),
+    ingredients: readIngredients(readLines(recipe.recipeIngredient ?? recipe.ingredients)),
     steps: splitSteps(readInstructions(recipe.recipeInstructions)).map((text) => ({ text })),
     source,
   }
@@ -81,6 +81,10 @@ function readRecipe(recipe: Node, source: string): Draft {
 
 /** Certains sites ajoutent ces mots pour les moteurs de recherche. */
 export const tidyTitle = (title: string) => tidyText(title).replace(/ ?: la meilleure(?: recette.*)?$/i, '')
+
+/** Certains sites rangent la liste dans un objet : { "0": ..., "1": ... } */
+const readLines = (json: Json | undefined): string[] =>
+  toList(json).flatMap((item) => (isNode(item) ? Object.values(item).map(toText) : toText(item)))
 
 const readWords = (json: Json | undefined) => normalize(toList(json).map(toText).join(' '))
 
