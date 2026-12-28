@@ -31,11 +31,11 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 
 Part des ingrédients importés sans erreur : produit, quantité et précision. Mesurée le 28 décembre 2026.
 
-| Source | Essai | Au premier import | Après correction de la lecture |
-| --- | --- | --- | --- |
-| Photo prise dans l'application | 16 pages, 160 ingrédients | 88 % | 98 % |
-| Photo importée | 4 pages, 25 ingrédients | 72 % | 80 % |
-| PDF | 11 documents, 146 ingrédients | non mesuré | 100 % |
+| Source                         | Essai                         | Au premier import | Après correction de la lecture |
+| ------------------------------ | ----------------------------- | ----------------- | ------------------------------ |
+| Photo prise dans l'application | 16 pages, 160 ingrédients     | 88 %              | 98 %                           |
+| Photo importée                 | 4 pages, 25 ingrédients       | 72 %              | 80 %                           |
+| PDF                            | 11 documents, 146 ingrédients | non mesuré        | 100 %                          |
 
 - Le premier import dit mieux à quoi s'attendre avec un nouveau livre : les erreurs trouvées ont ensuite servi à corriger la lecture.
 - Une photo importée est lue comme une photo prise dans l'application. L'écart vient de deux pages difficiles : du texte blanc sur fond noir, et une feuille raturée au stylo.
