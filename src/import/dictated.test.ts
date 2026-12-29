@@ -183,10 +183,24 @@ describe('trois recettes de plus', () => {
     expect(ingredients("20 ml d'huile d'olive · Chauffer l'huile d'olive")).toEqual(["20 ml d'huile d'olive"])
   })
 
-  test('"corriger la précédente étape" la remplace', () => {
-    expect(
-      steps('Peler la courge · Couper la courge en dés · corriger la précédente étape · Râper la courge'),
-    ).toEqual(['Peler la courge.', 'Râper la courge.'])
+  test.each([
+    'corriger la précédente étape',
+    'Corriger · la dernière étape',
+    "non je corrige l'étape précédente",
+    "efface l'étape d'avant",
+    "correction de l'étape précédente",
+  ])('"%s" la remplace', (order) => {
+    expect(steps(`Peler la courge · Couper la courge en dés · ${order} · Râper la courge`)).toEqual([
+      'Peler la courge.',
+      'Râper la courge.',
+    ])
+  })
+
+  test('"corriger le dernier ingrédient" le remplace', () => {
+    expect(ingredients('200 g de farine · 3 œufs · corriger le dernier ingrédient · 30 cl de lait')).toEqual([
+      '200 g de farine',
+      '300 ml de lait',
+    ])
   })
 
   test.each([

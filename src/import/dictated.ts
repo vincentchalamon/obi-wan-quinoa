@@ -215,8 +215,9 @@ function findIngredients(text: string, answers?: Answers, isList = false): Found
 
 const tidyWords = (text: string) => text.replace(/¶/g, ' ').replace(/ +/g, ' ').replace(/ ,/g, ',').trim()
 
-/** À la place d'une étape retirée. */
-const UNDO = 'étape-retirée'
+/** À la place de ce qui est retiré. */
+const UNDO_STEP = 'étape-retirée'
+const UNDO_INGREDIENT = 'ingrédient-retiré'
 
 /** "deux" s'entend "de", "la moitié d'un" est un demi. */
 function repair(text: string): string {
@@ -228,8 +229,9 @@ function repair(text: string): string {
       )
       // "Corriger la précédente étape", dit pour la refaire.
       .replace(
-        /(^|[ ,¶])(?:corrig|effac|supprim|annul|refai|rempla|repren)\p{L}+ (?:¶ )?(?:l'étape précédente|(?:la |cette )?(?:précédente |dernière )étape(?: précédente)?)(?=[ ,¶]|$)/giu,
-        `$1¶ ${UNDO} ¶`,
+        /(^|[ ,¶])(?:(?:non|pardon|attends|on|je|j') ?(?:¶ )?)*(?:corrig|correction|effac|supprim|annul|refai|rempla|repren|recommenc)\p{L}* (?:¶ )?(?:de |d')?(?:l'|la |le |cette |cet )?(?:¶ )?(?:(?:précédente?|derni(?:ère|er)) (étape|ingrédient)|(étape|ingrédient) (?:précédente?|d'avant))(?=[ ,¶]|$)/giu,
+        (_, start: string, one?: string, other?: string) =>
+          `${start}¶ ${/^i/i.test(one ?? other ?? '') ? UNDO_INGREDIENT : UNDO_STEP} ¶`,
       )
       .replace(/^pas (?:de |d'|(?=à la |au[x ]))/i, 'pâtes ')
       .replace(/(^|[ ,¶])p[âa]t[ée]s? (?:é)?goût(?:ée?s?|er|ez)(?!\p{L})/giu, '$1pâtes égouttées')
@@ -719,8 +721,9 @@ export function readDictation(
   }
 
   for (const { chunk, isStep, joins } of cut(text)) {
-    if (chunk === UNDO) {
-      steps.pop()
+    if (chunk === UNDO_STEP || chunk === UNDO_INGREDIENT) {
+      ;(chunk === UNDO_STEP ? steps : ingredients).pop()
+      isFresh = false
       continue
     }
     if (/^(?:(?:la )?liste (?:des )?)?(?:les )?(?:ingrédients?|quantités?)$/i.test(chunk)) {

@@ -285,7 +285,7 @@ function Help() {
         ))}
       </ul>
       <p className="text-muted">
-        Un silence n'arrête rien. Une erreur ? Dites "non, 150 grammes", ou corrigez à la fin.
+        Un silence n'arrête rien. Une erreur ? Dites "non, 150 grammes" ou "corriger la dernière étape".
       </p>
     </div>
   )
