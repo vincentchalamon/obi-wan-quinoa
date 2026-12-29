@@ -7,8 +7,8 @@ import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
 import { BackupReminder } from '../backup/BackupReminder'
 import { CameraIcon } from '../fridge/CameraIcon'
+import { engine } from '../fridge/engine'
 import { PendingImport } from '../import/PendingImport'
-import { settings } from '../settings/settings'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
@@ -70,7 +70,7 @@ export function RecipeListPage() {
               Mes recettes
             </Chip>
           )}
-          {settings.use().fridge && (
+          {engine.use().isAvailable && (
             <Link to="/fridge" viewTransition state={{ fromParent: true }} className={CHIP}>
               <CameraIcon className="size-5" />
               Dans mon frigo

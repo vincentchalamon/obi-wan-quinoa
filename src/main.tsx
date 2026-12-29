@@ -23,7 +23,6 @@ if (!root) throw new Error('#root est absent de index.html')
 followTheme()
 setUpNative()
 setUpVoice()
-setUpFridge()
 setUpPwa()
 
 cook(prune)
@@ -32,7 +31,7 @@ document.addEventListener('visibilitychange', () => {
 })
 setUpAlarm()
 
-Promise.all([loadMine(), loadDraft()]).then(() => {
+Promise.all([loadMine(), loadDraft(), setUpFridge()]).then(() => {
   const router = createRouter()
   setUpNotifications((recipeId, step) => {
     openStep(router.navigate, router.state.location, recipeId, step)

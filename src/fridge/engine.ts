@@ -4,7 +4,6 @@ import { createValue } from '../app/store'
 import characters from '../import/models/characters.txt?url&no-inline'
 import finder from '../import/models/detection.onnx?url'
 import reader from '../import/models/recognition.onnx?url'
-import { settings } from '../settings/settings'
 import type { View } from './decide'
 
 type Status = {
@@ -25,7 +24,6 @@ const Fridge = registerPlugin<{
   getStatus(): Promise<Status>
   download(): Promise<void>
   stop(): Promise<void>
-  clear(): Promise<void>
   look(options: Look): Promise<{ foods: Food[] }>
   addListener(event: 'download', listener: (progress: { percent: number }) => void): Promise<unknown>
   addListener(
@@ -39,22 +37,14 @@ export const engine = createValue<Status>({ isAvailable: false, isReady: false, 
 export type DownloadFailure = 'OFFLINE' | 'FULL' | 'FAILED' | 'STOPPED'
 export const download = createValue<{ percent: number } | { failure: DownloadFailure } | undefined>(undefined)
 
-export function setUpFridge() {
+/** Avant le premier affichage : le lien et la page n'existent que si le téléphone en est capable. */
+export async function setUpFridge() {
   if (!isNative) return
-  Fridge.getStatus()
-    .then((status) => {
-      // Des réglages repris d'un autre téléphone.
-      if (!status.isAvailable) settings.set({ fridge: false })
-      const isOn = settings.get().fridge
-      engine.set({ ...status, isReady: status.isReady && isOn })
-      // Désactivée : la place est rendue. Pas aussitôt, un appui de trop ferait tout retélécharger.
-      if (status.isAvailable && !isOn) return Fridge.clear()
-    })
-    .catch(console.error)
   Fridge.addListener('download', ({ percent }) => {
     const current = download.get()
     if (current && 'percent' in current) download.set({ percent })
   }).catch(console.error)
+  await Fridge.getStatus().then(engine.set).catch(console.error)
 }
 
 /** Reprend où il s'était arrêté. */
