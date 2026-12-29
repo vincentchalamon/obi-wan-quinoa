@@ -168,7 +168,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
-- Android sauvegarde 25 Mo au plus, sinon rien, favoris compris : une photo importée est réduite à 100 Ko, et les données des sites visités sont dans un profil à part, exclu (`res/xml/backup.xml`).
+- Android sauvegarde 25 Mo au plus, sinon rien, favoris compris. Une photo importée est donc réduite à 100 Ko. Les données des sites visités (un profil à part) et les photos prises depuis l'application sont exclues (`res/xml/backup.xml`).
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
 - "Dans mon frigo" : modèles, données et réglages sont dans `src/fridge/README.md`. `Vision.java` décrit ce qu'il voit, `decide.ts` répond : c'est là que tout se règle et se teste.
 - `onnxruntime-android` reste en 1.28, exception à "toujours la dernière version" : ensuite, il envoie des mesures à Microsoft.
