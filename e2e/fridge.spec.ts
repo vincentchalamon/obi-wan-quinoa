@@ -158,6 +158,16 @@ test("téléphone trop ancien : elle n'apparaît nulle part", async ({ page }) =
   await expect(title(page)).toHaveText('Page introuvable')
 })
 
+test("Android ne répond pas : l'application s'affiche quand même", async ({ page }) => {
+  await start(page)
+  await page.addInitScript(() => {
+    Reflect.get(window, 'fridge').status = new Promise(() => {})
+  })
+  await page.goto('/')
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(page.getByRole('link', { name: 'Dans mon frigo', includeHidden: true })).toHaveCount(0)
+})
+
 test('une photo, plusieurs produits, puis les recettes qui les utilisent le mieux', async ({ page }) => {
   await start(page)
   await page.goto('/')

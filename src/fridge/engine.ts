@@ -44,7 +44,9 @@ export async function setUpFridge() {
     const current = download.get()
     if (current && 'percent' in current) download.set({ percent })
   }).catch(console.error)
-  await Fridge.getStatus().then(engine.set).catch(console.error)
+  const status = Fridge.getStatus().then(engine.set).catch(console.error)
+  // Sans réponse d'Android, l'application s'affiche quand même. Le lien arrive avec la réponse.
+  await Promise.race([status, new Promise((resolve) => setTimeout(resolve, 1000))])
 }
 
 /** Reprend où il s'était arrêté. */
