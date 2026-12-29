@@ -18,7 +18,7 @@ import { type Entry, listEntries } from './entries'
 import { findGaps } from './heard'
 import { parseIngredient } from './ingredient'
 import dictionary from './models/words.bin?url'
-import { importing } from './state'
+import { closeImport, importing } from './state'
 import { readStep } from './steps'
 
 export const dictateLoader = () => (canDictate.get() ? null : redirect('/'))
@@ -27,6 +27,8 @@ const FAILURES = {
   DENIED: 'Micro refusé. Autorisez-le dans les réglages du téléphone.',
   FAILED: "La dictée s'est arrêtée. Ce qui est écrit est gardé.",
 }
+/** Au-delà, le service vocal ne répondra plus : ce qui est écrit suffit. */
+const LATE = 5000
 /** Sans un mot au bout de ce temps, le téléphone est sans doute trop loin. */
 const DEAF = 8000
 
@@ -48,6 +50,8 @@ export function DictatePage() {
   const levels = useRef<number[]>([])
   /** Les derniers mots arrivent juste avant la fin : l'affichage peut ne pas encore les avoir. */
   const heard = useRef<Word[]>([])
+  /** Les mots encore incertains : si l'écoute casse, ils valent mieux que rien. */
+  const uncertain = useRef<Word[]>([])
   const isDone = useRef(false)
   const button = useRef<HTMLButtonElement>(null)
   const isEmpty = words.length === 0 && live.length === 0
@@ -62,11 +66,23 @@ export function DictatePage() {
   const said = (lines: { text: string }[]) => lines.filter(({ text }) => text).length
   const [ingredients, steps] = [said(draft.ingredients), said(draft.steps)]
 
-  function finish() {
-    const words = heard.current
-    const { answers } = products.get()
-    const draft = readDictation(words, answers, findGaps(words, levels.current), isWord)
+  /** À chaque phrase : un minuteur, un lien partagé ou Android peuvent quitter cette page sans prévenir. */
+  function keep() {
+    const gaps = findGaps(heard.current, levels.current)
+    const draft = readDictation(heard.current, products.get().answers, gaps, isWord)
     importing.set({ status: 'READY', draft: { ...draft, isDictated: true } })
+  }
+
+  const add = useEffectEvent((words: Word[]) => {
+    heard.current = [...heard.current, ...words]
+    uncertain.current = []
+    setLive([])
+    setWords(heard.current)
+    keep()
+  })
+
+  function finish() {
+    keep()
     navigate('/import', { replace: true, state, viewTransition: true })
   }
 
@@ -74,10 +90,12 @@ export function DictatePage() {
     fetch(dictionary)
       .then((response) => response.arrayBuffer())
       .then((bits) => setIsWord(() => openDictionary(new Uint8Array(bits))))
+      // Sans lui, un mot mal entendu reste écrit tel quel.
+      .catch(console.error)
   }, [])
 
   const onEnd = useEffectEvent((failure?: keyof typeof FAILURES) => {
-    setLive([])
+    if (uncertain.current.length > 0) add(uncertain.current)
     setFailure(failure)
     setStatus('PAUSED')
     if (isDone.current) finish()
@@ -93,16 +111,22 @@ export function DictatePage() {
       onPartial(text, at) {
         const clean = text.replace(/[?.]$/, '')
         setCaption(clean)
-        setLive((live) => clean.split(' ').map((text, index) => ({ text, at: live[index]?.at ?? at })))
+        uncertain.current = clean
+          .split(' ')
+          .filter(Boolean)
+          .map((text, index) => ({ text, at: uncertain.current[index]?.at ?? at }))
+        setLive(uncertain.current)
       },
-      onWords(words) {
-        heard.current = [...heard.current, ...words]
-        setLive([])
-        setWords(heard.current)
-      },
+      onWords: (words) => add(words),
       onEnd,
     })
   }, [take])
+
+  useEffect(() => {
+    if (status !== 'ENDING') return
+    const timer = window.setTimeout(onEnd, LATE)
+    return () => window.clearTimeout(timer)
+  }, [status])
 
   const isListening = status === 'LISTENING'
   useEffect(() => {
@@ -242,7 +266,15 @@ export function DictatePage() {
           </button>
         </ActionBar>
       </main>
-      {leaving.isAsking && <LeaveDictation onLeave={leaving.leave} onStay={leaving.stay} />}
+      {leaving.isAsking && (
+        <LeaveDictation
+          onLeave={() => {
+            closeImport()
+            leaving.leave()
+          }}
+          onStay={leaving.stay}
+        />
+      )}
     </div>
   )
 }

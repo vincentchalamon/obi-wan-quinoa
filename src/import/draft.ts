@@ -20,9 +20,9 @@ export type Draft = {
   steps: DraftStep[]
   source?: string
   photo?: Blob
-  /** Document : les lignes que la lecture a laissées de côté. */
+  /** Document ou dictée : ce que la lecture n'a pas su ranger. */
   ignored?: string[]
-  /** Dictée : le son, pour réécouter une ligne. */
+  /** La voix n'est pas gardée : perdre ce brouillon oblige à tout redire. */
   isDictated?: boolean
   /** Photo : une partie seulement a été lue. */
   isPartial?: boolean
@@ -80,15 +80,20 @@ export function toDraft({ duration, ingredients, steps, ...recipe }: MyRecipe): 
   }
 }
 
-/** Ce qui empêche d'enregistrer, dans l'ordre de l'écran. Un numéro : la ligne d'ingrédient en erreur. */
+/**
+ * Ce qui empêche d'enregistrer, dans l'ordre de l'écran. Un numéro : la ligne d'ingrédient en erreur. `lost` : l'étape
+ * dictée qui n'a pas été comprise.
+ */
 export function findProblem(
   { title, ingredients, steps }: Draft,
   answers?: Answers,
-): 'TITLE' | 'INGREDIENTS' | 'STEPS' | number | undefined {
+): 'TITLE' | 'INGREDIENTS' | 'STEPS' | number | { lost: number } | undefined {
   if (!title.trim()) return 'TITLE'
   if (ingredients.length === 0) return 'INGREDIENTS'
   const wrong = ingredients.findIndex(({ text, exact }) => !exact && findError(text, answers))
   if (wrong >= 0) return wrong
+  const lost = steps.findIndex(({ text, heard }) => heard && !text.trim())
+  if (lost >= 0) return { lost }
   return steps.length === 0 ? 'STEPS' : undefined
 }
 

@@ -88,7 +88,11 @@ export function joinSteps(before: string, after: string): string {
   const isCut =
     /[ '](?:et|ou|à|au|aux|de|du|des|d'|la|les?|l'|une?|avec|dans|sur|pour|par|puis|en|pendant|sans)$/i.test(
       start,
-    ) || /^(?:doi(?:ven)?t|est|sont|et|ou|à|de|du|des|pendant|jusqu\S*)(?!\p{L})/iu.test(after)
+    ) ||
+    // "Pendant ce temps, peler la courge" est une phrase entière.
+    /^(?!pendant ce temps|(?:à|pendant) [^,.]*, )(?:doi(?:ven)?t|est|sont|et|ou|à|de|du|des|pendant|jusqu\S*)(?!\p{L})/iu.test(
+      after,
+    )
   return isCut
     ? `${start} ${after.charAt(0).toLowerCase()}${after.slice(1)}`
     : `${/[.!?:]$/.test(before.trim()) ? before.trim() : `${start}.`} ${after}`

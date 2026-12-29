@@ -104,6 +104,8 @@ test.each([
   ],
   ['Peler la courge.', 'La couper en dés.', 'Peler la courge. La couper en dés.'],
   ['Peler la courge', 'La couper en dés.', 'Peler la courge. La couper en dés.'],
+  ['Cuire 10 min.', 'Pendant ce temps, peler la courge.', 'Cuire 10 min. Pendant ce temps, peler la courge.'],
+  ['Ajouter la crème.', 'À feu doux, faire réduire.', 'Ajouter la crème. À feu doux, faire réduire.'],
 ])('joindre "%s" et "%s"', (before, after, expected) => {
   expect(joinSteps(before, after)).toBe(expected)
 })

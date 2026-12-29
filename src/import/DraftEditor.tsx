@@ -11,7 +11,7 @@ import { formatQuantity } from '../recipe/quantity'
 import { MAX_SERVINGS } from '../recipe/servings'
 import { TimerIcon } from '../recipe/TimerIcon'
 import { settings } from '../settings/settings'
-import { DEFAULT_SERVINGS, type Draft, type DraftLine, findProblem } from './draft'
+import { DEFAULT_SERVINGS, type Draft, type DraftLine, type DraftStep, findProblem } from './draft'
 import { parseIngredient } from './ingredient'
 import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
 import { findError, isUnderstood, splitSum, suggest } from './line'
@@ -44,10 +44,15 @@ export function DraftEditor(props: Props) {
   function save() {
     if (problem === undefined) onSave()
     else if (typeof problem === 'number') setEditing({ list: 'ingredients', index: problem })
+    else if (typeof problem === 'object') setEditing({ list: 'steps', index: problem.lost })
     else page.current?.querySelector<HTMLElement>('[data-problem]')?.focus()
   }
 
-  const previous = editing?.list === 'steps' ? steps[editing.index - 1] : undefined
+  const edited = editing?.list === 'steps' ? steps[editing.index] : undefined
+  const before = editing?.list === 'steps' ? steps[editing.index - 1] : undefined
+  const isTimed = (step?: DraftStep) => !!step && !!readStep(step.text).duration
+  // Une étape n'a qu'un minuteur : deux ne se joignent pas.
+  const previous = edited && before?.text && !(isTimed(edited) && isTimed(before)) ? before : undefined
   const stopEditing = () => setEditing(undefined)
 
   return (
@@ -202,15 +207,13 @@ export function DraftEditor(props: Props) {
           excerpt={steps[editing.index]?.excerpt}
           scans={draft.scans}
           heard={steps[editing.index]?.heard}
-          previous={
-            previous?.text && steps[editing.index]
-              ? { number: editing.index, text: previous.text }
-              : undefined
-          }
+          previous={previous && { number: editing.index, text: previous.text }}
           onSave={([first, ...others], isJoined) => {
             const index = isJoined ? editing.index - 1 : editing.index
             // La première garde sa place dans une recette en cours, les autres sont nouvelles.
-            const lines = first ? [{ ...steps[index], text: first }] : []
+            // Jointe à une autre, celle qui a le minuteur : il tourne peut-être.
+            const from = isJoined && isTimed(edited) ? edited?.from : steps[index]?.from
+            const lines = first ? [{ ...steps[index], from, text: first }] : []
             const added = others.map((text) => ({ text }))
             onChange({ steps: steps.toSpliced(index, isJoined ? 2 : 1, ...lines, ...added) })
           }}
@@ -372,7 +375,7 @@ function Pencil() {
   )
 }
 
-/** Document : ce que la lecture a laissé de côté. Une ligne se remet d'un geste, à la fin de sa liste. */
+/** Document ou dictée : ce que la lecture a laissé de côté. Une ligne se remet d'un geste, à la fin de sa liste. */
 function Ignored({ draft, onChange }: Pick<Props, 'draft' | 'onChange'>) {
   const [message, setMessage] = useState('')
   const { ignored = [], ingredients, steps } = draft
@@ -390,7 +393,7 @@ function Ignored({ draft, onChange }: Pick<Props, 'draft' | 'onChange'>) {
   if (ignored.length === 0 && !message) return null
 
   return (
-    <details className="mx-auto max-w-3xl px-4 pb-4">
+    <details open={draft.isDictated} className="mx-auto max-w-3xl px-4 pb-4">
       <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-semibold text-lg">
         <svg
           aria-hidden="true"

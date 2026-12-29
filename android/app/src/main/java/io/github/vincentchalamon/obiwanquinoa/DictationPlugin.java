@@ -216,6 +216,11 @@ public class DictationPlugin extends Plugin {
                 }
             } catch (IOException ignored) {
                 // Le service vocal a fermé : son erreur arrive de son côté.
+            } catch (IllegalStateException error) {
+                // Le micro est pris, par un appel par exemple.
+                getActivity().runOnUiThread(() -> {
+                    if (feed == this) fail("FAILED");
+                });
             } finally {
                 if (microphone != null) microphone.release();
             }

@@ -23,6 +23,7 @@ const read = (text: string) => {
     steps: steps.map(({ text }) => text),
   }
 }
+const readIgnored = (text: string) => readDictation(hear(text)).ignored
 const ingredients = (text: string) => read(`Gratin de courges · ${text}`).ingredients
 
 describe('une recette dictée', () => {
@@ -245,13 +246,131 @@ describe('des produits et des quantités dits vite', () => {
     ["Mouiller avec un peu d'eau", "Mouiller avec un peu d'eau."],
     ['Verser le lait dans le bol ou · dans la casserole', 'Verser le lait dans le bol ou dans la casserole.'],
     ['Égoutter les pois, la purée · doit être lisse', 'Égoutter les pois. La purée doit être lisse.'],
-    ['Retourner les palettes', 'Retourner les galettes.'],
     ['Servir en tranches fines en tranches fines', 'Servir en tranches fines.'],
   ])('%s', (heard, expected) => {
     expect(read(`Gratin de courges · ${heard}`).steps).toEqual([expected])
   })
 
+  test('"palettes" sont des galettes, si la recette en parle', () => {
+    const turn = '200 g de farine · Retourner les palettes'
+    expect(read(`Galettes de sarrasin · ${turn}`).steps).toEqual(['Retourner les galettes.'])
+    expect(read(`Gratin de courges · ${turn}`).steps).toEqual(['Retourner les palettes.'])
+  })
+
   test('"mon sacré" est une moussaka', () => {
+    expect(read('Mon sacré poulet · 1 poulet').title).toBe('Sacré poulet')
     expect(read('Mon · sacré de lentilles · 200 g de lentilles').title).toBe('Moussaka de lentilles')
+  })
+})
+
+describe('une phrase négative garde son sens', () => {
+  test.each([
+    ['Ne pas trop cuire les pâtes', ['Ne pas trop cuire les pâtes.']],
+    ['Ne jamais faire bouillir la crème', ['Ne jamais faire bouillir la crème.']],
+    ['Ne · pas laisser bouillir', ['Ne pas laisser bouillir.']],
+    ["Peler la courge · Ne pas l'écraser", ['Peler la courge.', "Ne pas l'écraser."]],
+    ['Mélanger sans trop travailler la pâte', ['Mélanger sans trop travailler la pâte.']],
+    ['Cuire 10 minutes ne pas remuer', ['Cuire 10 minutes.', 'Ne pas remuer.']],
+    ['Cuire 10 minutes surtout ne pas remuer', ['Cuire 10 minutes.', 'Surtout ne pas remuer.']],
+    ['Tu peles la courge tu ne la coupes pas', ['Peler la courge.', 'Ne pas la couper.']],
+    ['Tu fais pas bouillir la crème', ['Ne pas faire bouillir la crème.']],
+    ['Ne la faites pas bouillir', ['Ne pas la faire bouillir.']],
+    ["N'ajoutez jamais la crème avant la fin", ['Ne jamais ajouter la crème avant la fin.']],
+    ['Il ne faut pas éplucher la courge', ['Ne pas éplucher la courge.']],
+    ["Remuer pour ne pas brûler l'ail", ["Remuer pour ne pas brûler l'ail."]],
+  ])('%s', (heard, expected) => {
+    expect(read(`Gratin de courges · 1 kg de courge · ${heard}`).steps).toEqual(expected)
+  })
+})
+
+describe('une correction', () => {
+  test.each([
+    [
+      '200 g de farine · 100 g de beurre · 3 œufs · non 250 g de farine',
+      ['250 g de farine', '100 g de beurre', '3 œufs'],
+    ],
+    ['200 g de farine · 100 g de beurre · non 2 œufs', ['200 g de farine', '100 g de beurre', '2 œufs']],
+    ['1 kg de courge · Cuire à 180 · non 200', ['1 kg de courge']],
+    ['1 c. à soupe de cumin · non une cuillère à café', ['1 c. à café de cumin']],
+  ])('%s', (heard, expected) => {
+    expect(ingredients(heard)).toEqual(expected)
+  })
+
+  test("une étape corrigée retire les ingrédients qu'elle avait ajoutés", () => {
+    const heard =
+      '1 kg de courge · Peler la courge · Ajouter 3 œufs · corriger la dernière étape · Ajouter 2 oignons'
+    expect(read(`Gratin · ${heard}`)).toMatchObject({
+      ingredients: ['1 kg de courge', '2 oignons'],
+      steps: ['Peler la courge.', 'Ajouter les oignons.'],
+    })
+  })
+
+  test('le dernier ingrédient se corrige aussi pendant les étapes', () => {
+    const heard =
+      '1 kg de courge · 3 œufs · Peler la courge · corriger le dernier ingrédient · 4 œufs · Couper la courge'
+    expect(read(`Gratin · ${heard}`)).toMatchObject({
+      ingredients: ['1 kg de courge', '4 œufs'],
+      steps: ['Peler la courge.', 'Couper la courge.'],
+    })
+  })
+
+  test('"refaire la dernière étape" est une étape', () => {
+    expect(read('Gratin · 1 kg de courge · Peler la courge · Refaire la dernière étape').steps).toEqual([
+      'Peler la courge.',
+      'Refaire la dernière étape.',
+    ])
+  })
+})
+
+describe('aucune quantité ne se perd', () => {
+  test('dite dans une étape, elle va dans la liste', () => {
+    expect(read('Pain de mie · farine · sel · Ajouter 200 g de farine')).toMatchObject({
+      ingredients: ['200 g de farine', 'sel'],
+      steps: ['Ajouter la farine.'],
+    })
+  })
+
+  test("d'un autre produit, ou différente, elle reste écrite dans l'étape", () => {
+    expect(read('Soupe · 40 cl de lait de coco · Verser 20 cl de lait').steps).toEqual([
+      'Verser 20 cl de lait.',
+    ])
+  })
+
+  test.each([
+    ['100 g de sucre plus 50 g pour le moule', ['100 g de sucre, plus 50 g pour le moule']],
+    ['un kilo 200 grammes de farine', ['1,2 kg de farine']],
+    ['deux litres et demi de lait', ['2 ½ l de lait']],
+    ['beurre · sucre · lait', ['beurre', 'sucre', 'lait']],
+  ])('%s', (heard, expected) => {
+    expect(ingredients(heard)).toEqual(expected)
+  })
+})
+
+describe("rien n'est effacé en silence", () => {
+  test("un verbe inconnu commence quand même l'étape", () => {
+    expect(read('Pain · 500 g de farine · Triturer la pâte dix minutes · Cuire 30 minutes').steps).toEqual([
+      'Triturer la pâte dix minutes.',
+      'Cuire 30 minutes.',
+    ])
+    expect(ingredients('verre · laurier · persil')).toContain('persil')
+  })
+
+  test.each([
+    ["Il m'en faut trois bien noires", "Il m'en faut trois bien noires"],
+    [
+      'ma grand-mère la servait toujours le dimanche avec toute la famille',
+      'Ma grand-mère la servait toujours le dimanche avec toute la famille',
+    ],
+    ['pas de sel', 'Pas de sel'],
+  ])('"%s" reste à vérifier', (heard, expected) => {
+    const recipe = `Soupe · 1 kg de courge · ${heard} · Éplucher la courge`
+    expect(readIgnored(recipe)).toEqual([expected])
+    expect(read(recipe)).toMatchObject({ ingredients: ['1 kg de courge'], steps: ['Éplucher la courge.'] })
+  })
+
+  test('une dictée comprise ne laisse rien de côté', () => {
+    expect(
+      readIgnored("Gratin de courges · pour 4 personnes · d'abord · 500 g de courge · Éplucher la courge"),
+    ).toEqual([])
   })
 })

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, dialog, install, title } from './importing'
+import { button, call, dialog, install, LINK, title } from './importing'
 
 /** Dit les mots l'un après l'autre. "·" : un silence. */
 async function say(page: Page, text: string, from = 0) {
@@ -59,6 +59,54 @@ test('abandonner demande un accord', async ({ page }) => {
   await expect(dialog(page)).toContainText('Il faudra redire toute la recette.')
   await dialog(page).getByRole('button', { name: 'Abandonner', exact: true }).click()
   await expect(page).toHaveURL('/')
+})
+
+test('quittée sans prévenir, la dictée reste à terminer', async ({ page }) => {
+  await say(page, RECIPE)
+  await expect(page.getByText('2 étapes')).toBeVisible()
+  // Le temps de l'écrire sur l'appareil.
+  await page.waitForTimeout(600)
+  await page.goto('/')
+  await expect(page.getByText('Import à terminer : Gratin de courges')).toBeVisible()
+  await page.getByRole('link', { name: 'Reprendre' }).click()
+  await expect(page.getByLabel('Titre')).toHaveValue('Gratin de courges')
+})
+
+test('un lien partagé ne remplace pas une dictée', async ({ page }) => {
+  await say(page, RECIPE)
+  await expect(page.getByText('2 étapes')).toBeVisible()
+  await call(page, 'share', LINK)
+  await expect(title(page)).toHaveText('Gratin de courges')
+  await button(page, 'Terminer').click()
+  await expect(title(page)).toHaveText('Relire la recette')
+  await call(page, 'share', LINK)
+  await expect(page.getByLabel('Titre')).toHaveValue('Gratin de courges')
+})
+
+test("une dictée abandonnée n'est pas à terminer", async ({ page }) => {
+  await say(page, RECIPE)
+  await button(page, 'Abandonner la dictée').click()
+  await dialog(page).getByRole('button', { name: 'Abandonner', exact: true }).click()
+  await expect(page).toHaveURL('/')
+  await expect(title(page)).toBeVisible()
+  await expect(page.getByText('Import à terminer')).toHaveCount(0)
+})
+
+test('une écoute qui casse garde les mots encore incertains', async ({ page }) => {
+  await say(page, 'Gratin · 500 g de courge')
+  await page.evaluate(() => {
+    Reflect.get(window, 'hear')('partial', { text: '20 cl de crème', at: 9000 })
+    Reflect.get(window, 'endDictation')('FAILED')
+  })
+  await expect(page.getByText('2 ingrédients')).toBeVisible()
+  await expect(page.getByRole('status')).toHaveText("La dictée s'est arrêtée. Ce qui est écrit est gardé.")
+})
+
+test("ce qui n'est pas compris reste à vérifier", async ({ page }) => {
+  await say(page, "Gratin · 500 g de courge · Il m'en faut trois bien noires · Éplucher la courge")
+  await button(page, 'Terminer').click()
+  await expect(page.getByText('Lignes laissées de côté (1)')).toBeVisible()
+  await expect(button(page, "Il m'en faut trois bien noires")).toBeVisible()
 })
 
 test('sans micro, la page dit quoi faire', async ({ page }) => {

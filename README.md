@@ -48,7 +48,7 @@ Un navigateur ne permet pas tout : certaines fonctions n'existent que dans l'app
 | "Dans mon frigo"                             | 6 Go de mémoire au moins, 76 Mo à télécharger | non                                    |
 | Sauvegarde et restauration                   | oui                                           | oui                                    |
 
-Vos photos et la dictée d'une recette ne quittent jamais l'appareil. La recherche dictée non plus si le français y est installé, sinon elle passe par Internet.
+Les photos à lire et votre voix ne quittent jamais l'appareil. Vos recettes et leurs photos y restent aussi, sauf si la sauvegarde d'Android est active : elle les copie sur votre compte Google. La recherche dictée non plus si le français y est installé, sinon elle passe par Internet.
 
 ## Fiabilité de l'ajout d'une recette
 

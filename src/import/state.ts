@@ -100,11 +100,15 @@ function findKnown(link: string | undefined): Import | undefined {
   return link && recipe ? { status: 'KNOWN', id: recipe.id } : undefined
 }
 
-/** Un lien partagé remplace l'import à terminer. Un texte sans lien, ou le même lien, n'y touche pas. */
+/**
+ * Un lien partagé remplace l'import à terminer, sauf une dictée : la refaire prend des minutes. Un texte sans lien, ou le
+ * même lien, n'y touche pas.
+ */
 export function receiveText(text: string) {
   const link = findLink(text)
   const current = importing.get()
   const isReady = current?.status === 'READY'
+  if (isReady && current.draft.isDictated) return
   if (link && !(isReady && link === current.draft.source)) importLink(link)
   else if (!isReady) importing.set({ status: 'NO_LINK' })
 }

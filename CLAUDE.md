@@ -128,8 +128,10 @@ Recette dictée :
 - En bas ce qui est entendu, au-dessus ce qui est compris. Les boutons ne bougent pas. Rien ne se corrige au doigt pendant l'écoute : "non, 150 grammes" ou "corriger la dernière étape" corrigent à la voix.
 - Le téléphone perd parfois une phrase sans le dire : `heard.ts` compare le son et les mots, et une ligne vide garde la place.
 - Ensuite, la même relecture qu'une photo, avec un crayon discret sur chaque ligne. Aucune promesse que les lignes sans signe sont justes.
+- Rien n'est effacé en silence : ce qui n'est pas compris va dans "Lignes laissées de côté", ouvertes après une dictée. Une négation ne perd jamais son "ne pas".
+- Une règle de lecture vaut pour toutes les recettes, pas pour un mot mal entendu une fois : sinon, elle abîme les autres.
 - La voix n'est jamais enregistrée, et ne se réécoute pas : personne n'aime s'entendre.
-- Abandonner demande un accord, contrairement aux autres imports : redire une recette prend des minutes.
+- Abandonner demande un accord, contrairement aux autres imports : redire une recette prend des minutes. Pour la même raison, elle est gardée à chaque phrase, et un lien partagé ne la remplace pas.
 - Fiabilité de chaque façon d'ajouter une recette : dans le `README.md`. Palier 85 %, objectif 95 %. Se mesure sur des recettes que l'analyse n'a jamais vues : une fois corrigée d'après ses erreurs, une recette ne prouve plus rien.
 
 Sauvegarde :
