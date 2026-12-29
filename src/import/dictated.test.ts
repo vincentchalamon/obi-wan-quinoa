@@ -220,3 +220,38 @@ describe('trois recettes de plus', () => {
     expect(read('Pas de bolognaise · 400 g de penne').title).toBe('Pâtes bolognaise')
   })
 })
+
+describe('des produits et des quantités dits vite', () => {
+  test.each([
+    [
+      '600 g de penne huile · bouillon de légumes huile',
+      ['600 g de penne', 'huile', 'bouillon de légumes', 'huile'],
+    ],
+    ['origan épices huile', ['origan', 'épices', 'huile']],
+    ['sel et pisse', ['sel', 'épices']],
+    ["un peu d'eau", ['eau']],
+    ['300 g de yaourt à la grec', ['300 g de yaourt à la grecque']],
+    ['2 doses de safran', ['2 doses de safran']],
+    ["200 g d'agneau haché · Cuire la viande", ["200 g d'agneau haché"]],
+  ])('%s', (heard, expected) => {
+    expect(ingredients(heard).filter((line, index, all) => all.indexOf(line) === index)).toEqual([
+      ...new Set(expected),
+    ])
+  })
+
+  test.each([
+    ['3 courgettes · Réserver une courgette pour la fin', 'Réserver une courgette pour la fin.'],
+    ['3 courgettes · Couper 3 courgettes en dés', 'Couper les courgettes en dés.'],
+    ["Mouiller avec un peu d'eau", "Mouiller avec un peu d'eau."],
+    ['Verser le lait dans le bol ou · dans la casserole', 'Verser le lait dans le bol ou dans la casserole.'],
+    ['Égoutter les pois, la purée · doit être lisse', 'Égoutter les pois. La purée doit être lisse.'],
+    ['Retourner les palettes', 'Retourner les galettes.'],
+    ['Servir en tranches fines en tranches fines', 'Servir en tranches fines.'],
+  ])('%s', (heard, expected) => {
+    expect(read(`Gratin de courges · ${heard}`).steps).toEqual([expected])
+  })
+
+  test('"mon sacré" est une moussaka', () => {
+    expect(read('Mon · sacré de lentilles · 200 g de lentilles').title).toBe('Moussaka de lentilles')
+  })
+})

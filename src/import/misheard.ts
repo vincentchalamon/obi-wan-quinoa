@@ -8,7 +8,7 @@ import { WORDS } from './spelling'
 
 /** Des mots de cuisine que ni le dictionnaire ni les recettes embarquées n'ont. */
 const EXTRA =
-  'arborio carnaroli vialone burrata stracciatella bresaola prosciutto bruschetta focaccia ciabatta orecchiette rigatoni pappardelle tahini zaatar gochujang kimchi panko dashi mirin edamame naan ghee paneer teriyaki tzatziki halloumi guacamole tortillas enchiladas quesadillas chipotle jalapeño pastrami tiramisu cheesecake brownies cookies pancakes crumble kombucha boulgour maryse pasta'.split(
+  'arborio carnaroli vialone burrata stracciatella bresaola prosciutto bruschetta focaccia ciabatta orecchiette rigatoni pappardelle tahini zaatar gochujang kimchi panko dashi mirin edamame naan ghee paneer teriyaki tzatziki halloumi guacamole tortillas enchiladas quesadillas chipotle jalapeño pastrami tiramisu cheesecake brownies cookies pancakes crumble kombucha boulgour maryse pasta moussaka vigoureusement délicatement grossièrement énergiquement'.split(
     ' ',
   )
 
