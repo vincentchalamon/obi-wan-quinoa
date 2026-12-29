@@ -44,6 +44,18 @@ Part des ingrédients importés sans erreur : produit, quantité et précision. 
 - Les PDF sont ceux qui ont servi à développer l'import.
 - L'écriture à la main n'est pas lue. Dans tous les cas, la recette se relit avant d'être enregistrée.
 
+## Fiabilité de la recherche dictée
+
+Part des phrases dictées dont les résultats contiennent la recette attendue. Le palier visé est de 85 %, l'objectif de 95 %. Mesurée le 29 décembre 2026.
+
+| Essai                              | Avant | Maintenant | Palier de 85 % |
+| ---------------------------------- | ----- | ---------- | -------------- |
+| 60 phrases, jamais vues auparavant | 45 %  | 92 %       | atteint        |
+
+- D'un mot seul ("moussaka") à une phrase bavarde ("il me reste des courgettes, tu proposes quoi ?").
+- Des voix de synthèse, entendues par le service vocal d'un seul téléphone. Une vraie voix et le bruit d'une cuisine n'ont pas été essayés.
+- Les échecs viennent surtout d'un mot seul que le téléphone n'entend pas, ou prend pour un autre : "dahl" devient "dalle".
+
 ## Dans un navigateur
 
 [vincentchalamon.github.io/obi-wan-quinoa](https://vincentchalamon.github.io/obi-wan-quinoa/), à ajouter à l'écran d'accueil pour l'utiliser sans connexion comme une application. Les minuteurs ne sonnent que si elle reste ouverte.
