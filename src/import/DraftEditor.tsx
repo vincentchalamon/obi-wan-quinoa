@@ -358,7 +358,7 @@ function Pencil() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mt-1 size-5 shrink-0 opacity-70"
+      className="mt-1 size-5 shrink-0 opacity-40"
     >
       <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" />
     </svg>
