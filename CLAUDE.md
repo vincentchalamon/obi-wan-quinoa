@@ -125,6 +125,7 @@ Sauvegarde :
 - Restaurer ajoute ce qui manque, sans rien remplacer ni effacer. Un résumé s'affiche d'abord. Ensuite, on reste sur les réglages : un encadré, qu'un halo entoure une fois, dit ce qui est revenu et mène à "Mes recettes".
 - Une recette est déjà là si elle a le même identifiant, le même lien, ou le même titre et les mêmes ingrédients. Même titre seulement : les deux sont gardées, et le résumé le dit. Un doublon se voit, une recette écartée à tort non.
 - Les réglages ne changent que s'ils ont encore leur valeur d'origine.
+- Un bandeau sur la liste mène à la section "Sauvegarde" des réglages, 12 h après la première recette importée, modifiée ou supprimée depuis la dernière sauvegarde. "Plus tard" : 7 jours. Favoris et réglages ne le déclenchent pas.
 - Le fichier est contrôlé en entier avant d'écrire quoi que ce soit. Une ancienne sauvegarde doit toujours se relire : changer sa forme, c'est augmenter `FORMAT` (`src/backup/backup.ts`) et savoir relire l'ancienne.
 
 ## Principes
