@@ -107,7 +107,7 @@ const toSound = (word: string) =>
     .replace(/y/g, 'i')
     .replace(/[ae]i|ei/g, 'e')
     .replace(/en|em|am/g, 'an')
-    .replace(/(?<!c|s)h/g, '')
+    .replace(/([cs])?h/g, (all, before?: string) => (before ? all : ''))
     .replace(/(.)\1/g, '$1')
 
 /** Lettres à changer, ajouter ou retirer. */
