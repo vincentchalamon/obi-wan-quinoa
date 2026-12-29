@@ -15,6 +15,7 @@ import { DEFAULT_SERVINGS, type Draft, type DraftLine, type DraftStep, findProbl
 import { parseIngredient } from './ingredient'
 import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
 import { findError, isUnderstood, splitSum, suggest } from './line'
+import { PhotoField } from './PhotoField'
 import { ScannedPages } from './ScannedPages'
 import { readStep, tidy } from './steps'
 
@@ -83,7 +84,8 @@ export function DraftEditor(props: Props) {
           </p>
         )}
         {draft.scans && <ScannedPages scans={draft.scans} />}
-        <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
+        <PhotoField photo={draft.photo} type={type} onChange={(photo) => onChange({ photo })} />
+        <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 pt-5 pb-6">
           <Field label="Type">
             {(id) => (
               <select

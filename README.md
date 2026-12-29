@@ -27,7 +27,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
 - Plusieurs recettes et plusieurs minuteurs en même temps : ils restent à portée de main.
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
-- Vos recettes, ajoutées depuis un site, un PDF, une photo ou à la voix. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
+- Vos recettes, ajoutées depuis un site, un PDF, une photo ou à la voix. Elles se corrigent, se modifient ou se suppriment, prennent votre propre photo, et restent sur l'appareil.
 - "Dans mon frigo" : prenez vos produits en photo, l'application propose les recettes qui les utilisent.
 - Favoris, thème clair ou sombre, recette en PDF.
 - Sauvegarde dans un fichier, sans compte : vos recettes et leurs photos, vos favoris et vos réglages.

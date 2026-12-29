@@ -101,7 +101,7 @@ export function toRecipe({ source, photo, ...recipe }: MyRecipe): Recipe {
   }
 }
 
-function toImage(photo: Blob): string {
+export function toImage(photo: Blob): string {
   const image = images.get(photo) ?? URL.createObjectURL(photo)
   images.set(photo, image)
   return image
