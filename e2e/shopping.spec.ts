@@ -193,28 +193,6 @@ test("une recette de la liste s'ouvre avec ses portions, et le retour y ramène"
   await expect(page).toHaveURL('/shopping')
 })
 
-test('la fonctionnalité se désactive dans les réglages, sans perdre la liste', async ({ page }) => {
-  await add(page, 'pancakes-aux-noix', 4)
-  await page.goto('/settings')
-  const feature = page.getByRole('switch', { name: 'Liste de courses' })
-  await expect(feature).toBeChecked()
-  await feature.uncheck()
-  await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(navLink(page)).toBeHidden()
-  await page.goto('/recipes/houmous')
-  await expect(heading(page, 'Ingrédients')).toBeVisible()
-  await expect(button(page, 'Ajouter aux courses')).toBeHidden()
-  await page.goto('/shopping')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable')
-
-  await page.goto('/settings')
-  await feature.check()
-  await page.goto('/')
-  await navLink(page).click()
-  await expect(article(page, 'lait')).toBeVisible()
-})
-
 test('les quantités suivent les unités choisies', async ({ page }) => {
   await add(page, 'cake-a-la-banane', 8)
   await page.goto('/settings')

@@ -4,15 +4,13 @@ import { TimerDock } from '../cooking/TimerDock'
 import { ImportButton } from '../import/ImportButton'
 import { web } from '../import/web'
 import { CookBar } from '../recipe/RecipeBars'
-import { settings } from '../settings/settings'
 import { AddArticle } from '../shopping/AddArticle'
 import { BackToTop } from './BackToTop'
 
 export function Layout() {
   const { id } = useMatch('/recipes/:id')?.params ?? {}
-  const { shopping } = settings.use()
   const onList = useMatch('/')
-  const onShopping = useMatch('/shopping') && shopping
+  const onShopping = useMatch('/shopping')
   const cookable = id && findRecipe(id)?.id
   // La page web a ses propres minuteurs, par-dessus : un seul des deux reste en place d'une page à l'autre.
   const isCovered = !!web.use()

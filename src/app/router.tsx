@@ -10,7 +10,7 @@ import { listLoader } from '../recipe/list'
 import { RecipeListPage } from '../recipe/RecipeListPage'
 import { RecipePage, recipeLoader, recipeShouldRevalidate } from '../recipe/RecipePage'
 import { SettingsPage } from '../settings/SettingsPage'
-import { ShoppingPage, shoppingLoader } from '../shopping/ShoppingPage'
+import { ShoppingPage } from '../shopping/ShoppingPage'
 import { ErrorPage } from './ErrorPage'
 import { Layout } from './Layout'
 import { followDirection } from './transitions'
@@ -56,7 +56,7 @@ export function createRouter() {
                     element: <RecipePage />,
                   },
                   { path: '/favorites', loader: favoritesLoader, element: <FavoritesPage /> },
-                  { path: '/shopping', loader: shoppingLoader, element: <ShoppingPage /> },
+                  { path: '/shopping', element: <ShoppingPage /> },
                   { path: '/settings', element: <SettingsPage /> },
                   { path: '*', element: <ErrorPage /> },
                 ],

@@ -1,6 +1,6 @@
 import { type MouseEvent, useRef } from 'react'
 import { NavLink } from 'react-router'
-import { settings } from '../settings/settings'
+import { engine } from '../fridge/engine'
 import { CartIcon } from '../shopping/CartIcon'
 import { describeCount, ShoppingCount, useShoppingCount } from '../shopping/ShoppingCount'
 import { scrollToTop } from './BackToTop'
@@ -14,8 +14,8 @@ const LINKS = [
 ]
 
 function useLinks() {
-  const { shopping, fridge } = settings.use()
-  return LINKS.filter(({ to }) => (shopping || to !== '/shopping') && (fridge || to !== '/fridge'))
+  const { isAvailable } = engine.use()
+  return LINKS.filter(({ to }) => isAvailable || to !== '/fridge')
 }
 
 /** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
@@ -109,7 +109,6 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
 /** Sur téléphone, les courses à un geste, avec ce qu'il reste à prendre. */
 export function CartLink() {
   const count = useShoppingCount()
-  if (!settings.use().shopping) return null
 
   return (
     <NavLink

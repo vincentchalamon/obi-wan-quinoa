@@ -178,17 +178,6 @@ public class FridgePlugin extends Plugin {
         }
     }
 
-    /** L'option est désactivée : la place est rendue. */
-    @PluginMethod
-    public void clear(PluginCall call) {
-        isStopped = true;
-        downloader.execute(() -> {
-            File[] files = new File(getContext().getNoBackupFilesDir(), "fridge").listFiles();
-            if (files != null) for (File file : files) file.delete();
-            call.resolve();
-        });
-    }
-
     /**
      * `image` : un JPEG en base64. `isWhole` : la photo ne montre qu'un produit. `finder`, `reader`, `characters` : les
      * adresses, dans l'application, de ce qui lit déjà les recettes en photo.

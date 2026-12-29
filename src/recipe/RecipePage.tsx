@@ -229,7 +229,6 @@ function Ingredients({ recipe, isSaved }: { recipe: Recipe; isSaved: boolean }) 
   const { state } = useLocation()
   const [, setParams] = useSearchParams()
   const { servings, initial } = useServings(recipe)
-  const { shopping } = settings.use()
 
   function change(next: number) {
     setParams(next === initial ? {} : { servings: String(next) }, {
@@ -271,7 +270,7 @@ function Ingredients({ recipe, isSaved }: { recipe: Recipe; isSaved: boolean }) 
       ) : (
         <p className="font-bold text-lg">{formatServings(servings)}</p>
       )}
-      {isSaved && shopping && <AddToShopping recipe={recipe} servings={servings} />}
+      {isSaved && <AddToShopping recipe={recipe} servings={servings} />}
       <ul className="text-lg print:columns-2 print:gap-12 print:[column-rule:1px_solid_var(--color-panel-line)]">
         {recipe.ingredients.map((ingredient, index) => (
           <IngredientRow

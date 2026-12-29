@@ -11,7 +11,6 @@ type Food = { vector: number[]; codes: string[]; lines: object[]; hasBadCode: bo
 type Bridge = {
   status: { isAvailable: boolean; isReady: boolean; size: number }
   looks: { isWhole: boolean; image: string; finder: string; reader: string; characters: string }[]
-  cleared: number
   answer?: { resolve(result: object): void; reject(error: object): void }
   emit(event: string, data: object): void
 }
@@ -42,14 +41,12 @@ const unsure = (a: keyof typeof vectors, b: keyof typeof vectors) => {
   return food({ vector: toVector(a).map((value, index) => (value + (other[index] ?? 0)) / 2) })
 }
 
-type Options = { isOn?: boolean; isAvailable?: boolean; isReady?: boolean }
+type Options = { isAvailable?: boolean; isReady?: boolean }
 
-async function start(page: Page, { isOn = true, isAvailable = true, isReady = true }: Options = {}) {
+async function start(page: Page, { isAvailable = true, isReady = true }: Options = {}) {
   await install(page)
   await page.addInitScript(
-    ({ isOn, status }) => {
-      if (!localStorage.getItem('settings'))
-        localStorage.setItem('settings', JSON.stringify({ fridge: isOn }))
+    ({ status }) => {
       const capacitor = Reflect.get(window, 'Capacitor')
       const listeners: Record<string, (data: object) => void> = {}
       const wait = () =>
@@ -59,7 +56,6 @@ async function start(page: Page, { isOn = true, isAvailable = true, isReady = tr
       const state = {
         status,
         looks: [] as object[],
-        cleared: 0,
         answer: undefined as object | undefined,
         emit: (event: string, data: object) => listeners[event]?.(data),
       }
@@ -67,9 +63,6 @@ async function start(page: Page, { isOn = true, isAvailable = true, isReady = tr
         getStatus: () => state.status,
         download: wait,
         stop: () => (state.answer as { reject(error: object): void }).reject({ code: 'STOPPED' }),
-        clear: () => {
-          state.cleared++
-        },
         look: (options) => {
           state.looks.push(options)
           return wait()
@@ -96,7 +89,7 @@ async function start(page: Page, { isOn = true, isAvailable = true, isReady = tr
         return plugin === 'Fridge' ? options.eventName : nativeCallback(plugin, method, options, listener)
       }
     },
-    { isOn, status: { isAvailable, isReady, size: 75_966_740 } },
+    { status: { isAvailable, isReady, size: 75_966_740 } },
   )
 }
 
@@ -128,21 +121,10 @@ async function checkAccessibility(page: Page) {
   }
 }
 
-test("désactivée d'office : activée dans les réglages, elle demande un téléchargement", async ({ page }) => {
-  await start(page, { isOn: false, isReady: false })
+test('la première fois, elle demande un téléchargement', async ({ page }) => {
+  await start(page, { isReady: false })
   await page.goto('/')
-  await expect(title(page)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Dans mon frigo' })).toHaveCount(0)
-  await expect.poll(() => bridge(page, ({ cleared }) => cleared)).toBe(1)
-  await page.goto('/fridge')
-  await expect(title(page)).toHaveText('Page introuvable')
-
-  await page.goto('/settings')
-  const option = page.getByRole('switch', { name: 'Dans mon frigo' })
-  await expect(option).not.toBeChecked()
-  await expect(page.getByText('76 Mo à télécharger')).toBeVisible()
-  await option.check()
-  await page.getByRole('link', { name: 'Ouvrir "Dans mon frigo"' }).click()
+  await page.getByRole('link', { name: 'Dans mon frigo' }).last().click()
   await expect(title(page)).toHaveText('Dans mon frigo')
   await expect(button(page, 'Prendre une photo')).toBeHidden()
   await checkAccessibility(page)
@@ -166,16 +148,24 @@ test("désactivée d'office : activée dans les réglages, elle demande un tél�
   await checkAccessibility(page)
 })
 
-test("téléphone trop ancien : l'option le dit, même reprise d'un autre téléphone", async ({ page }) => {
+test("téléphone trop ancien : elle n'apparaît nulle part", async ({ page }) => {
   await start(page, { isAvailable: false, isReady: false })
-  await page.goto('/settings')
-  const option = page.getByRole('switch', { name: 'Dans mon frigo' })
-  await expect(option).toBeDisabled()
-  await expect(option).not.toBeChecked()
-  await expect(page.getByText('Pas sur ce téléphone')).toBeVisible()
   await page.goto('/')
   await openMenu(page)
+  await expect(page.getByRole('link', { name: 'Favoris' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Dans mon frigo' })).toHaveCount(0)
+  await page.goto('/fridge')
+  await expect(title(page)).toHaveText('Page introuvable')
+})
+
+test("Android ne répond pas : l'application s'affiche quand même", async ({ page }) => {
+  await start(page)
+  await page.addInitScript(() => {
+    Reflect.get(window, 'fridge').status = new Promise(() => {})
+  })
+  await page.goto('/')
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(page.getByRole('link', { name: 'Dans mon frigo', includeHidden: true })).toHaveCount(0)
 })
 
 test('une photo, plusieurs produits, puis les recettes qui les utilisent le mieux', async ({ page }) => {

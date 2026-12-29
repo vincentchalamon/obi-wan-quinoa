@@ -78,11 +78,9 @@ test('une première photo garde de quoi lire les suivantes sans connexion', asyn
 })
 
 test('"Dans mon frigo" est réservé à Android, et ne prend pas de place ici', async ({ page }) => {
-  await page.goto('settings')
-  const option = page.getByRole('switch', { name: 'Dans mon frigo' })
-  await expect(option).toBeDisabled()
-  await expect(option).not.toBeChecked()
-  await expect(page.getByText("Seulement dans l'application Android.")).toBeVisible()
+  await page.goto('')
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(page.getByRole('link', { name: 'Dans mon frigo', includeHidden: true })).toHaveCount(0)
   await page.goto('fridge')
   await expect(title(page)).toHaveText('Page introuvable')
 
