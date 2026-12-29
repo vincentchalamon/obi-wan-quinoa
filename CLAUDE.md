@@ -114,6 +114,7 @@ Recettes importées :
 - Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application.
 - Fiche à importer, correction et modification : la croix est en bas, juste à gauche des autres boutons, sous le pouce sur téléphone. Rien en haut.
 - La croix et le retour abandonnent l'import, sans confirmation ni annulation : le relancer est rapide. Un lien partagé remplace l'import en attente.
+- Une étape coupée en deux se rejoint depuis son propre panneau : "Joindre à l'étape 3", sous le texte. Le texte réuni s'affiche avant de valider, le curseur à la jonction. Rien de plus dans la liste.
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
@@ -124,7 +125,7 @@ Recettes importées :
 Recette dictée :
 
 - On parle comme on veut, aucun ordre imposé : `dictated.ts` range en titre, portions, ingrédients et étapes. Un silence n'arrête rien.
-- En bas ce qui est entendu, au-dessus ce qui est compris. Les boutons ne bougent pas. Rien ne se corrige au doigt pendant l'écoute : "non, 150 grammes" corrige à la voix.
+- En bas ce qui est entendu, au-dessus ce qui est compris. Les boutons ne bougent pas. Rien ne se corrige au doigt pendant l'écoute : "non, 150 grammes" ou "corriger la dernière étape" corrigent à la voix.
 - Le téléphone perd parfois une phrase sans le dire : `heard.ts` compare le son et les mots, et une ligne vide garde la place.
 - Ensuite, la même relecture qu'une photo, avec un crayon discret sur chaque ligne. Aucune promesse que les lignes sans signe sont justes.
 - La voix n'est jamais enregistrée, et ne se réécoute pas : personne n'aime s'entendre.
