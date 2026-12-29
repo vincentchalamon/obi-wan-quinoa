@@ -56,6 +56,7 @@ Aucun résultat :
 - Les produits sont gardés 4 h, sans les photos.
 - "Voir les recettes" ouvre la liste, celles qui utilisent le plus de produits d'abord. Les produits y sont une puce, pas un filtre : "Effacer" les garde. Aucune recette : la recherche sur Internet, avec trois produits.
 - Ailleurs que sur Android, ou sur un téléphone de moins de 6 Go : ni lien, ni page (404).
+- Les modèles téléchargés ne se suppriment pas depuis l'application : c'est l'affaire des réglages d'Android.
 
 Fenêtre web, dans l'APK :
 
