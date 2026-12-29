@@ -1,9 +1,11 @@
 import { normalize } from '../api/recipes'
 import { type Answers, readContents } from '../recipe/allergens'
+import type { Dictionary } from './dictionary'
 import type { Draft } from './draft'
 import { type Heard, locate } from './heard'
 import { parseIngredient, writeIngredient } from './ingredient'
 import { splitLine } from './line'
+import { fixMisheard } from './misheard'
 import { splitSteps } from './steps'
 import { guessType } from './type'
 
@@ -16,7 +18,7 @@ export type Word = { text: string; at: number }
 const PAUSE = 850
 
 const REGULAR =
-  'abaisser ajouter allumer aplatir arroser assaisonner badigeonner baisser beurrer brasser chauffer chemiser ciseler concasser conserver couler couper creuser décorer déglacer délayer démouler dénoyauter déposer dessaler disposer dorer doser dresser écaler écraser écumer effiler égoutter égrener émietter émincer enfariner enfourner enlever enrober enrouler épépiner éplucher éponger équeuter essorer essuyer étaler évider façonner fariner ficeler filtrer flamber foncer former fouetter fourrer frotter gratter griller hacher huiler imbiber incorporer infuser intégrer jeter laisser laver lever lisser malaxer mariner masser mélanger mijoter mixer monter mouiller mouler napper nettoyer parer parfumer parsemer passer peler peser piler piquer placer plier plonger pocher poêler poivrer poser poudrer préchauffer prélever préparer presser quadriller rajouter râper rassembler détacher détailler brouiller sabler emballer pousser dégorger écosser étuver recommencer rectifier réfrigérer relever remplacer remuer renverser replier repasser répéter reposer réserver retirer retourner rincer rouler saler saupoudrer sécher séparer serrer simmer sucrer superposer surveiller tailler tamiser tapisser tartiner toaster torréfier tourner tremper trancher travailler vérifier verser vider zester créer continuer arrêter commencer finir terminer garder utiliser goûter compter napper'
+  'abaisser ajouter allumer aplatir arroser assaisonner badigeonner baisser beurrer brasser chauffer chemiser ciseler concasser conserver couler couper creuser décorer déglacer délayer démouler dénoyauter déposer dessaler disposer dorer doser dresser écaler écraser écumer effiler égoutter égrener émietter émincer enfariner enfourner enlever enrober enrouler épépiner éplucher éponger équeuter essorer essuyer étaler évider façonner fariner ficeler filtrer flamber foncer former fouetter fourrer frotter gratter griller hacher huiler imbiber incorporer infuser intégrer jeter laisser laver lever lisser malaxer mariner masser mélanger mijoter mixer monter mouiller mouler napper nettoyer parer parfumer parsemer passer peler peser piler piquer placer plier plonger pocher poêler poivrer poser poudrer préchauffer prélever préparer presser quadriller rajouter râper rassembler détacher détailler brouiller sabler emballer pousser dégorger écosser étuver recommencer rectifier réfrigérer relever remplacer remuer renverser replier repasser répéter reposer réserver retirer retourner rincer rouler saler saupoudrer sécher séparer serrer simmer sucrer superposer surveiller tailler tamiser tapisser tartiner toaster torréfier tourner tremper trancher travailler vérifier verser vider zester créer continuer arrêter commencer finir terminer garder utiliser goûter compter casser rissoler diluer lier caraméliser'
 /** Formes au présent, au participe et à l'impératif. */
 const IRREGULAR: Record<string, string> = {
   faire: 'fais fait faites faisons',
@@ -137,7 +139,7 @@ const VAGUE =
 
 /** Ce qui suit la quantité, jusqu'à la fin du produit. */
 const STOP =
-  /[,¶]| (?:dans|avec|puis|ensuite|après|pour|sur|jusqu'\S*|quand|qui|que|qu'\S*|pendant|à la fin|au moment|dessus|par-dessus|par dessus|par|pas|sinon|et|ou|aussi|seulement|encore|dedans|déjà|du|de la|de l'\S+|bien|en(?! (?:poudre|grains?|dés|cubes|conserve|boîte|branches?|feuilles?|morceaux))|au four|du sel|du poivre|sel|poivre|(?:muscade|cumin|paprika|cannelle|thym|laurier)|que|moi|mais|sans l'\S*|sans les?|environ|je|j'\S*|tu|on|nous|vous|il|c'est|ça|donc|alors|voilà|hop|à feu|à température|si)(?= |$|,)/i
+  /[,¶]| (?:dans|avec|puis|ensuite|après|pour|sur|jusqu'\S*|quand|qui|que|qu'\S*|pendant|à la fin|au moment|dessus|par-dessus|par dessus|par|pas|sinon|et|ou|aussi|seulement|encore|dedans|déjà|du|de la|de l'\S+|bien|en(?! (?:poudre|grains?|dés|cubes|conserve|boîte|branches?|feuilles?|morceaux))|au four|du sel|du poivre|sel|poivre|(?:muscade|cumin|paprika|cannelle|thym|laurier)|que|moi|mais|sans l'\S*|sans les?|environ|plus quelques\S*|de préférence|je|j'\S*|tu|on|nous|vous|il|c'est|ça|donc|alors|voilà|hop|à feu|à température|si)(?= |$|,)/i
 
 type Found = { start: number; end: number; line: string; name: string }
 
@@ -213,6 +215,9 @@ function findIngredients(text: string, answers?: Answers, isList = false): Found
 
 const tidyWords = (text: string) => text.replace(/¶/g, ' ').replace(/ +/g, ' ').replace(/ ,/g, ',').trim()
 
+/** À la place d'une étape retirée. */
+const UNDO = 'étape-retirée'
+
 /** "deux" s'entend "de", "la moitié d'un" est un demi. */
 function repair(text: string): string {
   return (
@@ -220,6 +225,32 @@ function repair(text: string): string {
       .replace(
         /\bune (quinzaine|vingtaine|trentaine|quarantaine|cinquantaine) (?=d['e])(?!de minutes)/gi,
         (_, word: string) => `${TENS[word.toLowerCase()]} `,
+      )
+      // "Corriger la précédente étape", dit pour la refaire.
+      .replace(
+        /(^|[ ,¶])(?:corrig|effac|supprim|annul|refai|rempla|repren)\p{L}+ (?:¶ )?(?:l'étape précédente|(?:la |cette )?(?:précédente |dernière )étape(?: précédente)?)(?=[ ,¶]|$)/giu,
+        `$1¶ ${UNDO} ¶`,
+      )
+      .replace(/^pas (?:de |d'|(?=à la |au[x ]))/i, 'pâtes ')
+      .replace(/(^|[ ,¶])p[âa]t[ée]s? (?:é)?goût(?:ée?s?|er|ez)(?!\p{L})/giu, '$1pâtes égouttées')
+      .replace(/(^|[ ,¶])délégu(?:er|ez|é)(?!\p{L})/giu, '$1délayer')
+      .replace(/(^|[ ,¶])en (?:¶ )?former (?=(?:pendant |à |au |pour )?(?:\d|une |four))/giu, '$1enfourner ')
+      .replace(/(^|[ ,¶])les (?:¶ )?sept (?:¶ )?(?=\p{L}+(?:er|ir|re)(?!\p{L}))/giu, '$1les laisser ')
+      .replace(/(^|[ ,¶])c'est (?=(?:la|le) \p{L}+ est )/giu, '$1¶ si ')
+      .replace(/(^|[ ,¶])(vers|ajout)ée?s? (?=(?:de l'|de la |du |les? |la ))/giu, '$1$2er ')
+      .replace(/(parmesan|gruyère|comté|emmental|fromage) râpée(?!\p{L})/giu, '$1 râpé')
+      // "les laisser ¶ rissolé ¶ quelques minutes"
+      .replace(/(^|[ ,¶])(laisse[rz]?) ¶ (\p{L}+)(?: ¶)?(?= )/giu, (all, start, verb, next) =>
+        FORMS.has(next.toLowerCase()) ? `${start}${verb} ${next}` : all,
+      )
+      .replace(/(?:¶ )?bien ¶ (?=(?:remu|mélang|fouett|égoutt|lav|rinc)(?:er|ez)(?!\p{L}))/giu, '¶ bien ')
+      // "Peler ¶ et émincer"
+      .replace(
+        /(^|¶ )(\p{L}+(?:é|er|ez)) (?:¶ )?et (?=(\p{L}+) (?:les?|la|l'))/giu,
+        (all, start, first, second) => {
+          const [one, two] = [FORMS.get(first.toLowerCase()), FORMS.get(second.toLowerCase())]
+          return one && two ? `${start}${one.verb} et ` : all
+        },
       )
       .replace(/^page (?:¶ )?(?:suivante|\d+) (?:¶ )?/i, '')
       // "¶ une ¶ quinzaine", "¶ 250 ¶ g" : le service vocal détache le premier mot d'une phrase.
@@ -292,8 +323,11 @@ function repair(text: string): string {
       .replace(/(^|[ ,¶])([2-9])e(?=[ ,¶]|$)/g, '$1$2 œufs')
       // "deux œufs, un yaourt" s'entend "deux un yaourt".
       .replace(/(^|¶ )(deux|trois|quatre|[2-8]) (?:¶ )?(?=une? \p{L})/giu, '$1$2 œufs ¶ ')
+      // "2 jaunes d'œufs" s'entend "de jaune d'œuf".
+      .replace(/(¶ )de jaunes? d'(?:œ|oe)ufs?/giu, "$12 jaunes d'œufs")
       // "sel, poivre" s'entend "celle poivre" ou "c'est les poivres".
-      .replace(/(^|[ ,¶])(?:celles?|selle|c'est)(?: les?| et)? poivres?(?!\p{L})/giu, '$1sel ¶ poivre')
+      .replace(/(^|[ ,¶])(?:celles?|selle|c'est)(?: les?| et| ¶)? poivres?(?!\p{L})/giu, '$1sel ¶ poivre')
+      .replace(/(^|[ ,¶])poivre (?=huile|beurre|farine|sucre)/giu, '$1poivre ¶ ')
       .replace(
         /\bboîtes? (?=de (?:basilic|persil|coriandre|menthe|ciboulette|radis|cresson|asperges))/gi,
         'botte ',
@@ -461,7 +495,13 @@ const CORRECTION =
 type Section = 'START' | 'INGREDIENTS' | 'STEPS'
 
 /** `gaps` : les passages perdus, à réécouter à leur place. */
-export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = []): Draft {
+export function readDictation(
+  heard: Word[],
+  answers?: Answers,
+  gaps: Heard[] = [],
+  isWord?: Dictionary,
+): Draft {
+  const words = isWord ? fixMisheard(heard, isWord) : heard
   const marks = findPauses(words)
   const flat = repair(
     marks
@@ -575,6 +615,11 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
         if (/^pour (?:la|le|les) \p{L}+$/iu.test(line) && isStart) continue
         if (!/\p{L}{2}/u.test(line) || /^(?:et|de|du|des|la|le|les|pour|avec)$/i.test(line)) continue
         const last = ingredients.length - 1
+        const choice = /(?:^| )((?:de préférence|plus quelques) .+)$/i.exec(tidyWords(part))?.[1]
+        if (choice && last >= 0) {
+          ingredients[last] = `${ingredients[last]}, ${choice}`
+          continue
+        }
         // "pour la cuisson", "en poudre" : une précision de l'ingrédient d'avant.
         if (
           /^(?:pour|en|au|à|bien|environ|la petite|le grand|non|plus|ou|au choix)(?: |$)/i.test(line) ||
@@ -597,9 +642,13 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
     let step = chunk
     for (const { start, end, line } of findIngredients(chunk, answers).reverse()) {
       const count = parseIngredient(line).quantity
+      // "une louche d'eau de cuisson", "une louche de bouillon" déjà dans la liste : reste écrit ainsi.
+      const [, product = ''] =
+        /^(?:une?|1) (?:petite |grosse )?(?:louche|cuillère|filet|verre) (?:de |d')(.+)/i.exec(line) ?? []
+      if (/^eau (?:de |des )/i.test(product) || (product && names.has(simplifyName(product)))) continue
       const name = keep(line, true)
       const many =
-        /[sx]$/.test(name.split(' ')[0] ?? '') || ((count?.value ?? 0) >= 2 && count?.unit === 'PIECE')
+        /^(?!noix de )\S*[sx](?: |$)/i.test(name) || ((count?.value ?? 0) >= 2 && count?.unit === 'PIECE')
       const article =
         /^[aeiouœéèêh]/i.test(name) && !many ? "l'" : many ? 'les ' : isFeminine(name) ? 'la ' : 'le '
       step = `${step.slice(0, start)}${article}${name}${step.slice(end)}`
@@ -609,6 +658,11 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
     step = tidyWords(toInfinitive(tidyWords(step)))
       .replace(/^(?=au (?:four|frigo|réfrigérateur|congélateur|micro-ondes))/i, 'mettre ')
       .replace(/,? (?=(?:Elles?|Ils?|C'est|Ça) )/g, /^(?:quand|dès|si) [^,]*$/i.test(step) ? ', ' : '. ')
+      // "10 minutes la tarte doit être dorée"
+      .replace(/(\p{L}{3,}|°C),? (?=(?:les? |la |l')\p{L}+ doi(?:ven)?t )/giu, (all, word: string) =>
+        /^(?:que|qui|quand|car|dont|mais|puis|donc|comme|lorsque|toute?s?)$/i.test(word) ? all : `${word}. `,
+      )
+      .replace(/\. l(?=(?:es?|a|') ?\p{L})/gu, '. L')
       // "les pommes de terre l'oignon et l'ail"
       .replace(/ (\p{L}{4,}) (?=l'\p{L}+ et )/giu, (all, word: string) =>
         FORMS.has(word.toLowerCase()) ||
@@ -665,6 +719,10 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
   }
 
   for (const { chunk, isStep, joins } of cut(text)) {
+    if (chunk === UNDO) {
+      steps.pop()
+      continue
+    }
     if (/^(?:(?:la )?liste (?:des )?)?(?:les )?(?:ingrédients?|quantités?)$/i.test(chunk)) {
       section = 'INGREDIENTS'
       continue
@@ -772,7 +830,7 @@ function readTitle(chunk: string): string {
 }
 
 const isFeminine = (name: string) =>
-  /^(?:(?:petite|grosse|grande|bonne|belle) |farine|cr[eè]me|levure|cassonade|vanille|cannelle|muscade|moutarde|chapelure|coriandre|menthe|ciboulette|cardamome|tomate|courgette|carotte|aubergine|échalote|pomme|poire|banane|mangue|feta|ricotta|mozzarella|semoule|polenta|fécule|maïzena|pâte|purée|sauce|poudre|bûche|gousse|botte|boîte|pincée|noix|noisette|poignée|cuillère|tranche|feuille|branche|patate|courge|betterave|orange|fleur|eau|huile)(?!\p{L})/iu.test(
+  /^(?:(?:petite|grosse|grande|bonne|belle) |farine|cr[eè]me|levure|cassonade|vanille|cannelle|muscade|moutarde|chapelure|coriandre|menthe|ciboulette|cardamome|tomate|courgette|carotte|aubergine|échalote|pomme|poire|banane|mangue|feta|ricotta|mozzarella|semoule|polenta|fécule|maïzena|pâte|purée|sauce|poudre|bûche|gousse|botte|boîte|pincée|noix|noisette|poignée|cuillère|louche|dose|tranche|feuille|branche|patate|courge|betterave|orange|fleur|eau|huile)(?!\p{L})/iu.test(
     name,
   )
 
@@ -803,6 +861,13 @@ function findVerb(words: string[], index: number): { verb: string; length: numbe
     /ée?s?$/.test(word) &&
     /^(?:puis|et|bien)$/.test(before) &&
     /^(?:puis|et)$/.test(before === 'bien' ? (words[index - 2] ?? '') : before)
+  )
+    return { verb: form.verb, length: 1 }
+  // "et les fait revenir"
+  if (
+    /^(?:les?|la)$/.test(before) &&
+    /^(?:fai[st]|laisse)$/.test(word) &&
+    /(?:er|ir|re)$/.test(words[index + 1] ?? '')
   )
     return { verb: form.verb, length: 1 }
   if (/^(?:les?|la|l'|des?|du|d'|une?|de|bien|au|aux|en|\d+)$/.test(before)) return undefined
@@ -892,13 +957,19 @@ function cut(text: string): Chunk[] {
       afterPause = true
       continue
     }
-    const verb = findVerb(words, index)
+    // "du persil pour servir" n'est pas une étape.
+    const isPurpose =
+      !hasVerb && current.at(-1) === 'pour' && current.length > 1 && /^(?:servir|décorer|garnir)$/.test(word)
+    const verb = isPurpose ? undefined : findVerb(words, index)
     if (verb) {
       const before = (current.at(-1) ?? '').toLowerCase()
       const linked =
         /^(?:et|ou|est|puis|à|de|pour|sans|en|faire|laisser|bien|ensuite|après|d'abord|avant|les?|la|l'|l'ai|les|y|ne|pas|se|par|moule)$/.test(
           before,
-        ) || /^(?:faire|laisser|commencer|continuer|saler)$/.test(FORMS.get(before)?.verb ?? '')
+        ) ||
+        // "pour légèrement délayer"
+        (/ment$/.test(before) && /^(?:pour|à|de|sans)$/.test((current.at(-2) ?? '').toLowerCase())) ||
+        /^(?:faire|laisser|commencer|continuer|saler)$/.test(FORMS.get(before)?.verb ?? '')
       if (!linked && (hasVerb || !isOpen(current))) close()
       else if (
         linked &&
@@ -936,7 +1007,7 @@ function isOpen(words: string[]): boolean {
   const start = words.slice(0, 3).join(' ').toLowerCase()
   return (
     LEAD.test((words[0] ?? '').toLowerCase()) ||
-    /^(?:pendant ce|une fois|dès que|à la|pour finir|au bout)/.test(start)
+    /^(?:pendant ce|une fois|dès que|à la|pour finir|au bout|si (?:la|le|les) )/.test(`${start} `)
   )
 }
 
@@ -948,7 +1019,7 @@ const tidyMark = (text: string) =>
 
 /** Produits connus, cités dans les étapes et absents de la liste. */
 function findMissing(steps: string[], names: Set<string>, answers?: Answers): string[] {
-  const heads = new Set([...names].flatMap((name) => name.split(' ')))
+  const heads = new Set([...names].flatMap((name) => [name, ...name.split(' ')]))
 
   const missing = new Set<string>()
   for (const step of steps) {

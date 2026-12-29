@@ -13,9 +13,11 @@ import { TimerIcon } from '../recipe/TimerIcon'
 import { settings } from '../settings/settings'
 import { readDictation, type Word } from './dictated'
 import { canDictate, dictate, stopDictation } from './dictation'
+import { type Dictionary, openDictionary } from './dictionary'
 import { type Entry, listEntries } from './entries'
 import { findGaps } from './heard'
 import { parseIngredient } from './ingredient'
+import dictionary from './models/words.bin?url'
 import { importing } from './state'
 import { readStep } from './steps'
 
@@ -42,6 +44,7 @@ export function DictatePage() {
   const [status, setStatus] = useState<'LISTENING' | 'PAUSED' | 'ENDING'>('LISTENING')
   const [failure, setFailure] = useState<keyof typeof FAILURES>()
   const [isDeaf, setDeaf] = useState(false)
+  const [isWord, setIsWord] = useState<Dictionary>()
   const levels = useRef<number[]>([])
   /** Les derniers mots arrivent juste avant la fin : l'affichage peut ne pas encore les avoir. */
   const heard = useRef<Word[]>([])
@@ -53,7 +56,7 @@ export function DictatePage() {
 
   const { answers } = products.use()
   const gaps = findGaps(words, levels.current)
-  const draft = readDictation([...words, ...live], answers, gaps)
+  const draft = readDictation([...words, ...live], answers, gaps, isWord)
   const entries = listEntries(draft, live.at(-1)?.at)
   // Sans les passages perdus.
   const said = (lines: { text: string }[]) => lines.filter(({ text }) => text).length
@@ -62,10 +65,16 @@ export function DictatePage() {
   function finish() {
     const words = heard.current
     const { answers } = products.get()
-    const draft = readDictation(words, answers, findGaps(words, levels.current))
+    const draft = readDictation(words, answers, findGaps(words, levels.current), isWord)
     importing.set({ status: 'READY', draft: { ...draft, isDictated: true } })
     navigate('/import', { replace: true, state, viewTransition: true })
   }
+
+  useEffect(() => {
+    fetch(dictionary)
+      .then((response) => response.arrayBuffer())
+      .then((bits) => setIsWord(() => openDictionary(new Uint8Array(bits))))
+  }, [])
 
   const onEnd = useEffectEvent((failure?: keyof typeof FAILURES) => {
     setLive([])

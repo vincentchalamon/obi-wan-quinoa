@@ -132,7 +132,7 @@ function findClosest(
 }
 
 /** Lettres à ajouter, retirer, changer, ou deux voisines à échanger (distance de Damerau-Levenshtein). */
-function countErrors(from: string, to: string): number {
+export function countErrors(from: string, to: string): number {
   const rows = [Array.from({ length: to.length + 1 }, (_, column) => column)]
   const at = (row: number, column: number) => rows[row]?.[column] ?? Number.POSITIVE_INFINITY
   for (let row = 1; row <= from.length; row++) {

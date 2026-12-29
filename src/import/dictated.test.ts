@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { readDictation } from './dictated'
+import { openDictionary } from './dictionary'
 import { listEntries } from './entries'
 import { findGaps } from './heard'
+import { fixMisheard } from './misheard'
 
 /** Trois mots par seconde. "·" : un silence. */
 function hear(text: string) {
@@ -136,4 +139,70 @@ test('la dernière ligne attend la fin de la phrase', () => {
   const draft = readDictation(hear('Gratin · 500 g de courge · 20 cl de crème'))
   expect(listEntries(draft)).toHaveLength(2)
   expect(listEntries(draft, draft.ingredients[1]?.heard?.to)).toHaveLength(1)
+})
+
+describe('un mot mal entendu', () => {
+  const isWord = openDictionary(readFileSync('src/import/models/words.bin'))
+  const fix = (text: string) =>
+    fixMisheard(hear(text), isWord)
+      .map(({ text }) => text)
+      .join(' ')
+
+  test.each([
+    ['le riz arboriaux', 'le riz arborio'],
+    ['du fromage. Pecolino', 'du fromage. Pecorino'],
+    ['trois chalotes', 'trois échalotes'],
+    ['laisser fiédir.', 'laisser tiédir.'],
+    // Un mot du dictionnaire, un nom propre, un mot trop loin de tous.
+    ['un carton vert', 'un carton vert'],
+    ['la tarte de Manguy', 'la tarte de Manguy'],
+    ['du boulbourphin', 'du boulbourphin'],
+  ])('%s', (heard, expected) => {
+    expect(fix(heard)).toBe(expected)
+  })
+})
+
+describe('trois recettes de plus', () => {
+  const steps = (text: string) => read(`Gratin de courges · 1 kg de courge · ${text}`).steps
+
+  test('une préférence et un supplément sont des précisions', () => {
+    expect(
+      ingredients('300 g de penne de préférence complètes · 80 g de noix plus quelques-unes pour servir'),
+    ).toEqual(['300 g de penne, de préférence complètes', '80 g de noix, plus quelques-unes pour servir'])
+  })
+
+  test("une louche d'un ingrédient déjà dit n'en ajoute pas un autre", () => {
+    const { ingredients, steps } = read(
+      "Soupe de courge · 1 litre de bouillon de légumes · Verser une louche de bouillon · Garder une louche d'eau de cuisson",
+    )
+    expect(ingredients).toEqual(['1 l de bouillon de légumes'])
+    expect(steps).toEqual(['Verser une louche de bouillon.', "Garder une louche d'eau de cuisson."])
+  })
+
+  test("l'huile d'olive de la liste n'est pas proposée une seconde fois", () => {
+    expect(ingredients("20 ml d'huile d'olive · Chauffer l'huile d'olive")).toEqual(["20 ml d'huile d'olive"])
+  })
+
+  test('"corriger la précédente étape" la remplace', () => {
+    expect(
+      steps('Peler la courge · Couper la courge en dés · corriger la précédente étape · Râper la courge'),
+    ).toEqual(['Peler la courge.', 'Râper la courge.'])
+  })
+
+  test.each([
+    ['Pelé · et émincé la courge', ['Peler et émincer la courge.']],
+    ['Diluer le miso dans le lait', ['Diluer le miso dans le lait.']],
+    ['Verser la crème en · former 20 minutes', ['Verser la crème.', 'Enfourner 20 minutes.']],
+    ['Verser les pâtés goûtées dans le plat', ['Verser les pâtes égouttées dans le plat.']],
+    [
+      'Ajouter la courge et la laisser · rissolé · quelques minutes',
+      ['Ajouter la courge et la laisser rissoler quelques minutes.'],
+    ],
+  ])('%s', (heard, expected) => {
+    expect(steps(heard)).toEqual(expected)
+  })
+
+  test('"Pas de" en tête de titre', () => {
+    expect(read('Pas de bolognaise · 400 g de penne').title).toBe('Pâtes bolognaise')
+  })
 })

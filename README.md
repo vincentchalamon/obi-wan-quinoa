@@ -47,7 +47,7 @@ Part des ingrédients ajoutés sans erreur : produit, quantité et précision. L
 - Lien : 12 pages sur 38 n'ont pas pu être lues. L'application le dit, et propose de les imprimer en PDF.
 - Une photo importée est lue comme une photo prise dans l'application. L'écart vient de deux pages difficiles : du texte blanc sur fond noir, et une feuille raturée au stylo.
 - Dictée : des voix de synthèse, entendues par le service vocal d'un seul téléphone. L'application retrouve aussi 82 % des étapes au premier essai.
-- Dictée avec une vraie voix : 18 ingrédients justes sur 19 au premier essai, sur 2 recettes manuscrites. C'est encourageant, mais trop peu pour conclure. Le bruit d'une cuisine n'a pas été essayé.
+- Dictée avec une vraie voix : 37 ingrédients justes sur 44 (84 %) au premier essai, sur 5 recettes manuscrites. Le bruit d'une cuisine n'a pas été essayé.
 - L'écriture à la main n'est pas lue : sur Android, elle se dicte. Dans tous les cas, la recette se relit avant d'être enregistrée.
 
 ## Dans un navigateur
