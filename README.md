@@ -36,17 +36,17 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 
 Un navigateur ne permet pas tout : certaines fonctions n'existent que dans l'application Android.
 
-| Fonction                                    | Application Android                             | Navigateur                                |
-| ------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
-| Recettes, filtres, mode cuisine, courses    | oui                                             | oui                                       |
-| Minuteurs                                   | sonnent même téléphone verrouillé               | sonnent si l'application reste ouverte    |
-| Ajouter une recette : PDF, photo d'un livre | oui, lue sur l'appareil                         | oui, lue sur l'appareil                   |
-| Ajouter une recette : lien, Partager        | oui                                             | non : imprimer la page en PDF             |
-| Ajouter une recette : dictée                | Android 14 ou plus récent, avec le français     | non                                       |
-| Recherche dictée                            | oui, par le service vocal du téléphone          | non : le micro du clavier                 |
-| Recherche sur Internet, si rien n'est trouvé | s'ouvre et s'importe dans l'application        | s'ouvre dans le navigateur                |
-| "Dans mon frigo"                            | 6 Go de mémoire au moins, 76 Mo à télécharger   | non                                       |
-| Sauvegarde et restauration                  | oui                                             | oui                                       |
+| Fonction                                     | Application Android                           | Navigateur                             |
+| -------------------------------------------- | --------------------------------------------- | -------------------------------------- |
+| Recettes, filtres, mode cuisine, courses     | oui                                           | oui                                    |
+| Minuteurs                                    | sonnent même téléphone verrouillé             | sonnent si l'application reste ouverte |
+| Ajouter une recette : PDF, photo d'un livre  | oui, lue sur l'appareil                       | oui, lue sur l'appareil                |
+| Ajouter une recette : lien, Partager         | oui                                           | non : imprimer la page en PDF          |
+| Ajouter une recette : dictée                 | Android 14 ou plus récent, avec le français   | non                                    |
+| Recherche dictée                             | oui, par le service vocal du téléphone        | non : le micro du clavier              |
+| Recherche sur Internet, si rien n'est trouvé | s'ouvre et s'importe dans l'application       | s'ouvre dans le navigateur             |
+| "Dans mon frigo"                             | 6 Go de mémoire au moins, 76 Mo à télécharger | non                                    |
+| Sauvegarde et restauration                   | oui                                           | oui                                    |
 
 Vos photos et la dictée d'une recette ne quittent jamais l'appareil. La recherche dictée non plus si le français y est installé, sinon elle passe par Internet.
 
