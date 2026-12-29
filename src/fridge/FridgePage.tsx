@@ -27,9 +27,9 @@ import {
   removeItem,
 } from './state'
 
-/** Désactivée dans les réglages, la page n'existe pas. */
+/** Sur un appareil qui n'en est pas capable, la page n'existe pas. */
 export function fridgeLoader() {
-  if (!settings.get().fridge) throw data(null, { status: 404 })
+  if (!engine.get().isAvailable) throw data(null, { status: 404 })
   prune()
   return null
 }
