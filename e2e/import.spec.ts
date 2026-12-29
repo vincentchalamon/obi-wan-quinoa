@@ -301,12 +301,29 @@ test.describe('correction', () => {
   })
 })
 
+const countDrafts = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const opening = indexedDB.open('quinoa')
+        opening.onsuccess = () => {
+          const counting = opening.result.transaction('draft').objectStore('draft').count()
+          counting.onsuccess = () => {
+            opening.result.close()
+            resolve(counting.result)
+          }
+        }
+      }),
+  )
+
 test("l'abandon ne demande rien, par la croix comme par le retour", async ({ page }) => {
   for (const leave of [() => button(page, "Abandonner l'import").click(), () => page.goBack()]) {
     await importRecipe(page)
     await leave()
     await expect(page).toHaveURL('/')
     await expect(page.getByText('Import à terminer')).toBeHidden()
+    // Effacé juste après l'affichage : recharger plus tôt le retrouverait.
+    await expect.poll(() => countDrafts(page)).toBe(0)
     await page.reload()
     await expect(title(page)).toHaveText('On cuisine quoi ?')
     await expect(page.getByText('Import à terminer')).toBeHidden()
