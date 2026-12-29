@@ -82,6 +82,27 @@ describe('une recette dictée', () => {
     ])
   })
 
+  test('une vraie voix : les petites pauses et les points au hasard ne coupent pas les phrases', () => {
+    expect(
+      read(
+        'Alors · pour la recette pour la recette des galettes de courges, · pour trois personnes · Un · ou deux oignons 400 · grammes de courge un · kilo de tomates de · céleri. · Commencez · par couper ou hacher la courge. Ajoutez · les tomates. Mélangez · vigoureusement dans un plat. · Le · mélange doit être une pâte lisse. · Faire une boule. Après deux minutes retournez les galettes. Elles doivent être grillées. Pendant · ce temps. Cuire le céleri',
+      ),
+    ).toEqual({
+      title: 'Galettes de courges',
+      servings: 3,
+      ingredients: ['1 oignon, ou 2', '400 g de courge', '1 kg de tomates', '2 céleris'],
+      steps: [
+        'Commencer par couper ou hacher la courge.',
+        'Ajouter les tomates.',
+        'Mélanger vigoureusement dans un plat. Le mélange doit être une pâte lisse.',
+        'Faire une boule.',
+        'Après deux minutes retourner les galettes. Elles doivent être grillées.',
+        'Pendant ce temps cuire le céleri.',
+      ],
+    })
+    expect(read('Recette de poivrons farcis · 6 poivrons').title).toBe('Poivrons farcis')
+  })
+
   test.each([
     ['portion · 4.', 4],
     ['Nous serons 10', 10],

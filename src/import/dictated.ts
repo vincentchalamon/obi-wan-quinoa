@@ -16,7 +16,7 @@ export type Word = { text: string; at: number }
 const PAUSE = 850
 
 const REGULAR =
-  'abaisser ajouter allumer aplatir arroser assaisonner badigeonner baisser beurrer brasser chauffer chemiser ciseler concasser conserver couler couper creuser décorer déglacer délayer démouler dénoyauter déposer dessaler disposer dorer doser dresser écaler écraser écumer effiler égoutter égrener émietter émincer enfariner enfourner enlever enrober enrouler épépiner éplucher éponger équeuter essorer essuyer étaler évider façonner fariner ficeler filtrer flamber foncer former fouetter fourrer frotter gratter griller hacher huiler imbiber incorporer infuser intégrer jeter laisser laver lever lisser malaxer mariner masser mélanger mijoter mixer monter mouiller mouler napper nettoyer parer parfumer parsemer passer peler peser piler piquer placer plier plonger pocher poêler poivrer poser poudrer préchauffer prélever préparer presser quadriller rajouter râper rassembler détacher détailler brouiller sabler emballer pousser dégorger écosser étuver recommencer rectifier réfrigérer relever remplacer remuer renverser replier repasser répéter reposer réserver retirer retourner rincer rouler saler saupoudrer sécher séparer serrer simmer sucrer superposer surveiller tailler tamiser tapisser tartiner toaster torréfier tourner tremper trancher travailler vérifier verser vider zester continuer arrêter commencer finir terminer garder utiliser goûter compter napper'
+  'abaisser ajouter allumer aplatir arroser assaisonner badigeonner baisser beurrer brasser chauffer chemiser ciseler concasser conserver couler couper creuser décorer déglacer délayer démouler dénoyauter déposer dessaler disposer dorer doser dresser écaler écraser écumer effiler égoutter égrener émietter émincer enfariner enfourner enlever enrober enrouler épépiner éplucher éponger équeuter essorer essuyer étaler évider façonner fariner ficeler filtrer flamber foncer former fouetter fourrer frotter gratter griller hacher huiler imbiber incorporer infuser intégrer jeter laisser laver lever lisser malaxer mariner masser mélanger mijoter mixer monter mouiller mouler napper nettoyer parer parfumer parsemer passer peler peser piler piquer placer plier plonger pocher poêler poivrer poser poudrer préchauffer prélever préparer presser quadriller rajouter râper rassembler détacher détailler brouiller sabler emballer pousser dégorger écosser étuver recommencer rectifier réfrigérer relever remplacer remuer renverser replier repasser répéter reposer réserver retirer retourner rincer rouler saler saupoudrer sécher séparer serrer simmer sucrer superposer surveiller tailler tamiser tapisser tartiner toaster torréfier tourner tremper trancher travailler vérifier verser vider zester créer continuer arrêter commencer finir terminer garder utiliser goûter compter napper'
 /** Formes au présent, au participe et à l'impératif. */
 const IRREGULAR: Record<string, string> = {
   faire: 'fais fait faites faisons',
@@ -90,9 +90,14 @@ type Mark = { text: string; at: number; pause: boolean; comma: boolean }
 
 /** Le silence se partage avant et après le premier mot de la phrase suivante. */
 function findPauses(words: Word[]): Mark[] {
-  const marks = words.map(
-    ({ text, at }): Mark => ({ text: bare(text), at, pause: false, comma: /[,;:]$/.test(text) }),
-  )
+  const marks = words.map(({ text, at }, index): Mark => {
+    const isSentence = /[.?!]$/.test(words[index - 1]?.text ?? '')
+    // La majuscule ne reste que devant une vraie phrase : le point est souvent posé au hasard.
+    const isKept = !isSentence || /^(?:Elles?|Ils?|C['’]est|Ça)$/.test(text)
+    const own = isKept ? bare(text) : bare(text).toLowerCase()
+    const pause = isSentence && /^(?:Après|Pendant|Ensuite|Puis|Enfin|Dès|Quand)$/.test(text)
+    return { text: own, at, pause, comma: /[,;:]$/.test(text) }
+  })
   if (marks[0]) marks[0].pause = true
   marks.forEach((mark, index) => {
     const previous = marks[index - 1]
@@ -151,7 +156,11 @@ function findIngredients(text: string, answers?: Answers, isList = false): Found
     const start = match.index + before.length
     if (start < (found.at(-1)?.end ?? 0)) continue
     const past = text.slice(0, start).trimEnd()
-    if (/(?:^|[ ,¶'])(?:en|à|a|entre|thermostat|étape|toutes les|d'|ou|chaque|de|jusqu'à|comme)$/i.test(past))
+    if (
+      /(?:^|[ ,¶'])(?:être|obtenir|devenir|former|en|à|a|entre|thermostat|étape|toutes les|d'|ou|chaque|de|jusqu'à|comme)$/i.test(
+        past,
+      )
+    )
       continue
     const rest = text.slice(match.index + all.length)
     if (TIME.test(rest) || TOOLS.test(rest)) continue
@@ -250,11 +259,23 @@ function repair(text: string): string {
         /(^|[^\p{L}])(?:de|d'eux) (?=(?:gousses|cuillères|œufs|oeufs|oignons|pots|sachets|tranches|verres|pincées|branches|brins|feuilles|boîtes)[ ,])/giu,
         '$12 ',
       )
+      // "un kilo de tomates, deux ¶ céleris"
+      .replace(
+        new RegExp(
+          `(${UNIT} (?:de |d')\\p{L}+),? (?:¶ (?:de|d'eux)|(?:de|d'eux) ¶) (?=(?:céleris?|carottes|courgettes|oignons|tomates|poivrons|pommes|citrons|poireaux|échalotes|navets|aubergines|concombres|bananes|poires|œufs|oeufs)(?!\\p{L}))`,
+          'giu',
+        ),
+        '$1 ¶ 2 ',
+      )
+      .replace(/(^|[ ,¶])(?:¶ )?pendant (?:¶ )?ce (?:¶ )?temps(?: ¶)?(?=[ ,]|$)/gi, '$1¶ pendant ce temps')
+      .replace(/ 2 céleri(?!\p{L})/giu, ' 2 céleris')
+      // "un ou deux oignons" : la première valeur compte, l'autre reste écrite.
+      .replace(/(^|¶ )une? (?:¶ )?ou (?:deux|2) (\p{L}{3,}?)s(?= ?(?:[,¶\d]|$))/giu, '$11 $2, ou 2 ¶ ')
       // "de oignons" : on dirait "d'oignons". "3 carottes de courgettes"
       .replace(
         /(^|[ ¶])de (?=(?:[aeiouœéè]\p{L}+[sx]|courgettes|carottes|poireaux|tomates|poivrons|pommes|poires|bananes|citrons|navets|cuillère)(?!\p{L}))/giu,
         (all, start: string, offset: number, whole: string) =>
-          /(?:kg|g|grammes|kilos?|litres?|boîtes?|jus|zestes?|rondelles|morceaux|dés|purée|tranches|cuillères?|soupe|café|moitié|quarts?|peu|reste|plus|\bou|sauce|soupe|pâte|gratin|tarte|velouté|mélange|cubes?|botte|kilo|coulis|feuilles?|huile|lait|noix|fleurs?|livre|poudre|pot|bocal|filets?|concentré|râpé|cuite?s?)$/i.test(
+          /(?:kg|g|grammes|kilos?|litres?|boîtes?|jus|zestes?|rondelles|morceaux|dés|purée|tranches|cuillères?|soupe|café|moitié|quarts?|peu|reste|plus|\bou|sauce|soupe|pâte|gratin|tarte|velouté|mélange|cubes?|botte|kilo|coulis|feuilles?|huile|lait|noix|fleurs?|livre|poudre|pot|bocal|filets?|concentré|râpé|cuite?s?|recette|garni[rst]?|garnissez|farci[rst]?|farcissez|parsem\S+|couvr\S+|recouvr\S+|napp\S+|rempli\S*)$/i.test(
             whole.slice(0, offset).trimEnd(),
           )
             ? all
@@ -585,15 +606,25 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
     }
     if (/^(?:\d+|une?|deux|trois|quatre|cinq)[ -].*(?:minutes?|heures?).* au (?:four|frigo)/i.test(step))
       joins = false
-    step = tidyWords(toInfinitive(tidyWords(step))).replace(
-      /^(?=au (?:four|frigo|réfrigérateur|congélateur|micro-ondes))/i,
-      'mettre ',
-    )
+    step = tidyWords(toInfinitive(tidyWords(step)))
+      .replace(/^(?=au (?:four|frigo|réfrigérateur|congélateur|micro-ondes))/i, 'mettre ')
+      .replace(/,? (?=(?:Elles?|Ils?|C'est|Ça) )/g, /^(?:quand|dès|si) [^,]*$/i.test(step) ? ', ' : '. ')
+      // "les pommes de terre l'oignon et l'ail"
+      .replace(/ (\p{L}{4,}) (?=l'\p{L}+ et )/giu, (all, word: string) =>
+        FORMS.has(word.toLowerCase()) ||
+        /^(?:dans|avec|sans|pour|sous|puis|vers|entre|contre|selon)$/i.test(word)
+          ? all
+          : ` ${word}, `,
+      )
     if (step.startsWith('mettre au')) joins = false
     if (!/\p{L}{2}/u.test(step)) return
     const last = steps.at(-1)
-    if (joins && last && last.length < 160)
-      steps[steps.length - 1] = `${last.replace(/\.$/, '')}, ${step.charAt(0).toLowerCase()}${step.slice(1)}`
+    // "Le mélange doit être lisse"
+    if (joins && last && /^(?:les? |la |l'|elles? |ils? )[^,]*? (?:doi(?:ven)?t|est|sont) /i.test(step))
+      steps[steps.length - 1] = `${last.replace(/\.$/, '')}. ${step.charAt(0).toUpperCase()}${step.slice(1)}`
+    else if (joins && last && last.length < 160)
+      steps[steps.length - 1] =
+        `${last.replace(/\.$/, '')}${/^(?:et|ou) /i.test(step) ? '' : ','} ${step.charAt(0).toLowerCase()}${step.slice(1)}`
     else steps.push(step)
   }
 
@@ -733,7 +764,7 @@ const startsWithQuantity = (text: string) =>
 
 function readTitle(chunk: string): string {
   const title = tidyWords(chunk).replace(
-    /^(?:je vais (?:vous|te) (?:donner|dicter|faire) |voici |c'est |on va faire |aujourd'hui )?(?:(?:la|ma|une) )?(?:recette )?(?:(?:du|des|de la|de l'|de|d') ?)?(?:mon |ma |mes |les? |la |une? )?/i,
+    /^(?:alors )?(?:je vais (?:vous|te) (?:donner|dicter|faire) |voici |c'est |on va faire |aujourd'hui )?(?:pour (?=(?:la|ma|une) recette))?(?:(?:la|ma|une) )?(?:recette (?:pour (?:la|ma|une) recette )*)?(?:(?:du|des|de la|de l'|de|d') ?)?(?:mon |ma |mes |les? |la |une? )?/i,
     '',
   )
   const [short = ''] = title.split(/,? (?:c'est|alors|donc) /i)
@@ -832,11 +863,14 @@ function cut(text: string): Chunk[] {
       // Une phrase en suspens continue après le silence.
       const last = (current.at(-1) ?? '').toLowerCase()
       const isAmountOver = /^\d+$/.test(last) && new RegExp(`^${NUMBER}$`, 'i').test(words[index + 1] ?? '')
+      // "Ajoutez ¶ les œufs" : le service vocal détache le premier mot d'une phrase.
+      const isVerbAlone = hasVerb && current.length === 1 && !LEAD.test(words[index + 1] ?? '')
       if (
         isAmountOver ||
-        (!/^(?:de|du|des|d'|la|les?|et|à|au|dans|avec|pour|\d+|une?|puis|ensuite|quand|g|grammes|centilitres|cl)$/.test(
-          last,
-        ) &&
+        (!isVerbAlone &&
+          !/^(?:de|du|des|d'|la|les?|et|à|au|dans|avec|pour|\d+|une?|puis|ensuite|quand|g|grammes|centilitres|cl)$/.test(
+            last,
+          ) &&
           !(isOpen(current) && !hasVerb))
       )
         close()
@@ -862,10 +896,10 @@ function cut(text: string): Chunk[] {
     if (verb) {
       const before = (current.at(-1) ?? '').toLowerCase()
       const linked =
-        /^(?:et|est|puis|à|de|pour|sans|en|faire|laisser|bien|ensuite|après|d'abord|avant|les?|la|l'|l'ai|les|y|ne|pas|se|par|moule)$/.test(
+        /^(?:et|ou|est|puis|à|de|pour|sans|en|faire|laisser|bien|ensuite|après|d'abord|avant|les?|la|l'|l'ai|les|y|ne|pas|se|par|moule)$/.test(
           before,
-        ) || /^(?:faire|laisser|commencer|continuer)$/.test(FORMS.get(before)?.verb ?? '')
-      if (!linked && !isOpen(current)) close()
+        ) || /^(?:faire|laisser|commencer|continuer|saler)$/.test(FORMS.get(before)?.verb ?? '')
+      if (!linked && (hasVerb || !isOpen(current))) close()
       else if (
         linked &&
         !hasVerb &&
