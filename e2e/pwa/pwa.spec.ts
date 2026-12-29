@@ -184,3 +184,21 @@ for (const { device, userAgent, shown, hidden } of [
     }
   })
 }
+
+test('la sauvegarde se télécharge, et se relit', async ({ page }) => {
+  await page.goto('recipes/houmous')
+  await button(page, 'Ajouter Houmous aux favoris').click()
+  await page.goto('settings')
+  const downloading = page.waitForEvent('download')
+  await button(page, 'Sauvegarder').click()
+  const download = await downloading
+  expect(download.suggestedFilename()).toMatch(/^obi-wan-quinoa-\d{4}-\d\d-\d\d\.zip$/)
+  await expect(page.getByText(/^Dernière sauvegarde : /)).toBeVisible()
+
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByLabel('Fichier de sauvegarde').setInputFiles(await download.path())
+  await dialog(page).getByRole('button', { name: 'Restaurer' }).click()
+  await page.goto('recipes/houmous')
+  await expect(button(page, 'Retirer Houmous des favoris')).toBeVisible()
+})

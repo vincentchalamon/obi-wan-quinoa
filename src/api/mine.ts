@@ -1,5 +1,6 @@
 import { isPwa } from '../app/pwa'
 import { createValue } from '../app/store'
+import { recordChange } from '../backup/reminder'
 import { readRecipe } from '../recipe/allergens'
 import { products } from '../recipe/products'
 import { mine } from './recipes'
@@ -19,7 +20,10 @@ export type MyRecipe = Pick<
   'id' | 'title' | 'type' | 'servings' | 'calories' | 'duration' | 'ingredients' | 'steps'
 > & { source?: string; photo?: Blob }
 
-type Stored = MyRecipe & { format: number; addedAt: number }
+/** Telle qu'une sauvegarde la garde. */
+export type SavedRecipe = MyRecipe & { addedAt: number }
+
+type Stored = SavedRecipe & { format: number }
 
 let stored: Stored[] = []
 const images = new Map<Blob, string>()
@@ -49,6 +53,7 @@ export async function removeMine(id: string) {
   await run('recipes', 'readwrite', (store) => store.delete(id))
   stored = stored.filter((recipe) => recipe.id !== id)
   publish()
+  recordChange()
 }
 
 /** Échoue si le stockage est plein. */
@@ -58,7 +63,24 @@ export async function saveMine(recipe: MyRecipe) {
   await run('recipes', 'readwrite', (store) => store.put(saved))
   stored = old ? stored.map((other) => (other === old ? saved : other)) : [saved, ...stored]
   publish()
-  // Sans cet accord, un navigateur peut effacer les données d'un site peu visité.
+  recordChange()
+  persist()
+}
+
+export const listMine = (): SavedRecipe[] => stored.map(({ format, ...recipe }) => recipe)
+
+/** Celles d'une sauvegarde : toutes, ou aucune si le stockage est plein. */
+export async function addMine(recipes: SavedRecipe[]) {
+  if (recipes.length === 0) return
+  const added = recipes.map((recipe) => ({ ...recipe, format: FORMAT }))
+  await run('recipes', 'readwrite', (store) => added.map((recipe) => store.put(recipe)).at(-1) as IDBRequest)
+  stored = [...added, ...stored].sort((a, b) => b.addedAt - a.addedAt)
+  publish()
+  persist()
+}
+
+/** Sans cet accord, un navigateur peut effacer les données d'un site peu visité. */
+function persist() {
   if (isPwa) navigator.storage?.persist?.().catch(console.error)
 }
 
