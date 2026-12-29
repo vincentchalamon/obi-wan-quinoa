@@ -273,6 +273,7 @@ describe('une phrase négative garde son sens', () => {
     ['Cuire 10 minutes ne pas remuer', ['Cuire 10 minutes.', 'Ne pas remuer.']],
     ['Cuire 10 minutes surtout ne pas remuer', ['Cuire 10 minutes.', 'Surtout ne pas remuer.']],
     ['Tu peles la courge tu ne la coupes pas', ['Peler la courge.', 'Ne pas la couper.']],
+    ['On fait plus bouillir la crème', ['Ne plus faire bouillir la crème.']],
     ['Tu fais pas bouillir la crème', ['Ne pas faire bouillir la crème.']],
     ['Ne la faites pas bouillir', ['Ne pas la faire bouillir.']],
     ["N'ajoutez jamais la crème avant la fin", ['Ne jamais ajouter la crème avant la fin.']],
@@ -291,6 +292,8 @@ describe('une correction', () => {
     ],
     ['200 g de farine · 100 g de beurre · non 2 œufs', ['200 g de farine', '100 g de beurre', '2 œufs']],
     ['1 kg de courge · Cuire à 180 · non 200', ['1 kg de courge']],
+    ['1 kg de courge · non 2', ['2 kg de courge']],
+    ['20 cl de crème · non 30', ['300 ml de crème']],
     ['1 c. à soupe de cumin · non une cuillère à café', ['1 c. à café de cumin']],
   ])('%s', (heard, expected) => {
     expect(ingredients(heard)).toEqual(expected)
@@ -373,4 +376,13 @@ describe("rien n'est effacé en silence", () => {
       readIgnored("Gratin de courges · pour 4 personnes · d'abord · 500 g de courge · Éplucher la courge"),
     ).toEqual([])
   })
+})
+
+test('une correction ne fait pas oublier la suite de la phrase', () => {
+  const { ingredients, steps } = read(
+    'Soupe · 1 kg de courge · Peler la courge · Enfin non deux jaunes de un seul on verse la courge dans la soupe',
+  )
+  expect(ingredients).toEqual(['1 kg de courge'])
+  expect(steps.join(' ')).toContain('deux jaunes')
+  expect(steps.at(-1)).toBe('Verser la courge dans la soupe.')
 })

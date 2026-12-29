@@ -60,13 +60,14 @@ Part des ingrédients ajoutés sans erreur : produit, quantité et précision. L
 | PDF                            | 11 documents, 146 ingrédients | non mesuré       | 100 %            | à confirmer    |
 | Photo prise dans l'application | 16 pages, 160 ingrédients     | 88 %             | 98 %             | atteint        |
 | Photo importée                 | 4 pages, 25 ingrédients       | 72 %             | 80 %             | non atteint    |
-| Dictée                         | 40 recettes, 314 ingrédients  | 76 %             | 83 %             | non atteint    |
+| Dictée                         | 50 recettes, 402 ingrédients  | 76 %             | 82 %             | non atteint    |
 
 - Le premier essai dit à quoi s'attendre avec une nouvelle recette. Les erreurs trouvées ont ensuite servi à corriger la lecture : le second chiffre est donc flatteur.
 - Les pages et les PDF sont ceux qui ont servi à développer l'import : leur palier reste à confirmer sur d'autres.
 - Lien : 12 pages sur 38 n'ont pas pu être lues. L'application le dit, et propose de les imprimer en PDF.
 - Une photo importée est lue comme une photo prise dans l'application. L'écart vient de deux pages difficiles : du texte blanc sur fond noir, et une feuille raturée au stylo.
-- Dictée : des voix de synthèse, entendues par le service vocal d'un seul téléphone. L'application retrouve aussi 82 % des étapes au premier essai.
+- Dictée : des voix de synthèse, entendues par le service vocal d'un seul téléphone. L'application retrouve aussi environ 85 % des étapes au premier essai.
+- Dictée : une correction dite aussitôt ("non, 150 grammes") est comprise. Dite plusieurs phrases plus tard ("pour le sucre, c'est 120"), elle reste écrite, à reporter à la main.
 - Dictée avec une vraie voix : 64 ingrédients justes sur 80 (80 %) au premier essai, en 9 dictées de 7 recettes, par une seule personne. Le bruit d'une cuisine n'a pas été essayé.
 - Dictée : un mot absent du dictionnaire est rapproché, au son, d'un mot de cuisine connu ("arboriaux" devient "arborio").
 - L'écriture à la main n'est pas lue : sur Android, elle se dicte. Dans tous les cas, la recette se relit avant d'être enregistrée.

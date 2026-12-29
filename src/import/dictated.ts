@@ -1,4 +1,5 @@
 import { normalize } from '../api/recipes'
+import type { Quantity } from '../api/types'
 import { type Answers, readContents } from '../recipe/allergens'
 import type { Dictionary } from './dictionary'
 import type { Draft } from './draft'
@@ -315,6 +316,8 @@ function repair(text: string): string {
         },
       )
       .replace(new RegExp(`(^|¶ )d'abord,? (?:¶ )?(?=${NUMBER} )`, 'giu'), '$1')
+      .replace(/(^|[ ,¶])enfin,? (?=non |disons )/giu, '$1')
+      .replace(/à partir de là(?!\p{L})/giu, 'ensuite')
       .replace(/^page (?:¶ )?(?:suivante|\d+) (?:¶ )?/i, '')
       // "¶ une ¶ quinzaine", "¶ 250 ¶ g" : le service vocal détache le premier mot d'une phrase.
       .replace(
@@ -379,7 +382,7 @@ function repair(text: string): string {
             : `${start}2 `,
       )
       .replace(
-        /(^|[ ,¶])si (?=(?:œufs|oeufs|tomates|carottes|pommes|gousses|cuillères|tranches|oignons|oranges|feuilles)(?!\p{L}))/giu,
+        /(^|[ ,¶])si (?=(?:(?:gros|belles|petits|petites|grandes) )?(?:œufs|oeufs|tomates|carottes|pommes|gousses|cuillères|tranches|oignons|oranges|feuilles)(?!\p{L}))/giu,
         '$16 ',
       )
       .replace(
@@ -457,6 +460,11 @@ const readNegations = (text: string) =>
       (all, start: string, not: string, offset: number, whole: string) =>
         // "Il ne faut pas retirer l'eau." : une phrase à part.
         /^ Il /.test(all) && whole[offset - 1] !== '¶' ? all : `${start}ne ${not} `,
+    )
+    // "on fait plus bouillir"
+    .replace(
+      /(^|[ ,¶])(?:je|tu|on|vous) (fai[st]|faites|laisse[sz]?) plus (?=\p{L}+(?:er|ir|re)(?!\p{L}))/giu,
+      (_, start: string, verb: string) => `${start}ne plus ${/^f/i.test(verb) ? 'faire' : 'laisser'} `,
     )
     .replace(
       /(^|[ ,¶])((?:je|j'|tu|on|nous|vous) )?(ne |n')?((?:(?:les?|la|y|en|lui|leur) )*(?:l')?)(\p{L}+) (?:surtout )?(pas|jamais|plus|rien)(?=[ ,¶]|$)/giu,
@@ -576,6 +584,17 @@ const ANNOUNCE =
 
 const CORRECTION =
   /(?:^|[^\p{L}])((?:et |euh |ah |oh )?(?:(?:enfin,? )?disons(?: plutôt)?|non pardon plutôt|non plutôt|non|pardon|je me trompe|plutôt|enfin non|non pardon)[ ,¶]+(?:c'est |plutôt |mettez |mets )?)/iu
+
+/** Après une quantité seule : rien d'autre à ranger. */
+const ALONE =
+  /^(?:,? (?:environ|en tout|plutôt|à peu près|exactement|avec|pour|dans|plus|moins|la|le|c'est|ça|seule?s?|aussi|et)(?: .*)?)?$/i
+
+/** "20 cl, non 30" : des centilitres, pas les millilitres de la liste. */
+function scale(value: number, { value: old, unit }: Quantity): number {
+  const scales = unit === 'GRAM' ? [1, 1000] : unit === 'MILLILITER' ? [1, 10, 1000] : [1]
+  const distance = (scale: number) => Math.abs(Math.log((value * scale) / old))
+  return value * scales.reduce((best, scale) => (distance(scale) < distance(best) ? scale : best))
+}
 
 type Section = 'START' | 'INGREDIENTS' | 'STEPS'
 
@@ -855,7 +874,10 @@ export function readDictation(
     if (section === 'STEPS' && !isFresh && !origins.at(-1)?.added.length) return false
     const rest = tidyWords(chunk.slice(chunk.indexOf(found) + found.length))
     // "non, 250 g de farine" : le produit nommé, pas le dernier dit.
-    const [named] = findIngredients(rest, answers, true)
+    // "non, 2", tout seul, ne veut pas dire deux œufs.
+    const [named] = findIngredients(rest, answers, true).filter(({ name }) =>
+      rest.toLowerCase().includes(name.toLowerCase()),
+    )
     const at = named?.start === 0 ? findSame(parseIngredient(named.line).name) : -1
     if (named?.start === 0 && (at >= 0 || isKnown(named.name, answers))) {
       if (at >= 0) ingredients[at] = writeIngredient(parseIngredient(named.line))
@@ -866,14 +888,14 @@ export function readDictation(
     const last = ingredients.at(-1)
     const amount = new RegExp(`^(${NUMBER})(?: (${UNIT}))?(?![\\p{L}])`, 'iu').exec(rest)
     if (!last || !amount || TIME.test(rest.slice(amount[1]?.length).trim())) return false
+    const others = rest.slice(amount[0].length)
     const old = parseIngredient(last)
     const { quantity } = parseIngredient(`${amount[0]} de x`)
-    if (!old.quantity || !quantity) return false
+    if (!old.quantity || !quantity || !ALONE.test(others)) return false
     ingredients[ingredients.length - 1] = writeIngredient({
       ...old,
-      quantity: amount[2] ? quantity : { ...old.quantity, value: quantity.value },
+      quantity: amount[2] ? quantity : { ...old.quantity, value: scale(quantity.value, old.quantity) },
     })
-    const others = rest.slice(amount[0].length)
     for (const { line } of findIngredients(others, answers)) keep(line, false)
     return true
   }
@@ -891,15 +913,7 @@ export function readDictation(
     const { quantity } = parseIngredient(`${amount[1]} de x`)
     if (!quantity || (old.quantity && quantity.unit !== old.quantity.unit)) return false
     // "250 g dénoyautées" : autre chose, mal entendu.
-    const rest = chunk.slice(amount[0].length)
-    if (
-      old.quantity &&
-      rest &&
-      !/^,? (?:environ|en tout|plutôt|à peu près|exactement|avec|pour|dans|plus|moins|la|le)(?: |$)/i.test(
-        rest,
-      )
-    )
-      return false
+    if (old.quantity && !ALONE.test(chunk.slice(amount[0].length))) return false
     ingredients[ingredients.length - 1] = writeIngredient({ ...old, quantity })
     return true
   }
@@ -936,7 +950,10 @@ export function readDictation(
       section = 'STEPS'
       continue
     }
-    if (correct(chunk)) continue
+    if (correct(chunk)) {
+      taken.push({ chunk, isIngredient: false })
+      continue
+    }
     if (redone === UNDO_INGREDIENT && !isStep) {
       taken.push({ chunk, isIngredient: true })
       takeIngredients(chunk)
@@ -1067,6 +1084,11 @@ const isFeminine = (name: string) =>
 function findVerb(words: string[], index: number): { verb: string; length: number } | undefined {
   const before = (words[index - 1] ?? '').toLowerCase()
   const word = (words[index] ?? '').toLowerCase().replace(/,$/, '')
+  // "moi j'en mets"
+  if (/^j'(?:en|y)$/.test(word)) {
+    const form = FORMS.get((words[index + 1] ?? '').toLowerCase())
+    return form && { verb: `${word.slice(2)} ${form.verb}`, length: 2 }
+  }
   const pronoun = /^(?:je|tu|on|nous|vous)$/.test(word) || (word === 'il' && words[index + 1] === 'faut')
   if (pronoun || /^j'/.test(word)) {
     let at = index + (word === 'il' ? 2 : 1)
@@ -1185,7 +1207,7 @@ function cut(text: string, answers?: Answers): Chunk[] {
         (!isVerbAlone &&
           !isSubject &&
           !NEGATION.test(current.join(' ')) &&
-          !/^(?:de|du|des|d'|la|les?|et|à|au|dans|avec|pour|\d+|une?|pendant|puis|ensuite|quand|g|grammes|centilitres|cl)$/.test(
+          !/^(?:de|du|des|d'|la|les?|et|à|au|dans|avec|pour|\d+|une?|pendant|puis|ensuite|quand|je|tu|on|vous|j'en|j'y|g|grammes|centilitres|cl)$/.test(
             last,
           ) &&
           !(isOpen(current) && !hasVerb))
