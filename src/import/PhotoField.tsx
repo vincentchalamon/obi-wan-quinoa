@@ -11,37 +11,45 @@ const CAMERA =
 const GALLERY =
   'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16.5l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'
 
-type Props = { photo?: Blob; type: RecipeType; onChange: (photo: Blob | undefined) => void }
+/** `REDUCING` : la photo choisie n'est pas encore dans le brouillon. */
+export type PhotoStatus = 'READY' | 'REDUCING' | 'FAILED'
+
+type Props = {
+  photo?: Blob
+  type: RecipeType
+  status: PhotoStatus
+  onStatus: (status: PhotoStatus) => void
+  onChange: (photo: Blob | undefined) => void
+}
 
 /** La photo du plat. Sans elle, l'aplat que montrera la recette. */
-export function PhotoField({ photo, type, onChange }: Props) {
+export function PhotoField({ photo, type, status, onStatus, onChange }: Props) {
   const camera = useRef<HTMLInputElement>(null)
   const gallery = useRef<HTMLInputElement>(null)
   const [picked, setPicked] = useState<File>()
-  const [hasFailed, setFailed] = useState(false)
-  const keep = useEffectEvent(onChange)
+  const finish = useEffectEvent((photo: Blob | undefined) => {
+    if (photo) onChange(photo)
+    onStatus(photo ? 'READY' : 'FAILED')
+  })
 
   useEffect(() => {
     if (!picked) return
     let isActive = true
     shrink(picked)
-      .then((photo) => {
-        if (!isActive) return
-        if (photo) keep(photo)
-        else setFailed(true)
-      })
       .catch((error) => {
         console.error(error)
-        if (isActive) setFailed(true)
+        return undefined
       })
+      .then((photo) => isActive && finish(photo))
     return () => {
       isActive = false
     }
   }, [picked])
 
   function pick(event: ChangeEvent<HTMLInputElement>) {
-    setFailed(false)
-    setPicked(event.target.files?.[0])
+    const file = event.target.files?.[0]
+    setPicked(file)
+    onStatus(file ? 'REDUCING' : 'READY')
     // La même photo peut être reprise après avoir été retirée.
     event.target.value = ''
   }
@@ -61,7 +69,7 @@ export function PhotoField({ photo, type, onChange }: Props) {
             path={BIN}
             onClick={() => {
               setPicked(undefined)
-              setFailed(false)
+              onStatus('READY')
               onChange(undefined)
               // Le bouton touché disparaît.
               camera.current?.parentElement?.querySelector('button')?.focus()
@@ -72,7 +80,7 @@ export function PhotoField({ photo, type, onChange }: Props) {
         <input ref={gallery} type="file" accept="image/*" hidden onChange={pick} />
       </div>
       <p role="alert" className="mt-2 font-bold text-danger empty:hidden">
-        {hasFailed && "Cette photo ne s'ouvre pas. Choisissez-en une autre."}
+        {status === 'FAILED' && "Cette photo ne s'ouvre pas. Choisissez-en une autre."}
       </p>
     </fieldset>
   )
