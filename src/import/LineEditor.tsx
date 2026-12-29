@@ -1,4 +1,5 @@
 import { type SubmitEvent, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { IconButton } from '../app/IconButton'
 import { closeSheet, Sheet, SheetButton } from '../app/Sheet'
 import { type Content, readContents } from '../recipe/allergens'
@@ -13,7 +14,7 @@ import { parseIngredient } from './ingredient'
 import { findError, splitLine, suggest } from './line'
 import { ScannedLine } from './ScannedPages'
 import type { Excerpt } from './scan'
-import { readStep, tidy, tidyText } from './steps'
+import { joinSteps, readStep, tidy, tidyText } from './steps'
 
 const FIELD =
   'field-sizing-content w-full resize-none rounded-2xl border-[1.5px] border-control bg-field px-4 py-3 text-lg aria-invalid:border-2 aria-invalid:border-danger'
@@ -159,12 +160,20 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
   )
 }
 
-type StepProps = Props<string> & { excerpt?: Excerpt; heard?: Heard }
+type StepProps = Omit<Props<string>, 'onSave'> & {
+  excerpt?: Excerpt
+  heard?: Heard
+  /** L'étape d'avant, à laquelle celle-ci peut se joindre. */
+  previous?: { number: number; text: string }
+  /** `isJoined` : remplace aussi l'étape d'avant. */
+  onSave: (lines: string[], isJoined: boolean) => void
+}
 
 /** Une étape. Sa durée est relue avec son texte. */
-export function StepEditor({ line, onSave, onClose, scans, excerpt, heard }: StepProps) {
+export function StepEditor({ line, onSave, onClose, scans, excerpt, heard, previous }: StepProps) {
   const field = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState(line ?? '')
+  const [isJoined, setJoined] = useState(false)
   const steps = text
     .split('\n')
     .map(tidy)
@@ -172,17 +181,29 @@ export function StepEditor({ line, onSave, onClose, scans, excerpt, heard }: Ste
 
   useLayoutEffect(() => focusEnd(field.current), [])
 
+  function join(before: string) {
+    const joined = joinSteps(before, text.trim())
+    flushSync(() => {
+      setText(joined)
+      setJoined(true)
+    })
+    // À la jonction : c'est là qu'il reste à corriger.
+    const at = joined.length - text.trim().length
+    field.current?.focus()
+    field.current?.setSelectionRange(at, at)
+  }
+
   return (
     <Sheet
       title="Étape"
       onClose={onClose}
-      actions={(line || heard) && <Delete onDelete={() => onSave([])} />}
+      actions={!isJoined && (line || heard) && <Delete onDelete={() => onSave([], false)} />}
     >
       <form
         onSubmit={(event) => {
           event.preventDefault()
           closeSheet(event)
-          onSave(steps)
+          onSave(steps, isJoined)
         }}
         className="flex flex-col gap-4"
       >
@@ -207,6 +228,15 @@ export function StepEditor({ line, onSave, onClose, scans, excerpt, heard }: Ste
           ))}
           {steps.length === 1 && <p>Un retour à la ligne commence une autre étape.</p>}
         </div>
+        {previous && !isJoined && text.trim() && (
+          <button
+            type="button"
+            onClick={() => join(previous.text)}
+            className="min-h-11 self-start rounded-full bg-tint px-4 font-bold text-accent"
+          >
+            Joindre à l'étape {previous.number}
+          </button>
+        )}
         <SheetButton type="submit">Valider</SheetButton>
       </form>
     </Sheet>

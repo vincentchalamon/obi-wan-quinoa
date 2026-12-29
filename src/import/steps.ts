@@ -82,6 +82,18 @@ export function splitSteps(texts: string[]): string[] {
     })
 }
 
+/** Une étape coupée en deux : la phrase reprend si l'une des deux moitiés ne tient pas seule. */
+export function joinSteps(before: string, after: string): string {
+  const start = before.trim().replace(/\.$/, '')
+  const isCut =
+    /[ '](?:et|ou|à|au|aux|de|du|des|d'|la|les?|l'|une?|avec|dans|sur|pour|par|puis|en|pendant|sans)$/i.test(
+      start,
+    ) || /^(?:doi(?:ven)?t|est|sont|et|ou|à|de|du|des|pendant|jusqu\S*)(?!\p{L})/iu.test(after)
+  return isCut
+    ? `${start} ${after.charAt(0).toLowerCase()}${after.slice(1)}`
+    : `${/[.!?:]$/.test(before.trim()) ? before.trim() : `${start}.`} ${after}`
+}
+
 /** Ponctuation simple, températures en "180 °C", sans numéro d'étape. */
 export function tidy(line: string): string {
   const text = tidyEnd(tidyText(line))

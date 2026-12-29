@@ -260,6 +260,29 @@ test.describe('correction', () => {
     await expect(page.getByText('Cuire 40 min à 200 °C.')).toBeVisible()
   })
 
+  test("une étape coupée en deux se joint à celle d'avant", async ({ page }) => {
+    const steps = page.getByRole('region', { name: 'Préparation' }).getByRole('listitem')
+    await steps.first().getByRole('button').click()
+    await expect(button(page, /Joindre/)).toBeHidden()
+    await field(page, 'Étape').fill('Couper les aubergines et\nles saler.')
+    await button(page, 'Valider').click()
+    const count = await steps.count()
+
+    await steps.nth(1).getByRole('button').click()
+    await button(page, "Joindre à l'étape 1").click()
+    await expect(field(page, 'Étape')).toHaveValue('Couper les aubergines et les saler.')
+    await expect(field(page, 'Étape')).toBeFocused()
+    // Fermer ne change rien.
+    await button(page, 'Fermer').click()
+    await expect(steps).toHaveCount(count)
+
+    await steps.nth(1).getByRole('button').click()
+    await button(page, "Joindre à l'étape 1").click()
+    await button(page, 'Valider').click()
+    await expect(steps).toHaveCount(count - 1)
+    await expect(steps.first()).toContainText('Couper les aubergines et les saler.')
+  })
+
   test('sans titre ou sans étape, "Enregistrer" mène à ce qui manque', async ({ page }) => {
     await page.getByLabel('Titre').fill('')
     await button(page, 'Enregistrer').click()
@@ -472,6 +495,14 @@ async function visit(page: Page, check: (screen: string) => Promise<void>) {
   await button(page, 'Fermer').click()
   await button(page, 'Ajouter une étape').click()
   await check('étape')
+  await button(page, 'Fermer').click()
+  await page
+    .getByRole('region', { name: 'Préparation' })
+    .getByRole('listitem')
+    .nth(1)
+    .getByRole('button')
+    .click()
+  await check('étape à joindre')
   await button(page, 'Fermer').click()
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()

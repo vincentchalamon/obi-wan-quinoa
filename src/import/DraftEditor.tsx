@@ -47,6 +47,7 @@ export function DraftEditor(props: Props) {
     else page.current?.querySelector<HTMLElement>('[data-problem]')?.focus()
   }
 
+  const previous = editing?.list === 'steps' ? steps[editing.index - 1] : undefined
   const stopEditing = () => setEditing(undefined)
 
   return (
@@ -201,11 +202,17 @@ export function DraftEditor(props: Props) {
           excerpt={steps[editing.index]?.excerpt}
           scans={draft.scans}
           heard={steps[editing.index]?.heard}
-          onSave={([first, ...others]) => {
+          previous={
+            previous?.text && steps[editing.index]
+              ? { number: editing.index, text: previous.text }
+              : undefined
+          }
+          onSave={([first, ...others], isJoined) => {
+            const index = isJoined ? editing.index - 1 : editing.index
             // La première garde sa place dans une recette en cours, les autres sont nouvelles.
-            const lines = first ? [{ ...steps[editing.index], text: first }] : []
+            const lines = first ? [{ ...steps[index], text: first }] : []
             const added = others.map((text) => ({ text }))
-            onChange({ steps: steps.toSpliced(editing.index, 1, ...lines, ...added) })
+            onChange({ steps: steps.toSpliced(index, isJoined ? 2 : 1, ...lines, ...added) })
           }}
         />
       )}
