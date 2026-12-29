@@ -108,7 +108,7 @@ Liste de courses :
 
 Recettes importées :
 
-- L'écran s'appelle "Ajouter une recette" : on y colle un lien, on prend une photo, on choisit un fichier, ou on dicte. Le champ du lien a l'aspect de la recherche, sa validation à sa droite. Dessous, trois boutons ronds côte à côte, sans texte ni aide : les mêmes sur un écran d'échec. Ce qui vient d'un site, d'un PDF ou d'une photo "s'importe".
+- L'écran s'appelle "Ajouter une recette" : on y colle un lien, on prend une photo, on choisit un fichier, ou on dicte. Le champ du lien a l'aspect de la recherche, sa validation dedans, à droite. Dessous, trois boutons ronds côte à côte, sans texte ni aide : les mêmes sur un écran d'échec. Ce qui vient d'un site, d'un PDF ou d'une photo "s'importe".
 - Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
 - Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application.
@@ -126,7 +126,7 @@ Recette dictée :
 - On parle comme on veut, aucun ordre imposé : `dictated.ts` range en titre, portions, ingrédients et étapes. Un silence n'arrête rien.
 - En bas ce qui est entendu, au-dessus ce qui est compris. Les boutons ne bougent pas. Rien ne se corrige au doigt pendant l'écoute : "non, 150 grammes" corrige à la voix.
 - Le téléphone perd parfois une phrase sans le dire : `heard.ts` compare le son et les mots, et une ligne vide garde la place.
-- Ensuite, la même relecture qu'une photo. Aucune promesse que les lignes sans signe sont justes.
+- Ensuite, la même relecture qu'une photo, avec un crayon discret sur chaque ligne. Aucune promesse que les lignes sans signe sont justes.
 - La voix n'est jamais enregistrée, et ne se réécoute pas : personne n'aime s'entendre.
 - Abandonner demande un accord, contrairement aux autres imports : redire une recette prend des minutes.
 - Fiabilité de chaque façon d'ajouter une recette : dans le `README.md`. Palier 85 %, objectif 95 %. Se mesure sur des recettes que l'analyse n'a jamais vues : une fois corrigée d'après ses erreurs, une recette ne prouve plus rien.

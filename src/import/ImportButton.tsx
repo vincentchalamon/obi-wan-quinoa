@@ -186,8 +186,8 @@ export function LinkField({ onLink }: { onLink?: () => void }) {
       }}
       className="flex w-full flex-col gap-3"
     >
-      <div className="flex items-center gap-2">
-        <label className="flex h-12 min-w-0 grow items-center gap-2 rounded-full border-[1.5px] border-control bg-field pr-3 pl-3.5 text-text has-aria-invalid:border-2 has-aria-invalid:border-danger">
+      <div className="relative">
+        <label className="flex h-12 items-center gap-2 rounded-full border-[1.5px] border-control bg-field pr-12 pl-3.5 text-text has-aria-invalid:border-2 has-aria-invalid:border-danger">
           <Icon path={LINK} className="size-5 text-accent" />
           <input
             type="url"
@@ -213,9 +213,11 @@ export function LinkField({ onLink }: { onLink?: () => void }) {
           type="submit"
           aria-label="Lire la recette"
           title="Lire la recette"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-ground"
+          className="absolute top-0 right-0 flex size-12 items-center justify-center text-ground"
         >
-          <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-6" />
+          <span className="flex size-10 items-center justify-center rounded-full bg-accent">
+            <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-6" />
+          </span>
         </button>
       </div>
       <p id="link-error" role="alert" className="font-bold text-danger empty:hidden">

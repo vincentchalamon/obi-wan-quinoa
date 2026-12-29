@@ -69,6 +69,19 @@ describe('une recette dictée', () => {
     expect(ingredients(text)).toEqual(expected)
   })
 
+  test("un oubli donne l'ingrédient, sa quantité et une étape", () => {
+    const recipe =
+      "Cookies · 200 g de farine · J'ajoute la farine. · Ah, · j'ai oublié la levure. Une demi cuillère à café avec la farine. · Mélanger"
+    expect(read(recipe)).toMatchObject({
+      ingredients: ['200 g de farine', '½ c. à café de levure'],
+      steps: ['Ajouter la farine.', 'Ajouter la levure avec la farine.', 'Mélanger.'],
+    })
+    expect(ingredients("500 g de courge · j'ai oublié les œufs, trois")).toEqual([
+      '500 g de courge',
+      '3 œufs',
+    ])
+  })
+
   test.each([
     ['portion · 4.', 4],
     ['Nous serons 10', 10],

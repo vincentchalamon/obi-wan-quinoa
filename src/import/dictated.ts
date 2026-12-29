@@ -132,7 +132,7 @@ const VAGUE =
 
 /** Ce qui suit la quantité, jusqu'à la fin du produit. */
 const STOP =
-  /[,¶]| (?:dans|avec|puis|ensuite|après|pour|sur|jusqu'\S*|quand|qui|que|qu'\S*|pendant|à la fin|au moment|dessus|par-dessus|par dessus|par|pas|sinon|et|ou|aussi|seulement|encore|dedans|déjà|du|de la|de l'\S+|bien|en(?! (?:poudre|grains?|dés|cubes|conserve|boîte|branches?|feuilles?|morceaux))|au four|du sel|du poivre|sel|poivre|(?<! (?:de|en|au))(?:muscade|cumin|paprika|cannelle|thym|laurier)|que|moi|mais|sans l'\S*|sans les?|environ|je|j'\S*|tu|on|nous|vous|il|c'est|ça|donc|alors|voilà|hop|à feu|à température|si)(?= |$|,)/i
+  /[,¶]| (?:dans|avec|puis|ensuite|après|pour|sur|jusqu'\S*|quand|qui|que|qu'\S*|pendant|à la fin|au moment|dessus|par-dessus|par dessus|par|pas|sinon|et|ou|aussi|seulement|encore|dedans|déjà|du|de la|de l'\S+|bien|en(?! (?:poudre|grains?|dés|cubes|conserve|boîte|branches?|feuilles?|morceaux))|au four|du sel|du poivre|sel|poivre|(?:muscade|cumin|paprika|cannelle|thym|laurier)|que|moi|mais|sans l'\S*|sans les?|environ|je|j'\S*|tu|on|nous|vous|il|c'est|ça|donc|alors|voilà|hop|à feu|à température|si)(?= |$|,)/i
 
 type Found = { start: number; end: number; line: string; name: string }
 
@@ -403,6 +403,22 @@ function putAmountFirst(text: string, answers?: Answers): string {
   return `${text.slice(0, from)}${out} ¶ ${list.slice(at)}`
 }
 
+/** "J'ai oublié la levure, une demi-cuillère à café, avec la farine" devient "ajouter une demi-cuillère à café de levure avec la farine". */
+const readForgotten = (text: string) =>
+  text
+    .replace(
+      new RegExp(
+        `((?:oublié|oubliais) )(?:de (?:dire|mettre|noter|préciser) )?(?:les? |la |l'|du |de la |de l'|des )([\\p{L}'-]+(?: (?:de |d'|à )?[\\p{L}'-]+)??)[ ,¶]+(${NUMBER})(?: (${UNIT}))?(?![\\p{L}\\d])(?! (?:de |d'))`,
+        'giu',
+      ),
+      (_, start: string, name: string, number: string, unit = '') =>
+        `${start}${number} ${unit}${unit && (/^[aeiouhœéè]/i.test(name) ? " d'" : ' de ')}${name}`,
+    )
+    .replace(
+      /(?:¶ )?(?:(?:et|mais|zut|mince) )*(?:j'ai|j'avais|on a|j') ?(?:oublié|oubliais) ([^¶]{3,60}?)[ ,¶]+(?=(?:avec|dans|en même temps) )/giu,
+      '¶ ajouter $1 ',
+    )
+
 const TENS: Record<string, number> = {
   dizaine: 10,
   quinzaine: 15,
@@ -419,7 +435,7 @@ const ANNOUNCE =
   /^(?:(?:et|ensuite|aussi|alors|donc|j'ai oublié|j'avais oublié|j'oubliais|ah oui) ?,? ?)*(?:il (?:me |te |vous |nous )?faut|il faudra|faut|(?:j'ai|tu as|on a|vous avez) besoin(?= )|prévoir|prévoyez|(?:les |comme )?ingrédients?|j'ai oublié|on prend|je prends|tu prends|prendre|prenez)(?= |$) ?(?:aussi |encore |également |d'abord |donc |: ?)?(?:acheter |avoir |prévoir |de |d')?/i
 
 const CORRECTION =
-  /(?<!\p{L})(?:et |euh |ah |oh )?(?:(?:enfin,? )?disons(?: plutôt)?|non pardon plutôt|non plutôt|non|pardon|je me trompe|plutôt|enfin non|non pardon)[ ,¶]+(?:c'est |plutôt |mettez |mets )?/iu
+  /(?:^|[^\p{L}])((?:et |euh |ah |oh )?(?:(?:enfin,? )?disons(?: plutôt)?|non pardon plutôt|non plutôt|non|pardon|je me trompe|plutôt|enfin non|non pardon)[ ,¶]+(?:c'est |plutôt |mettez |mets )?)/iu
 
 type Section = 'START' | 'INGREDIENTS' | 'STEPS'
 
@@ -505,7 +521,7 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
   text = text
     .replace(/ (?=(?:il (?:me |te |vous )?faut|j'ai besoin|c'est ma recette) )/i, ' ¶ ')
     .replace(/ (?=ingrédients(?: |$))/i, ' ¶ ')
-  text = putAmountFirst(text, answers)
+  text = putAmountFirst(readForgotten(text), answers)
   const ingredients: string[] = []
   const steps: string[] = []
   const names = new Set<string>()
@@ -583,7 +599,7 @@ export function readDictation(words: Word[], answers?: Answers, gaps: Heard[] = 
 
   // "200 g de sucre, euh non, 150" : la nouvelle quantité remplace l'ancienne.
   function correct(chunk: string): boolean {
-    const [found] = CORRECTION.exec(chunk) ?? []
+    const [, found] = CORRECTION.exec(chunk) ?? []
     if (!found || chunk.indexOf(found) > 6 || ingredients.length === 0) return false
     const rest = tidyWords(chunk.slice(chunk.indexOf(found) + found.length))
     const last = ingredients.at(-1)
