@@ -115,7 +115,7 @@ export function SettingsPage() {
               onChange={(value) => settings.set({ theme: value })}
             />
           </Group>
-          <Group title="Sauvegarde">
+          <Group title="Sauvegarde" id="backup">
             <BackupSettings />
           </Group>
           {isPwa && isAndroid && (
@@ -174,9 +174,12 @@ function Install({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+type GroupProps = { title: string; id?: string; children: ReactNode }
+
+/** `id` : un lien peut y mener. */
+function Group({ title, id, children }: GroupProps) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-2.5">
+    <fieldset id={id} className="scroll-mt-[calc(var(--safe-top)+1.25rem)] flex min-w-0 flex-col gap-2.5">
       <legend className="mb-3 max-w-full hyphens-auto font-extrabold font-title text-[1.625rem] leading-tight">
         {title}
       </legend>

@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, dialog, importRecipe, install } from './importing'
+import { button, dialog, importRecipe, install, title } from './importing'
+
+const HOUR = 3_600_000
 
 test.beforeEach(async ({ page }) => {
   await install(page)
@@ -92,6 +94,40 @@ test('des favoris seuls reviennent aussi', async ({ page }) => {
   await dialog(page).getByRole('button', { name: 'Restaurer' }).click()
   await expect(page.getByText('1 favori restauré.')).toBeInViewport()
   await expect(page.getByRole('link', { name: 'Voir mes recettes' })).toBeHidden()
+})
+
+test('le bandeau attend, se repousse, et disparaît une fois la sauvegarde faite', async ({ page }) => {
+  await page.clock.install()
+  await page.reload()
+  await saveRecipe(page)
+  const banner = page.getByRole('region', { name: 'Sauvegarde' })
+  await page.goto('/')
+  await expect(title(page)).toBeVisible()
+  await expect(banner).toBeHidden()
+
+  await page.clock.fastForward(12 * HOUR)
+  await page.goto('/')
+  await expect(banner).toContainText('Vos recettes ne sont pas sauvegardées.')
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await banner.getByRole('button', { name: 'Plus tard' }).click()
+  await expect(banner).toBeHidden()
+  await expect(title(page)).toBeFocused()
+
+  await page.clock.fastForward(7 * 24 * HOUR)
+  await page.goto('/')
+  await banner.getByRole('link', { name: 'Sauvegarder' }).click()
+  await expect(page).toHaveURL('/settings#backup')
+  await expect(button(page, 'Restaurer')).toBeInViewport()
+  await button(page, 'Sauvegarder').click()
+  await expect(page.getByText(/^Dernière sauvegarde : /)).toBeVisible()
+  await page.goBack()
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(banner).toBeHidden()
+  expect((await written(page)).length).toBeGreaterThan(0)
+  await page.clock.fastForward(30 * 24 * HOUR)
+  await page.goto('/')
+  await expect(title(page)).toBeVisible()
+  await expect(banner).toBeHidden()
 })
 
 test("renoncer au fichier, ou échouer, n'est pas une sauvegarde", async ({ page }) => {

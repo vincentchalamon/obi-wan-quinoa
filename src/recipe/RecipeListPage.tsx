@@ -5,6 +5,7 @@ import { mine } from '../api/recipes'
 import type { RecipeQuery } from '../api/types'
 import { MenuButton } from '../app/Nav'
 import { PageHeader } from '../app/PageHeader'
+import { BackupReminder } from '../backup/BackupReminder'
 import { CameraIcon } from '../fridge/CameraIcon'
 import { PendingImport } from '../import/PendingImport'
 import { settings } from '../settings/settings'
@@ -118,6 +119,7 @@ export function RecipeListPage() {
       {filtering && <FilterPanel query={query} onApply={change} onClose={() => setFiltering(false)} />}
       <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-24 md:px-16 lg:gap-10 lg:pt-10">
         <PendingImport />
+        <BackupReminder />
         {unreadable.use() && (
           <p className="text-lg">
             Vos recettes importées n'ont pas pu être lues. Fermez l'application, puis rouvrez-la.
