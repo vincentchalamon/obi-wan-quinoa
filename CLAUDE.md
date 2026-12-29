@@ -18,6 +18,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
 - "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Désactivée par défaut : elle télécharge 76 Mo.
+- Sauvegarde dans un fichier, faite et relue depuis les réglages, sans compte.
 - Exclu : administration, traduction, publication sur les stores, application iOS.
 
 Règles d'affichage :
@@ -114,8 +115,17 @@ Recettes importées :
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
 - Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire. Une photo imprimée s'ouvre toujours, même lue en partie : la page le dit, et ce qui n'a pas été reconnu reste dans les lignes laissées de côté.
-- La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner, ou de la garder sans sauvegarde (PWA). Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
+- La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner. Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
 - Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
+
+Sauvegarde :
+
+- Un zip daté : recettes importées et leurs photos, réponses sur les produits inconnus de ces recettes, favoris, unités, thème et moteur de recherche. Rien d'autre : ni fonctionnalités activées, ni courses, ni recettes en cours, ni minuteurs, ni "Dans mon frigo".
+- L'utilisateur choisit où le mettre. L'application rappelle qu'une copie sur l'appareil disparaît avec lui. Pas de mot de passe : oublié, il rendrait la copie inutile.
+- Restaurer ajoute ce qui manque, sans rien remplacer ni effacer. Un résumé s'affiche d'abord. Ensuite, on reste sur les réglages : un encadré, qu'un halo entoure une fois, dit ce qui est revenu et mène à "Mes recettes".
+- Une recette est déjà là si elle a le même identifiant, le même lien, ou le même titre et les mêmes ingrédients. Même titre seulement : les deux sont gardées, et le résumé le dit. Un doublon se voit, une recette écartée à tort non.
+- Les réglages ne changent que s'ils ont encore leur valeur d'origine.
+- Le fichier est contrôlé en entier avant d'écrire quoi que ce soit. Une ancienne sauvegarde doit toujours se relire : changer sa forme, c'est augmenter `FORMAT` (`src/backup/backup.ts`) et savoir relire l'ancienne.
 
 ## Principes
 
@@ -164,7 +174,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`) et `src/fridge/engine.ts` (`FridgePlugin.java`).
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`), `src/fridge/engine.ts` (`FridgePlugin.java`) et `src/backup/file.ts` (`BackupPlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
@@ -194,7 +204,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Conventions
 
 - Code, identifiants et commits en anglais ; textes affichés et commentaires en français.
-- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`, `src/import/`, `src/fridge/`.
+- Organisation par fonctionnalité : `src/recipe/`, `src/cooking/`, `src/favorites/`, `src/shopping/`, `src/settings/`, `src/import/`, `src/fridge/`, `src/backup/`.
 - Fonctionnalité désactivable : un booléen dans `settings`, un `Feature` dans les réglages. Désactivée, son lien et ses boutons disparaissent, son adresse répond 404, ses données sont gardées.
 - Couleurs : uniquement les variables de `src/styles.css`. Aucune couleur en dur dans un composant. Les deux thèmes viennent de `light-dark()`.
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %. Le zoom en pinçant est bloqué (`touch-action`), la taille de police du téléphone ou du navigateur est donc le seul moyen d'agrandir.

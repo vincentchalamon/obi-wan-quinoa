@@ -27,6 +27,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Sur Android, "Dans mon frigo" : prenez vos produits en photo, l'application les reconnaît et propose les recettes qui les utilisent. Tout se passe sur le téléphone, aucune photo n'est envoyée. À activer dans les réglages : 76 Mo à télécharger une fois, et 6 Go de mémoire au moins.
 - Une recette introuvable se cherche sur Internet, avec Google ou DuckDuckGo. Sur Android, elle s'ouvre et s'importe sans quitter l'application.
 - Import de ses propres recettes. Sur Android, depuis un site : Partager, puis Obi-Wan Quinoa. Partout, depuis un PDF, par exemple une page web imprimée, ou depuis la photo d'une page de livre, lue sur l'appareil sans rien envoyer. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
+- Sauvegarde dans un fichier, sans compte : vos recettes et leurs photos, vos favoris et vos réglages. À garder où vous voulez, et à restaurer sur un autre appareil.
 
 ## Fiabilité de l'import
 

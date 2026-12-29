@@ -42,11 +42,15 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
     const calls: string[] = []
     const alarms: Record<number, number> = {}
     const webCalls: { method: string; options: object }[] = []
+    // Fichiers écrits, en base64. `backupAnswer` : ce que fait l'utilisateur, ou le téléphone.
+    const files: string[] = []
     Object.assign(window, {
       calls,
       alarms,
       sites,
       webCalls,
+      files,
+      backupAnswer: 'SAVE',
       // Des pages déjà lues avant celle affichée.
       webHistory: 0,
       browse: (event: string, page: object) => listeners[event]?.(page),
@@ -57,6 +61,7 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
         PluginHeaders: [
           { name: 'CapacitorHttp', methods: promise('get') },
           { name: 'SharedText', methods: events },
+          { name: 'BackupFile', methods: promise('create', 'write', 'close', 'abort') },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
           {
@@ -71,10 +76,18 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
         nativePromise: async (
           plugin: string,
           method: string,
-          options: { url: string; id: number; step: number },
+          options: { url: string; id: number; step: number; data: string },
         ) => {
           if (method === 'schedule') alarms[options.id] = options.step + 1
           if (method === 'cancel') delete alarms[options.id]
+          if (plugin === 'BackupFile') {
+            const answer = Reflect.get(window, 'backupAnswer')
+            if (method === 'create' && answer !== 'CANCEL') files.push('')
+            if (method === 'write' && answer === 'FAIL') throw new Error('No space left on device')
+            if (method === 'write') files.push(files.pop() + options.data)
+            if (method === 'abort') files.pop()
+            return { isChosen: answer !== 'CANCEL' }
+          }
           if (plugin === 'WebPage') {
             webCalls.push({ method, options })
             const count = Reflect.get(window, 'webHistory')

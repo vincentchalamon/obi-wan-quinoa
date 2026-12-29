@@ -4,6 +4,7 @@ import { isNative } from '../app/native'
 import { PageHeader } from '../app/PageHeader'
 import { isAndroid, isInstalled, isIPhone, isPwa } from '../app/pwa'
 import { Segmented } from '../app/Segmented'
+import { BackupSettings } from '../backup/BackupSettings'
 import { engine as fridgeEngine } from '../fridge/engine'
 import { formatQuantity, formatTemperature, type UnitSystem } from '../recipe/quantity'
 import { type Engine, settings, type Theme } from './settings'
@@ -113,6 +114,9 @@ export function SettingsPage() {
               value={theme}
               onChange={(value) => settings.set({ theme: value })}
             />
+          </Group>
+          <Group title="Sauvegarde">
+            <BackupSettings />
           </Group>
           {isPwa && isAndroid && (
             <Install title="Application Android">
