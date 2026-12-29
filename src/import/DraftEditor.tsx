@@ -149,7 +149,15 @@ export function DraftEditor(props: Props) {
             {steps.map((step, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: le focus revient à l'étape qui prend la place
               <li key={index} className="border-line border-t">
-                <StepRow text={step.text} index={index} onOpen={() => setEditing({ list: 'steps', index })} />
+                {step.heard && !step.text ? (
+                  <LostRow onOpen={() => setEditing({ list: 'steps', index })} />
+                ) : (
+                  <StepRow
+                    text={step.text}
+                    index={index}
+                    onOpen={() => setEditing({ list: 'steps', index })}
+                  />
+                )}
               </li>
             ))}
           </ol>
@@ -180,8 +188,8 @@ export function DraftEditor(props: Props) {
           line={ingredients[editing.index]}
           scans={draft.scans}
           onSave={(lines) => {
-            const excerpt = ingredients[editing.index]?.excerpt
-            const changed = lines.map((line) => (excerpt ? { ...line, excerpt } : line))
+            const { excerpt, heard } = ingredients[editing.index] ?? {}
+            const changed = lines.map((line) => ({ ...line, excerpt, heard }))
             onChange({ ingredients: ingredients.toSpliced(editing.index, 1, ...changed) })
           }}
         />
@@ -192,6 +200,7 @@ export function DraftEditor(props: Props) {
           line={steps[editing.index]?.text}
           excerpt={steps[editing.index]?.excerpt}
           scans={draft.scans}
+          heard={steps[editing.index]?.heard}
           onSave={([first, ...others]) => {
             // La première garde sa place dans une recette en cours, les autres sont nouvelles.
             const lines = first ? [{ ...steps[editing.index], text: first }] : []
@@ -253,43 +262,61 @@ function NumberField({ label, value, max, placeholder, onChange }: NumberFieldPr
 
 type IngredientRowProps = { line: DraftLine; answers: Answers; onOpen: () => void }
 
-function IngredientRow({ line: { text, exact, excerpt }, answers, onOpen }: IngredientRowProps) {
+function IngredientRow({
+  line: { text, exact, excerpt, heard, isUnsaid },
+  answers,
+  onOpen,
+}: IngredientRowProps) {
   const { units } = settings.use()
   const ingredient = parseIngredient(text)
   const { name, precision, quantity } = ingredient
+  if (heard && !text) return <LostRow onOpen={onOpen} />
   const isWrong = !exact && findError(text, answers)
-  const isDoubtful = excerpt
-    ? !isWrong && suggest(text, answers).length > 0
-    : exact && (!readContents(ingredient, answers) || splitSum(text).length > 1)
+  const isDoubtful =
+    excerpt || heard
+      ? !isWrong && (isUnsaid || suggest(text, answers).length > 0)
+      : exact && (!readContents(ingredient, answers) || splitSum(text).length > 1)
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className={`${ROW} grid-cols-[minmax(0,2fr)_minmax(0,3fr)_1.75rem]`}
-    >
+    <button type="button" onClick={onOpen} className={`${ROW} grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]`}>
       <span className="font-bold">{quantity && formatQuantity(quantity, units)}</span>
       <span>
         {name}
         {precision && <span className="text-panel-muted">, {precision}</span>}
       </span>
-      {isWrong && (
-        <span>
-          <ErrorMark />
-          <span className="sr-only">Erreur</span>
-        </span>
-      )}
-      {isDoubtful && (
-        <span>
-          <span
-            aria-hidden="true"
-            className="flex size-7 items-center justify-center rounded-full border-2 border-current font-extrabold"
-          >
-            ?
-          </span>
-          <span className="sr-only">À vérifier</span>
-        </span>
-      )}
+      <span className="flex items-start gap-3">
+        {isWrong && (
+          <>
+            <ErrorMark />
+            <span className="sr-only">Erreur</span>
+          </>
+        )}
+        {isDoubtful && (
+          <>
+            <span
+              aria-hidden="true"
+              className="flex size-7 items-center justify-center rounded-full border-2 border-current font-extrabold"
+            >
+              ?
+            </span>
+            <span className="sr-only">À vérifier</span>
+          </>
+        )}
+        <Pencil />
+      </span>
+    </button>
+  )
+}
+
+/** Dictée : de la voix, mais aucun mot. */
+function LostRow({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button type="button" onClick={onOpen} className={`${ROW} grid-cols-[minmax(0,1fr)_auto]`}>
+      <span className="font-bold">Un passage n'a pas été compris. Complétez-le.</span>
+      <span className="flex gap-3">
+        <ErrorMark />
+        <Pencil />
+      </span>
     </button>
   )
 }
@@ -298,7 +325,7 @@ function StepRow({ text, index, onOpen }: { text: string; index: number; onOpen:
   const { duration } = readStep(text)
 
   return (
-    <button type="button" onClick={onOpen} className={`${ROW} grid-cols-[2rem_minmax(0,1fr)]`}>
+    <button type="button" onClick={onOpen} className={`${ROW} grid-cols-[2rem_minmax(0,1fr)_auto]`}>
       <span aria-hidden="true" className="font-extrabold font-title text-accent text-3xl leading-7">
         {index + 1}
       </span>
@@ -314,7 +341,27 @@ function StepRow({ text, index, onOpen }: { text: string; index: number; onOpen:
           </span>
         )}
       </span>
+      <Pencil />
     </button>
+  )
+}
+
+/** La ligne se touche pour se corriger. */
+function Pencil() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-pencil
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="mt-1 size-5 shrink-0 opacity-70"
+    >
+      <path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z" />
+    </svg>
   )
 }
 

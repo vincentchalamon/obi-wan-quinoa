@@ -27,22 +27,27 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Sur Android, "Dans mon frigo" : prenez vos produits en photo, l'application les reconnaît et propose les recettes qui les utilisent. Tout se passe sur le téléphone, aucune photo n'est envoyée. 76 Mo à télécharger une fois, et 6 Go de mémoire au moins.
 - Une recette introuvable se cherche sur Internet, avec Google ou DuckDuckGo. Sur Android, elle s'ouvre et s'importe sans quitter l'application.
 - Import de ses propres recettes. Sur Android, depuis un site : Partager, puis Obi-Wan Quinoa. Partout, depuis un PDF, par exemple une page web imprimée, ou depuis la photo d'une page de livre, lue sur l'appareil sans rien envoyer. Elles se corrigent, se modifient ou se suppriment, et restent sur l'appareil.
+- Dictée d'une recette, sur Android 14 ou plus récent, avec le français installé : l'application range ce qu'elle entend en ingrédients et en étapes. La voix ne quitte pas le téléphone.
 - Sauvegarde dans un fichier, sans compte : vos recettes et leurs photos, vos favoris et vos réglages. À garder où vous voulez, et à restaurer sur un autre appareil.
 
-## Fiabilité de l'import
+## Fiabilité de l'ajout d'une recette
 
-Part des ingrédients importés sans erreur : produit, quantité et précision. Mesurée le 28 décembre 2026.
+Part des ingrédients ajoutés sans erreur : produit, quantité et précision. Le palier visé est de 85 %, l'objectif de 95 %. Mesurée les 28 et 29 décembre 2026.
 
-| Source                         | Essai                         | Au premier import | Après correction de la lecture |
-| ------------------------------ | ----------------------------- | ----------------- | ------------------------------ |
-| Photo prise dans l'application | 16 pages, 160 ingrédients     | 88 %              | 98 %                           |
-| Photo importée                 | 4 pages, 25 ingrédients       | 72 %              | 80 %                           |
-| PDF                            | 11 documents, 146 ingrédients | non mesuré        | 100 %                          |
+| Source                         | Essai                         | Au premier essai | Après correction | Palier de 85 % |
+| ------------------------------ | ----------------------------- | ---------------- | ---------------- | -------------- |
+| Lien, page lisible             | 26 pages, 325 ingrédients     | non mesuré       | 92 %             | à confirmer    |
+| PDF                            | 11 documents, 146 ingrédients | non mesuré       | 100 %            | à confirmer    |
+| Photo prise dans l'application | 16 pages, 160 ingrédients     | 88 %             | 98 %             | atteint        |
+| Photo importée                 | 4 pages, 25 ingrédients       | 72 %             | 80 %             | non atteint    |
+| Dictée                         | 40 recettes, 314 ingrédients  | 76 %             | 83 %             | non atteint    |
 
-- Le premier import dit mieux à quoi s'attendre avec un nouveau livre : les erreurs trouvées ont ensuite servi à corriger la lecture.
+- Le premier essai dit à quoi s'attendre avec une nouvelle recette. Les erreurs trouvées ont ensuite servi à corriger la lecture : le second chiffre est donc flatteur.
+- Les pages et les PDF sont ceux qui ont servi à développer l'import : leur palier reste à confirmer sur d'autres.
+- Lien : 12 pages sur 38 n'ont pas pu être lues. L'application le dit, et propose de les imprimer en PDF.
 - Une photo importée est lue comme une photo prise dans l'application. L'écart vient de deux pages difficiles : du texte blanc sur fond noir, et une feuille raturée au stylo.
-- Les PDF sont ceux qui ont servi à développer l'import.
-- L'écriture à la main n'est pas lue. Dans tous les cas, la recette se relit avant d'être enregistrée.
+- Dictée : des voix de synthèse, entendues par le service vocal d'un seul téléphone. Une vraie voix et le bruit d'une cuisine n'ont pas été essayés. L'application retrouve aussi 82 % des étapes au premier essai.
+- L'écriture à la main n'est pas lue : sur Android, elle se dicte. Dans tous les cas, la recette se relit avant d'être enregistrée.
 
 ## Dans un navigateur
 

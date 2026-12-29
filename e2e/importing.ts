@@ -44,6 +44,8 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
     const webCalls: { method: string; options: object }[] = []
     // Fichiers écrits, en base64. `backupAnswer` : ce que fait l'utilisateur, ou le téléphone.
     const files: string[] = []
+    // `finishDictation` : la fin de l'écoute, à la demande de la page ou du téléphone.
+    let finishDictation: ((failure?: string) => void) | undefined
     Object.assign(window, {
       calls,
       alarms,
@@ -54,6 +56,8 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
       // Des pages déjà lues avant celle affichée.
       webHistory: 0,
       browse: (event: string, page: object) => listeners[event]?.(page),
+      hear: (event: string, data: object) => listeners[event]?.(data),
+      endDictation: (failure?: string) => finishDictation?.(failure),
       share: (text: string) => listeners.receive?.({ text }),
       back: () => listeners.backButton?.({ canGoBack: true }),
       CapacitorCustomPlatform: { name: 'android', plugins: {} },
@@ -61,6 +65,10 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
         PluginHeaders: [
           { name: 'CapacitorHttp', methods: promise('get') },
           { name: 'SharedText', methods: events },
+          {
+            name: 'Dictation',
+            methods: [...promise('isAvailable', 'start', 'stop', 'cancel'), ...events],
+          },
           { name: 'BackupFile', methods: promise('create', 'write', 'close', 'abort') },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
@@ -87,6 +95,15 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
             if (method === 'write') files.push(files.pop() + options.data)
             if (method === 'abort') files.pop()
             return { isChosen: answer !== 'CANCEL' }
+          }
+          if (plugin === 'Dictation') {
+            if (method === 'isAvailable') return { available: true }
+            if (method === 'start')
+              return new Promise((resolve, reject) => {
+                finishDictation = (code) => (code ? reject({ code }) : resolve({}))
+              })
+            finishDictation?.()
+            return {}
           }
           if (plugin === 'WebPage') {
             webCalls.push({ method, options })
@@ -134,8 +151,8 @@ export async function refuse(page: Page, name = 'Continuer') {
 
 /** Colle un lien depuis la liste. */
 export async function paste(page: Page, link = LINK) {
-  await button(page, 'Importer une recette').click()
-  await page.getByLabel('Collez un lien').fill(link)
+  await button(page, 'Ajouter une recette').click()
+  await page.getByLabel('Lien de la recette').fill(link)
 }
 
 export async function importRecipe(page: Page) {
@@ -158,7 +175,7 @@ export const choosePdf = (page: Page, buffer: Buffer) =>
 type File = { name: string; mimeType: string; buffer: Buffer }
 
 export async function chooseFiles(page: Page, files: File[]) {
-  await button(page, 'Importer une recette').click()
+  await button(page, 'Ajouter une recette').click()
   const chooser = page.waitForEvent('filechooser')
   await button(page, 'Choisir une photo ou un PDF').click()
   await (await chooser).setFiles(files)

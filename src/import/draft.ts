@@ -2,6 +2,7 @@ import type { MyRecipe } from '../api/mine'
 import type { RecipeType } from '../api/types'
 import type { Answers } from '../recipe/allergens'
 import { parseDuration, toIso } from '../recipe/duration'
+import type { Heard } from './heard'
 import { parseIngredient, writeIngredient } from './ingredient'
 import { findError, splitLine } from './line'
 import type { Excerpt } from './scan'
@@ -21,6 +22,8 @@ export type Draft = {
   photo?: Blob
   /** Document : les lignes que la lecture a laissées de côté. */
   ignored?: string[]
+  /** Dictée : le son, pour réécouter une ligne. */
+  isDictated?: boolean
   /** Photo : une partie seulement a été lue. */
   isPartial?: boolean
   /** Photos : les pages, à l'endroit, pour comparer. `ratio` : leur hauteur pour une largeur de 1. */
@@ -35,13 +38,19 @@ export type ReadingFailure =
   'BROKEN' | 'NO_TEXT' | 'UNREADABLE' | 'UNREADABLE_PHOTO' | 'BLURRED' | 'HANDWRITTEN' | 'CRASHED' | 'MIXED'
 
 /** `from` : sa place dans la recette modifiée. Une recette en cours suit ses étapes. */
-export type DraftStep = { text: string; from?: number; excerpt?: Excerpt }
+export type DraftStep = { text: string; from?: number; excerpt?: Excerpt; heard?: Heard }
 
 /**
  * `exact` : texte du site, jamais retouché. Un produit inconnu n'y est qu'un doute, pas une faute de frappe.
- * `excerpt` : où la photo le dit.
+ * `excerpt` : où la photo le dit. `heard` : où la dictée le dit. `isUnsaid` : cité par une étape, jamais dit avant.
  */
-export type DraftLine = { text: string; exact: boolean; excerpt?: Excerpt }
+export type DraftLine = {
+  text: string
+  exact: boolean
+  excerpt?: Excerpt
+  heard?: Heard
+  isUnsaid?: boolean
+}
 
 export const DEFAULT_SERVINGS = 4
 
@@ -55,7 +64,7 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
     calories,
     duration: minutes ? toIso(minutes * 60) : undefined,
     ingredients: draft.ingredients.flatMap(({ text }) => splitLine(text).map(parseIngredient)),
-    steps: draft.steps.map(({ text }) => readStep(text)),
+    steps: draft.steps.filter(({ text }) => text.trim()).map(({ text }) => readStep(text)),
     source,
     photo,
   }

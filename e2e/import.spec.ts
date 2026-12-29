@@ -173,7 +173,7 @@ test.describe('menu Partager', () => {
   test('sans lien, le dit et propose un champ', async ({ page }) => {
     await call(page, 'share', 'Tarte aux pommes')
     await expect(title(page)).toHaveText('Aucun lien dans ce texte')
-    await page.getByLabel('Collez un lien').fill(LINK)
+    await page.getByLabel('Lien de la recette').fill(LINK)
     await expect(title(page)).toHaveText('Aubergines laquées')
   })
 
@@ -338,7 +338,7 @@ test('un import interrompu se reprend, avec ses corrections', async ({ page }) =
   await page.waitForTimeout(500)
   await page.goto('/')
   await expect(page.getByText('Import à terminer : Aubergines du dimanche')).toBeVisible()
-  await button(page, 'Importer une recette').click()
+  await button(page, 'Ajouter une recette').click()
   await expect(title(page)).toHaveText('Aubergines du dimanche')
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Ma recette')).toBeVisible()
@@ -431,7 +431,7 @@ test('sans base de données, le catalogue reste là, et la page le dit', async (
 })
 
 test('le "+" reste en place, et ne cache pas la dernière recette', async ({ page }) => {
-  const add = page.getByRole('button', { name: 'Importer une recette' })
+  const add = page.getByRole('button', { name: 'Ajouter une recette' })
   const before = await add.boundingBox()
   await expect(async () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
@@ -446,15 +446,15 @@ test('le "+" reste en place, et ne cache pas la dernière recette', async ({ pag
 
 test('une recherche sans résultat propose un import', async ({ page }) => {
   await page.goto('/?q=introuvable')
-  await page.getByRole('main').getByRole('button', { name: 'Importer une recette' }).click()
+  await page.getByRole('main').getByRole('button', { name: 'Ajouter une recette' }).click()
   await expect(dialog(page)).toBeVisible()
 })
 
 /** Passe par tous les écrans de l'import. */
 async function visit(page: Page, check: (screen: string) => Promise<void>) {
-  await button(page, 'Importer une recette').click()
+  await button(page, 'Ajouter une recette').click()
   await check('panneau')
-  await page.getByLabel('Collez un lien').fill('https://hors-ligne.fr/tarte')
+  await page.getByLabel('Lien de la recette').fill('https://hors-ligne.fr/tarte')
   await expect(title(page)).toHaveText('La page ne répond pas')
   await check('échec')
   await button(page, 'Fermer').click()

@@ -8,6 +8,7 @@ import { formatQuantity } from '../recipe/quantity'
 import { settings } from '../settings/settings'
 import { ContentsQuestion } from './ContentsQuestion'
 import type { Draft, DraftLine } from './draft'
+import type { Heard } from './heard'
 import { parseIngredient } from './ingredient'
 import { findError, splitLine, suggest } from './line'
 import { ScannedLine } from './ScannedPages'
@@ -37,8 +38,13 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
   const [checked, setChecked] = useState(false)
   const isExact = !!line?.exact && text === line.text
   const error = text.trim() ? findError(text, answers) : undefined
+  // Un passage perdu tenait souvent plusieurs ingrédients.
+  const split = (text: string) =>
+    text
+      .split(line?.heard ? /[,;]\s*(?=(?:\d|une?|deux|trois|quatre|cinq|six)(?!\p{L}))/iu : '\n')
+      .flatMap((text) => splitLine(text, answers))
   // Un produit que la table ne connaît pas : la réponse déjà donnée peut changer.
-  const [product] = splitLine(text, answers).map(parseIngredient)
+  const [product] = split(text).map(parseIngredient)
   const isStrange = !!product?.name && error !== 'MISSING' && !readContents(product)
   const [contents, setContents] = useState<Content[] | undefined>(
     () => product && readContents(product, answers),
@@ -56,7 +62,7 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
   function change(next: string) {
     setText(next)
     setChecked(false)
-    const [ingredient] = splitLine(next, answers).map(parseIngredient)
+    const [ingredient] = split(next).map(parseIngredient)
     setContents(ingredient && readContents(ingredient, answers))
   }
 
@@ -66,8 +72,7 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
     else if (error && !isExact) return setChecked(true)
     closeSheet(event)
     if (!text.trim()) onSave([])
-    else if (!isExact)
-      onSave(splitLine(text, answers).map((line) => ({ text: tidyText(line), exact: false })))
+    else if (!isExact) onSave(split(text).map((line) => ({ text: tidyText(line), exact: false })))
   }
 
   return (
@@ -98,7 +103,7 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
           <div>
             <p className="mb-1 text-[0.9375rem] text-muted">Compris comme :</p>
             <ul className="text-lg leading-snug">
-              {splitLine(text, answers)
+              {split(text)
                 .map(parseIngredient)
                 .map(({ name, precision, quantity }) => (
                   <li key={name} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-1">
@@ -154,8 +159,10 @@ export function IngredientEditor({ line, onSave, onClose, scans }: Props<DraftLi
   )
 }
 
+type StepProps = Props<string> & { excerpt?: Excerpt; heard?: Heard }
+
 /** Une étape. Sa durée est relue avec son texte. */
-export function StepEditor({ line, onSave, onClose, scans, excerpt }: Props<string> & { excerpt?: Excerpt }) {
+export function StepEditor({ line, onSave, onClose, scans, excerpt, heard }: StepProps) {
   const field = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState(line ?? '')
   const steps = text
@@ -166,7 +173,11 @@ export function StepEditor({ line, onSave, onClose, scans, excerpt }: Props<stri
   useLayoutEffect(() => focusEnd(field.current), [])
 
   return (
-    <Sheet title="Étape" onClose={onClose} actions={line && <Delete onDelete={() => onSave([])} />}>
+    <Sheet
+      title="Étape"
+      onClose={onClose}
+      actions={(line || heard) && <Delete onDelete={() => onSave([])} />}
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault()

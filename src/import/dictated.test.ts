@@ -1,0 +1,105 @@
+import { describe, expect, test } from 'vitest'
+import { readDictation } from './dictated'
+import { listEntries } from './entries'
+import { findGaps } from './heard'
+
+/** Trois mots par seconde. "·" : un silence. */
+function hear(text: string) {
+  let at = 0
+  return text.split(' ').flatMap((text) => {
+    at += text === '·' ? 2000 : 300
+    return text === '·' ? [] : [{ text, at }]
+  })
+}
+const read = (text: string) => {
+  const { title, servings, ingredients, steps } = readDictation(hear(text))
+  return {
+    title,
+    servings,
+    ingredients: ingredients.map(({ text }) => text),
+    steps: steps.map(({ text }) => text),
+  }
+}
+const ingredients = (text: string) => read(`Gratin de courges · ${text}`).ingredients
+
+describe('une recette dictée', () => {
+  test('se range : titre, portions, ingrédients, étapes', () => {
+    expect(
+      read(
+        "Recette du gratin de courges · pour 4 personnes · 500 g de courge · une gousse d'ail · Éplucher la courge · Enfourner pendant 40 minutes",
+      ),
+    ).toEqual({
+      title: 'Gratin de courges',
+      servings: 4,
+      ingredients: ['500 g de courge', "1 gousse d'ail"],
+      steps: ['Éplucher la courge.', 'Enfourner pendant 40 minutes.'],
+    })
+  })
+
+  test("se raconte : les ingrédients sortent des étapes, qui passent à l'infinitif", () => {
+    const { ingredients, steps } = read(
+      'Tarte aux pommes · je mélange 200 g de farine · puis tu ajoutes 3 œufs',
+    )
+    expect(ingredients).toEqual(['200 g de farine', '3 œufs'])
+    expect(steps).toEqual(['Mélanger la farine.', 'Puis ajouter les œufs.'])
+  })
+
+  test.each([
+    [
+      'le produit avant la quantité',
+      'farine 100 g · beurre · 30 g · lait 30 cl',
+      ['100 g de farine', '30 g de beurre', '300 ml de lait'],
+    ],
+    ['une correction', '200 g de sucre · euh non 150', ['150 g de sucre']],
+    ['une autre quantité', 'une trentaine de biscuits · disons plutôt 24', ['24 biscuits']],
+    [
+      'la même quantité',
+      'une cuillère à café de cumin et autant de paprika',
+      ['1 c. à café de cumin', '1 c. à café de paprika'],
+    ],
+    [
+      'un oignon, sans y voir "non"',
+      "une patate douce · un oignon 2 gousses d'ail",
+      ['1 patate douce', '1 oignon', "2 gousses d'ail"],
+    ],
+    ['des produits sans quantité', "l'huile d'olive, sel, poivre", ["huile d'olive", 'sel', 'poivre']],
+    ['une demi-cuillère', 'une demi-cuillère à café de sel', ['½ c. à café de sel']],
+    ['un kilo deux cents', 'un kilo 200 de pommes de terre', ['1,2 kg de pommes de terre']],
+  ])('comprend %s', (_, text, expected) => {
+    expect(ingredients(text)).toEqual(expected)
+  })
+
+  test.each([
+    ['portion · 4.', 4],
+    ['Nous serons 10', 10],
+    ["Mettons · qu'on soit. 6.", 6],
+    ['Ce · partage en 6', 6],
+    ['quatre · couverts', 4],
+    ['Il · est marqué 4 à 6 personnes,', 4],
+    ['12. · Pièces', 12],
+  ])('"%s" donne les portions, jamais des œufs', (phrase, servings) => {
+    expect(read(`Gratin de courges · ${phrase} · 500 g de courge · Éplucher la courge`)).toMatchObject({
+      servings,
+      ingredients: ['500 g de courge'],
+    })
+  })
+
+  test("un nombre dans une étape n'est pas un ingrédient", () => {
+    expect(ingredients('500 g de courge · Baisser à 180 et laisser 10 minutes')).toEqual(['500 g de courge'])
+  })
+})
+
+test('un passage perdu garde sa place', () => {
+  const words = [...hear('Gratin · 500 g de courge'), { text: 'Mélanger', at: 9000 }]
+  const levels = Array.from({ length: 95 }, (_, index) => (index > 40 && index < 80 ? 2000 : 10))
+  const gaps = findGaps(words, levels)
+  expect(gaps).toHaveLength(1)
+  const draft = readDictation(words, undefined, gaps)
+  expect(listEntries(draft).map(({ kind }) => kind)).toEqual(['INGREDIENT', 'LOST', 'STEP'])
+})
+
+test('la dernière ligne attend la fin de la phrase', () => {
+  const draft = readDictation(hear('Gratin · 500 g de courge · 20 cl de crème'))
+  expect(listEntries(draft)).toHaveLength(2)
+  expect(listEntries(draft, draft.ingredients[1]?.heard?.to)).toHaveLength(1)
+})

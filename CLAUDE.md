@@ -16,6 +16,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par son lien, dans l'APK seulement : un navigateur interdit de lire la page d'un autre site.
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
+- Dictée d'une recette, dans l'APK seulement, sur Android 14 et plus avec le français installé : la voix ne quitte pas le téléphone. C'est la réponse à l'écriture à la main.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
 - "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible. Sa page demande l'accord avant de télécharger 76 Mo.
 - Sauvegarde dans un fichier, faite et relue depuis les réglages, sans compte.
@@ -107,7 +108,8 @@ Liste de courses :
 
 Recettes importées :
 
-- On dit "importer", jamais "ajouter". Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
+- L'écran s'appelle "Ajouter une recette" : on y colle un lien, on prend une photo, on choisit un fichier, ou on dicte. Le champ du lien a l'aspect de la recherche, sa validation à sa droite. Dessous, trois boutons ronds côte à côte, sans texte ni aide : les mêmes sur un écran d'échec. Ce qui vient d'un site, d'un PDF ou d'une photo "s'importe".
+- Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
 - Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application.
 - Fiche à importer, correction et modification : la croix est en bas, juste à gauche des autres boutons, sous le pouce sur téléphone. Rien en haut.
@@ -118,6 +120,16 @@ Recettes importées :
 - Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire. Une photo imprimée s'ouvre toujours, même lue en partie : la page le dit, et ce qui n'a pas été reconnu reste dans les lignes laissées de côté.
 - La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner. Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
 - Une erreur dit toujours quoi faire ensuite. Pas de notification quand tout va bien.
+
+Recette dictée :
+
+- On parle comme on veut, aucun ordre imposé : `dictated.ts` range en titre, portions, ingrédients et étapes. Un silence n'arrête rien.
+- En bas ce qui est entendu, au-dessus ce qui est compris. Les boutons ne bougent pas. Rien ne se corrige au doigt pendant l'écoute : "non, 150 grammes" corrige à la voix.
+- Le téléphone perd parfois une phrase sans le dire : `heard.ts` compare le son et les mots, et une ligne vide garde la place.
+- Ensuite, la même relecture qu'une photo. Aucune promesse que les lignes sans signe sont justes.
+- La voix n'est jamais enregistrée, et ne se réécoute pas : personne n'aime s'entendre.
+- Abandonner demande un accord, contrairement aux autres imports : redire une recette prend des minutes.
+- Fiabilité de chaque façon d'ajouter une recette : dans le `README.md`. Palier 85 %, objectif 95 %. Se mesure sur des recettes que l'analyse n'a jamais vues : une fois corrigée d'après ses erreurs, une recette ne prouve plus rien.
 
 Sauvegarde :
 
@@ -176,12 +188,13 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`), `src/fridge/engine.ts` (`FridgePlugin.java`) et `src/backup/file.ts` (`BackupPlugin.java`).
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`), `src/import/dictation.ts` (`DictationPlugin.java`), `src/fridge/engine.ts` (`FridgePlugin.java`) et `src/backup/file.ts` (`BackupPlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
 - Android sauvegarde 25 Mo au plus, sinon rien, favoris compris. Une photo importée est donc réduite à 100 Ko. Les données des sites visités (un profil à part) et les photos prises depuis l'application sont exclues (`res/xml/backup.xml`).
 - La sonnerie vient d'une notification Android (`TimersPlugin.java`, `TimerReceiver.java`). Android 16 ne la laisse sonner en mode silencieux que si le canal **et** la notification sont déclarés comme alarme.
+- La dictée d'une recette écoute le micro elle-même et passe le son au service vocal (`EXTRA_AUDIO_SOURCE`) : au micro, il s'arrêterait au premier silence.
 - "Dans mon frigo" : modèles, données et réglages sont dans `src/fridge/README.md`. `Vision.java` décrit ce qu'il voit, `decide.ts` répond : c'est là que tout se règle et se teste.
 - `onnxruntime-android` reste en 1.28, exception à "toujours la dernière version" : ensuite, il envoie des mesures à Microsoft.
 - L'appareil photo est celui du téléphone (`capture` sur le champ de fichier, `<queries>` dans le manifeste) : aucune permission.

@@ -2,6 +2,7 @@ import { createBrowserRouter, type Location, Outlet, ScrollRestoration } from 'r
 import { CookPage } from '../cooking/CookPage'
 import { FavoritesPage, favoritesLoader } from '../favorites/FavoritesPage'
 import { FridgePage, fridgeLoader } from '../fridge/FridgePage'
+import { DictatePage, dictateLoader } from '../import/DictatePage'
 import { EditPage, editLoader } from '../import/EditPage'
 import { ImportPage, importLoader } from '../import/ImportPage'
 import { useGiveUp } from '../import/state'
@@ -77,6 +78,7 @@ export function createRouter() {
             errorElement: <ErrorPage />,
           },
           { path: '/fridge', loader: fridgeLoader, element: <FridgePage />, errorElement: <ErrorPage /> },
+          { path: '/dictate', loader: dictateLoader, element: <DictatePage />, errorElement: <ErrorPage /> },
           {
             path: '/import',
             loader: importLoader,
