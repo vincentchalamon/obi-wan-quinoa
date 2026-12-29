@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Profile 1" : les sites ouverts par WebPagePlugin.java. Avec eux, plus de 25 Mo : Android ne sauvegarderait plus rien. -->
+<!--
+    Au-delà de 25 Mo, Android ne sauvegarde plus rien. "Profile 1" : les sites ouverts par WebPagePlugin.java.
+    "Pictures" : les photos prises depuis l'application, 3 Mo chacune, que Capacitor garde.
+-->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" path="app_webview/Profile 1" />
+        <exclude domain="external" path="Pictures" />
     </cloud-backup>
 </data-extraction-rules>
