@@ -7,6 +7,8 @@
   "servings": 1,
   "calories": 890,
   "duration": "PT1H20M",
+  "cookingDuration": "PT25M",
+  "pauseDuration": "PT35M",
   "cookware": "mixeur",
   "ovenTemperature": 200,
   "recommended": false,

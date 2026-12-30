@@ -26,6 +26,8 @@ export type Layout = {
   subtitle: string
   servings?: number
   minutes?: number
+  cooking?: number
+  pause?: number
   calories?: number
   ingredients: string[]
   steps: string[]
@@ -1125,7 +1127,10 @@ function readTitle(lines: Line[], from: Line, name: string): Pick<Layout, 'title
   }
 }
 
-function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings' | 'minutes' | 'calories'> {
+function readFacts(
+  lines: Line[],
+  { from, to }: Reading,
+): Pick<Layout, 'servings' | 'minutes' | 'cooking' | 'pause' | 'calories'> {
   const near = lines.filter((line) => !isBefore(to, line)).flatMap(splitFacts)
   // À partir du titre "Ingrédients", puis en remontant : une page propose souvent d'autres recettes.
   const rows = [...Map.groupBy(near, (line) => near.find((other) => isSameRow(other, line))).values()]
@@ -1138,10 +1143,16 @@ function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings
   const minutes = (label: string) => readMinutes(findValue(near, label, DURATION))
   const round = (minutes: number) => Math.ceil(minutes / 5) * 5 || undefined
   const preparation = minutes('(?:tempsde)?prep(?:aration|\\.)')
-  const parts = preparation + minutes('(?:tempsde)?cuisson') + minutes('(?:tempsde)?(?:repos|attente)')
+  // "Dont cuisson", "dont repos" : sur nos fiches.
+  const cooking = minutes('(?:tempsde|dont)?cuisson')
+  const pause = minutes('(?:tempsde|dont)?(?:repos|attente)')
   // Une cuisson illisible : mieux vaut aucune durée qu'une durée trop courte.
   const isUnsure = near.some(
     ({ isFact, text }) => isFact && /^(?:cuisson|repos)/i.test(text) && !DURATION.test(text),
+  )
+  const total = round(
+    minutes('(?:tempstotal|dureetotale|duree|total)') ||
+      (preparation && !isUnsure ? preparation + cooking + pause : 0),
   )
   // "Ingrédients pour 12 mini cakes"
   const yields = /^ingr.*?(?: pour |[•·] ?)(\d+) ?(?:\p{L}|$)/iu.exec(from.text)?.[1]
@@ -1159,9 +1170,9 @@ function readFacts(lines: Line[], { from, to }: Reading): Pick<Layout, 'servings
       (Number(/\d+/.exec(facts ?? pieces ?? '')?.[0]) || undefined) ??
       (Number(findValue(near, '(?:portion|personne|part)s?', /\d+/)) || undefined),
     calories: find(/(\d+) ?kcal/i),
-    minutes: round(
-      minutes('(?:tempstotal|dureetotale|duree|total)') || (preparation && !isUnsure ? parts : 0),
-    ),
+    minutes: total,
+    // Plus longs que le tout : mal lus.
+    ...(!total || cooking + pause <= total ? { cooking: round(cooking), pause: round(pause) } : {}),
   }
 }
 
@@ -1183,7 +1194,7 @@ function findValue(lines: Line[], label: string, value: RegExp): string {
   for (const line of lines) {
     const [found = ''] = value.exec(line.text) ?? []
     // "1 h 20 + 1 h de repos = 2 h 20", sur nos fiches : le repos n'est pas du temps de recette.
-    if (!isLabel.test(squeeze(line.text.replace(found, '').replace(/[+•·].*| environ$/, '')))) continue
+    if (!isLabel.test(squeeze(line.text.replace(found, '').replace(/[+•·].*|~| environ$/, '')))) continue
     if (found) return found
     const [closest] = lines
       .filter((other) => other.page === line.page && value.test(other.text) && other.text.length < 25)

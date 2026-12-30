@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { type Fragment, readLayout } from './layout'
 
 /* Les mises en page rencontrées sur des sites et dans des PDF, avec des recettes à nous. */
@@ -47,6 +47,7 @@ test("l'un sous l'autre, avec le titre, les portions et les durées", () => {
     subtitle: 'Dessert facile',
     servings: 4,
     minutes: 85,
+    cooking: 65,
     calories: 210,
     ingredients: INGREDIENTS,
     steps: STEPS,
@@ -244,15 +245,34 @@ test('le titre du document désigne le bon texte, même plus petit', () => {
   expect(readLayout(page)[0]?.title).toBe('Exemple.fr')
 })
 
-test('le repos final de nos fiches ne compte pas dans la durée', () => {
-  const recipe = readLayout([
-    at(20, 20, 'Durée : 1 h 20 + 1 h de repos = 2 h 20'),
-    at(20, 50, 'Ingrédients', big),
-    ...list(20, 80, INGREDIENTS),
-    at(20, 170, 'Préparation', big),
-    ...list(20, 200, STEPS),
-  ])[0]
-  expect(recipe?.minutes).toBe(80)
+describe('les durées', () => {
+  const read = (...texts: string[]) =>
+    readLayout([
+      ...texts.map((text, index) => at(20, 20 + index * 20, text)),
+      at(20, 110, 'Ingrédients', big),
+      ...list(20, 140, INGREDIENTS),
+      at(20, 230, 'Préparation', big),
+      ...list(20, 260, STEPS),
+    ])[0]
+
+  test('de nos fiches : sans le repos final, avec la cuisson et le repos', () => {
+    const sheet = read(
+      'Durée : 1 h 20 + 1 h de repos = 2 h 20',
+      'Dont cuisson : ~25 min',
+      'Dont repos : 30 min',
+      '320 kcal par portion',
+    )
+    expect(sheet).toMatchObject({ minutes: 80, cooking: 25, pause: 30, calories: 320 })
+    expect(read('Durée : 1 h 20')).toMatchObject({ minutes: 80, cooking: undefined, pause: undefined })
+  })
+
+  test("d'un autre document", () => {
+    const parts = read('Préparation : 20 min', 'Cuisson : 35 min', 'Repos : 1 h')
+    expect(parts).toMatchObject({ minutes: 115, cooking: 35, pause: 60 })
+    // Plus longue que le tout : mal lue.
+    expect(read('Durée : 30 min', 'Cuisson : 35 min')).toMatchObject({ minutes: 30 })
+    expect(read('Durée : 30 min', 'Cuisson : 35 min')?.cooking).toBeUndefined()
+  })
 })
 
 test('trop peu de lignes comprises : illisible', () => {

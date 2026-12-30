@@ -7,6 +7,7 @@
   "servings": 8,
   "calories": 410,
   "duration": "PT45M",
+  "cookingDuration": "PT20M",
   "restDuration": "PT1H",
   "cookware": "moule carré",
   "ovenTemperature": 175,

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { allRecipes } from '../api/recipes'
 import { toSearch } from './spoken'
 import { canListen, type Heard, listen, stopListening } from './voice'
@@ -6,8 +6,10 @@ import { canListen, type Heard, listen, stopListening } from './voice'
 type Props = {
   value: string
   onSearch: (search: string) => void
+  /** Avant de chercher, après la dernière touche. */
+  delay?: number
   /** Sur téléphone, le menu prend la place de la loupe. */
-  hasMenu: boolean
+  hasMenu?: boolean
 }
 
 const FAILURES = {
@@ -16,8 +18,8 @@ const FAILURES = {
   FAILED: "La dictée n'a pas marché. Réessayez, ou écrivez.",
 }
 
-/** Recherche pendant la frappe, 250 ms après la dernière touche. Dans l'APK, elle se dicte aussi. */
-export function SearchField({ value, onSearch, hasMenu }: Props) {
+/** Recherche pendant la frappe. Dans l'APK, elle se dicte aussi. */
+export function SearchField({ value, onSearch, delay = 250, hasMenu = false }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const timer = useRef<number>(undefined)
   const hasVoice = canListen.use()
@@ -33,7 +35,7 @@ export function SearchField({ value, onSearch, hasMenu }: Props) {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  function search(text: string, delay: number) {
+  function search(text: string, delay = 0) {
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => onSearch(text.trim()), delay)
   }
@@ -43,14 +45,14 @@ export function SearchField({ value, onSearch, hasMenu }: Props) {
     if (heard.type === 'partial') {
       const text = toSearch(heard.text, allRecipes())
       input.current.value = text
-      search(text, 250)
+      search(text, delay)
       return
     }
     setListening(false)
     if (heard.type === 'final' && heard.text) {
       const text = toSearch(heard.text, allRecipes())
       input.current.value = text
-      search(text, 0)
+      search(text)
       return
     }
     input.current.value = value
@@ -76,26 +78,36 @@ export function SearchField({ value, onSearch, hasMenu }: Props) {
     } else {
       // Le service vocal ne répond plus : ce qui est déjà écrit reste.
       setListening(false)
-      search(input.current.value || value, 0)
+      search(input.current.value || value)
       input.current.value ||= value
     }
   }
 
+  /** Le clavier reste comme il est : ouvert pour chercher autre chose, fermé pour revoir la liste. */
+  function empty(event: MouseEvent) {
+    if (!input.current) return
+    input.current.value = ''
+    setFailure(undefined)
+    search('')
+    // Au clavier, le bouton qui a le focus disparaît.
+    if (event.detail === 0) input.current.focus()
+  }
+
   // Police agrandie : la place revient au texte. Le micro cède la sienne seulement si le menu est déjà là.
-  const narrow = hasMenu ? '@max-[12rem]:pr-3' : ''
+  const narrow = hasMenu ? '@max-[12rem]:pr-12 @max-[12rem]:has-placeholder-shown:pr-3' : ''
 
   return (
     <search className="block w-full">
       <form
         onSubmit={(event) => {
           event.preventDefault()
-          search(input.current?.value ?? '', 0)
+          search(input.current?.value ?? '')
           input.current?.blur()
         }}
-        className="@container relative"
+        className="group @container relative"
       >
         <label
-          className={`flex h-12 items-center gap-2 rounded-full bg-field pl-3.5 text-text ${hasVoice ? `pr-12 ${narrow}` : 'pr-3'}`}
+          className={`flex h-12 items-center gap-2 rounded-full bg-field pl-3.5 text-text ${hasVoice ? `pr-21 has-placeholder-shown:pr-12 ${narrow}` : 'pr-12 has-placeholder-shown:pr-3'}`}
         >
           <svg
             aria-hidden="true"
@@ -116,14 +128,36 @@ export function SearchField({ value, onSearch, hasMenu }: Props) {
             onChange={(event) => {
               setListening(false)
               setFailure(undefined)
-              search(event.target.value, 250)
+              search(event.target.value, delay)
             }}
             aria-label="Rechercher une recette"
             placeholder={listening ? 'Je vous écoute...' : 'Titre, ingrédient, contenant'}
             enterKeyHint="search"
-            className="min-w-0 grow bg-transparent font-medium placeholder:text-muted placeholder:opacity-100 focus-visible:shadow-none focus-visible:outline-none"
+            className="min-w-0 grow bg-transparent font-medium placeholder:text-muted placeholder:opacity-100 focus-visible:shadow-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
         </label>
+        {!listening && (
+          <button
+            type="button"
+            aria-label="Vider la recherche"
+            title="Vider la recherche"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={empty}
+            className={`absolute top-0.5 flex size-11 items-center justify-center rounded-full text-muted group-has-placeholder-shown:hidden ${hasVoice ? `right-10.5 ${hasMenu ? '@max-[12rem]:right-0.5' : ''}` : 'right-0.5'}`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              className="size-5"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        )}
         {hasVoice && <VoiceButton listening={listening} hidesWhenNarrow={hasMenu} onClick={toggleVoice} />}
       </form>
       <p role="status" className={failure ? 'px-3.5 pt-2 font-medium' : 'sr-only'}>

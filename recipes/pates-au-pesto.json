@@ -7,6 +7,8 @@
   "servings": 1,
   "calories": 450,
   "duration": "PT20M",
+  "cookingDuration": "PT10M",
+  "cookingEstimated": true,
   "recommended": true,
   "ingredients": [
     { "name": "pâtes", "precision": "sèches", "quantity": { "value": 80, "unit": "GRAM" } },

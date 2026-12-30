@@ -74,7 +74,16 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
         'steps',
         'image',
       ],
-      ['restDuration', 'cookware', 'ovenTemperature', 'tips', 'photo'],
+      [
+        'cookingDuration',
+        'cookingEstimated',
+        'pauseDuration',
+        'restDuration',
+        'cookware',
+        'ovenTemperature',
+        'tips',
+        'photo',
+      ],
     )
     expect(RECIPE_TYPES).toContain(type)
     expect(DIETS).toEqual(expect.arrayContaining(diets))
@@ -106,6 +115,16 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
       expect(parseDuration(iso) % 300).toBe(0)
     }
     expect(parseDuration(recipe.duration ?? '')).toBeGreaterThan(0)
+    const parts = [recipe.cookingDuration, recipe.pauseDuration].flatMap((iso) => iso ?? [])
+    for (const iso of parts) expect(iso).toMatch(DURATION)
+    for (const iso of parts) expect(parseDuration(iso) % 300).toBe(0)
+    const inside = parts.reduce((total, iso) => total + parseDuration(iso), 0)
+    expect(inside).toBeLessThanOrEqual(parseDuration(recipe.duration ?? ''))
+    if (recipe.cookingEstimated !== undefined) {
+      expect(recipe.cookingEstimated).toBe(true)
+      expect(recipe.cookingDuration).toBeDefined()
+    }
+    if (recipe.pauseDuration) expect(parseDuration(recipe.pauseDuration)).toBeGreaterThanOrEqual(15 * 60)
     // Un repos plus court compte dans la recette.
     if (recipe.restDuration) expect(parseDuration(recipe.restDuration)).toBeGreaterThanOrEqual(15 * 60)
     const timers = steps.map(({ duration }) => (duration ? parseDuration(duration) : 0))

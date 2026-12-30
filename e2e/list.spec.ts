@@ -127,6 +127,51 @@ test("allergènes à éviter : ni l'un ni l'autre, retirés un par un", async ({
   await expect(page).toHaveURL('/?type=DESSERT&without=GLUTEN')
 })
 
+test('la recherche se change et se vide dans les filtres, et suffit pour effacer', async ({ page }) => {
+  await page.goto('/?q=chocolat')
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  const panel = page.getByRole('dialog', { name: 'Filtres' })
+  const field = panel.getByRole('searchbox', { name: 'Rechercher une recette' })
+  await expect(field).toHaveValue('chocolat')
+  await field.fill('houmous')
+  await expect(panel.getByRole('button', { name: 'Voir 1 recette', exact: true })).toBeVisible()
+  await panel.getByRole('button', { name: 'Vider la recherche' }).click()
+  await expect(field).toHaveValue('')
+  await field.fill('houmous')
+  await panel.getByRole('button', { name: 'Voir 1 recette', exact: true }).click()
+  await expect(panel).toBeHidden()
+  await expect(page).toHaveURL('/?q=houmous')
+  await expect(search(page)).toHaveValue('houmous')
+
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  await panel.getByRole('button', { name: 'Effacer' }).click()
+  await expect(page).toHaveURL('/')
+})
+
+test("la croix vide la recherche, sans ouvrir le clavier s'il est fermé", async ({ page }) => {
+  await page.goto('/?q=houmous')
+  const clear = page.getByRole('button', { name: 'Vider la recherche' })
+  await clear.click()
+  await expect(page).toHaveURL('/')
+  await expect(search(page)).toHaveValue('')
+  await expect(search(page)).not.toBeFocused()
+  await expect(clear).toBeHidden()
+
+  // En train d'écrire, on continue. Vidée avant d'être cherchée, elle ne revient pas.
+  await search(page).fill('noix')
+  await clear.click()
+  await expect(search(page)).toBeFocused()
+  await page.waitForTimeout(400)
+  await expect(page).toHaveURL('/')
+
+  await search(page).fill('noix')
+  await expect(page).toHaveURL('/?q=noix')
+  await clear.focus()
+  await page.keyboard.press('Enter')
+  await expect(search(page)).toBeFocused()
+  await expect(page).toHaveURL('/')
+})
+
 test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
   await page.goto('/?q=chocolat&type=DESSERT')
   await page.getByRole('button', { name: 'Filtres' }).click()
@@ -145,7 +190,9 @@ test('le bouton compte les recettes, recherche comprise', async ({ page }) => {
 
   await panel.getByRole('button', { name: 'Effacer' }).click()
   await expect(panel).toBeHidden()
-  await expect(page).toHaveURL('/?q=chocolat')
+  // Tout : la recherche aussi.
+  await expect(page).toHaveURL('/')
+  await expect(search(page)).toHaveValue('')
 
   // Plus rien à effacer : le bouton ne ferme pas le panneau.
   await page.getByRole('button', { name: 'Filtres' }).click()

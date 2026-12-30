@@ -46,9 +46,12 @@ export function toSearchParams(query: RecipeQuery): URLSearchParams {
   return params
 }
 
-/** Le texte cherché et les produits du frigo ne sont pas des filtres : ils restent. */
+/** Toutes les recettes. */
+export const EVERYTHING = parseQuery(new URLSearchParams())
+
+/** "Voir 3 recettes sans filtre" : le texte cherché et les produits du frigo restent. */
 export function clearFilters({ search, foods }: RecipeQuery): RecipeQuery {
-  return { ...parseQuery(new URLSearchParams()), search, foods }
+  return { ...EVERYTHING, search, foods }
 }
 
 /** "1 h max, repos exclu". Rien sans limite. */

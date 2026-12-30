@@ -55,9 +55,12 @@ export function describeDiets(diets: Diet[]): string[] {
 }
 
 /** Une recette sans allergène le dit : l'absence de la ligne se lirait comme un oubli. */
-export function describeAllergens({ allergens, mine }: Pick<Recipe, 'allergens' | 'mine'>): string {
+export function describeAllergens({ allergens, mine }: Pick<Recipe, 'allergens' | 'mine'>) {
   // Une recette importée n'a pas été relue : rien n'y est garanti.
-  if (allergens.length === 0) return mine ? 'Aucun allergène repéré' : 'Aucun des 14 allergènes majeurs'
-  const names = allergens.map((allergen) => ALLERGEN_LABELS[allergen].toLowerCase()).join(', ')
-  return `${mine ? 'Allergènes repérés' : 'Allergènes'} : ${names}`
+  if (allergens.length === 0)
+    return { text: mine ? 'Aucun allergène repéré' : 'Aucun des 14 allergènes majeurs' }
+  return {
+    label: mine ? 'Allergènes repérés' : 'Allergènes',
+    text: allergens.map((allergen) => ALLERGEN_LABELS[allergen].toLowerCase()).join(', '),
+  }
 }

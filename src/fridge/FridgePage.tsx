@@ -63,10 +63,10 @@ const OTHER =
 const SMALL = 'min-h-11 rounded-full border-[1.5px] border-control px-4 py-1.5 font-semibold text-base'
 
 const FAILURES: Record<DownloadFailure, string> = {
-  OFFLINE: 'La connexion a été perdue. Vérifiez-la, puis réessayez : ce qui est déjà téléchargé est gardé.',
-  FULL: "Il n'y a plus assez de place sur le téléphone. Libérez-en, puis réessayez.",
-  FAILED: 'Le téléchargement a échoué. Réessayez un peu plus tard.',
-  STOPPED: 'Le téléchargement est arrêté. Ce qui est déjà téléchargé est gardé.',
+  OFFLINE: 'Connexion perdue. Vérifiez-la, puis réessayez : le début est gardé.',
+  FULL: 'Plus assez de place sur le téléphone. Libérez-en, puis réessayez.',
+  FAILED: 'Échec du téléchargement. Réessayez plus tard.',
+  STOPPED: 'Téléchargement arrêté. Le début est gardé.',
 }
 
 /** Une seule fois : de quoi reconnaître un produit. */
@@ -94,13 +94,10 @@ function Download() {
     )
   return (
     <div className="flex max-w-xl flex-col items-start gap-4">
-      <p>Prenez vos produits en photo : l'application les reconnaît, et propose des recettes.</p>
+      <p>Photographiez vos produits, et voyez quoi cuisiner. Vos photos restent sur le téléphone.</p>
       <p>
-        Pour cela, il lui faut deux outils de reconnaissance d'images : l'un repère les produits sur la photo,
-        l'autre trouve leur nom. Trop lourds pour être livrés avec l'application, ils se téléchargent une
-        seule fois ({megabytes}&nbsp;Mo), de préférence en <span className="whitespace-nowrap">Wi-Fi</span>.
+        Un seul téléchargement, de préférence en <span className="whitespace-nowrap">Wi-Fi</span>.
       </p>
-      <p>Ensuite, tout se passe sur le téléphone : vos photos n'en sortent pas.</p>
       {state && (
         <p role="alert" className={state.failure === 'STOPPED' ? '' : 'font-bold text-danger'}>
           {FAILURES[state.failure]}
@@ -118,10 +115,9 @@ function Download() {
 }
 
 const TIPS = [
-  'Un à trois produits par photo, de près, sans rien devant.',
-  'Le nom du produit bien visible, ou son code-barres.',
-  'Une photo nette : tenez le téléphone immobile, dans un endroit éclairé.',
-  "Une boîte sans étiquette ne se reconnaît pas : vous pourrez écrire ce qu'elle contient.",
+  'Un à trois produits, de près.',
+  'Leur nom ou leur code-barres visible.',
+  'De la lumière, sans bouger.',
 ]
 
 function Tips() {
@@ -137,7 +133,6 @@ function Tips() {
 function Welcome() {
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">
-      <p>Prenez vos produits en photo, et voyez quoi cuisiner. Vos photos restent sur le téléphone.</p>
       <h2 className="font-extrabold font-title text-[1.625rem] leading-tight">Pour une bonne photo</h2>
       <Tips />
       <PhotoButton className={OTHER}>Choisir des photos</PhotoButton>
@@ -206,7 +201,7 @@ function Products({ items, current }: { items: Item[]; current?: Looking }) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <p>
             {together} produits sur cette photo.
-            {together > MANY && ' De plus près, un à trois à la fois, ils se reconnaissent mieux.'}
+            {together > MANY && ' Un à trois à la fois, le résultat est meilleur.'}
           </p>
           {together <= MANY && (
             <button type="button" onClick={lookAtWhole} className={SMALL}>
@@ -297,12 +292,12 @@ function Loader({ current }: { current: Looking }) {
 }
 
 const ADVICE: Record<Item['advice'], string> = {
-  DARK: 'La photo est trop sombre : rapprochez-vous de la lumière.',
-  BLURRED: 'La photo est floue : tenez le téléphone immobile, un peu plus loin.',
-  BAD_CODE: 'Le code-barres est illisible : montrez-le à plat, sans reflet.',
+  DARK: 'Trop sombre : rapprochez-vous de la lumière.',
+  BLURRED: 'Photo floue : reculez un peu, sans bouger.',
+  BAD_CODE: 'Code-barres illisible : montrez-le à plat, sans reflet.',
   CROWDED: 'Prenez le produit seul, de plus près.',
-  HIDDEN: 'Quelque chose gêne peut-être : montrez le côté où son nom est écrit, sans rien devant.',
-  UNREADABLE: "Impossible d'analyser la photo : reprenez-la.",
+  HIDDEN: 'Montrez le côté où son nom est écrit.',
+  UNREADABLE: 'Photo illisible : reprenez-la.',
 }
 
 function Product({ item, isLooking }: { item: Item; isLooking: boolean }) {

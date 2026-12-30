@@ -26,19 +26,43 @@ export function formatDuration(total: number): string {
   return parts.filter((part) => part !== 0).join('\u00a0')
 }
 
-type Durations = Pick<Recipe, 'duration' | 'restDuration'>
+type Durations = Pick<
+  Recipe,
+  'duration' | 'cookingDuration' | 'cookingEstimated' | 'pauseDuration' | 'restDuration'
+>
+
+const toSeconds = (iso?: string) => (iso ? parseDuration(iso) : 0)
 
 /** En secondes, repos final compris. Inconnue : infinie, pour sortir du filtre. */
-export function totalDuration({ duration, restDuration }: Durations): number {
-  if (!duration) return Number.POSITIVE_INFINITY
-  return parseDuration(duration) + (restDuration ? parseDuration(restDuration) : 0)
+export function totalDuration({ duration, restDuration }: Pick<Recipe, 'duration' | 'restDuration'>): number {
+  return duration ? parseDuration(duration) + toSeconds(restDuration) : Number.POSITIVE_INFINITY
 }
 
-/** "45 min", ou "2 h + 1 h 30 de repos = 3 h 30". */
-export function describeDuration(recipe: Durations): string | undefined {
-  if (!recipe.duration) return undefined
+/** "~20 min" : estimée. */
+const describeCooking = ({ cookingDuration, cookingEstimated }: Durations) =>
+  cookingDuration && `${cookingEstimated ? '~' : ''}${formatDuration(parseDuration(cookingDuration))}`
+
+/** Préparation, cuisson, repos : ce que la recette permet de dire. Une cuisson incertaine reste en préparation. */
+export function describeParts(recipe: Durations): { name: string; value: string }[] {
+  const pause = toSeconds(recipe.pauseDuration)
+  const preparation = toSeconds(recipe.duration) - toSeconds(recipe.cookingDuration) - pause
+  const rest = pause + toSeconds(recipe.restDuration)
+  return [
+    { name: 'Préparation', value: preparation > 0 && formatDuration(preparation) },
+    { name: 'Cuisson', value: describeCooking(recipe) },
+    { name: 'Repos', value: rest > 0 && formatDuration(rest) },
+  ].flatMap(({ name, value }) => (value ? { name, value } : []))
+}
+
+/** Sur papier, une ligne chacune : "Durée : 2 h + 1 h 30 de repos = 3 h 30", "Dont cuisson : 40 min". */
+export function describeDuration(recipe: Durations): string[] {
+  if (!recipe.duration) return []
   const duration = formatDuration(parseDuration(recipe.duration))
-  if (!recipe.restDuration) return duration
-  const rest = formatDuration(parseDuration(recipe.restDuration))
-  return `${duration} + ${rest} de repos = ${formatDuration(totalDuration(recipe))}`
+  const rest = recipe.restDuration && formatDuration(parseDuration(recipe.restDuration))
+  const cooking = describeCooking(recipe)
+  return [
+    `Durée : ${rest ? `${duration} + ${rest} de repos = ${formatDuration(totalDuration(recipe))}` : duration}`,
+    cooking ? `Dont cuisson : ${cooking}` : '',
+    recipe.pauseDuration ? `Dont repos : ${formatDuration(parseDuration(recipe.pauseDuration))}` : '',
+  ].filter(Boolean)
 }

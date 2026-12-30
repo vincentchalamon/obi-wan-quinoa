@@ -7,6 +7,8 @@
   "servings": 9,
   "calories": 220,
   "duration": "PT1H20M",
+  "cookingDuration": "PT40M",
+  "pauseDuration": "PT15M",
   "restDuration": "PT1H",
   "cookware": "moule à cake de 24 cm",
   "ovenTemperature": 180,

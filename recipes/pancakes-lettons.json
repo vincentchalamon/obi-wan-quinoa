@@ -7,6 +7,8 @@
   "servings": 4,
   "calories": 390,
   "duration": "PT45M",
+  "cookingDuration": "PT25M",
+  "cookingEstimated": true,
   "cookware": "poêle",
   "recommended": false,
   "ingredients": [

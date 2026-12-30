@@ -7,6 +7,7 @@
   "servings": 4,
   "calories": 240,
   "duration": "PT1H10M",
+  "cookingDuration": "PT40M",
   "cookware": "ramequins",
   "ovenTemperature": 180,
   "recommended": false,

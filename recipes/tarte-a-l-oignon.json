@@ -7,6 +7,7 @@
   "servings": 4,
   "calories": 560,
   "duration": "PT1H20M",
+  "cookingDuration": "PT50M",
   "cookware": "moule à tarte",
   "ovenTemperature": 180,
   "recommended": false,

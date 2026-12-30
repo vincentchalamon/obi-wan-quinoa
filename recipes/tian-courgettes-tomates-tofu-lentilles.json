@@ -7,6 +7,7 @@
   "servings": 1,
   "calories": 910,
   "duration": "PT1H15M",
+  "cookingDuration": "PT1H",
   "cookware": "petit plat à gratin",
   "ovenTemperature": 200,
   "recommended": false,

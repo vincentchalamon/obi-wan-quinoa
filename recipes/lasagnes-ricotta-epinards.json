@@ -7,6 +7,8 @@
   "servings": 4,
   "calories": 490,
   "duration": "PT1H30M",
+  "cookingDuration": "PT1H",
+  "cookingEstimated": true,
   "restDuration": "PT15M",
   "cookware": "plat à gratin",
   "ovenTemperature": 190,

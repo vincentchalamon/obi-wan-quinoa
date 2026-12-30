@@ -7,6 +7,8 @@
   "servings": 4,
   "calories": 440,
   "duration": "PT1H35M",
+  "cookingDuration": "PT30M",
+  "pauseDuration": "PT30M",
   "restDuration": "PT30M",
   "cookware": "moules à tartelettes",
   "ovenTemperature": 180,

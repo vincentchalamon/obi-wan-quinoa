@@ -23,7 +23,8 @@ import { describeSite } from '../import/link'
 import { mentionsQuantity } from '../import/steps'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
-import { describeDuration, formatDuration, parseDuration } from './duration'
+import { DurationFact } from './DurationFact'
+import { formatDuration, parseDuration } from './duration'
 import { Fact } from './Fact'
 import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
@@ -65,32 +66,34 @@ export function RecipePage() {
       top={
         <>
           <RecipeTopBar key={id} recipe={recipe} back={back} />
-          <BackLink to={back.to}>{back.name}</BackLink>
+          <div className="flex items-center justify-between gap-3">
+            <BackLink to={back.to}>{back.name}</BackLink>
+            <div className="flex shrink-0 gap-2">
+              <FavoriteButton recipe={recipe} small />
+              <IconButton
+                small
+                label="Enregistrer en PDF"
+                path="M12 4v11m-5-5 5 5 5-5M5 20h14"
+                onClick={() => printPage(recipe.title)}
+              />
+              {recipe.mine && (
+                <IconButton
+                  small
+                  label="Modifier"
+                  path="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"
+                  onClick={() =>
+                    navigate(`/recipes/${id}/edit`, {
+                      state: { fromParent: true, fromList: !!state?.fromParent },
+                      viewTransition: true,
+                    })
+                  }
+                />
+              )}
+            </div>
+          </div>
         </>
       }
-      actions={
-        <>
-          <CookActions key={id} recipe={recipe} />
-          <FavoriteButton recipe={recipe} />
-          {recipe.mine && (
-            <IconButton
-              label="Modifier"
-              path="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"
-              onClick={() =>
-                navigate(`/recipes/${id}/edit`, {
-                  state: { fromParent: true, fromList: !!state?.fromParent },
-                  viewTransition: true,
-                })
-              }
-            />
-          )}
-          <IconButton
-            label="Enregistrer en PDF"
-            path="M12 4v11m-5-5 5 5 5-5M5 20h14"
-            onClick={() => printPage(recipe.title)}
-          />
-        </>
-      }
+      actions={<CookActions key={id} recipe={recipe} />}
     />
   )
 }
@@ -106,8 +109,8 @@ type ViewProps = {
 export function RecipeView({ recipe, top, actions }: ViewProps) {
   const { units } = settings.use()
   const { servings } = useServings(recipe)
-  const { title, type, diets, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
-  const duration = describeDuration(recipe)
+  const { title, type, diets, duration, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
+  const allergens = describeAllergens(recipe)
   const isSaved = !!actions
 
   return (
@@ -138,9 +141,15 @@ export function RecipeView({ recipe, top, actions }: ViewProps) {
           <ul className="flex flex-col gap-1 text-brand-muted text-lg leading-snug print:block print:text-text">
             {/* À l'écran, les portions sont au-dessus des ingrédients. */}
             <li className="hidden print:list-item">{formatServings(servings)}</li>
-            {duration && <Fact icon="duration">Durée : {duration}</Fact>}
+            {duration && (
+              <Fact icon="duration">
+                <DurationFact recipe={recipe} />
+              </Fact>
+            )}
             {calories && <Fact icon="calories">{calories} kcal par portion</Fact>}
-            <Fact icon="allergens">{describeAllergens(recipe)}</Fact>
+            <Fact icon="allergens" label={allergens.label}>
+              {allergens.text}
+            </Fact>
             {recipe.mine && recipe.mine.unknown.length > 0 && (
               <Fact icon="unknown">
                 <span className="flex flex-wrap items-center gap-x-3">
@@ -151,8 +160,16 @@ export function RecipeView({ recipe, top, actions }: ViewProps) {
                 </span>
               </Fact>
             )}
-            {cookware && <Fact icon="cookware">Contenant : {cookware}</Fact>}
-            {ovenTemperature && <Fact icon="oven">Four : {formatTemperature(ovenTemperature, units)}</Fact>}
+            {cookware && (
+              <Fact icon="cookware" label="Contenant">
+                {cookware}
+              </Fact>
+            )}
+            {ovenTemperature && (
+              <Fact icon="oven" label="Four">
+                {formatTemperature(ovenTemperature, units)}
+              </Fact>
+            )}
           </ul>
           {recipe.mine && (
             <p className="text-brand-muted text-sm print:text-text">

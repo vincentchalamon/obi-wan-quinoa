@@ -14,13 +14,20 @@ test('la fiche affiche toute la recette', async ({ page }) => {
   await page.goto('/recipes/poulet-roti-au-citron')
   await expect(page).toHaveTitle('Poulet rôti au citron - Obi-Wan Quinoa')
   await expect(page.getByText('Plat, sans gluten, sans lactose')).toBeVisible()
-  await expect(page.locator('header').getByRole('listitem')).toHaveText([
-    'Durée : 2 h 10',
+  const facts = page.locator('header').getByRole('listitem').filter({ visible: true })
+  // Les pictos remplacent "Durée", "Contenant" et "Four", sauf pour un lecteur d'écran.
+  await expect(facts).toHaveText([
+    /^Durée : 2\sh\s10, détail/,
     '480 kcal par portion',
     'Aucun des 14 allergènes majeurs',
     'Contenant : plat à four',
     'Four : 200 °C',
   ])
+  for (const label of ['Durée : ', 'Contenant : ', 'Four : '])
+    await expect(facts.getByText(label, { exact: true }).filter({ visible: true }).first()).toHaveCSS(
+      'width',
+      '1px',
+    )
   await expect(ingredient(page, 'pommes de terre').first()).toContainText('800 g')
   await expect(ingredient(page, 'Enfourner')).toContainText('1 h 15')
 })
@@ -34,14 +41,47 @@ test('le retour ne se touche que sur son texte et sa flèche', async ({ page }) 
   await expect(page).toHaveURL('/')
 })
 
-test('le repos final est à part, avec le total', async ({ page }) => {
+test('la durée totale, puis son détail : préparation, cuisson et repos', async ({ page }) => {
+  const parts = page.locator('header dl > div')
+  const open = (total: RegExp) => page.getByRole('button', { name: total })
   await page.goto('/recipes/gaspacho')
-  await expect(page.getByText('Durée : 25 min + 2 h de repos = 2 h 25')).toBeVisible()
+  await expect(parts).toHaveCount(0)
+  await open(/^2\sh\s25 ?, détail$/).click()
+  await expect(parts).toHaveText(['Préparation25 min', 'Repos2 h'])
+  await open(/^2\sh\s25 ?, détail$/).click()
+  await expect(parts).toHaveCount(0)
+
+  // La cuisson est estimée, le repos est au milieu de la recette.
+  await page.goto('/recipes/crepes')
+  await open(/^1\sh\s45 ?, détail$/).click()
+  await expect(parts).toHaveText(['Préparation15 min', 'Cuisson~30 min', 'Repos1 h'])
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+  // Rien à détailler.
+  await page.goto('/recipes/pesto')
+  await expect(page.locator('header').getByRole('listitem').filter({ visible: true }).first()).toHaveText(
+    /^Durée : \d+\smin/,
+  )
+  await expect(page.getByRole('button', { name: /détail/ })).toHaveCount(0)
+})
+
+test('favori et PDF sont à côté du retour, sans se toucher', async ({ page }) => {
+  await page.goto('/recipes/houmous')
+  const back = await page.getByRole('link', { name: 'Toutes les recettes' }).boundingBox()
+  const star = await page.getByRole('button', { name: 'Ajouter Houmous aux favoris' }).boundingBox()
+  const pdf = await page.getByRole('button', { name: 'Enregistrer en PDF' }).boundingBox()
+  if (!back || !star || !pdf) throw new Error('Bouton absent')
+  expect(star.y).toBeCloseTo(back.y, 0)
+  expect(star.width).toBeGreaterThanOrEqual(44)
+  expect(back.x + back.width).toBeLessThanOrEqual(star.x)
+  expect(star.x + star.width).toBeLessThan(pdf.x)
 })
 
 test('la fiche liste les allergènes', async ({ page }) => {
   await page.goto('/recipes/pancakes-aux-noix')
-  await expect(page.getByText('Allergènes : gluten, lait, œufs, fruits à coque')).toBeVisible()
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Allergènes : gluten, lait, œufs, fruits à coque' }),
+  ).toBeVisible()
 })
 
 test('conseils et crédit de la photo', async ({ page }) => {

@@ -7,6 +7,8 @@
   "servings": 12,
   "calories": 150,
   "duration": "PT1H",
+  "cookingDuration": "PT30M",
+  "cookingEstimated": true,
   "cookware": "moules à muffins",
   "ovenTemperature": 180,
   "recommended": false,

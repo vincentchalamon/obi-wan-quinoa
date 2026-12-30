@@ -7,6 +7,7 @@
   "servings": 11,
   "calories": 230,
   "duration": "PT1H30M",
+  "cookingDuration": "PT1H",
   "restDuration": "PT1H",
   "cookware": "moule à cake",
   "ovenTemperature": 160,

@@ -7,6 +7,7 @@
   "servings": 8,
   "calories": 300,
   "duration": "PT45M",
+  "cookingDuration": "PT30M",
   "restDuration": "PT45M",
   "cookware": "moule à manqué",
   "ovenTemperature": 180,

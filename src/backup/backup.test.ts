@@ -12,6 +12,8 @@ const recipe = (changes: Partial<SavedRecipe> = {}): SavedRecipe => ({
   servings: 6,
   calories: undefined,
   duration: 'PT35M',
+  cookingDuration: 'PT20M',
+  pauseDuration: 'PT15M',
   ingredients: [
     { name: 'farine', quantity: { value: 200, unit: 'GRAM' } },
     { name: 'Kimchi', precision: 'égoutté' },
@@ -110,6 +112,7 @@ describe('fichier refusé en entier', () => {
     ['servings', 0],
     ['servings', '4'],
     ['duration', '35 min'],
+    ['cookingDuration', 20],
     ['title', ''],
     ['ingredients', [{ name: 'sel', quantity: { value: 1, unit: 'KILO' } }]],
     ['steps', [{}]],

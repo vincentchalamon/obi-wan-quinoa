@@ -39,7 +39,7 @@ export function DraftEditor(props: Props) {
   const { answers } = products.use()
   const page = useRef<HTMLElement>(null)
   const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
-  const { title, type, servings, minutes, calories, ingredients, steps, tips } = draft
+  const { title, type, servings, minutes, cooking, pause, calories, ingredients, steps, tips } = draft
   const problem = findProblem(draft, answers)
 
   const [photoStatus, setPhotoStatus] = useState<PhotoStatus>('READY')
@@ -135,6 +135,24 @@ export function DraftEditor(props: Props) {
             placeholder="Inconnue"
             onChange={(value) => onChange({ minutes: value })}
           />
+          {!!minutes && (
+            <>
+              <NumberField
+                label="Dont cuisson"
+                value={cooking}
+                max={9999}
+                placeholder="Inconnue"
+                onChange={(value) => onChange({ cooking: value })}
+              />
+              <NumberField
+                label="Dont repos"
+                value={pause}
+                max={9999}
+                placeholder="Aucun"
+                onChange={(value) => onChange({ pause: value })}
+              />
+            </>
+          )}
           <NumberField
             label="Calories par portion"
             value={calories}

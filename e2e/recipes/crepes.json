@@ -7,6 +7,9 @@
   "servings": 6,
   "calories": 210,
   "duration": "PT1H45M",
+  "cookingDuration": "PT30M",
+  "cookingEstimated": true,
+  "pauseDuration": "PT1H",
   "cookware": "poêle à crêpes",
   "recommended": false,
   "ingredients": [

@@ -7,6 +7,7 @@
   "servings": 14,
   "calories": 210,
   "duration": "PT1H15M",
+  "cookingDuration": "PT45M",
   "restDuration": "PT45M",
   "cookware": "moule à manqué",
   "ovenTemperature": 160,

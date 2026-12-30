@@ -5,13 +5,15 @@ import { BackArrow } from '../app/BackLink'
 import { Choice } from '../app/Choice'
 import { Segmented } from '../app/Segmented'
 import { formatDuration } from './duration'
+import { FoodsChip } from './FoodsChip'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
-import { CALORIES, clearFilters, DURATIONS, describeMaxDuration, toggle, toSearchParams } from './query'
+import { CALORIES, DURATIONS, describeMaxDuration, EVERYTHING, toggle, toSearchParams } from './query'
 import { Scale } from './Scale'
+import { SearchField } from './SearchField'
 
 type Props = { query: RecipeQuery; onApply: (query: RecipeQuery) => void; onClose: () => void }
 
-/** Les choix ne s'appliquent qu'avec "Voir les recettes". "Effacer" s'applique aussitôt. */
+/** Les choix ne s'appliquent qu'avec "Voir les recettes". "Effacer" retire tout, recherche et produits compris, aussitôt. */
 export function FilterPanel({ query, onApply, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(query)
@@ -20,10 +22,7 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
   const change = (next: Partial<RecipeQuery>) => setDraft({ ...draft, ...next })
   const count = countRecipes(draft)
   const hasMine = mine.use().length > 0
-  const none = clearFilters(query)
-  const canClear = [query, draft].some(
-    (other) => String(toSearchParams(other)) !== String(toSearchParams(none)),
-  )
+  const canClear = [query, draft].some((other) => toSearchParams(other).size > 0)
   const result = count === 0 ? 'Aucune recette' : `Voir ${count} recette${count > 1 ? 's' : ''}`
 
   // Ouvert avant les effets des enfants : l'échelle a besoin de sa largeur pour se placer.
@@ -56,19 +55,27 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
       aria-labelledby="filters-title"
       className="drawer inset-y-0 right-0 left-auto m-0 size-full max-h-none max-w-none bg-ground text-text backdrop:bg-ink/60 md:max-w-md [--away:100%]"
     >
-      <form onSubmit={apply} className="flex min-h-full flex-col">
-        <div className="sticky top-0 z-10 flex min-h-17 items-center gap-1.5 bg-brand px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-3 text-white">
-          <button
-            type="button"
-            aria-label="Revenir sans changer les filtres"
-            onClick={() => dialog.current?.close()}
-            className="-ml-2.5 flex size-11 shrink-0 items-center justify-center"
-          >
-            <BackArrow />
-          </button>
-          <h2 id="filters-title" className="font-extrabold font-title text-[1.75rem] leading-none">
-            Filtres
-          </h2>
+      <div className="flex min-h-full flex-col">
+        <div className="sticky top-0 z-10 flex flex-col gap-2 bg-brand px-4 pt-[calc(var(--safe-top)+0.75rem)] pb-3 text-white">
+          <div className="flex min-h-11 items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Revenir sans changer les filtres"
+              onClick={() => dialog.current?.close()}
+              className="-ml-2.5 flex size-11 shrink-0 items-center justify-center"
+            >
+              <BackArrow />
+            </button>
+            <h2 id="filters-title" className="font-extrabold font-title text-[1.75rem] leading-none">
+              Filtres
+            </h2>
+          </div>
+          <SearchField value={draft.search} delay={0} onSearch={(search) => change({ search })} />
+          {draft.foods.length > 0 && (
+            <div className="flex">
+              <FoodsChip foods={draft.foods} onRemove={() => change({ foods: [] })} />
+            </div>
+          )}
         </div>
         <div className="flex grow flex-col gap-6.5 px-4 py-5.5">
           <Group title="Sélection">
@@ -161,11 +168,14 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
             />
           </Group>
         </div>
-        <div className="sticky bottom-0 flex flex-wrap gap-3 border-line border-t bg-surface px-4 pt-3 pb-[calc(var(--safe-bottom)+1rem)]">
+        <form
+          onSubmit={apply}
+          className="sticky bottom-0 flex flex-wrap gap-3 border-line border-t bg-surface px-4 pt-3 pb-[calc(var(--safe-bottom)+1rem)]"
+        >
           <button
             type="button"
             aria-disabled={!canClear}
-            onClick={canClear ? () => close(none) : undefined}
+            onClick={canClear ? () => close(EVERYTHING) : undefined}
             className="min-h-14 rounded-full border-[1.5px] border-control px-5 font-semibold text-[1.0625rem] aria-disabled:opacity-40"
           >
             Effacer
@@ -180,8 +190,8 @@ export function FilterPanel({ query, onApply, onClose }: Props) {
           <p role="status" className="sr-only">
             {result}
           </p>
-        </div>
-      </form>
+        </form>
+      </div>
     </dialog>
   )
 }
