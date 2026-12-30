@@ -22,6 +22,7 @@ const recipe = (changes: Partial<SavedRecipe> = {}): SavedRecipe => ({
   source: undefined,
   addedAt: 1000,
   photo: undefined,
+  credit: undefined,
   ...changes,
 })
 
@@ -56,13 +57,23 @@ describe('fichier', () => {
     expect(await first?.photo?.bytes()).toEqual(await PHOTO.bytes())
   })
 
-  test("relit une sauvegarde d'avant les conseils", async () => {
+  test('relit une ancienne sauvegarde', async () => {
     const file = await rewrite((content) => Object.assign(content, { format: 1 }))
     expect(await readBackup(file)).toEqual(backup())
   })
 
   test('garde les conseils', async () => {
     const saved = backup({ recipes: [recipe({ tips: 'Servir tiède.\nSe congèle.' })] })
+    expect(await readBackup(await writeBackup(saved))).toEqual(saved)
+  })
+
+  test('garde le crédit de la photo', async () => {
+    const credit = {
+      author: 'Marie',
+      license: 'CC BY-SA 4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Muffins.jpg',
+    }
+    const saved = backup({ recipes: [recipe({ photo: PHOTO, credit })] })
     expect(await readBackup(await writeBackup(saved))).toEqual(saved)
   })
 
@@ -96,7 +107,7 @@ describe('fichier refusé en entier', () => {
   })
 
   test("d'une version suivante", async () => {
-    const file = await rewrite((content) => Object.assign(content, { format: 3 }))
+    const file = await rewrite((content) => Object.assign(content, { format: 4 }))
     expect(await readBackup(file)).toEqual({ failure: 'TOO_RECENT' })
   })
 
@@ -117,6 +128,8 @@ describe('fichier refusé en entier', () => {
     ['ingredients', [{ name: 'sel', quantity: { value: 1, unit: 'KILO' } }]],
     ['steps', [{}]],
     ['tips', ['Servir tiède.']],
+    ['credit', { license: 'CC BY-NC 4.0', source: 'https://exemple.fr/photo' }],
+    ['credit', { license: 'CC0', source: 'javascript:alert(1)' }],
     ['photo', 'photos/absente.webp'],
     ['photo', 'sauvegarde.json'],
   ])('%s : %j', async (field, value) => {

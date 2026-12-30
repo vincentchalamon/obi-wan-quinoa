@@ -1,5 +1,5 @@
 import type { MyRecipe } from '../api/mine'
-import type { RecipeType } from '../api/types'
+import type { PhotoCredit, RecipeType } from '../api/types'
 import type { Answers } from '../recipe/allergens'
 import { parseDuration, toIso } from '../recipe/duration'
 import type { Heard } from './heard'
@@ -24,6 +24,8 @@ export type Draft = {
   tips?: string
   source?: string
   photo?: Blob
+  /** Photo trouvée sur Internet. */
+  credit?: PhotoCredit
   /** Document ou dictée : ce que la lecture n'a pas su ranger. */
   ignored?: string[]
   /** La voix n'est pas gardée : perdre ce brouillon oblige à tout redire. */
@@ -59,7 +61,7 @@ export type DraftLine = {
 export const DEFAULT_SERVINGS = 4
 
 export function toMyRecipe(draft: Draft, id: string): MyRecipe {
-  const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, tips, source, photo } = draft
+  const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, tips, source, photo, credit } = draft
   // Sans durée, la fiche n'en dit rien.
   const { cooking = 0, pause = 0 } = minutes ? draft : {}
   return {
@@ -77,6 +79,7 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
     tips: tips && tidyTips(tips),
     source,
     photo,
+    credit,
   }
 }
 

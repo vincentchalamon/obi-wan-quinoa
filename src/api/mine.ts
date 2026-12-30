@@ -4,15 +4,15 @@ import { recordChange } from '../backup/reminder'
 import { readRecipe } from '../recipe/allergens'
 import { products } from '../recipe/products'
 import { mine } from './recipes'
-import { type Recipe, SEASONS } from './types'
+import { type PhotoCredit, type Recipe, SEASONS } from './types'
 
 /*
  * Recettes importées, gardées sur l'appareil avec leur photo. `localStorage` est trop petit pour des photos, et
  * ignore un stockage plein : ici, l'échec remonte jusqu'à l'écran.
  */
 
-/** Une recette d'un format plus récent est ignorée, pas effacée. 2 : `tips`, `cookingDuration`, `pauseDuration`. */
-const FORMAT = 2
+/** Une recette d'un format plus récent est ignorée, pas effacée. 2 : `tips`, `cookingDuration`, `pauseDuration`. 3 : `credit`. */
+const FORMAT = 3
 
 /** Ce que l'utilisateur a importé. Allergènes et régimes se déduisent à l'ouverture : la table s'améliore. */
 export type MyRecipe = Pick<
@@ -28,7 +28,7 @@ export type MyRecipe = Pick<
   | 'ingredients'
   | 'steps'
   | 'tips'
-> & { source?: string; photo?: Blob }
+> & { source?: string; photo?: Blob; credit?: PhotoCredit }
 
 /** Telle qu'une sauvegarde la garde. */
 export type SavedRecipe = MyRecipe & { addedAt: number }
@@ -98,7 +98,7 @@ function publish() {
   mine.set(stored.map(toRecipe))
 }
 
-export function toRecipe({ source, photo, ...recipe }: MyRecipe): Recipe {
+export function toRecipe({ source, photo, credit, ...recipe }: MyRecipe): Recipe {
   const { allergens, diets, unknown } = readRecipe(recipe.ingredients, products.get().answers)
   return {
     ...recipe,
@@ -107,6 +107,7 @@ export function toRecipe({ source, photo, ...recipe }: MyRecipe): Recipe {
     seasons: [...SEASONS],
     recommended: false,
     image: photo && toImage(photo),
+    photo: credit,
     mine: { source, unknown },
   }
 }

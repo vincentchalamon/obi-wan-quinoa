@@ -4,7 +4,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 
 ## Périmètre
 
-- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien et la recherche sur Internet.
+- Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien, la recherche sur Internet et la recherche d'une photo.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recherche dictée, dans l'APK seulement : sur iPhone, la dictée d'une page installée échoue, et le clavier a déjà son micro.
 - Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF. Chaque information a son picto, sans libellé : il reste lu à voix haute, et imprimé.
@@ -119,7 +119,9 @@ Recettes importées :
 - L'écran s'appelle "Ajouter une recette" : on y colle un lien, on prend une photo, on choisit un fichier, ou on dicte. Le champ du lien a l'aspect de la recherche, sa validation dedans, à droite. Dessous, trois boutons ronds côte à côte, sans texte ni aide : les mêmes sur un écran d'échec. Ce qui vient d'un site, d'un PDF ou d'une photo "s'importe".
 - Une recette importée se comporte comme les autres, avec "Mes recettes" sur sa photo et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - Ses conseils s'écrivent en la relisant ou en la modifiant, un paragraphe par ligne. Dans un PDF, ils sont lus sous "Conseils" ou "Astuces". Sur une photo, ils vont dans les lignes laissées de côté.
-- La photo d'une recette ajoutée se prend, se choisit ou se retire en la relisant ou en la modifiant. Réduite comme les autres.
+- La photo d'une recette ajoutée se prend, se choisit, se cherche sur Internet ou se retire en la relisant ou en la modifiant. Réduite comme les autres. Trois boutons sur une ligne, la corbeille sur la photo.
+- Recherche d'une photo : la loupe cherche aussitôt le titre, qui se corrige ensuite. Un appui prend la photo. Maintenu, il la montre en grand avec son auteur et sa licence, jusqu'à ce qu'on relâche.
+- Seule source : Wikimedia Commons (`src/import/commons.ts`), sans clé. Openverse n'accepte que 10 recherches par jour sans compte. CC0, domaine public, CC BY et CC BY-SA seulement, jamais sans l'auteur quand la licence le demande. Le crédit suit la photo sur la fiche, le PDF et la sauvegarde, et part avec elle.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
 - Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application.
 - Fiche à importer, correction et modification : la croix est en bas, juste à gauche des autres boutons, sous le pouce sur téléphone. Rien en haut.

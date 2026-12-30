@@ -1,6 +1,7 @@
 import type { SavedRecipe } from '../api/mine'
 import { normalize } from '../api/text'
-import { ALLERGENS, type Ingredient, RECIPE_TYPES, type Step, UNITS } from '../api/types'
+import { ALLERGENS, type Ingredient, type PhotoCredit, RECIPE_TYPES, type Step, UNITS } from '../api/types'
+import { isFree } from '../import/commons'
 import type { Answers, Content } from '../recipe/allergens'
 import type { UnitSystem } from '../recipe/quantity'
 import type { Engine, Theme } from '../settings/settings'
@@ -9,9 +10,10 @@ import { unzip, zip } from './zip'
 /*
  * La sauvegarde est un zip : `sauvegarde.json`, et les photos à côté. Une sauvegarde faite un jour doit toujours se
  * relire : changer sa forme, c'est augmenter `FORMAT` et savoir relire l'ancienne. 2 : `tips`, `cookingDuration`, `pauseDuration`.
+ * 3 : `credit`.
  */
 
-const FORMAT = 2
+const FORMAT = 3
 const CONTENT = 'sauvegarde.json'
 
 export type Backup = {
@@ -107,6 +109,16 @@ async function readRecipe(value: unknown, files: Map<string, Blob>): Promise<Sav
     source: checkOptional(recipe.source, isLink),
     addedAt: check(recipe.addedAt, isPositive),
     photo: recipe.photo === undefined ? undefined : await readPhoto(files.get(check(recipe.photo, isText))),
+    credit: recipe.credit === undefined ? undefined : readCredit(recipe.credit),
+  }
+}
+
+function readCredit(value: unknown): PhotoCredit {
+  const { author, license, source } = check(value, isObject)
+  return {
+    author: checkOptional(author, isText),
+    license: check(license, isLicense),
+    source: check(source, isLink),
   }
 }
 
@@ -163,6 +175,7 @@ const isDuration = (value: unknown): value is string =>
   isText(value) && /^PT(?=\d)(\d+H)?(\d+M)?(\d+S)?$/.test(value)
 const isLink = (value: unknown): value is string =>
   isText(value) && /^https:/.test(value) && URL.canParse(value)
+const isLicense = (value: unknown): value is string => isText(value) && isFree(value)
 const isOneOf =
   <T extends string>(...values: T[]) =>
   (value: unknown): value is T =>
