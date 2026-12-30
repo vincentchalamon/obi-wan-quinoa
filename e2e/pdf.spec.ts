@@ -83,7 +83,7 @@ test("un document de deux recettes demande laquelle, et l'abandon ramène à la 
     '3 c. à soupe de miel',
   )
   await choosePdf(page, await print(page, `${CREPES}<div style="break-before: page">${second}</div>`))
-  await expect(title(page)).toHaveText('Quelle recette importer ?')
+  await expect(title(page)).toHaveText('Quelle recette ajouter ?')
   await button(page, /Galettes au miel/).click()
   await expect(page.getByLabel('Titre')).toHaveValue('Galettes au miel')
   await expect(button(page, /miel/)).toBeVisible()
@@ -145,7 +145,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await button(page, 'Choisir une photo ou un PDF').click()
     const pdf = await print(page, `${CREPES}<div style="break-before: page">${CREPES}</div>`)
     await (await chooser).setFiles({ name: 'crepes.pdf', mimeType: 'application/pdf', buffer: pdf })
-    await expect(title(page)).toHaveText('Quelle recette importer ?')
+    await expect(title(page)).toHaveText('Quelle recette ajouter ?')
     await check('choix')
     await button(page, /Crêpes/)
       .first()

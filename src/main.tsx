@@ -11,8 +11,9 @@ import { setUpNotifications } from './cooking/notifications'
 import { keepOpenRecipe, openStep } from './cooking/openStep'
 import { cook } from './cooking/state'
 import { setUpFridge } from './fridge/engine'
+import { setUpDictation } from './import/dictation'
 import { setUpShare } from './import/share'
-import { loadDraft, receiveText } from './import/state'
+import { importing, loadDraft, receiveText } from './import/state'
 import { setUpVoice } from './recipe/voice'
 import { followTheme } from './settings/settings'
 import './styles.css'
@@ -23,6 +24,7 @@ if (!root) throw new Error('#root est absent de index.html')
 followTheme()
 setUpNative()
 setUpVoice()
+setUpDictation()
 setUpPwa()
 
 cook(prune)
@@ -40,7 +42,10 @@ Promise.all([loadMine(), loadDraft(), setUpFridge()]).then(() => {
     const { pathname } = router.state.location
     keepOpenRecipe(router.state.location)
     receiveText(text)
-    if (pathname !== '/import')
+    // Une dictée en cours continue.
+    const current = importing.get()
+    const isDictating = pathname === '/dictate' && current?.status === 'READY'
+    if (pathname !== '/import' && !isDictating)
       router.navigate('/import', { state: { fromParent: pathname === '/' }, viewTransition: true })
   })
 

@@ -10,7 +10,7 @@ export function PendingImport() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-tint px-4 py-3">
       <p>
-        Import à terminer : <strong>{current.draft.title}</strong>
+        Import à terminer : <strong>{current.draft.title || 'recette dictée'}</strong>
       </p>
       <Link
         to="/import"

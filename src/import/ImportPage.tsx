@@ -9,7 +9,9 @@ import { PageTitle } from '../app/PageTitle'
 import { useLeaving } from '../app/useLeaving'
 import { products } from '../recipe/products'
 import { RecipeView } from '../recipe/RecipePage'
+import { LeaveDictation } from './DictatePage'
 import { DraftEditor } from './DraftEditor'
+import { canDictate } from './dictation'
 import { type Draft, findProblem, type ReadingFailure, toMyRecipe } from './draft'
 import { FileButtons, LinkField } from './ImportButton'
 import { describeSite } from './link'
@@ -24,14 +26,25 @@ export function ImportPage() {
   // Terminé ou abandonné, l'import reste affiché : la page glisserait vide.
   const [current, setCurrent] = useState(latest)
   if (latest && latest !== current) setCurrent(latest)
-  const { leave } = useLeaving('/')
+  // Refaire une dictée prend des minutes, un autre import quelques secondes.
+  const leaving = useLeaving('/', () => current?.status === 'READY' && !!current.draft.isDictated)
 
   if (!current) return null
   if (current.status === 'READY')
-    return <Ready key={current.draft.source} draft={current.draft} onLeave={leave} />
+    return (
+      <>
+        <Ready
+          key={current.draft.source}
+          draft={current.draft}
+          onLeave={leaving.ask}
+          onSaved={leaving.allow}
+        />
+        {leaving.isAsking && <LeaveDictation onLeave={leaving.leave} onStay={leaving.stay} />}
+      </>
+    )
   return (
     <div className="flex min-h-dvh flex-col">
-      <Status current={current} onLeave={leave} />
+      <Status current={current} onLeave={leaving.leave} />
       <ActionBar />
     </div>
   )
@@ -41,6 +54,7 @@ type StatusProps = { current: Exclude<Import, { status: 'READY' }>; onLeave: () 
 
 function Status({ current, onLeave }: StatusProps) {
   const { state } = useLocation()
+  const hasDictation = canDictate.use()
 
   switch (current.status) {
     case 'READING':
@@ -62,7 +76,7 @@ function Status({ current, onLeave }: StatusProps) {
       )
     case 'SEVERAL':
       return (
-        <Message title="Quelle recette importer ?" onClose={onLeave}>
+        <Message title="Quelle recette ajouter ?" onClose={onLeave}>
           {current.drafts.map((draft, index) => (
             <button
               // biome-ignore lint/suspicious/noArrayIndexKey: deux recettes peuvent porter le même titre, et la liste ne change pas
@@ -83,7 +97,10 @@ function Status({ current, onLeave }: StatusProps) {
       return (
         <Message title={UNREAD[current.reason].title} onClose={onLeave}>
           <p>{UNREAD[current.reason].text}</p>
-          <FileButtons isMain />
+          {hasDictation && current.reason === 'HANDWRITTEN' && (
+            <p>Écrite à la main ? Lisez-la à voix haute : elle s'écrira toute seule.</p>
+          )}
+          <FileButtons />
         </Message>
       )
     case 'FAILED':
@@ -126,10 +143,10 @@ const UNREAD: Record<ReadingFailure, { title: string; text: string }> = {
   },
 }
 
-type ReadyProps = { draft: Draft; onLeave: () => void }
+type ReadyProps = { draft: Draft; onLeave: () => void; onSaved: () => void }
 
 /** La fiche, puis sa correction. Un document se relit d'abord. Rien n'est gardé avant "Enregistrer". */
-function Ready({ draft, onLeave }: ReadyProps) {
+function Ready({ draft, onLeave, onSaved }: ReadyProps) {
   const isDocument = !!draft.ignored
   const [isEditing, setEditing] = useState(isDocument)
   const [hasFailed, setFailed] = useState(false)
@@ -158,6 +175,7 @@ function Ready({ draft, onLeave }: ReadyProps) {
     isSaving.current = true
     try {
       const id = await saveDraft(draft)
+      onSaved()
       await navigate(`/recipes/${id}`, { replace: true, state, viewTransition: true })
       closeImport()
     } catch (error) {
@@ -183,7 +201,7 @@ function Ready({ draft, onLeave }: ReadyProps) {
               ? "La photo n'a été lue qu'en partie. Complétez la recette, ou recommencez avec une photo plus nette."
               : draft.scans
                 ? 'Comparez avec la photo : un mot ou une quantité peut être mal lu.'
-                : isDocument
+                : isDocument && !draft.isDictated
                   ? 'Comparez avec le document : il peut manquer une ligne.'
                   : undefined
           }
@@ -228,7 +246,7 @@ function Ready({ draft, onLeave }: ReadyProps) {
 function Reading({ from, onCancel }: { from: string; onCancel: () => void }) {
   return (
     <main className="flex grow flex-col items-center justify-center gap-6 bg-brand px-4 pt-(--safe-top) pb-(--safe-bottom) text-center text-white">
-      <PageTitle>Importer une recette</PageTitle>
+      <PageTitle>Ajouter une recette</PageTitle>
       <span
         aria-hidden="true"
         className="size-16 animate-spin rounded-full border-6 border-brand-track border-t-sun"
@@ -309,7 +327,7 @@ function Message({ title, onClose, children }: { title: string; onClose: () => v
       <header className="bg-brand pt-(--safe-top) text-white">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pt-3 pb-7">
           <div className="flex items-center justify-between gap-3">
-            <p className="font-semibold text-sun">Importer une recette</p>
+            <p className="font-semibold text-sun">Ajouter une recette</p>
             <IconButton label="Fermer" path="M6 6l12 12M18 6L6 18" onClick={onClose} />
           </div>
           <h1

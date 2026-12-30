@@ -1,7 +1,8 @@
-import { type ChangeEvent, type SyntheticEvent, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { type ChangeEvent, type MouseEvent, type SyntheticEvent, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { isNative } from '../app/native'
 import { closeSheet, Sheet } from '../app/Sheet'
+import { canDictate } from './dictation'
 import { findLink } from './link'
 import { importFiles, importing, importLink } from './state'
 
@@ -18,8 +19,8 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
       {floating ? (
         <button
           type="button"
-          aria-label="Importer une recette"
-          title="Importer une recette"
+          aria-label="Ajouter une recette"
+          title="Ajouter une recette"
           onClick={open}
           className="flex size-14 items-center justify-center rounded-full bg-sun text-ink shadow-float"
         >
@@ -41,27 +42,20 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
           onClick={open}
           className="min-h-12 rounded-full border-[1.5px] border-control px-6 font-semibold"
         >
-          Importer une recette
+          Ajouter une recette
         </button>
       )}
       {choosing && (
-        <Sheet title="Importer une recette" onClose={() => setChoosing(false)}>
+        <Sheet title="Ajouter une recette" onClose={() => setChoosing(false)}>
           {/* Pas de focus sur le champ : le clavier cacherait les fichiers. Un navigateur interdit de lire la page d'un autre site : seul l'APK le peut. */}
           {isNative ? (
             <>
               <LinkField onLink={start} />
-              <p className="text-[0.9375rem] text-muted">
-                Plus rapide : dans le navigateur, touchez Partager, puis Obi-Wan Quinoa.
-              </p>
+              <hr className="border-line" />
               <FileButtons onPick={start} />
             </>
           ) : (
-            <>
-              <FileButtons onPick={start} isMain />
-              <p className="text-[0.9375rem] text-muted">
-                Pour une recette du web : imprimez la page en PDF, puis choisissez-la ici.
-              </p>
-            </>
+            <FileButtons onPick={start} />
           )}
         </Sheet>
       )}
@@ -69,23 +63,78 @@ export function ImportButton({ floating = false }: { floating?: boolean }) {
   )
 }
 
-type FileButtonsProps = { onPick?: () => void; isMain?: boolean }
+const CAMERA =
+  'M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 16.5a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8z'
+const FILE =
+  'M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 17l2.2-3 1.6 2 1.2-1.4 2 2.4z'
+const LINK =
+  'M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2'
+const MICROPHONE = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'
 
-export function FileButtons({ onPick, isMain }: FileButtonsProps) {
+/** Sans lien : une photo, un fichier, ou la voix. */
+export function FileButtons({ onPick }: { onPick?: () => void }) {
+  const hasDictation = canDictate.use()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  function speak(event: MouseEvent<HTMLButtonElement>) {
+    closeSheet(event)
+    navigate('/dictate', {
+      replace: pathname === '/import',
+      state: { fromParent: true },
+      viewTransition: true,
+    })
+  }
+
   return (
-    <div className="flex w-full flex-col gap-3">
-      <FileButton label="Prendre une photo" onPick={onPick} isMain={isMain} isCamera />
-      <FileButton label="Choisir une photo ou un PDF" onPick={onPick} />
-      <p className="text-[0.9375rem] text-muted">
-        Une page imprimée, à plat, nette et sans ombre. L'écriture à la main ne se lit pas.
-      </p>
+    <div className="flex w-full flex-wrap justify-around gap-3">
+      <FileButton label="Prendre une photo" icon={CAMERA} onPick={onPick} isCamera />
+      <FileButton label="Choisir une photo ou un PDF" icon={FILE} onPick={onPick} />
+      {hasDictation && <RoundButton label="Dicter la recette" icon={MICROPHONE} onClick={speak} />}
     </div>
   )
 }
 
-type FileButtonProps = FileButtonsProps & { label: string; isCamera?: boolean }
+function Icon({ path, className }: { path: string; className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 ${className}`}
+    >
+      <path d={path} />
+    </svg>
+  )
+}
 
-function FileButton({ label, onPick, isMain, isCamera }: FileButtonProps) {
+type RoundButtonProps = {
+  label: string
+  icon: string
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+}
+
+function RoundButton({ label, icon, onClick }: RoundButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="flex size-18 items-center justify-center rounded-full border-[1.5px] border-control text-accent"
+    >
+      <Icon path={icon} className="size-8" />
+    </button>
+  )
+}
+
+type FileButtonProps = Omit<RoundButtonProps, 'onClick'> & { onPick?: () => void; isCamera?: boolean }
+
+function FileButton({ onPick, isCamera, ...button }: FileButtonProps) {
   const input = useRef<HTMLInputElement>(null)
 
   function read(event: ChangeEvent<HTMLInputElement>) {
@@ -98,15 +147,7 @@ function FileButton({ label, onPick, isMain, isCamera }: FileButtonProps) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => input.current?.click()}
-        className={`min-h-14 rounded-full px-6 text-[1.125rem] ${
-          isMain ? 'bg-accent font-bold text-ground' : 'border-[1.5px] border-control font-semibold'
-        }`}
-      >
-        {label}
-      </button>
+      <RoundButton {...button} onClick={() => input.current?.click()} />
       {isCamera ? (
         <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={read} />
       ) : (
@@ -143,39 +184,45 @@ export function LinkField({ onLink }: { onLink?: () => void }) {
         event.preventDefault()
         read(text, event)
       }}
-      className="flex flex-col gap-3"
+      className="flex w-full flex-col gap-3"
     >
-      <label htmlFor="link" className="font-bold text-lg">
-        Collez un lien
-      </label>
-      <input
-        id="link"
-        type="url"
-        value={text}
-        onChange={(event) => {
-          const { value } = event.target
-          // Le presse-papiers proposé par le clavier n'est pas un collage pour la page : plusieurs lettres d'un coup.
-          const isPasted = value.length > text.length + 8
-          setText(value)
-          setWrong(false)
-          if (isPasted && findLink(value)) read(value, event)
-        }}
-        enterKeyHint="go"
-        autoComplete="off"
-        placeholder="https://"
-        aria-invalid={isWrong}
-        aria-describedby="link-error"
-        className="min-h-14 w-full min-w-0 rounded-2xl border-[1.5px] border-control bg-field px-4 text-lg placeholder:text-muted placeholder:opacity-100 aria-invalid:border-2 aria-invalid:border-danger"
-      />
+      <div className="relative">
+        <label className="flex h-12 items-center gap-2 rounded-full border-[1.5px] border-control bg-field pr-12 pl-3.5 text-text has-aria-invalid:border-2 has-aria-invalid:border-danger">
+          <Icon path={LINK} className="size-5 text-accent" />
+          <input
+            type="url"
+            value={text}
+            onChange={(event) => {
+              const { value } = event.target
+              // Le presse-papiers proposé par le clavier n'est pas un collage pour la page : plusieurs lettres d'un coup.
+              const isPasted = value.length > text.length + 8
+              setText(value)
+              setWrong(false)
+              if (isPasted && findLink(value)) read(value, event)
+            }}
+            enterKeyHint="go"
+            autoComplete="off"
+            aria-label="Lien de la recette"
+            placeholder="https://"
+            aria-invalid={isWrong}
+            aria-describedby="link-error"
+            className="min-w-0 grow bg-transparent font-medium placeholder:text-muted placeholder:opacity-100 focus-visible:shadow-none focus-visible:outline-none"
+          />
+        </label>
+        <button
+          type="submit"
+          aria-label="Lire la recette"
+          title="Lire la recette"
+          className="absolute top-0 right-0 flex size-12 items-center justify-center text-ground"
+        >
+          <span className="flex size-10 items-center justify-center rounded-full bg-accent">
+            <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-6" />
+          </span>
+        </button>
+      </div>
       <p id="link-error" role="alert" className="font-bold text-danger empty:hidden">
         {isWrong && "Ce n'est pas un lien. Copiez l'adresse de la page dans le navigateur."}
       </p>
-      <button
-        type="submit"
-        className="min-h-14 rounded-full bg-accent px-5 font-bold text-[1.125rem] text-ground"
-      >
-        Lire la recette
-      </button>
     </form>
   )
 }

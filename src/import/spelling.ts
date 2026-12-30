@@ -9,7 +9,7 @@ const ALIKE = ['ft', 'gq', 'ce', 'vy', 'uv', 'il', 'lt', 'nu']
 
 const findWords = (text: string) => text.toLowerCase().match(/\p{L}+/gu) ?? []
 
-const WORDS = new Set([
+export const WORDS = new Set([
   ...recipes.flatMap(({ ingredients, steps }) => [
     ...steps.flatMap(({ text }) => findWords(text)),
     ...ingredients.flatMap(({ name }) => findWords(name)),

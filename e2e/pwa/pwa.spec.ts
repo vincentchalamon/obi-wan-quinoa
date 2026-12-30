@@ -45,9 +45,9 @@ test("l'import passe par un PDF, même sans connexion, et jamais par un lien", a
   await page.evaluate(() => navigator.serviceWorker.ready)
   await context.setOffline(true)
   await page.reload()
-  await button(page, 'Importer une recette').click()
-  await expect(dialog(page)).toContainText('imprimez la page en PDF')
-  await expect(page.getByLabel('Collez un lien')).toBeHidden()
+  await button(page, 'Ajouter une recette').click()
+  await expect(button(page, 'Dicter la recette')).toBeHidden()
+  await expect(page.getByLabel('Lien de la recette')).toBeHidden()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await page.keyboard.press('Escape')
 

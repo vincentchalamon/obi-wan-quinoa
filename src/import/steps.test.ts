@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { mentionsQuantity, readStep, splitSteps, tidy } from './steps'
+import { joinSteps, mentionsQuantity, readStep, splitSteps, tidy } from './steps'
 
 test.each([
   ['Cuire 25 min.', 'PT25M'],
@@ -93,4 +93,19 @@ test.each([
   ['Former 12 galettes.', false],
 ])('quantité écrite dans une étape : %s', (text, expected) => {
   expect(mentionsQuantity(text)).toBe(expected)
+})
+
+test.each([
+  ['Ajouter la crème ou.', 'Dans le plat, le lait.', 'Ajouter la crème ou dans le plat, le lait.'],
+  [
+    'Retirer les os, la sauce.',
+    'Doit napper la cuillère.',
+    'Retirer les os, la sauce doit napper la cuillère.',
+  ],
+  ['Peler la courge.', 'La couper en dés.', 'Peler la courge. La couper en dés.'],
+  ['Peler la courge', 'La couper en dés.', 'Peler la courge. La couper en dés.'],
+  ['Cuire 10 min.', 'Pendant ce temps, peler la courge.', 'Cuire 10 min. Pendant ce temps, peler la courge.'],
+  ['Ajouter la crème.', 'À feu doux, faire réduire.', 'Ajouter la crème. À feu doux, faire réduire.'],
+])('joindre "%s" et "%s"', (before, after, expected) => {
+  expect(joinSteps(before, after)).toBe(expected)
 })

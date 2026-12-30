@@ -38,6 +38,8 @@ test("ce qui empêche d'enregistrer, dans l'ordre de l'écran", () => {
   expect(findProblem({ ...draft, steps: [] })).toBe('STEPS')
   const line = { text: 'lorem ipsum', exact: false }
   expect(findProblem({ ...draft, ingredients: [...draft.ingredients, line] })).toBe(1)
+  const lost = { text: '', heard: { from: 0, to: 1 } }
+  expect(findProblem({ ...draft, steps: [...draft.steps, lost] })).toEqual({ lost: 1 })
   // Lu dans une page : un doute, pas une faute de frappe.
   expect(findProblem({ ...draft, ingredients: [{ ...line, exact: true }] })).toBeUndefined()
 })
