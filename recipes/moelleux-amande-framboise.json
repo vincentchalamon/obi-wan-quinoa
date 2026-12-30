@@ -7,6 +7,7 @@
   "servings": 6,
   "calories": 350,
   "duration": "PT45M",
+  "cookingDuration": "PT25M",
   "restDuration": "PT30M",
   "cookware": "moule à muffins",
   "ovenTemperature": 180,

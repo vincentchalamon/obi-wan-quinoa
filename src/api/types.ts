@@ -81,6 +81,12 @@ export type Recipe = {
   calories?: number
   /** Jusqu'au dernier geste, repos en cours de recette compris. ISO-8601 ("PT1H30M"), comme les étapes. */
   duration?: string
+  /** Part de `duration` au four ou sur le feu. Absente si elle est incertaine : la fiche la compte en préparation. */
+  cookingDuration?: string
+  /** Déduite d'une cuisson que la recette ne chiffre pas : "~20 min". */
+  cookingEstimated?: boolean
+  /** Part de `duration` où il n'y a qu'à attendre, à partir de 15 min en tout : une pâte qui repose. */
+  pauseDuration?: string
   /** Attente finale, quand il ne reste qu'à démouler, garnir ou servir. Le total se calcule. */
   restDuration?: string
   cookware?: string

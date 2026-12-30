@@ -7,6 +7,8 @@
   "servings": 8,
   "calories": 530,
   "duration": "PT1H45M",
+  "cookingDuration": "PT35M",
+  "pauseDuration": "PT30M",
   "restDuration": "PT30M",
   "cookware": "moules à tartelettes de 10 cm",
   "ovenTemperature": 180,

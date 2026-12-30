@@ -7,6 +7,7 @@
   "servings": 1,
   "calories": 980,
   "duration": "PT1H45M",
+  "cookingDuration": "PT1H5M",
   "cookware": "petit moule à cake ou rond de 14 cm",
   "ovenTemperature": 180,
   "recommended": false,

@@ -23,9 +23,13 @@ test('un lien collé donne une fiche, enregistrée puis gardée', async ({ page 
   await importRecipe(page)
   await expect(page).toHaveURL('/import')
   await expect(page.getByText('Pas encore enregistrée')).toBeVisible()
-  await expect(page.getByText('Durée : 50 min')).toBeVisible()
+  await expect(
+    page.locator('header').getByRole('listitem').filter({ hasText: 'Durée : 50 min' }),
+  ).toBeVisible()
   await expect(page.getByText('410 kcal par portion')).toBeVisible()
-  await expect(page.getByText('Allergènes repérés : lait, sésame')).toBeVisible()
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Allergènes repérés : lait, sésame' }),
+  ).toBeVisible()
   await expect(page.getByLabel('Ingrédients').getByText('6 portions')).toBeVisible()
   await expect(page.getByText('Préchauffer le four à 180 °C.')).toBeVisible()
   // Rien à cuisiner tant qu'elle n'est pas enregistrée.
@@ -246,7 +250,9 @@ test.describe('correction', () => {
     await expect(page.getByRole('checkbox', { name: 'Soja' })).toBeChecked()
     await button(page, 'Fermer').click()
     await button(page, 'Enregistrer').click()
-    await expect(page.getByText('Allergènes repérés : lait, soja, sésame')).toBeVisible()
+    await expect(
+      page.getByRole('listitem').filter({ hasText: 'Allergènes repérés : lait, soja, sésame' }),
+    ).toBeVisible()
   })
 
   test('une étape : son minuteur suit le texte, un retour à la ligne en fait deux', async ({ page }) => {
@@ -302,13 +308,15 @@ test.describe('correction', () => {
     await button(page, 'Ajouter une étape').click()
     await field(page, 'Étape').fill('Servir')
     await button(page, 'Valider').click()
+    await expect(page.getByLabel('Dont cuisson')).toHaveValue('25')
     await page.getByLabel('Durée, en minutes').fill('')
+    await expect(page.getByLabel('Dont cuisson')).toBeHidden()
     await page.getByLabel('Calories par portion').fill('')
     await page.getByLabel('Type').selectOption('Accompagnement')
     await button(page, 'Enregistrer').click()
     await expect(title(page)).toHaveText('Mes aubergines')
     await expect(page.getByText('Accompagnement')).toBeVisible()
-    await expect(page.getByText('Durée :')).toBeHidden()
+    await expect(page.getByRole('listitem').filter({ hasText: 'Durée :' })).toHaveCount(0)
     await expect(page.getByText('kcal')).toBeHidden()
   })
 

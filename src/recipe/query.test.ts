@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { clearFilters, describeMaxDuration, parseQuery, toggle, toSearchParams } from './query'
+import { clearFilters, describeMaxDuration, EVERYTHING, parseQuery, toggle, toSearchParams } from './query'
 
 const roundTrip = (search: string) => toSearchParams(parseQuery(new URLSearchParams(search))).toString()
 
@@ -20,6 +20,7 @@ test('les produits du frigo : un seul nom chacun, et ce ne sont pas des filtres'
   expect(roundTrip('with=Tomates&with=tomate&with=')).toBe('with=tomate')
   const query = parseQuery(new URLSearchParams('q=riz&with=beurre&type=DESSERT'))
   expect(toSearchParams(clearFilters(query)).toString()).toBe('q=riz&with=beurre')
+  expect(toSearchParams(EVERYTHING).toString()).toBe('')
 })
 
 test('le repos ne compte que si une durée est choisie', () => {

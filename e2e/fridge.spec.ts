@@ -136,11 +136,11 @@ test('la première fois, elle demande un téléchargement', async ({ page }) => 
   await expect(page.getByRole('progressbar')).toHaveAttribute('value', '42')
   await checkAccessibility(page)
   await button(page, 'Arrêter').click()
-  await expect(page.getByText('déjà téléchargé est gardé')).toBeVisible()
+  await expect(page.getByText('Le début est gardé')).toBeVisible()
 
   await button(page, 'Reprendre le téléchargement').click()
   await bridge(page, ({ answer }) => answer?.reject({ code: 'OFFLINE' }))
-  await expect(page.getByRole('alert')).toContainText('La connexion a été perdue')
+  await expect(page.getByRole('alert')).toContainText('Connexion perdue')
   await checkAccessibility(page)
   await button(page, 'Réessayer').click()
   await bridge(page, ({ answer }) => answer?.resolve({}))
@@ -194,7 +194,7 @@ test('une photo, plusieurs produits, puis les recettes qui les utilisent le mieu
   await button(page, /^Voir \d+ recettes$/).click()
   await expect(page).toHaveURL('/?with=farine&with=beurre&with=%C5%93ufs')
   await expect(page.getByText(/^Avec farine, beurre, œufs$/).first()).toBeVisible()
-  await expect(button(page, /^Avec 3 produits/)).toBeVisible()
+  await expect(button(page, /^Dans mon frigo : 3 produits/)).toBeVisible()
   await checkAccessibility(page)
 
   // Le retour ramène aux produits, sans les avoir perdus.
@@ -217,7 +217,7 @@ test('un doute : trois réponses au plus, un nom à écrire, ou une autre photo'
   await answer(page, unsure('citron', 'orange'), food(), food({ light: 0.05 }))
   await expect(products(page)).toHaveText(['Lequel ?', 'Produit non reconnu', 'Produit non reconnu'])
   await expect(page.getByText('Prenez le produit seul, de plus près.')).toHaveCount(1)
-  await expect(page.getByText('La photo est trop sombre')).toBeVisible()
+  await expect(page.getByText('Trop sombre')).toBeVisible()
   await expect(button(page, /^Voir/)).toHaveCount(0)
   await checkAccessibility(page)
 
@@ -267,17 +267,17 @@ test('photo impossible à analyser : elle se reprend, et les autres produits res
   await takePhoto(page)
   await expect.poll(() => bridge(page, ({ answer }) => !!answer)).toBe(true)
   await bridge(page, ({ answer }) => answer?.reject({ code: 'FAILED' }))
-  await expect(page.getByText("Impossible d'analyser la photo : reprenez-la.")).toBeVisible()
+  await expect(page.getByText('Photo illisible : reprenez-la.')).toBeVisible()
   await expect(products(page)).toHaveText(['Produit non reconnu', 'miel'])
 
   await takePhoto(page, 'Reprendre la photo')
   await answer(page, unsure('citron', 'orange'))
-  await expect(page.getByText("Impossible d'analyser la photo : reprenez-la.")).toBeHidden()
+  await expect(page.getByText('Photo illisible : reprenez-la.')).toBeHidden()
   await button(page, 'Autre...').click()
   await takePhoto(page, 'Reprendre la photo')
   await expect.poll(() => bridge(page, ({ answer }) => !!answer)).toBe(true)
   await bridge(page, ({ answer }) => answer?.reject({ code: 'FAILED' }))
-  await expect(page.getByText("Impossible d'analyser la photo : reprenez-la.")).toBeVisible()
+  await expect(page.getByText('Photo illisible : reprenez-la.')).toBeVisible()
   await expect(products(page)).toHaveText(['Lequel ?', 'miel'])
 })
 
@@ -331,7 +331,19 @@ test('dans la liste, les produits du frigo se combinent aux filtres et se retire
   await start(page)
   await page.goto('/?with=banane&type=SNACK')
   await expect(products(page).first()).toBeVisible()
-  await button(page, /^Avec banane/).click()
+  await button(page, /^Dans mon frigo : banane/).click()
+  await expect(page).toHaveURL('/?type=SNACK')
+
+  // Dans les filtres aussi : ils changent le nombre de recettes.
+  await page.goto('/?with=banane&type=SNACK')
+  await button(page, /^Filtres/).click()
+  await checkAccessibility(page)
+  await dialog(page)
+    .getByRole('button', { name: /^Dans mon frigo : banane/ })
+    .click()
+  await dialog(page)
+    .getByRole('button', { name: /^Voir \d+ recettes/ })
+    .click()
   await expect(page).toHaveURL('/?type=SNACK')
 
   await page.goto('/?with=papaye')

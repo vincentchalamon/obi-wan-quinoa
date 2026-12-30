@@ -11,6 +11,7 @@ import { engine } from '../fridge/engine'
 import { PendingImport } from '../import/PendingImport'
 import { type Block, toBlocks } from './blocks'
 import { FilterPanel } from './FilterPanel'
+import { FoodsChip } from './FoodsChip'
 import { ALLERGEN_LABELS, DIET_LABELS, SEASON_LABELS, TYPE_LABELS } from './labels'
 import { useRecipeList } from './list'
 import { NoRecipe } from './NoRecipe'
@@ -76,11 +77,7 @@ export function RecipeListPage() {
               Dans mon frigo
             </Link>
           )}
-          {foods.length > 0 && (
-            <ActiveFilter onRemove={() => change({ foods: [] })}>
-              Avec {foods.length > 2 ? `${foods.length} produits` : foods.join(' ou ')}
-            </ActiveFilter>
-          )}
+          {foods.length > 0 && <FoodsChip foods={foods} onRemove={() => change({ foods: [] })} />}
           {query.types.map((type) => (
             <ActiveFilter key={type} onRemove={() => change({ types: toggle(query.types, type) })}>
               {TYPE_LABELS[type]}

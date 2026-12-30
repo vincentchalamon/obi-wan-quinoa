@@ -7,6 +7,7 @@
   "servings": 14,
   "calories": 280,
   "duration": "PT1H10M",
+  "cookingDuration": "PT40M",
   "restDuration": "PT45M",
   "cookware": "moule à gâteau",
   "ovenTemperature": 180,

@@ -7,6 +7,8 @@
   "servings": 4,
   "calories": 890,
   "duration": "PT20M",
+  "cookingDuration": "PT10M",
+  "cookingEstimated": true,
   "cookware": "grand saladier",
   "recommended": false,
   "ingredients": [

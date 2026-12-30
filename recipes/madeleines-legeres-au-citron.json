@@ -7,6 +7,8 @@
   "servings": 4,
   "calories": 350,
   "duration": "PT2H45M",
+  "cookingDuration": "PT10M",
+  "pauseDuration": "PT2H",
   "restDuration": "PT15M",
   "cookware": "moule à madeleines",
   "ovenTemperature": 220,

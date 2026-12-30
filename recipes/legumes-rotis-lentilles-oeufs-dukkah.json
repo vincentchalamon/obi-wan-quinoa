@@ -7,6 +7,7 @@
   "servings": 3,
   "calories": 1100,
   "duration": "PT1H20M",
+  "cookingDuration": "PT45M",
   "cookware": "grande plaque de cuisson",
   "ovenTemperature": 210,
   "recommended": true,

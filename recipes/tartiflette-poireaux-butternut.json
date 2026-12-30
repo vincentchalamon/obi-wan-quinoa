@@ -7,6 +7,7 @@
   "servings": 6,
   "calories": 600,
   "duration": "PT1H35M",
+  "cookingDuration": "PT1H10M",
   "cookware": "grand plat à gratin",
   "ovenTemperature": 200,
   "recommended": false,

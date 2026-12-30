@@ -7,6 +7,7 @@
   "servings": 8,
   "calories": 420,
   "duration": "PT1H45M",
+  "pauseDuration": "PT1H",
   "cookware": "plaque de cuisson",
   "ovenTemperature": 190,
   "recommended": true,

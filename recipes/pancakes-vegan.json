@@ -7,6 +7,9 @@
   "servings": 10,
   "calories": 110,
   "duration": "PT40M",
+  "cookingDuration": "PT15M",
+  "cookingEstimated": true,
+  "pauseDuration": "PT15M",
   "cookware": "poêle",
   "recommended": true,
   "ingredients": [

@@ -7,6 +7,7 @@
   "servings": 1,
   "calories": 790,
   "duration": "PT50M",
+  "cookingDuration": "PT30M",
   "cookware": "sauteuse avec couvercle",
   "recommended": false,
   "ingredients": [

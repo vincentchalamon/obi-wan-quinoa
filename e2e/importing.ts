@@ -11,6 +11,7 @@ export const RECIPE = {
   recipeCategory: 'Plat principal',
   recipeYield: '6 personnes',
   totalTime: 'PT50M',
+  cookTime: 'PT25M',
   nutrition: { calories: '410 kcal' },
   image: 'https://exemple.fr/aubergines.webp',
   recipeIngredient: ['3 aubergines', '10 cl de mirin', '60 g de beurre', '2 cuillères à soupe de sésame'],

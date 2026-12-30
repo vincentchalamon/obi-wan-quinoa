@@ -7,6 +7,7 @@
   "servings": 16,
   "calories": 410,
   "duration": "PT1H30M",
+  "cookingDuration": "PT45M",
   "restDuration": "PT1H30M",
   "cookware": "moule à gâteau rond",
   "ovenTemperature": 180,

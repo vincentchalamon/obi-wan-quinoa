@@ -7,6 +7,7 @@
   "servings": 10,
   "calories": 370,
   "duration": "PT1H10M",
+  "cookingDuration": "PT40M",
   "cookware": "moule à manqué",
   "ovenTemperature": 180,
   "recommended": false,

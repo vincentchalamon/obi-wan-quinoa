@@ -7,6 +7,7 @@
   "servings": 3,
   "calories": 160,
   "duration": "PT1H5M",
+  "cookingDuration": "PT40M",
   "cookware": "casserole",
   "recommended": false,
   "ingredients": [

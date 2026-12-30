@@ -7,6 +7,8 @@
   "servings": 9,
   "calories": 390,
   "duration": "PT2H30M",
+  "cookingDuration": "PT1H15M",
+  "pauseDuration": "PT15M",
   "restDuration": "PT1H30M",
   "cookware": "moule carré de 20 cm",
   "ovenTemperature": 200,

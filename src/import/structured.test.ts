@@ -30,6 +30,7 @@ test('une recette complète', () => {
       type: 'DESSERT',
       servings: 6,
       minutes: 45,
+      cooking: 35,
       calories: 312,
       ingredients: ['1 pot de yaourt', '3 œufs', 'sel', 'poivre'].map((text) => ({ text, exact: true })),
       steps: [{ text: 'Mélanger le yaourt et les œufs.' }, { text: 'Cuire 30 min à 180 °C.' }],
@@ -76,6 +77,9 @@ describe('formes rencontrées sur les sites', () => {
   test("les durées : le total l'emporte, une durée nulle est inconnue", () => {
     expect(read({ totalTime: 'P0Y0M0DT1H15M0S' })?.minutes).toBe(75)
     expect(read({ totalTime: 'PT0M' })?.minutes).toBe(45)
+    // Une cuisson aussi longue que le tout n'en est pas une.
+    expect(read({ totalTime: 'PT30M', cookTime: 'PT30M' })?.cooking).toBeUndefined()
+    expect(read({ cookTime: undefined })?.cooking).toBeUndefined()
     expect(read({ prepTime: undefined, cookTime: 'PT0S' })?.minutes).toBeUndefined()
     expect(read({ totalTime: 'PT1.5H' })?.minutes).toBe(90)
     expect(read({ totalTime: 'P1DT2H' })?.minutes).toBe(1560)

@@ -7,6 +7,7 @@
   "servings": 4,
   "calories": 670,
   "duration": "PT1H",
+  "cookingDuration": "PT40M",
   "cookware": "plat à four",
   "ovenTemperature": 180,
   "recommended": false,

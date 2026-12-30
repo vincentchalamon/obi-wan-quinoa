@@ -7,6 +7,8 @@
   "servings": 1,
   "calories": 690,
   "duration": "PT30M",
+  "cookingDuration": "PT20M",
+  "cookingEstimated": true,
   "cookware": "grande poêle",
   "recommended": true,
   "ingredients": [

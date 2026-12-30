@@ -7,6 +7,9 @@
   "servings": 4,
   "calories": 400,
   "duration": "PT2H20M",
+  "cookingDuration": "PT5M",
+  "cookingEstimated": true,
+  "pauseDuration": "PT1H15M",
   "cookware": "laminoir",
   "recommended": false,
   "ingredients": [

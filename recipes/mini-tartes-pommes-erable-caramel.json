@@ -7,6 +7,8 @@
   "servings": 9,
   "calories": 370,
   "duration": "PT2H5M",
+  "cookingDuration": "PT45M",
+  "pauseDuration": "PT45M",
   "restDuration": "PT20M",
   "cookware": "moule à muffins en silicone",
   "ovenTemperature": 200,

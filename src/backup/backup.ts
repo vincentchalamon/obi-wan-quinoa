@@ -8,7 +8,7 @@ import { unzip, zip } from './zip'
 
 /*
  * La sauvegarde est un zip : `sauvegarde.json`, et les photos à côté. Une sauvegarde faite un jour doit toujours se
- * relire : changer sa forme, c'est augmenter `FORMAT` et savoir relire l'ancienne. 2 : `tips`.
+ * relire : changer sa forme, c'est augmenter `FORMAT` et savoir relire l'ancienne. 2 : `tips`, `cookingDuration`, `pauseDuration`.
  */
 
 const FORMAT = 2
@@ -99,6 +99,8 @@ async function readRecipe(value: unknown, files: Map<string, Blob>): Promise<Sav
     servings: check(recipe.servings, isPositive),
     calories: checkOptional(recipe.calories, isPositive),
     duration: checkOptional(recipe.duration, isDuration),
+    cookingDuration: checkOptional(recipe.cookingDuration, isDuration),
+    pauseDuration: checkOptional(recipe.pauseDuration, isDuration),
     ingredients: checkList(recipe.ingredients).map(readIngredient),
     steps: checkList(recipe.steps).map(readStep),
     tips: checkOptional(recipe.tips, isText),

@@ -15,6 +15,9 @@ export type Draft = {
   /** Absentes : la page ne le dit pas. */
   servings?: number
   minutes?: number
+  /** En minutes, dans `minutes`. */
+  cooking?: number
+  pause?: number
   calories?: number
   ingredients: DraftLine[]
   steps: DraftStep[]
@@ -57,13 +60,18 @@ export const DEFAULT_SERVINGS = 4
 
 export function toMyRecipe(draft: Draft, id: string): MyRecipe {
   const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, tips, source, photo } = draft
+  // Sans durée, la fiche n'en dit rien.
+  const { cooking = 0, pause = 0 } = minutes ? draft : {}
   return {
     id,
     title: title.trim(),
     type,
     servings,
     calories,
-    duration: minutes ? toIso(minutes * 60) : undefined,
+    // Trop courte pour ce qu'elle contient : c'est elle qui se trompe.
+    duration: minutes ? toIso(Math.max(minutes, cooking + pause) * 60) : undefined,
+    cookingDuration: cooking ? toIso(cooking * 60) : undefined,
+    pauseDuration: pause ? toIso(pause * 60) : undefined,
     ingredients: draft.ingredients.flatMap(({ text }) => splitLine(text).map(parseIngredient)),
     steps: draft.steps.filter(({ text }) => text.trim()).map(({ text }) => readStep(text)),
     tips: tips && tidyTips(tips),
@@ -76,10 +84,20 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
 const tidyTips = (tips: string) => tips.split('\n').map(tidyText).filter(Boolean).join('\n') || undefined
 
 /** L'inverse de `toMyRecipe`. Les textes ont déjà été acceptés : aucun ne bloque tant qu'il ne change pas. */
-export function toDraft({ duration, ingredients, steps, ...recipe }: MyRecipe): Draft {
+export function toDraft({
+  duration,
+  cookingDuration,
+  pauseDuration,
+  ingredients,
+  steps,
+  ...recipe
+}: MyRecipe): Draft {
+  const toMinutes = (iso?: string) => (iso ? parseDuration(iso) / 60 : undefined)
   return {
     ...recipe,
-    minutes: duration ? parseDuration(duration) / 60 : undefined,
+    minutes: toMinutes(duration),
+    cooking: toMinutes(cookingDuration),
+    pause: toMinutes(pauseDuration),
     ingredients: ingredients.map((ingredient) => ({ text: writeIngredient(ingredient), exact: true })),
     steps: steps.map(({ text }, from) => ({ text, from })),
   }

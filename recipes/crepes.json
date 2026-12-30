@@ -7,6 +7,9 @@
   "servings": 10,
   "calories": 210,
   "duration": "PT1H10M",
+  "cookingDuration": "PT25M",
+  "cookingEstimated": true,
+  "pauseDuration": "PT30M",
   "cookware": "poêle de 20 cm",
   "recommended": false,
   "ingredients": [

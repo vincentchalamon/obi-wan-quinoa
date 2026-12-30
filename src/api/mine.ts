@@ -11,13 +11,23 @@ import { type Recipe, SEASONS } from './types'
  * ignore un stockage plein : ici, l'échec remonte jusqu'à l'écran.
  */
 
-/** Une recette d'un format plus récent est ignorée, pas effacée. 2 : `tips`. */
+/** Une recette d'un format plus récent est ignorée, pas effacée. 2 : `tips`, `cookingDuration`, `pauseDuration`. */
 const FORMAT = 2
 
 /** Ce que l'utilisateur a importé. Allergènes et régimes se déduisent à l'ouverture : la table s'améliore. */
 export type MyRecipe = Pick<
   Recipe,
-  'id' | 'title' | 'type' | 'servings' | 'calories' | 'duration' | 'ingredients' | 'steps' | 'tips'
+  | 'id'
+  | 'title'
+  | 'type'
+  | 'servings'
+  | 'calories'
+  | 'duration'
+  | 'cookingDuration'
+  | 'pauseDuration'
+  | 'ingredients'
+  | 'steps'
+  | 'tips'
 > & { source?: string; photo?: Blob }
 
 /** Telle qu'une sauvegarde la garde. */

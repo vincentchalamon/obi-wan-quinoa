@@ -7,6 +7,7 @@
   "servings": 10,
   "calories": 330,
   "duration": "PT35M",
+  "cookingDuration": "PT20M",
   "cookware": "moules à muffins",
   "ovenTemperature": 180,
   "recommended": true,

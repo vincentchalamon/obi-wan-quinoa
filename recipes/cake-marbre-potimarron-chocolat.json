@@ -7,6 +7,8 @@
   "servings": 12,
   "calories": 290,
   "duration": "PT2H50M",
+  "cookingDuration": "PT1H30M",
+  "pauseDuration": "PT30M",
   "restDuration": "PT1H",
   "cookware": "moule à cake de 25 cm",
   "ovenTemperature": 200,

@@ -50,6 +50,8 @@ function readRecipe(recipe: Node, source: string): Draft {
   const yields = toList(recipe.recipeYield).map(toText).join(' ')
   const servings = Number(/\d+/.exec(yields)?.[0])
   const total = readMinutes(recipe.totalTime)
+  const cooking = readMinutes(recipe.cookTime)
+  const minutes = total || readMinutes(recipe.prepTime) + cooking || undefined
   const nutrition = isNode(recipe.nutrition) ? toText(recipe.nutrition.calories) : ''
   // "1 250 kcal", "1,234 calories" : trois chiffres après un séparateur sont des milliers.
   const [found = ''] = /\d{1,3}(?:[\s.,]\d{3})+(?!\d)|\d+(?:[.,]\d+)?/.exec(nutrition) ?? []
@@ -62,7 +64,9 @@ function readRecipe(recipe: Node, source: string): Draft {
     title,
     type: readType(readWords(recipe.recipeCategory), readWords(recipe.keywords)) ?? guessType(title, lines),
     servings: servings >= 1 && servings <= 50 ? servings : undefined,
-    minutes: total || readMinutes(recipe.prepTime) + readMinutes(recipe.cookTime) || undefined,
+    minutes,
+    // Des sites y mettent le total, ou plus.
+    cooking: minutes && cooking < minutes ? cooking || undefined : undefined,
     calories: calories > 0 && !/kj/i.test(nutrition) ? calories : undefined,
     ingredients: readIngredients(lines),
     steps: splitSteps(readInstructions(recipe.recipeInstructions)).map((text) => ({ text })),

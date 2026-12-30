@@ -7,7 +7,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien et la recherche sur Internet.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recherche dictée, dans l'APK seulement : sur iPhone, la dictée d'une page installée échoue, et le clavier a déjà son micro.
-- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF. Chaque information a son picto.
+- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF. Chaque information a son picto, sans libellé : il reste lu à voix haute, et imprimé.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
@@ -19,7 +19,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Dictée d'une recette, dans l'APK seulement, sur Android 14 et plus avec le français installé : la voix ne quitte pas le téléphone. C'est la réponse à l'écriture à la main.
 - Raccourcis de l'icône, dans l'APK seulement : les courses, et une nouvelle recette par photo, fichier ou dictée. Un import en attente passe d'abord.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
-- "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible, parmi les filtres de la liste, pas dans le menu. Sa page dit ce que sont les 76 Mo à télécharger, et demande l'accord.
+- "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible, parmi les filtres de la liste, pas dans le menu. Sa page demande l'accord avant de télécharger 76 Mo.
 - Sauvegarde dans un fichier, faite et relue depuis les réglages, sans compte.
 - Exclu : administration, traduction, publication sur les stores, application iOS.
 
@@ -27,13 +27,17 @@ Règles d'affichage :
 
 - En US : g vers oz ou lb, ml vers cup, °C vers °F. Pas de conversion de g vers cup : elle dépend de la densité de chaque ingrédient.
 - Changer les portions ne change ni le contenant ni les durées : la fiche le signale.
-- L'attente finale (refroidir, prendre au frais) est affichée à part, avec le total. Dans le filtre, l'utilisateur choisit de la compter (par défaut) ou non.
+- La fiche montre la durée totale. Un appui sur "?" la détaille : préparation, cuisson, repos (en cours de recette et final). Une cuisson estimée s'écrit "~20 min". Une cuisson incertaine n'est pas affichée : elle compte dans la préparation. Sur papier, tout est écrit.
+- Dans le filtre de durée, l'utilisateur choisit de compter l'attente finale (par défaut) ou non.
 
 Filtres :
 
 - L'écran glisse depuis la droite. Sa flèche, comme le retour du téléphone, le ferme sans rien changer.
-- "Effacer" s'applique aussitôt et ferme l'écran. La recherche écrite est gardée. Il est grisé quand il n'y a rien à effacer.
+- La recherche et les produits du frigo y sont aussi, tout en haut : ils changent le nombre de recettes.
+- "Effacer" retire tout, recherche et produits compris, s'applique aussitôt et ferme l'écran. Il est grisé quand il n'y a rien à effacer.
 - Durée et calories : un curseur qui suit le doigt, tous les crans visibles.
+
+Recherche écrite : une croix la vide, à côté du micro, seulement s'il y a du texte. Elle n'ouvre pas le clavier.
 
 Recherche dictée :
 
@@ -55,9 +59,10 @@ Aucun résultat :
 - Sûr : le nom s'affiche, et se corrige d'un geste. Dans le doute : jusqu'à trois réponses à toucher, puis "Autre...". Rien de reconnu : la cause (sombre, flou, code-barres illisible, trop de produits, étiquette cachée) et "Reprendre la photo".
 - Un produit mal nommé fausse les recettes : mieux vaut demander que se tromper.
 - Date limite ("à consommer jusqu'au") : lue, jamais devinée (une date de lot ou d'emballage est ignorée), montrée à trois jours ou moins, en petit. "À consommer de préférence" n'en est pas une.
+- Des textes courts : une phrase, pas un paragraphe.
 - Pas de quantités : une photo ne les donne pas.
 - Les produits sont gardés 4 h, sans les photos.
-- "Voir les recettes" ouvre la liste, celles qui utilisent le plus de produits d'abord. Les produits y sont une puce, pas un filtre : "Effacer" les garde. Aucune recette : la recherche sur Internet, avec trois produits.
+- "Voir les recettes" ouvre la liste, celles qui utilisent le plus de produits d'abord. Les produits y sont une puce, avec un appareil photo. "Voir 3 recettes sans filtre" les garde, "Effacer" les retire. Aucune recette : la recherche sur Internet, avec trois produits.
 - Ailleurs que sur Android, ou sur un téléphone de moins de 6 Go : ni lien, ni page (404).
 - Les modèles téléchargés ne se suppriment pas depuis l'application : c'est l'affaire des réglages d'Android.
 
@@ -76,6 +81,7 @@ Navigation :
 - Le menu glisse depuis la gauche. Sa croix et "Obi-Wan Quinoa" sont à la place exacte de ceux de la liste : le nom ne bouge pas.
 - Sur écran large : les liens sont visibles en haut, sans menu ni panier.
 - Sur la liste, la recherche et les filtres restent en haut quand on défile. Le menu prend alors la place de la loupe.
+- Sur une recette, favori, PDF et modifier sont en haut, à côté du retour.
 - Sur une recette, un en-tête apparaît quand le titre est sorti de l'écran : flèche de retour et titre, qui n'est pas un lien. "Mode cuisine" est toujours visible : en bas sur téléphone, en haut sur grand écran.
 - Du mode cuisine, le titre et le retour du téléphone ramènent en haut de la fiche. La liste complète des ingrédients est là : chaque étape montre déjà les siens.
 
@@ -120,7 +126,7 @@ Recettes importées :
 - La croix et le retour abandonnent l'import. Un PDF ou une photo demandent un accord : les relire prend du temps. Un lien, non : le relancer est rapide. Un lien partagé remplace l'import en attente.
 - Une étape coupée en deux se rejoint depuis son propre panneau : "Joindre à l'étape 3", sous le texte. Le texte réuni s'affiche avant de valider, le curseur à la jonction. Rien de plus dans la liste.
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
-- Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
+- Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres. Une cuisson n'est reprise que si le site ou le document l'écrit : la déduire des étapes n'est juste que 8 fois sur 10.
 - Allergènes et régimes ne sont jamais garantis : "Allergènes repérés", et le rappel de lire les étiquettes.
 - Un PDF dont moins de 70 % des ingrédients sont compris est refusé : tout corriger serait plus long que tout écrire. Une photo imprimée s'ouvre toujours, même lue en partie : la page le dit, et ce qui n'a pas été reconnu reste dans les lignes laissées de côté.
 - La fiche en PDF d'une recette se réimporte à l'identique : c'est le moyen de la donner. Si la fiche imprimée change, `e2e/pdf.spec.ts` le vérifie.
@@ -169,6 +175,8 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 
 - Une action par étape, avec sa durée si elle en a une. "30 à 35 min" : `PT30M`, et le reste dans le texte.
 - `duration` : temps de la recette, du premier au dernier geste, épluchage compris. Un repos en cours de recette compte dedans (pâte à crêpes). Ce qui se fait en parallèle ne compte qu'une fois. Une attente avant de commencer (beurre à ramollir) ne compte pas. Arrondie à 5 min.
+- `cookingDuration` : la part de `duration` au four ou sur le feu, arrondie à 5 min. Deux cuissons en même temps ne comptent qu'une fois. La recette ne la chiffre pas en entier (crêpes, "faire revenir") : `cookingEstimated`. Nombre de plaques inconnu, ou deux cuissons en même temps ou non : absente, ne pas deviner.
+- `pauseDuration` : la part de `duration` où il n'y a qu'à attendre, à partir de 15 min en tout. Ce qui cuit pendant ce temps n'y compte pas.
 - `restDuration` : l'attente finale, quand il ne reste qu'à démouler, garnir ou servir. Un gâteau entier en a une, le temps de refroidir, même sans minuteur ni étape. Les petits gâteaux en ont une si la recette dit de les laisser refroidir. Moins de 15 min : la compter dans `duration`. Le total n'est écrit nulle part, l'application le calcule.
 - `allergens` : parmi les 14 à déclaration obligatoire, tous ceux des ingrédients, même facultatifs ou au choix. Un produit du commerce compte pour ce que l'étiquette des grandes marques annonce souvent : céleri et blé d'un bouillon, blé de la levure chimique, soja du chocolat, moutarde du curry, œufs des lasagnes, sulfites du vin, du vinaigre, de la moutarde, des tomates séchées et de la coco râpée. Dans le doute, le déclarer. Une simple trace ne compte pas. Sans allergène : `[]`, et la fiche le dit. Un ingrédient que le test ne reconnaît pas s'ajoute à `CONTENT_WORDS`, ou à `PLAIN_WORDS` s'il n'en contient aucun (`src/recipe/allergens.ts`).
 - `diets` : tous ceux que les ingrédients permettent, le test les déduit. `LOW_FAT` est le seul à choisir.

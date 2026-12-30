@@ -21,8 +21,32 @@ test("rien n'est inventé, sauf quatre portions", () => {
 })
 
 test('ouvrir puis enregistrer sans rien changer ne change rien', () => {
-  for (const { id, title, type, servings, calories, duration, ingredients, steps, tips } of recipes) {
-    const recipe = { id, title, type, servings, calories, duration, ingredients, steps, tips }
+  for (const {
+    id,
+    title,
+    type,
+    servings,
+    calories,
+    duration,
+    cookingDuration,
+    pauseDuration,
+    ingredients,
+    steps,
+    tips,
+  } of recipes) {
+    const recipe = {
+      id,
+      title,
+      type,
+      servings,
+      calories,
+      duration,
+      cookingDuration,
+      pauseDuration,
+      ingredients,
+      steps,
+      tips,
+    }
     const saved = toMyRecipe(toDraft(recipe), id)
     expect({ ...saved, steps: saved.steps.map(({ text }) => text) }, id).toEqual({
       ...recipe,
