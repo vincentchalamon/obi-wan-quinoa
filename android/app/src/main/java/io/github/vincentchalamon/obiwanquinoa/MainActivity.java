@@ -17,10 +17,12 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(FridgePlugin.class);
         registerPlugin(BackupPlugin.class);
         registerPlugin(DictationPlugin.class);
-        // Android recrée l'écran avec l'ancien intent : la notification touchée ou le partage a déjà été suivi.
+        registerPlugin(ShortcutsPlugin.class);
+        // Android recrée l'écran avec l'ancien intent : la notification, le partage ou le raccourci a déjà été suivi.
         if (savedInstanceState != null) {
             getIntent().removeExtra("recipeId");
             getIntent().removeExtra(Intent.EXTRA_TEXT);
+            getIntent().removeExtra(ShortcutsPlugin.EXTRA);
         }
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);

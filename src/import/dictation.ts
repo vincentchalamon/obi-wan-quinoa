@@ -21,9 +21,9 @@ const Dictation = registerPlugin<{
 /** Vrai dans l'APK, sur Android 14 et plus, avec le français installé. */
 export const canDictate = createValue(false)
 
-export function setUpDictation() {
+export async function setUpDictation() {
   if (!isNative) return
-  Dictation.isAvailable()
+  await Dictation.isAvailable()
     .then(({ available }) => canDictate.set(available))
     .catch(console.error)
 }

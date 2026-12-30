@@ -29,6 +29,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
 - Vos recettes, ajoutées depuis un site, un PDF, une photo ou à la voix. Elles se corrigent, se modifient ou se suppriment, prennent votre propre photo, et restent sur l'appareil.
 - "Dans mon frigo" : prenez vos produits en photo, l'application propose les recettes qui les utilisent.
+- Un appui long sur l'icône mène aux courses, ou ajoute une recette par photo, fichier ou dictée.
 - Favoris, thème clair ou sombre, recette en PDF.
 - Sauvegarde dans un fichier, sans compte : vos recettes et leurs photos, vos favoris et vos réglages.
 
@@ -46,6 +47,7 @@ Un navigateur ne permet pas tout : certaines fonctions n'existent que dans l'app
 | Recherche dictée                             | oui, par le service vocal du téléphone        | non : le micro du clavier              |
 | Recherche sur Internet, si rien n'est trouvé | s'ouvre et s'importe dans l'application       | s'ouvre dans le navigateur             |
 | "Dans mon frigo"                             | 6 Go de mémoire au moins, 76 Mo à télécharger | non                                    |
+| Raccourcis de l'icône                        | oui                                           | non                                    |
 | Sauvegarde et restauration                   | oui                                           | oui                                    |
 
 Les photos à lire et votre voix ne quittent jamais l'appareil. Vos recettes et leurs photos y restent aussi, sauf si la sauvegarde d'Android est active : elle les copie sur votre compte Google. La recherche dictée non plus si le français y est installé, sinon elle passe par Internet.
