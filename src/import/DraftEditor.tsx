@@ -100,9 +100,10 @@ export function DraftEditor(props: Props) {
         <PhotoField
           photo={draft.photo}
           type={type}
+          title={title}
           status={photoStatus}
           onStatus={setPhotoStatus}
-          onChange={(photo) => onChange({ photo })}
+          onChange={(photo, credit) => onChange({ photo, credit })}
         />
         <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 pt-5 pb-6">
           <Field label="Type">
