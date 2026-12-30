@@ -183,3 +183,98 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+const photo = (page: Page) => page.getByRole('group', { name: 'Photo' })
+
+async function pickPhoto(
+  page: Page,
+  name: string,
+  file: string | { name: string; mimeType: string; buffer: Buffer },
+) {
+  const chooser = page.waitForEvent('filechooser')
+  await button(page, name).click()
+  await (await chooser).setFiles(file)
+}
+
+test('la photo se change, se retire et se garde', async ({ page }) => {
+  const address = page.url()
+  await button(page, 'Modifier').click()
+  const before = await photo(page).locator('img').getAttribute('src')
+  await pickPhoto(page, 'Choisir une photo', 'e2e/recipes/cookies.webp')
+  await expect(photo(page).locator('img')).not.toHaveAttribute('src', before as string)
+
+  // Interrompue, elle attend son retour.
+  await page.reload()
+  await expect(page.getByText("Ces modifications n'étaient pas encore enregistrées.")).toBeVisible()
+  await button(page, 'Enregistrer').click()
+  await expect(page).toHaveURL(address)
+
+  await button(page, 'Modifier').click()
+  await button(page, 'Retirer la photo').click()
+  await expect(photo(page).locator('img')).toHaveCount(0)
+  await expect(button(page, 'Prendre une photo')).toBeFocused()
+  await button(page, 'Fermer').first().click()
+  await expect(dialog(page)).toContainText('Abandonner les modifications ?')
+  await refuse(page)
+  await button(page, 'Enregistrer').click()
+  await expect(page.getByRole('main').locator('img')).toHaveCount(0)
+
+  await button(page, 'Modifier').click()
+  await pickPhoto(page, 'Prendre une photo', 'e2e/recipes/cookies.webp')
+  await expect(photo(page).locator('img')).toBeVisible()
+  await button(page, 'Enregistrer').click()
+  await expect(page).toHaveURL(address)
+  await expect(title(page)).toHaveText('Aubergines laquées')
+  await page.reload()
+  await expect(page.getByRole('main').locator('img').first()).toBeVisible()
+})
+
+/** La réduction attend `finishPhoto()`, comme sur un téléphone lent. */
+const slowPhotos = (page: Page) =>
+  page.evaluate(() => {
+    const read = window.createImageBitmap.bind(window)
+    window.createImageBitmap = async (image: ImageBitmapSource) => {
+      await new Promise((resolve) => Object.assign(window, { finishPhoto: resolve }))
+      return read(image)
+    }
+  })
+const finishPhoto = (page: Page) => page.evaluate(() => Reflect.get(window, 'finishPhoto')())
+
+test('enregistrer trop tôt attend la photo', async ({ page }) => {
+  const address = page.url()
+  await button(page, 'Modifier').click()
+  await button(page, 'Retirer la photo').click()
+  await slowPhotos(page)
+  await pickPhoto(page, 'Choisir une photo', 'e2e/recipes/cookies.webp')
+  await button(page, 'Enregistrer').click()
+  await expect(button(page, 'Enregistrer')).toHaveAttribute('aria-busy', 'true')
+  await finishPhoto(page)
+  await expect(page).toHaveURL(address)
+  await expect(page.getByRole('main').locator('img').first()).toBeVisible()
+})
+
+test("enregistrer trop tôt s'arrête si la photo ne s'ouvre pas", async ({ page }) => {
+  await button(page, 'Modifier').click()
+  await slowPhotos(page)
+  await pickPhoto(page, 'Choisir une photo', {
+    name: 'a.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from('non'),
+  })
+  await button(page, 'Enregistrer').click()
+  await finishPhoto(page)
+  await expect(page.getByRole('alert').filter({ hasText: "Cette photo ne s'ouvre pas." })).toBeVisible()
+  await expect(button(page, 'Enregistrer')).toHaveAttribute('aria-busy', 'false')
+  await expect(title(page)).toHaveText('Modifier la recette')
+})
+
+test("un fichier qui n'est pas une image se dit, et la photo reste", async ({ page }) => {
+  await button(page, 'Modifier').click()
+  await pickPhoto(page, 'Choisir une photo', {
+    name: 'a.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from('non'),
+  })
+  await expect(page.getByRole('alert').filter({ hasText: "Cette photo ne s'ouvre pas." })).toBeVisible()
+  await expect(photo(page).locator('img')).toBeVisible()
+})

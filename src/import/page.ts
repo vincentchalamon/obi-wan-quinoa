@@ -76,15 +76,26 @@ export async function readPhoto(url: string | undefined): Promise<Blob | undefin
   }
 }
 
-async function shrink(image: Blob): Promise<Blob | undefined> {
+let photoType: string | undefined
+/** Safari n'écrit pas de WebP : il rend un PNG, bien plus lourd. */
+function findPhotoType(): string {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1
+  canvas.height = 1
+  return canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg'
+}
+
+/** Échoue si ce n'est pas une image. */
+export async function shrink(image: Blob): Promise<Blob | undefined> {
   const bitmap = await createImageBitmap(image)
   const scale = Math.min(1, PHOTO_WIDTH / bitmap.width)
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
   canvas.height = Math.round(bitmap.height * scale)
   canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  photoType ??= findPhotoType()
   for (const quality of [0.8, 0.6, 0.4, 0.2]) {
-    const photo = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', quality))
+    const photo = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, photoType, quality))
     if (photo && photo.size <= PHOTO_WEIGHT) return photo
   }
   return undefined

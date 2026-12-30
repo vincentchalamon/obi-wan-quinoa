@@ -8,6 +8,9 @@ import { favorites } from '../favorites/favorites'
 import { DraftEditor } from './DraftEditor'
 import { type Draft, toDraft, toMyRecipe } from './draft'
 
+/** `hasNewPhoto` : changée, ou retirée. */
+type Kept = Draft & { hasNewPhoto?: boolean }
+
 /**
  * Une recette du catalogue ne se modifie pas. `kept` : des modifications pas encore enregistrées. Un minuteur ouvert,
  * un lien partagé ou Android peuvent faire quitter la page.
@@ -15,7 +18,7 @@ import { type Draft, toDraft, toMyRecipe } from './draft'
 export async function editLoader({ params: { id = '' } }: LoaderFunctionArgs) {
   const recipe = findMine(id)
   if (!recipe) throw data(null, { status: 404 })
-  const kept = await run<Draft | undefined>('draft', 'readonly', (store) => store.get(id)).catch(
+  const kept = await run<Kept | undefined>('draft', 'readonly', (store) => store.get(id)).catch(
     () => undefined,
   )
   return { recipe, kept }
@@ -25,18 +28,26 @@ export function EditPage() {
   const { recipe, kept } = useLoaderData<typeof editLoader>()
   const { id, photo } = recipe
   const [initial] = useState(() => toDraft(recipe))
-  const [draft, setDraft] = useState<Draft>(kept ? { ...kept, photo } : initial)
+  const [draft, setDraft] = useState<Draft>(
+    kept ? { ...kept, photo: kept.hasNewPhoto ? kept.photo : photo } : initial,
+  )
   const isBusy = useRef(false)
   const [isDeleting, setDeleting] = useState(false)
   const [failure, setFailure] = useState('')
   const { state } = useLocation()
   const navigate = useNavigate()
-  const leaving = useLeaving(`/recipes/${id}`, () => JSON.stringify(draft) !== JSON.stringify(initial))
+  const leaving = useLeaving(
+    `/recipes/${id}`,
+    () => draft.photo !== photo || JSON.stringify(draft) !== JSON.stringify(initial),
+  )
 
   function change(changes: Partial<Draft>) {
     const changed = { ...draft, ...changes }
     setDraft(changed)
-    run('draft', 'readwrite', (store) => store.put({ ...changed, photo: undefined }, id)).catch(console.error)
+    // La photo d'origine est déjà dans la recette.
+    const hasNewPhoto = changed.photo !== photo
+    const kept: Kept = { ...changed, photo: hasNewPhoto ? changed.photo : undefined, hasNewPhoto }
+    run('draft', 'readwrite', (store) => store.put(kept, id)).catch(console.error)
   }
 
   const forget = () => run('draft', 'readwrite', (store) => store.delete(id)).catch(console.error)

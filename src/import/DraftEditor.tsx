@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import { RECIPE_TYPES, type RecipeType } from '../api/types'
 import { ActionBar } from '../app/ActionBar'
 import { IconButton } from '../app/IconButton'
@@ -15,6 +15,7 @@ import { DEFAULT_SERVINGS, type Draft, type DraftLine, type DraftStep, findProbl
 import { parseIngredient } from './ingredient'
 import { ErrorMark, IngredientEditor, StepEditor } from './LineEditor'
 import { findError, isUnderstood, splitSum, suggest } from './line'
+import { PhotoField, type PhotoStatus } from './PhotoField'
 import { ScannedPages } from './ScannedPages'
 import { readStep, tidy } from './steps'
 
@@ -41,8 +42,21 @@ export function DraftEditor(props: Props) {
   const { title, type, servings, minutes, calories, ingredients, steps } = draft
   const problem = findProblem(draft, answers)
 
+  const [photoStatus, setPhotoStatus] = useState<PhotoStatus>('READY')
+  /** "Enregistrer" touché avant que la photo soit prête : elle manquerait. */
+  const [isWaiting, setWaiting] = useState(false)
+  const endWait = useEffectEvent(() => {
+    if (!isWaiting) return
+    setWaiting(false)
+    if (photoStatus === 'READY') save()
+  })
+  useEffect(() => {
+    if (photoStatus !== 'REDUCING') endWait()
+  }, [photoStatus])
+
   function save() {
-    if (problem === undefined) onSave()
+    if (problem === undefined && photoStatus === 'REDUCING') setWaiting(true)
+    else if (problem === undefined) onSave()
     else if (typeof problem === 'number') setEditing({ list: 'ingredients', index: problem })
     else if (typeof problem === 'object') setEditing({ list: 'steps', index: problem.lost })
     else page.current?.querySelector<HTMLElement>('[data-problem]')?.focus()
@@ -83,7 +97,14 @@ export function DraftEditor(props: Props) {
           </p>
         )}
         {draft.scans && <ScannedPages scans={draft.scans} />}
-        <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 py-6">
+        <PhotoField
+          photo={draft.photo}
+          type={type}
+          status={photoStatus}
+          onStatus={setPhotoStatus}
+          onChange={(photo) => onChange({ photo })}
+        />
+        <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-4 px-4 pt-5 pb-6">
           <Field label="Type">
             {(id) => (
               <select
@@ -183,7 +204,8 @@ export function DraftEditor(props: Props) {
         <button
           type="button"
           onClick={save}
-          className="min-h-14 grow rounded-full bg-accent px-7 font-bold text-ground text-lg md:grow-0"
+          aria-busy={isWaiting}
+          className="min-h-14 grow rounded-full bg-accent px-7 font-bold text-ground text-lg aria-busy:opacity-60 md:grow-0"
         >
           Enregistrer
         </button>

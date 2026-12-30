@@ -18,7 +18,7 @@ import { joinSteps, readStep, tidy, tidyText } from './steps'
 
 const FIELD =
   'field-sizing-content w-full resize-none rounded-2xl border-[1.5px] border-control bg-field px-4 py-3 text-lg aria-invalid:border-2 aria-invalid:border-danger'
-const BIN = 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5'
+export const BIN = 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5'
 
 type Props<T> = {
   /** Absente : nouvelle ligne. */
