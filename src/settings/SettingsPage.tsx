@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import { PageHeader } from '../app/PageHeader'
 import { isAndroid, isInstalled, isIPhone, isPwa } from '../app/pwa'
 import { Segmented } from '../app/Segmented'
+import { BackupSettings } from '../backup/BackupSettings'
 import { formatQuantity, formatTemperature, type UnitSystem } from '../recipe/quantity'
-import { settings, type Theme } from './settings'
+import { type Engine, settings, type Theme } from './settings'
 
 const UNITS: { value: UnitSystem; label: string }[] = [
   { value: 'metric', label: 'Métrique' },
@@ -16,30 +17,36 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Sombre' },
 ]
 
+const ENGINES: { value: Engine; label: string; hint: string }[] = [
+  {
+    value: 'google',
+    label: 'Google',
+    hint: 'Montre la photo, la note et la durée des recettes. Demande une fois votre choix sur les cookies.',
+  },
+  {
+    value: 'duckduckgo',
+    label: 'DuckDuckGo',
+    hint: 'Ne demande rien sur les cookies, mais ne montre pas de photo.',
+  },
+]
+
 const REPOSITORY = 'https://github.com/vincentchalamon/obi-wan-quinoa'
 
 const LICENSES = [
   { label: 'Logiciel libre, licence AGPL-3.0', href: `${REPOSITORY}/blob/main/LICENSE` },
   { label: 'Recettes : CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr' },
+  { label: 'Codes-barres : Open Food Facts, ODbL', href: 'https://world.openfoodfacts.org/terms-of-use' },
   { label: 'Code source', href: REPOSITORY },
 ]
 
 export function SettingsPage() {
-  const { units, theme, shopping } = settings.use()
+  const { units, theme, engine } = settings.use()
 
   return (
     <>
       <PageHeader title="Réglages" />
       <main className="mx-auto max-w-7xl px-4 py-6.5 md:px-16 lg:py-10">
         <div className="flex max-w-xl flex-col gap-7">
-          <Group title="Fonctionnalités">
-            <Feature
-              label="Liste de courses"
-              hint="Les ingrédients de vos recettes, rangés par rayon."
-              checked={shopping}
-              onChange={() => settings.set({ shopping: !shopping })}
-            />
-          </Group>
           <Group title="Unités de mesure">
             {UNITS.map(({ value, label }) => (
               <UnitOption
@@ -51,6 +58,17 @@ export function SettingsPage() {
               />
             ))}
           </Group>
+          <Group title="Recherche sur Internet">
+            <Segmented
+              name="engine"
+              options={ENGINES}
+              value={engine}
+              onChange={(value) => settings.set({ engine: value })}
+            />
+            <p aria-live="polite" className="text-[0.9375rem] text-muted">
+              {ENGINES.find(({ value }) => value === engine)?.hint}
+            </p>
+          </Group>
           <Group title="Thème">
             <Segmented
               name="theme"
@@ -58,6 +76,9 @@ export function SettingsPage() {
               value={theme}
               onChange={(value) => settings.set({ theme: value })}
             />
+          </Group>
+          <Group title="Sauvegarde" id="backup">
+            <BackupSettings />
           </Group>
           {isPwa && isAndroid && (
             <Install title="Application Android">
@@ -115,42 +136,17 @@ function Install({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+type GroupProps = { title: string; id?: string; children: ReactNode }
+
+/** `id` : un lien peut y mener. */
+function Group({ title, id, children }: GroupProps) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-2.5">
+    <fieldset id={id} className="scroll-mt-[calc(var(--safe-top)+1.25rem)] flex min-w-0 flex-col gap-2.5">
       <legend className="mb-3 max-w-full hyphens-auto font-extrabold font-title text-[1.625rem] leading-tight">
         {title}
       </legend>
       {children}
     </fieldset>
-  )
-}
-
-type FeatureProps = { label: string; hint: string; checked: boolean; onChange: () => void }
-
-/** Interrupteur. La position du curseur dit l'état, pas seulement la couleur. */
-function Feature({ label, hint, checked, onChange }: FeatureProps) {
-  return (
-    <label className="relative flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 rounded-[1.125rem] border-2 border-line bg-surface px-4 py-2.5 has-focus-visible:outline-3 has-focus-visible:outline-sun has-focus-visible:outline-offset-2">
-      <span className="flex min-w-0 flex-[1_1_9rem] flex-col">
-        <span className="font-bold text-lg">{label}</span>
-        <span className="text-[0.9375rem] text-muted leading-snug">{hint}</span>
-      </span>
-      <input
-        type="checkbox"
-        role="switch"
-        checked={checked}
-        aria-checked={checked}
-        onChange={onChange}
-        className="peer absolute inset-0 cursor-pointer opacity-0"
-      />
-      <span
-        aria-hidden="true"
-        className="flex h-8 w-14 shrink-0 items-center rounded-full border-2 border-control bg-field px-1 text-control peer-checked:justify-end peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ground"
-      >
-        <span className="size-5 rounded-full bg-current" />
-      </span>
-    </label>
   )
 }
 

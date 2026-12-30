@@ -1,19 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { matchIngredients } from '../cooking/matching'
+import { readRecipe } from '../recipe/allergens'
 import { parseDuration, totalDuration } from '../recipe/duration'
 import { findAisle } from '../shopping/aisles'
 import { isTapWater } from '../shopping/shopping'
 import { normalize, type RecipeFile, toRecipes } from './recipes'
-import {
-  ALLERGENS,
-  type Allergen,
-  DIETS,
-  type Ingredient,
-  RECIPE_TYPES,
-  type Recipe,
-  SEASONS,
-  UNITS,
-} from './types'
+import { DIETS, type Ingredient, RECIPE_TYPES, type Recipe, SEASONS, UNITS } from './types'
 
 /*
  * Les recettes sont des fichiers écrits à la main : TypeScript ne les vérifie pas. Ces tests refusent ce que
@@ -32,51 +24,7 @@ const testRecipes = toRecipes(
 const DURATION = /^PT(?=\d)(\d+H)?(\d+M)?(\d+S)?$/
 const LICENSE = /^(CC0|Domaine public|CC BY(-SA)? \d\.\d)$/
 
-/**
- * Ce qui trahit un allergène, une fois les exceptions retirées. Un produit du commerce compte pour ce qu'il contient
- * souvent : céleri et blé d'un bouillon, soja du chocolat, œufs des lasagnes, sulfites du vinaigre.
- */
-const CONTAINS: Record<Allergen, RegExp> = {
-  GLUTEN:
-    /^(?!.*sans gluten).*\b(farine|ble|seigle|orge|epeautre|avoine|pain|chapelure|panure|panko|semoule|boulgour|couscous|seitan|biscuits?|pates?|nouilles?|vermicelles?|coquillettes?|linguines?|pennes?|fusillis?|farfalles?|macaronis?|spaghettis?|tagliatelles?|lasagnes?|gnocchis?|levure chimique|sauce soja|bouillon|allumettes vegetales)\b/,
-  MILK: /\b(lait|beurre|creme|yaourts?|skyr|fromages?|mascarpone|ricotta|mozzarella|parmesan|pecorino|feta|chevre|gruyere|emmental|comte|cheddar|roquefort|reblochon|vieux-lille|petits?-suisses?|chocolat blanc)\b/,
-  EGG: /\b(oeufs?|mayonnaise|lasagnes?|tagliatelles?)\b/,
-  NUTS: /\b(amandes?|noisettes?|noix|cajou|pistaches?|pecan|macadamia|pralin)\b/,
-  PEANUT: /\b(cacahuetes?|arachides?)\b/,
-  SOY: /\b(soja|tofu|tempeh|edamame|miso|chocolat|allumettes vegetales)\b/,
-  SESAME: /\b(sesame|tahini|gomasio)\b/,
-  MUSTARD: /\b(moutarde|curry)\b/,
-  CELERY: /\b(celeri|bouillon)\b/,
-  SULPHITES: /\b(vin|vinaigre|cidre|moutarde|tomates? sechees?|coco rapee)\b/,
-  FISH: /\b(poissons?|saumon|thon|cabillaud|anchois)\b/,
-  CRUSTACEANS: /\b(crevettes?|crabe|homard|langoustines?)\b/,
-  MOLLUSCS: /\b(moules|huitres|palourdes|calamars?|poulpe|seiche)\b/,
-  LUPIN: /\blupin\b/,
-}
-
-/** Aliments d'origine animale ou laitiers. Le gluten est vérifié avec les allergènes. */
-const NOT = {
-  VEGETARIAN:
-    /\b(viande|poulet|dinde|canard|boeuf|veau|porc|agneau|jambon|lardons?|bacon|saucisses?|chorizo|poisson|saumon|thon|cabillaud|anchois|crevettes?|gelatine)\b/,
-  VEGAN: /\b(oeufs?|miel)\b/,
-  LACTOSE_FREE: CONTAINS.MILK,
-}
-
-/** Le premier mot trompe : "lait de coco", "farine de riz", "noix de muscade". La suite compte : "lait de soja". */
-const EXCEPTIONS =
-  /\b(lait|creme|beurre|yaourts?)(?= (vegetale?|vegan|de (coco|soja|riz|cajou|cacahuetes?|cacao)|d'(amandes?|avoine))\b)|\bfarine(?= de (riz|mais|pois chiches|sarrasin|lentilles|coco|chataigne)\b)|\b(pates?|nouilles?|vermicelles?)(?= de (curry|tomates?|sesame|riz|tamarin)\b)|\bnoix(?= de (coco|muscade)\b)/g
-
-/** Leur recette traditionnelle utilise de la présure animale. */
-const RENNET_CHEESES =
-  /\b(parmesan|grana padano|pecorino|roquefort|gorgonzola|reblochon|vieux[- ]lille|comte|gruyere)\b/
-
 const describeIngredient = ({ name, precision }: Ingredient) => normalize(`${name} ${precision ?? ''}`)
-const withoutExceptions = (ingredient: Ingredient) => describeIngredient(ingredient).replace(EXCEPTIONS, '')
-
-function isAllowed(ingredient: Ingredient, diet: keyof typeof NOT): boolean {
-  const text = withoutExceptions(ingredient)
-  return !NOT[diet].test(text) || (diet === 'LACTOSE_FREE' && text.includes('sans lactose'))
-}
 
 function expectKeys(value: object, required: string[], optional: string[] = []) {
   expect(Object.keys(value)).toEqual(expect.arrayContaining(required))
@@ -153,11 +101,11 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
   })
 
   test('durée arrondie à 5 min, qui laisse le temps du plus long minuteur', () => {
-    for (const iso of [recipe.duration, recipe.restDuration ?? 'PT15M']) {
+    for (const iso of [recipe.duration ?? '', recipe.restDuration ?? 'PT15M']) {
       expect(iso).toMatch(DURATION)
       expect(parseDuration(iso) % 300).toBe(0)
     }
-    expect(parseDuration(recipe.duration)).toBeGreaterThan(0)
+    expect(parseDuration(recipe.duration ?? '')).toBeGreaterThan(0)
     // Un repos plus court compte dans la recette.
     if (recipe.restDuration) expect(parseDuration(recipe.restDuration)).toBeGreaterThanOrEqual(15 * 60)
     const timers = steps.map(({ duration }) => (duration ? parseDuration(duration) : 0))
@@ -209,28 +157,11 @@ describe.each([...recipes, ...testRecipes])('$id', (recipe) => {
     expect(unknown).toEqual([])
   })
 
-  test('régimes cohérents avec les ingrédients', () => {
-    if (diets.includes('VEGAN')) expect(diets).toEqual(expect.arrayContaining(['VEGETARIAN', 'LACTOSE_FREE']))
-    for (const diet of diets) {
-      if (!(diet in NOT)) continue
-      expect(
-        ingredients.filter((ingredient) => !isAllowed(ingredient, diet as keyof typeof NOT)),
-        diet,
-      ).toEqual([])
-    }
-    if (!diets.includes('VEGETARIAN')) return
-    const rennet = ingredients.map(describeIngredient).filter((text) => RENNET_CHEESES.test(text))
-    expect(rennet.filter((text) => !text.includes('vegetarien'))).toEqual([])
-  })
-
-  test('allergènes : ceux des ingrédients, et cohérents avec les régimes', () => {
-    const names = ingredients.map(withoutExceptions)
-    expect(allergens).toEqual(
-      ALLERGENS.filter((allergen) => names.some((name) => CONTAINS[allergen].test(name))),
-    )
-    // Le régime et l'allergène à éviter donnent les mêmes recettes. Un lait sans lactose reste du lait.
-    expect(diets.includes('GLUTEN_FREE')).toBe(!allergens.includes('GLUTEN'))
-    if (!allergens.includes('MILK')) expect(diets).toContain('LACTOSE_FREE')
+  test('allergènes et régimes : ceux des ingrédients', () => {
+    const found = readRecipe(ingredients)
+    expect(found.unknown).toEqual([])
+    expect(allergens).toEqual(found.allergens)
+    expect(DIETS.filter((diet) => diet !== 'LOW_FAT' && diets.includes(diet))).toEqual(found.diets)
   })
 
   test('photo créditée', () => {

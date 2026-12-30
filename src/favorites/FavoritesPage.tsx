@@ -1,16 +1,15 @@
 import { Link, useLoaderData } from 'react-router'
-import { getRecipe } from '../api/recipes'
+import { findRecipe } from '../api/recipes'
 import type { Recipe } from '../api/types'
 import { PageHeader } from '../app/PageHeader'
-import { TYPE_LABELS } from '../recipe/labels'
+import { describeSummary } from '../recipe/labels'
 import { RecipePhoto } from '../recipe/RecipePhoto'
 import { FavoriteButton } from './FavoriteButton'
 import { favorites } from './favorites'
 
 /** Une recette supprimée depuis est ignorée. */
-export async function favoritesLoader(): Promise<Recipe[]> {
-  const found = await Promise.all(favorites.get().recipes.map(getRecipe))
-  return found.filter((recipe) => recipe !== undefined)
+export function favoritesLoader(): Recipe[] {
+  return favorites.get().recipes.flatMap((id) => findRecipe(id) ?? [])
 }
 
 export function FavoritesPage() {
@@ -45,7 +44,7 @@ export function FavoritesPage() {
 }
 
 function FavoriteRow({ recipe }: { recipe: Recipe }) {
-  const { id, title, type, calories } = recipe
+  const { id, title } = recipe
 
   return (
     <li className="flex flex-wrap items-center gap-3.5">
@@ -62,9 +61,7 @@ function FavoriteRow({ recipe }: { recipe: Recipe }) {
           <span className="block font-bold text-[1.1875rem] leading-tight group-hover:underline">
             {title}
           </span>
-          <span className="block text-[0.9375rem] text-muted">
-            {TYPE_LABELS[type]}, {calories}&nbsp;kcal
-          </span>
+          <span className="block text-[0.9375rem] text-muted">{describeSummary(recipe)}</span>
         </span>
       </Link>
       <FavoriteButton recipe={recipe} />

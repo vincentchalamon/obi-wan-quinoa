@@ -15,9 +15,16 @@ export default defineConfig(({ mode }) => {
     base: isPwa ? '/obi-wan-quinoa/' : '/',
     plugins: [react(), tailwindcss(), isPwa && pwa()],
     resolve: { alias: { '#recipes': fileURLToPath(new URL(recipes, import.meta.url)) } },
+    // Le lecteur de PDF, chargé à la demande.
+    build: { chunkSizeWarningLimit: 600 },
+    // Le lecteur de photos.
+    worker: { format: 'es' },
     test: { include: ['src/**/*.test.ts'] },
   }
 })
+
+/** De quoi lire une photo : 24 Mo, que tout le monde n'utilise pas. */
+const isLarge = (name: string) => /\.(?:onnx|wasm|bin)$/.test(name)
 
 /** Ajoute au build le service worker, avec la liste des fichiers, et la page 404 de GitHub Pages. */
 function pwa(): Plugin {
@@ -41,7 +48,10 @@ function pwa(): Plugin {
       const constants = {
         VERSION: `quinoa-${hash.digest('hex').slice(0, 12)}`,
         HOME: base,
-        FILES: names.map((name) => base + (name === 'index.html' ? '' : name)),
+        FILES: names
+          .filter((name) => !isLarge(name) && !isForApk(name))
+          .map((name) => base + (name === 'index.html' ? '' : name)),
+        MODELS: names.filter(isLarge).map((name) => base + name),
       }
       const header = Object.entries(constants).map(
         ([name, value]) => `const ${name} = ${JSON.stringify(value)}\n`,
@@ -52,3 +62,6 @@ function pwa(): Plugin {
     },
   }
 }
+
+/** Ce que seul l'APK utilise (`src/fridge/`). */
+const isForApk = (name: string) => /\/(?:vectors|codes)-/.test(name)

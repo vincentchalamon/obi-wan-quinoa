@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- allowBackup : réglages et favoris sont repris sur un nouveau téléphone. -->
+    <!-- allowBackup : réglages, favoris et recettes importées sont repris sur un nouveau téléphone. -->
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/backup"
+        android:fullBackupContent="@xml/backup_android_11"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
@@ -20,6 +22,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Menu "Partager" du navigateur : importer une recette. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
 
         </activity>
@@ -39,10 +48,22 @@
         </provider>
     </application>
 
+    <!-- Android 11 et plus : sans ces questions, "Prendre une photo" ouvre la galerie, et le service vocal est introuvable. -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Dicter la recherche. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Un minuteur sonne à l'heure exacte. Accordée d'office aux applications d'alarme (Android 13 et plus). -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />

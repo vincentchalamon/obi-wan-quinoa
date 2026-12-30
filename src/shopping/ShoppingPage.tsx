@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { data, Link } from 'react-router'
-import { recipes } from '../api/recipes'
+import { Link } from 'react-router'
+import { findRecipe } from '../api/recipes'
 import type { Recipe } from '../api/types'
 import { PageHeader } from '../app/PageHeader'
 import { UndoDelay } from '../cooking/UndoDelay'
@@ -21,12 +21,6 @@ import {
   toRows,
 } from './shopping'
 import { drop, shop, shopping, undoDrop } from './state'
-
-/** Désactivée dans les réglages, la page n'existe pas. */
-export function shoppingLoader() {
-  if (!settings.get().shopping) throw data(null, { status: 404 })
-  return null
-}
 
 export function ShoppingPage() {
   const { items } = shopping.use()
@@ -276,7 +270,7 @@ function DropButton({ by, label, match, className, children }: DropButtonProps) 
 /** Une recette supprimée depuis n'apparaît plus, mais ses articles restent. */
 function ShoppingRecipes() {
   const listed = findRecipes(shopping.use().items).flatMap(({ id, servings }) => {
-    const recipe = recipes.find((other) => other.id === id)
+    const recipe = findRecipe(id)
     return recipe ? [{ recipe, servings }] : []
   })
   if (listed.length === 0) return null

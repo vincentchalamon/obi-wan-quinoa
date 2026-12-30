@@ -91,6 +91,8 @@ function clean(line: string): string {
     .replace(/\u00ad/g, '')
     .replace(/[½⅓⅔¼¾⅛]/g, (character) => ` ${FRACTIONS[character]}`)
     .replace(/\s+/g, ' ')
+    // Une longueur n'est pas un nombre de pièces.
+    .replace(/^(\d+(?:[.,]\d+)? cm) (?:de |d')(.+)/i, '1 $2, morceau de $1')
     .replace(/^[\s\-•*–·●]+|[\s.;,]+$/g, '')
   // "3 œuf(s)" : au pluriel à partir de deux.
   const isPlural = (readNumber(simplify(text))?.value ?? 0) >= 2
@@ -218,8 +220,11 @@ export function writeIngredient({ name, precision, quantity }: Ingredient): stri
   const label = sample.replace(/^\d\s?/, '')
   const amount = `${writeNumber(isLarge ? value / 1000 : value)} ${label}`.trim()
   if (!label || !name) return `${amount} ${text}`.trim()
-  return `${amount} ${/^[aeiouyhœæ]/.test(simplify(name)) ? "d'" : 'de '}${text}`
+  return `${amount} ${isElided(name) ? "d'" : 'de '}${text}`
 }
+
+/** "d'huile", mais "de haricots" et "de yaourt". */
+export const isElided = (name: string) => /^(?:[aeiouœæ]|h(?:erb|ibis|uil|uit))/.test(simplify(name))
 
 function writeNumber(value: number): string {
   const whole = Math.floor(value)

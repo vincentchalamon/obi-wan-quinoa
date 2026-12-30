@@ -19,6 +19,25 @@ test("les unités US s'appliquent aux fiches et sont gardées", async ({ page })
   await expect(page.getByRole('radio', { name: 'US' })).toBeChecked()
 })
 
+test('le moteur choisi sert à la recherche sur Internet', async ({ page }) => {
+  const link = page.getByRole('link', { name: 'Chercher sur Internet' })
+  await page.goto('/?q=licorne')
+  await expect(link).toHaveAttribute('href', /^https:\/\/www\.google\.com\//)
+  await page.goto('/settings')
+  await expect(page.getByRole('radio', { name: 'Google' })).toBeChecked()
+  await page.getByRole('radio', { name: 'DuckDuckGo' }).check()
+  await expect(page.getByText('ne montre pas de photo')).toBeVisible()
+  await page.goto('/?q=licorne')
+  await expect(link).toHaveAttribute('href', /^https:\/\/duckduckgo\.com\//)
+})
+
+test("des réglages d'avant le choix du moteur gardent Google", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('settings', '{"units":"us"}'))
+  await page.goto('/settings')
+  await expect(page.getByRole('radio', { name: 'US' })).toBeChecked()
+  await expect(page.getByRole('radio', { name: 'Google' })).toBeChecked()
+})
+
 test("le thème choisi remplace celui de l'appareil", async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/settings')

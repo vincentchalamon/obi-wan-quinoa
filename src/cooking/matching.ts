@@ -9,8 +9,8 @@ const IGNORED = new Set(
     ' ',
   ),
 )
-/** "Saler et poivrer" cite le sel et le poivre. */
-const VERBS: Record<string, string> = { saler: 'sel', poivrer: 'poivre' }
+/** "Saler et poivrer" cite le sel et le poivre. Un site écrit souvent "salez". */
+const VERBS: Record<string, string> = { saler: 'sel', salez: 'sel', poivrer: 'poivre', poivrez: 'poivre' }
 /** Ne désignent pas un ingrédient : "moule beurré", "eau bouillante". */
 const DECOYS = /\b(beurr|farin|huil)ée?s?(?!\p{L})|\beau (très )?(bouillante|chaude|froide|salée)/giu
 /** Départagent deux noms, mais ne suffisent pas : "la sauce" est souvent un mélange fait dans la recette. */

@@ -128,3 +128,10 @@ test('rouvrir puis fermer un ingrédient ne change rien', () => {
   expect(lines.length).toBeGreaterThan(1000)
   expect(lines.filter((line) => writeIngredient(parseIngredient(line)) !== line)).toEqual([])
 })
+
+test('une longueur', () => {
+  expect(describeParsed('3 cm de gingembre frais')).toBe('1 PIECE | gingembre frais | morceau de 3 cm')
+  expect(describeParsed(writeIngredient(parseIngredient('3 cm de gingembre')))).toBe(
+    '1 PIECE | gingembre | morceau de 3 cm',
+  )
+})

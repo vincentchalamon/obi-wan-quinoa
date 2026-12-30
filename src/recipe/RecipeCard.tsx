@@ -1,12 +1,18 @@
 import { Link } from 'react-router'
 import type { RecipeSummary } from '../api/types'
-import { TYPE_LABELS } from './labels'
+import { findUsed } from '../fridge/foods'
+import { describeSummary } from './labels'
 import { RecipePhoto } from './RecipePhoto'
 
-type Props = { recipe: RecipeSummary; featured?: boolean }
+type Props = {
+  recipe: RecipeSummary
+  featured?: boolean
+  /** Produits du frigo, quand il y en a plusieurs : lesquels servent ici. */
+  foods?: string[]
+}
 
-export function RecipeCard({ recipe, featured = false }: Props) {
-  const { id, title, type, calories, recommended } = recipe
+export function RecipeCard({ recipe, featured = false, foods = [] }: Props) {
+  const { id, title, calories, recommended, mine } = recipe
 
   return (
     <Link
@@ -41,12 +47,23 @@ export function RecipeCard({ recipe, featured = false }: Props) {
         {recommended && (
           <span className="rounded-full bg-sun px-3 py-1 font-bold text-ink text-sm">Recommandée</span>
         )}
+        {mine && <MineBadge />}
       </div>
       <p
         className={`text-muted ${featured ? 'text-[0.9375rem] lg:text-[1.0625rem]' : 'text-sm lg:text-base'}`}
       >
-        {TYPE_LABELS[type]}, {calories}&nbsp;kcal{featured && ' par portion'}
+        {describeSummary(recipe)}
+        {featured && calories && ' par portion'}
       </p>
+      {foods.length > 1 && (
+        <p className={`font-semibold ${featured ? '' : 'text-sm lg:text-base'}`}>
+          Avec {findUsed(recipe, foods).join(', ')}
+        </p>
+      )}
     </Link>
   )
+}
+
+export function MineBadge() {
+  return <span className="rounded-full bg-sun px-3 py-1 font-bold text-ink text-sm">Ma recette</span>
 }

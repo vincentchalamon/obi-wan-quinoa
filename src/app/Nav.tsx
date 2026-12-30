@@ -1,20 +1,21 @@
 import { type MouseEvent, useRef } from 'react'
 import { NavLink } from 'react-router'
-import { settings } from '../settings/settings'
+import { engine } from '../fridge/engine'
 import { CartIcon } from '../shopping/CartIcon'
 import { describeCount, ShoppingCount, useShoppingCount } from '../shopping/ShoppingCount'
 import { scrollToTop } from './BackToTop'
 
 const LINKS = [
   { to: '/', label: 'Recettes' },
+  { to: '/fridge', label: 'Dans mon frigo' },
   { to: '/favorites', label: 'Favoris' },
   { to: '/shopping', label: 'Courses' },
   { to: '/settings', label: 'Réglages' },
 ]
 
 function useLinks() {
-  const { shopping } = settings.use()
-  return LINKS.filter(({ to }) => shopping || to !== '/shopping')
+  const { isAvailable } = engine.use()
+  return LINKS.filter(({ to }) => isAvailable || to !== '/fridge')
 }
 
 /** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
@@ -108,7 +109,6 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
 /** Sur téléphone, les courses à un geste, avec ce qu'il reste à prendre. */
 export function CartLink() {
   const count = useShoppingCount()
-  if (!settings.use().shopping) return null
 
   return (
     <NavLink
@@ -137,7 +137,10 @@ export function CartLink() {
 /** Navigation du haut, dans le bandeau vert, sur écran large. */
 export function TopNav() {
   return (
-    <nav aria-label="Navigation principale" className="hidden gap-7 font-semibold text-[1.0625rem] md:flex">
+    <nav
+      aria-label="Navigation principale"
+      className="hidden gap-5 whitespace-nowrap font-semibold text-[1.0625rem] md:flex lg:gap-7"
+    >
       {useLinks().map(({ to, label }) => (
         <NavLink
           key={to}

@@ -154,3 +154,42 @@ describe('expiration', () => {
     expect(c.prune(paused, NOW + 13 * HOUR)).toEqual(empty)
   })
 })
+
+describe('recette modifiée', () => {
+  const at = (step: number, more: Partial<c.Session> = {}): Cooking => ({
+    sessions: { pancakes: { step, done: [], updatedAt: NOW, ...more } },
+    timers: [],
+  })
+  const follow = (state: Cooking, texts: string[], origins: (number | undefined)[]) =>
+    c.followSteps(state, { id: 'pancakes', title: 'Crêpes', texts }, origins)
+
+  test("une étape supprimée avant : l'étape en cours et les étapes faites reculent", () => {
+    const { sessions } = follow(at(2, { done: [0, 1] }), ['B', 'C'], [1, 2])
+    expect(sessions.pancakes).toMatchObject({ step: 1, done: [0] })
+  })
+
+  test('une étape ajoutée avant : elles avancent', () => {
+    const { sessions } = follow(at(1, { done: [0] }), ['A', 'A bis', 'B'], [0, undefined, 1])
+    expect(sessions.pancakes).toMatchObject({ step: 2, done: [0] })
+  })
+
+  test("l'étape en cours supprimée laisse sa place à la suivante, sinon à la dernière", () => {
+    expect(follow(at(1), ['A', 'C'], [0, 2]).sessions.pancakes?.step).toBe(1)
+    expect(follow(at(2), ['A', 'B'], [0, 1]).sessions.pancakes?.step).toBe(1)
+    expect(follow(at(2), ['Z'], [undefined]).sessions.pancakes?.step).toBe(0)
+  })
+
+  test('un détour se termine si son étape de départ disparaît', () => {
+    expect(follow(at(0, { back: 2 }), ['A', 'B', 'C'], [0, 1, 2]).sessions.pancakes?.back).toBe(2)
+    expect(follow(at(0, { back: 2 }), ['A'], [0]).sessions.pancakes?.back).toBeUndefined()
+  })
+
+  test('un minuteur suit son étape et ses textes, ou disparaît avec elle', () => {
+    const state = c.startTimer(empty, rest, NOW)
+    const [timer] = follow(state, ['A', 'Reposer 20 min.'], [0, 3]).timers
+    expect(timer).toMatchObject({ step: 1, text: 'Reposer 20 min.', recipeTitle: 'Crêpes', total: 900 })
+    expect(follow(state, ['A'], [0]).timers).toEqual([])
+    // Une autre recette ne bouge pas.
+    expect(c.followSteps(state, { id: 'autre', title: '', texts: [] }, []).timers).toEqual(state.timers)
+  })
+})

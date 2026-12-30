@@ -2,13 +2,14 @@ import { createStore } from '../app/store'
 import type { UnitSystem } from '../recipe/quantity'
 
 export type Theme = 'system' | 'light' | 'dark'
+export type Engine = 'google' | 'duckduckgo'
 
 /** `index.html` lit aussi cette clé, pour poser le thème avant le premier affichage. */
 export const settings = createStore('settings', {
   units: 'metric' as UnitSystem,
   theme: 'system' as Theme,
-  /** Fonctionnalité "Liste de courses". Désactivée, elle n'apparaît nulle part, et la liste est gardée. */
-  shopping: true,
+  /** Moteur de la recherche sur Internet. */
+  engine: 'google' as Engine,
 })
 
 export function followTheme() {

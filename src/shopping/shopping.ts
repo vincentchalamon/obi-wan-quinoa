@@ -1,4 +1,4 @@
-import { normalize } from '../api/recipes'
+import { normalize, simplify } from '../api/text'
 import type { Ingredient, Quantity, Recipe, Unit } from '../api/types'
 import { parseIngredient } from '../import/ingredient'
 import { scale } from '../recipe/quantity'
@@ -54,7 +54,7 @@ const DIVISIBLE: Unit[] = ['GRAM', 'MILLILITER', 'TEASPOON', 'TABLESPOON']
 
 /** Eau du robinet et glaçons. */
 export function isTapWater({ name }: Ingredient): boolean {
-  return /^(eau( glacee)?|glacons?)$/.test(normalize(name))
+  return /^(eau( (glacee|froide|tiede|chaude|bouillante))?|glacons?)$/.test(normalize(name))
 }
 
 /** Portions à acheter. Rien si tout est coché : ces courses sont finies, la recette peut être ajoutée de nouveau. */
@@ -158,12 +158,7 @@ export function toAisles(items: Item[]): { aisle: Aisle; rows: Row[] }[] {
 }
 
 function toProduct({ name }: Item): string {
-  const product = normalize(name)
-    .replace(/\bd'/g, '')
-    .split(/[^a-z]+/)
-    .map((word) => (word.length > 3 ? word.replace(/s$|([ae]u)x$/, '$1') : word))
-    .join(' ')
-    .trim()
+  const product = simplify(name)
   // "Chocolat noir 70 %" n'est pas n'importe quel chocolat noir.
   const strength = /\d+(?= ?%)/.exec(name)?.[0] ?? ''
   return `${SYNONYMS[product] ?? product} ${strength}`

@@ -1,12 +1,14 @@
+import type { ReactNode } from 'react'
 import {
   data,
   type LoaderFunctionArgs,
   type ShouldRevalidateFunctionArgs,
   useLoaderData,
   useLocation,
+  useNavigate,
   useSearchParams,
 } from 'react-router'
-import { getRecipe } from '../api/recipes'
+import { findRecipe, mine } from '../api/recipes'
 import type { Ingredient, Recipe, Step } from '../api/types'
 import { BackLink } from '../app/BackLink'
 import { IconButton } from '../app/IconButton'
@@ -16,6 +18,9 @@ import { formatClock } from '../cooking/formatClock'
 import { abandoned, abandonRecipe, cooking, launchTimer, undoAbandon, useStepTimer } from '../cooking/state'
 import { UndoDelay } from '../cooking/UndoDelay'
 import { FavoriteButton } from '../favorites/FavoriteButton'
+import { UnknownProduct } from '../import/ContentsQuestion'
+import { describeSite } from '../import/link'
+import { mentionsQuantity } from '../import/steps'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
 import { describeDuration, formatDuration, parseDuration } from './duration'
@@ -23,12 +28,13 @@ import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
 import { formatQuantity, formatTemperature, formatText, scale, splitDurations } from './quantity'
 import { CookLink, RecipeTopBar } from './RecipeBars'
+import { MineBadge } from './RecipeCard'
 import { RecipePhoto } from './RecipePhoto'
 import { formatServings, MAX_SERVINGS, useServings } from './servings'
 import { TimerIcon } from './TimerIcon'
 
-export async function recipeLoader({ params: { id = '' } }: LoaderFunctionArgs): Promise<Recipe> {
-  const recipe = await getRecipe(id)
+export function recipeLoader({ params: { id = '' } }: LoaderFunctionArgs): Recipe {
+  const recipe = findRecipe(id)
   if (!recipe) throw data(null, { status: 404 })
   return recipe
 }
@@ -39,11 +45,13 @@ export function recipeShouldRevalidate({ currentUrl, nextUrl }: ShouldRevalidate
 }
 
 export function RecipePage() {
-  const recipe = useLoaderData<typeof recipeLoader>()
+  const { id } = useLoaderData<typeof recipeLoader>()
   const { state } = useLocation()
-  const { units } = settings.use()
-  const { servings } = useServings(recipe)
-  const { title, type, diets, allergens, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
+  const navigate = useNavigate()
+  // Une réponse sur un produit inconnu change ses allergènes.
+  mine.use()
+  const recipe = findRecipe(id)
+  if (!recipe) return null
   const back = state?.fromFavorites
     ? { to: '/favorites', name: 'Favoris', label: 'Retour aux favoris' }
     : state?.fromShopping
@@ -51,18 +59,66 @@ export function RecipePage() {
       : { to: '/', name: 'Toutes les recettes', label: 'Retour aux recettes' }
 
   return (
+    <RecipeView
+      recipe={recipe}
+      top={
+        <>
+          <RecipeTopBar key={id} recipe={recipe} back={back} />
+          <BackLink to={back.to}>{back.name}</BackLink>
+        </>
+      }
+      actions={
+        <>
+          <CookActions key={id} recipe={recipe} />
+          <FavoriteButton recipe={recipe} />
+          {recipe.mine && (
+            <IconButton
+              label="Modifier"
+              path="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"
+              onClick={() =>
+                navigate(`/recipes/${id}/edit`, {
+                  state: { fromParent: true, fromList: !!state?.fromParent },
+                  viewTransition: true,
+                })
+              }
+            />
+          )}
+          <IconButton
+            label="Enregistrer en PDF"
+            path="M12 4v11m-5-5 5 5 5-5M5 20h14"
+            onClick={() => printPage(recipe.title)}
+          />
+        </>
+      }
+    />
+  )
+}
+
+type ViewProps = {
+  recipe: Recipe
+  /** Au-dessus du titre. */
+  top: ReactNode
+  /** Absentes : recette pas encore enregistrée. Ni portions, ni courses, ni minuteurs. */
+  actions?: ReactNode
+}
+
+export function RecipeView({ recipe, top, actions }: ViewProps) {
+  const { units } = settings.use()
+  const { servings } = useServings(recipe)
+  const { title, type, diets, calories, cookware, ovenTemperature, steps, tips, photo } = recipe
+  const duration = describeDuration(recipe)
+  const isSaved = !!actions
+
+  return (
     <main className="lg:grid lg:grid-cols-[minmax(0,58fr)_minmax(0,70fr)]">
       <PageTitle>{title}</PageTitle>
-      <RecipeTopBar key={recipe.id} recipe={recipe} back={back} />
       <div className="relative h-[min(20.25rem,38dvh)] lg:h-auto lg:min-h-150 print:float-right print:mb-5 print:ml-6 print:h-[4.5cm] print:min-h-0 print:w-[6cm] print:overflow-hidden print:rounded-lg">
         <RecipePhoto recipe={recipe} />
         {/* La photo passe sous l'heure et la batterie : un voile les garde lisibles. */}
         <div className="absolute inset-x-0 top-0 h-(--safe-top) bg-ink/60 print:hidden" />
       </div>
       <header className="flex flex-col justify-between gap-7 bg-brand px-4 py-6 text-white md:px-16 lg:py-10 print:bg-transparent print:p-0 print:text-text">
-        <div className="print:hidden">
-          <BackLink to={back.to}>{back.name}</BackLink>
-        </div>
+        <div className="print:hidden">{top}</div>
         <div className="flex flex-col gap-4.5 print:gap-3">
           <p className="font-semibold text-lg text-sun print:text-accent">
             {[TYPE_LABELS[type], ...describeDiets(diets)].join(', ')}
@@ -73,27 +129,37 @@ export function RecipePage() {
           >
             {title}
           </h1>
+          {recipe.mine && isSaved && (
+            <p className="flex print:hidden">
+              <MineBadge />
+            </p>
+          )}
           <ul className="text-brand-muted text-lg leading-snug print:text-text">
             {/* À l'écran, les portions sont au-dessus des ingrédients. */}
             <li className="hidden print:list-item">{formatServings(servings)}</li>
-            <li>Durée : {describeDuration(recipe)}</li>
-            <li>{calories} kcal par portion</li>
-            <li>{describeAllergens(allergens)}</li>
+            {duration && <li>Durée : {duration}</li>}
+            {calories && <li>{calories} kcal par portion</li>}
+            <li>{describeAllergens(recipe)}</li>
+            {recipe.mine && recipe.mine.unknown.length > 0 && (
+              <li className="flex flex-wrap items-center gap-x-3">
+                À vérifier :
+                {recipe.mine.unknown.map((product) => (
+                  <UnknownProduct key={product} product={product} />
+                ))}
+              </li>
+            )}
             {cookware && <li>Contenant : {cookware}</li>}
             {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
           </ul>
-          <div className="flex flex-wrap items-center gap-3 print:hidden">
-            <CookActions key={recipe.id} recipe={recipe} />
-            <FavoriteButton recipe={recipe} />
-            <IconButton
-              label="Enregistrer en PDF"
-              path="M12 4v11m-5-5 5 5 5-5M5 20h14"
-              onClick={() => printPage(title)}
-            />
-          </div>
+          {recipe.mine && (
+            <p className="text-[0.9375rem] text-brand-muted print:text-text">
+              Allergènes et régimes sont déduits des ingrédients : vérifiez les étiquettes.
+            </p>
+          )}
+          {actions && <div className="flex flex-wrap items-center gap-3 print:hidden">{actions}</div>}
         </div>
       </header>
-      <Ingredients recipe={recipe} />
+      <Ingredients recipe={recipe} isSaved={isSaved} />
       <section
         aria-labelledby="steps"
         className="flex flex-col gap-6 px-4 py-9 md:px-16 lg:py-11 print:gap-3 print:p-0 print:pt-5"
@@ -104,7 +170,7 @@ export function RecipePage() {
         <ol className="flex flex-col gap-6 text-lg print:gap-2">
           {steps.map((step, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: les étapes n'ont pas d'identifiant et ne changent pas d'ordre
-            <StepRow key={index} recipe={recipe} step={step} index={index} />
+            <StepRow key={index} recipe={recipe} step={step} index={index} isSaved={isSaved} />
           ))}
         </ol>
         {tips && (
@@ -117,6 +183,14 @@ export function RecipePage() {
         )}
         <div className="flex break-inside-avoid break-before-avoid justify-between gap-4">
           {photo && <PhotoCredit photo={photo} />}
+          {recipe.mine?.source && (
+            <p className="mt-3 text-[0.9375rem] text-muted">
+              Source :{' '}
+              <a href={recipe.mine.source} target="_blank" rel="noreferrer" className="underline">
+                {describeSite(recipe.mine.source)}
+              </a>
+            </p>
+          )}
           <p className="mt-3 hidden shrink-0 text-[0.9375rem] text-muted print:block">Obi-Wan Quinoa</p>
         </div>
       </section>
@@ -151,11 +225,10 @@ function CookActions({ recipe: { id } }: { recipe: Recipe }) {
   )
 }
 
-function Ingredients({ recipe }: { recipe: Recipe }) {
+function Ingredients({ recipe, isSaved }: { recipe: Recipe; isSaved: boolean }) {
   const { state } = useLocation()
   const [, setParams] = useSearchParams()
   const { servings, initial } = useServings(recipe)
-  const { shopping } = settings.use()
 
   function change(next: number) {
     setParams(next === initial ? {} : { servings: String(next) }, {
@@ -176,24 +249,28 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
       >
         Ingrédients
       </h2>
-      <div className="flex items-center gap-3 print:hidden">
-        <ServingsButton
-          label="Une portion de moins"
-          disabled={servings <= 1}
-          onClick={() => change(servings - 1)}
-        >
-          −
-        </ServingsButton>
-        <output className="font-bold text-lg">{formatServings(servings)}</output>
-        <ServingsButton
-          label="Une portion de plus"
-          disabled={servings >= MAX_SERVINGS}
-          onClick={() => change(servings + 1)}
-        >
-          +
-        </ServingsButton>
-      </div>
-      {shopping && <AddToShopping recipe={recipe} servings={servings} />}
+      {isSaved ? (
+        <div className="flex items-center gap-3 print:hidden">
+          <ServingsButton
+            label="Une portion de moins"
+            disabled={servings <= 1}
+            onClick={() => change(servings - 1)}
+          >
+            −
+          </ServingsButton>
+          <output className="font-bold text-lg">{formatServings(servings)}</output>
+          <ServingsButton
+            label="Une portion de plus"
+            disabled={servings >= MAX_SERVINGS}
+            onClick={() => change(servings + 1)}
+          >
+            +
+          </ServingsButton>
+        </div>
+      ) : (
+        <p className="font-bold text-lg">{formatServings(servings)}</p>
+      )}
+      {isSaved && <AddToShopping recipe={recipe} servings={servings} />}
       <ul className="text-lg print:columns-2 print:gap-12 print:[column-rule:1px_solid_var(--color-panel-line)]">
         {recipe.ingredients.map((ingredient, index) => (
           <IngredientRow
@@ -207,7 +284,10 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
       </ul>
       {servings !== recipe.servings && (
         <p className="text-[0.9375rem]">
-          Recette prévue pour {formatServings(recipe.servings)} : les durées et le contenant ne changent pas.
+          Recette prévue pour {formatServings(recipe.servings)} : les durées et le contenant ne changent pas
+          {recipe.steps.some(({ text }) => mentionsQuantity(text)) &&
+            ', ni les quantités écrites dans les étapes'}
+          .
         </p>
       )}
     </section>
@@ -252,9 +332,9 @@ function IngredientRow({
   )
 }
 
-type StepRowProps = { recipe: Recipe; step: Step; index: number }
+type StepRowProps = { recipe: Recipe; step: Step; index: number; isSaved: boolean }
 
-function StepRow({ recipe, step: { text, duration }, index }: StepRowProps) {
+function StepRow({ recipe, step: { text, duration }, index, isSaved }: StepRowProps) {
   const { units } = settings.use()
   const parts = splitDurations(formatText(text, units))
 
@@ -282,8 +362,14 @@ function StepRow({ recipe, step: { text, duration }, index }: StepRowProps) {
           </span>
         )}
       </p>
-      {duration && (
+      {duration && isSaved && (
         <StepTimer recipe={recipe} step={index} duration={formatDuration(parseDuration(duration))} />
+      )}
+      {duration && !isSaved && (
+        <p className="col-start-2 flex items-center gap-2 font-semibold text-base text-muted md:col-start-3">
+          <TimerIcon />
+          {formatDuration(parseDuration(duration))}
+        </p>
       )}
     </li>
   )

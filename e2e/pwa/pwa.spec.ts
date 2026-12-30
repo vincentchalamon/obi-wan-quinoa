@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { button, chooseFiles, choosePdf, dialog, photograph, print, title } from '../importing'
 import { openMenu } from '../navigation'
 
 /** L'application web installable, sur le même sous-chemin que GitHub Pages. */
 
-const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const isLoaded = (image: Element) => (image as HTMLImageElement).naturalWidth > 0
 
 async function launchTimer(page: Page) {
@@ -32,6 +32,65 @@ test('toucher "Recettes" sur la liste garde les filtres', async ({ page }) => {
   await openMenu(page)
   await page.getByRole('link', { name: 'Recettes', exact: true }).click()
   await expect(page).toHaveURL(/q=houmous$/)
+})
+
+test("l'import passe par un PDF, même sans connexion, et jamais par un lien", async ({ page, context }) => {
+  const pdf = await print(
+    page,
+    `<h1>Crêpes au sarrasin</h1>
+    <h2>Ingrédients</h2><ul><li>250 g de farine de sarrasin</li><li>1 œuf</li><li>50 cl d'eau</li></ul>
+    <h2>Préparation</h2><p>Mélanger, puis cuire 2 min par face.</p>`,
+  )
+  await page.goto('')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  await button(page, 'Ajouter une recette').click()
+  await expect(button(page, 'Dicter la recette')).toBeHidden()
+  await expect(page.getByLabel('Lien de la recette')).toBeHidden()
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await page.keyboard.press('Escape')
+
+  await choosePdf(page, pdf)
+  await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin')
+  await button(page, 'Enregistrer').click()
+  await expect(page.getByText('Ma recette')).toBeVisible()
+})
+
+test('une première photo garde de quoi lire les suivantes sans connexion', async ({ page, context }) => {
+  test.slow()
+  const photo = await photograph(
+    page,
+    `<h1>Crêpes au sarrasin</h1>
+    <h2>Ingrédients</h2>250 g de farine<br>2 œufs<br>50 cl de lait
+    <h2>Préparation</h2>Mélanger, puis cuire 2 min par face.`,
+  )
+  await page.goto('')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  for (const isOffline of [false, true]) {
+    await context.setOffline(isOffline)
+    await chooseFiles(page, [photo])
+    await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin', { timeout: 30_000 })
+    await button(page, "Abandonner l'import").click()
+    await expect(title(page)).toHaveText('On cuisine quoi ?')
+  }
+})
+
+test('"Dans mon frigo" est réservé à Android, et ne prend pas de place ici', async ({ page }) => {
+  await page.goto('')
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(page.getByRole('link', { name: 'Dans mon frigo', includeHidden: true })).toHaveCount(0)
+  await page.goto('fridge')
+  await expect(title(page)).toHaveText('Page introuvable')
+
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  const cached = await page.evaluate(async () => {
+    const caching = (await caches.keys()).map(async (name) => (await caches.open(name)).keys())
+    return (await Promise.all(caching)).flat().map(({ url }) => url)
+  })
+  expect(cached.length).toBeGreaterThan(10)
+  expect(cached.filter((url) => /(vectors|codes)-/.test(url))).toEqual([])
 })
 
 test("l'application est installable", async ({ page, request, baseURL }) => {
@@ -123,3 +182,21 @@ for (const { device, userAgent, shown, hidden } of [
     }
   })
 }
+
+test('la sauvegarde se télécharge, et se relit', async ({ page }) => {
+  await page.goto('recipes/houmous')
+  await button(page, 'Ajouter Houmous aux favoris').click()
+  await page.goto('settings')
+  const downloading = page.waitForEvent('download')
+  await button(page, 'Sauvegarder').click()
+  const download = await downloading
+  expect(download.suggestedFilename()).toMatch(/^obi-wan-quinoa-\d{4}-\d\d-\d\d\.zip$/)
+  await expect(page.getByText(/^Dernière sauvegarde : /)).toBeVisible()
+
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByLabel('Fichier de sauvegarde').setInputFiles(await download.path())
+  await dialog(page).getByRole('button', { name: 'Restaurer' }).click()
+  await page.goto('recipes/houmous')
+  await expect(button(page, 'Retirer Houmous des favoris')).toBeVisible()
+})

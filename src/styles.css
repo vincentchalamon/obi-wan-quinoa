@@ -58,12 +58,52 @@
   /* Article ajouté : surligné, puis comme les autres */
   --color-flash: light-dark(#ffe08a, #6b5a1c);
   --animate-added: added 2.4s ease-out;
+  /* Confirmation : un halo l'entoure une fois */
+  --shadow-glow: 0 0 10px 1px
+    light-dark(rgb(from var(--color-brand) r g b / 0.55), rgb(from var(--color-sun) r g b / 0.7));
+  /* Ligne dictée : elle arrive d'en bas, d'où vient la voix */
+  --animate-landed: landed 1.6s ease-out;
+  --animate-glow: glow 1s ease-in-out 100ms;
   --animate-drain: drain linear forwards;
+  --animate-listen: listen 1.4s ease-out infinite;
 
   @keyframes added {
     0%,
     45% {
       background: var(--color-flash);
+    }
+  }
+
+  @keyframes landed {
+    from {
+      background: var(--color-surface);
+      transform: translateY(0.75rem);
+      opacity: 0;
+    }
+
+    15% {
+      transform: none;
+      opacity: 1;
+    }
+
+    50% {
+      background: var(--color-flash);
+    }
+  }
+
+  @keyframes glow {
+    40% {
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  @keyframes listen {
+    from {
+      box-shadow: 0 0 0 0 var(--color-sun);
+    }
+
+    to {
+      box-shadow: 0 0 0 12px transparent;
     }
   }
 
@@ -138,7 +178,7 @@
   }
 
   /* Un titre ne reçoit le focus que par le code, pour la lecture d'écran. */
-  :focus-visible:not(h1) {
+  :focus-visible:not(h1, h2) {
     outline: 3px solid var(--color-sun);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--color-ink);

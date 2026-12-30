@@ -1,4 +1,11 @@
-type Props = { label: string; path: string; filled?: boolean; onClick: () => void }
+import type { MouseEvent } from 'react'
+
+type Props = {
+  label: string
+  path: string
+  filled?: boolean
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+}
 
 /** Bouton rond à pictogramme. Sa couleur suit le texte autour. */
 export function IconButton({ label, path, filled = false, onClick }: Props) {
