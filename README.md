@@ -26,7 +26,7 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 
 - 92 recettes et leurs photos, embarquées dans l'application.
 - Recherche, écrite ou dictée, et filtres : recommandées, type, régime, allergènes à éviter, saison, durée, calories.
-- Rien trouvé ? La même recherche se poursuit sur Internet, avec vos filtres, toujours végétarienne.
+- Rien trouvé ? La même recherche se poursuit sur Internet, avec le type, les régimes et les allergènes choisis, toujours végétarienne.
 - Fiche : calories, allergènes, et durée détaillée en préparation, cuisson et repos.
 - Quantités adaptées au nombre de portions, en métrique ou en US.
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
