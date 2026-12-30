@@ -141,7 +141,7 @@ public class DictationPlugin extends Plugin {
         try {
             ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createPipe();
             offset = total;
-            feed = new Feed(pipe[1]);
+            feed = new Feed(pipe[0], pipe[1]);
             Intent intent = createIntent()
                 .putExtra(RecognizerIntent.EXTRA_REQUEST_WORD_TIMING, true)
                 .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0])
@@ -149,7 +149,7 @@ public class DictationPlugin extends Plugin {
                 .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
                 .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, RATE);
             recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
-            recognizer.setRecognitionListener(new Listener(recognizer, pipe[0], canRetry));
+            recognizer.setRecognitionListener(new Listener(recognizer, canRetry));
             recognizer.startListening(intent);
         } catch (IOException error) {
             fail("FAILED");
@@ -160,10 +160,19 @@ public class DictationPlugin extends Plugin {
         if (feed != null) {
             feed.isOpen = false;
             total = offset + feed.sent;
+            close(feed.from);
+            // Une fois lancé, il ferme son côté lui-même.
+            if (feed.getState() == Thread.State.NEW) close(feed.to);
         }
         feed = null;
         if (recognizer != null) recognizer.destroy();
         recognizer = null;
+    }
+
+    private static void close(ParcelFileDescriptor side) {
+        try {
+            side.close();
+        } catch (IOException ignored) {}
     }
 
     private void end() {
@@ -183,9 +192,11 @@ public class DictationPlugin extends Plugin {
 
         volatile boolean isOpen = true;
         volatile long sent;
+        private final ParcelFileDescriptor from;
         private final ParcelFileDescriptor to;
 
-        Feed(ParcelFileDescriptor to) {
+        Feed(ParcelFileDescriptor from, ParcelFileDescriptor to) {
+            this.from = from;
             this.to = to;
         }
 
@@ -231,19 +242,11 @@ public class DictationPlugin extends Plugin {
     private class Listener implements RecognitionListener {
 
         private final SpeechRecognizer source;
-        private final ParcelFileDescriptor sound;
         private boolean canRetry;
 
-        Listener(SpeechRecognizer source, ParcelFileDescriptor sound, boolean canRetry) {
+        Listener(SpeechRecognizer source, boolean canRetry) {
             this.source = source;
-            this.sound = sound;
             this.canRetry = canRetry;
-        }
-
-        private void close() {
-            try {
-                sound.close();
-            } catch (IOException ignored) {}
         }
 
         @Override
@@ -275,13 +278,11 @@ public class DictationPlugin extends Plugin {
 
         @Override
         public void onEndOfSegmentedSession() {
-            close();
             if (source == recognizer) end();
         }
 
         @Override
         public void onError(int error) {
-            close();
             if (source != recognizer) return;
             // Le service vocal dormait : la seconde fois, il répond.
             if (canRetry) open(false);
