@@ -6,28 +6,34 @@ Application de recettes végétariennes, sur Android ou dans un navigateur. Elle
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/screenshots/recettes.jpg" width="200" alt="Liste des recettes, avec recherche, micro et filtres"><br><sub>Recettes</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/recette.jpg" width="200" alt="Fiche d'une recette, avec sa durée et ses allergènes"><br><sub>Fiche</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/cuisine.jpg" width="200" alt="Mode cuisine, une étape à la fois avec son minuteur"><br><sub>Mode cuisine</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/courses.jpg" width="200" alt="Liste de courses, rangée par rayon, avec les quantités"><br><sub>Courses</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/recettes.jpg" width="200" alt="Liste des recettes, avec recherche, micro et filtres"><br><sub>Recettes</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/recette.jpg" width="200" alt="Fiche d'une recette, avec sa durée et ses allergènes"><br><sub>Fiche</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/cuisine.jpg" width="200" alt="Mode cuisine, une étape à la fois avec son minuteur"><br><sub>Mode cuisine</sub></td>
 </tr>
 <tr>
-<td align="center" width="25%"><img src="docs/screenshots/ajouter.jpg" width="200" alt="Ajouter une recette : un lien, une photo, un fichier ou la voix"><br><sub>Ajouter une recette</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/dictee.jpg" width="200" alt="Dictée : la recette se range en ingrédients et en étapes pendant qu'on parle"><br><sub>Dictée</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/relecture.jpg" width="200" alt="Relecture : chaque ligne se touche pour se corriger"><br><sub>Relecture</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/frigo.jpg" width="200" alt="Les recettes qui utilisent les produits photographiés"><br><sub>Dans mon frigo</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/courses.jpg" width="200" alt="Liste de courses, rangée par rayon, avec les quantités"><br><sub>Courses</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/ajouter.jpg" width="200" alt="Ajouter une recette : un lien, une photo, un fichier ou la voix"><br><sub>Ajouter une recette</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/dictee.jpg" width="200" alt="Dictée : la recette se range en ingrédients et en étapes pendant qu'on parle"><br><sub>Dictée</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/relecture.jpg" width="200" alt="Relecture : chaque ligne se touche pour se corriger"><br><sub>Relecture</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/photo.jpg" width="200" alt="Chercher la photo d'une recette sur Wikimedia Commons, à partir de son titre"><br><sub>Chercher une photo</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/frigo.jpg" width="200" alt="Les recettes qui utilisent les produits photographiés"><br><sub>Dans mon frigo</sub></td>
 </tr>
 </table>
 
 ## Fonctionnalités
 
 - 92 recettes et leurs photos, embarquées dans l'application.
-- Recherche et filtres : recommandées, type, régime, allergènes à éviter, saison, durée, calories.
+- Recherche, écrite ou dictée, et filtres : recommandées, type, régime, allergènes à éviter, saison, durée, calories.
+- Rien trouvé ? La même recherche se poursuit sur Internet, avec le type, les régimes et les allergènes choisis, toujours végétarienne.
+- Fiche : calories, allergènes, et durée détaillée en préparation, cuisson et repos.
 - Quantités adaptées au nombre de portions, en métrique ou en US.
 - Mode cuisine : une étape à la fois avec ses quantités, écran allumé.
 - Plusieurs recettes et plusieurs minuteurs en même temps : ils restent à portée de main.
 - Liste de courses : les ingrédients de plusieurs recettes et vos propres articles, additionnés, rangés par rayon, à cocher en magasin.
-- Vos recettes, ajoutées depuis un site, un PDF, une photo ou à la voix. Elles se corrigent, se modifient ou se suppriment, prennent votre propre photo ou une photo libre de Wikimedia Commons, et restent sur l'appareil.
+- Vos recettes, ajoutées depuis un site, un PDF, une photo ou à la voix. Elles se corrigent, se modifient ou se suppriment, avec vos conseils et votre photo, et restent sur l'appareil.
+- Pas de photo ? L'application en cherche une sous licence libre sur Wikimedia Commons, et cite son auteur sur la fiche.
 - "Dans mon frigo" : prenez vos produits en photo, l'application propose les recettes qui les utilisent.
 - Un appui long sur l'icône mène aux courses, ou ajoute une recette par photo, fichier ou dictée.
 - Favoris, thème clair ou sombre, recette en PDF.
@@ -123,7 +129,9 @@ La version 1 proposait aussi des menus de la semaine. Son code est dans le tag [
 
 - **Code** : [AGPL-3.0](LICENSE). Une version modifiée, distribuée ou mise en ligne, doit rester libre, avec son code source.
 - **Textes des recettes** : [CC BY-SA 4.0](recipes/LICENSE).
-- **Photos** : chacune garde la sienne (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette.
-- **Lecture des photos** : modèles [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR), sous licence Apache-2.0, et dictionnaire [Grammalecte](https://github.com/wooorm/dictionaries/tree/main/dictionaries/fr), sous licence MPL-2.0. [Détails](src/import/models/README.md).
+- **Photos** : chacune garde la sienne (CC0, CC BY, CC BY-SA ou domaine public). L'auteur, la licence et la source sont indiqués sur chaque recette. Une photo cherchée sur [Wikimedia Commons](https://commons.wikimedia.org/) suit la même règle. Celles de la capture "Chercher une photo" sont sous CC0.
+- **Application** : [React](https://github.com/facebook/react), [React Router](https://github.com/remix-run/react-router) et [Capacitor](https://github.com/ionic-team/capacitor), sous licence MIT.
+- **Lecture des PDF** : [PDF.js](https://github.com/mozilla/pdf.js), sous licence Apache-2.0.
+- **Lecture des photos** : modèles [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR), sous licence Apache-2.0, et dictionnaire [Grammalecte](https://github.com/wooorm/dictionaries/tree/main/dictionaries/fr), sous licence MPL-2.0. Moteur [ONNX Runtime](https://github.com/microsoft/onnxruntime), sous licence MIT. [Détails](src/import/models/README.md).
 - **Polices** : Bricolage Grotesque et Figtree, sous licence OFL 1.1.
-- **"Dans mon frigo"** : modèles [D-FINE](https://github.com/Peterande/D-FINE) et [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224), et lecteur de codes-barres [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp), sous licence Apache-2.0. Moteur [ONNX Runtime](https://github.com/microsoft/onnxruntime), sous licence MIT. Les codes-barres (`src/fridge/codes.json`) viennent d'[Open Food Facts](https://fr.openfoodfacts.org/), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- **"Dans mon frigo"** : modèles [D-FINE](https://github.com/Peterande/D-FINE) et [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224), et lecteur de codes-barres [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp), sous licence Apache-2.0. Même moteur que pour les photos. Les codes-barres (`src/fridge/codes.json`) viennent d'[Open Food Facts](https://fr.openfoodfacts.org/), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). [Détails](src/fridge/README.md).
