@@ -30,9 +30,6 @@ export function BackupSettings() {
   return (
     <>
       <p>Vos recettes, leurs photos, vos favoris et vos réglages, dans un fichier.</p>
-      <p className="text-[0.9375rem] text-muted">
-        Une copie sur cet appareil disparaît avec lui : choisissez plutôt Drive, par exemple.
-      </p>
       <p role="status" className="font-bold">
         {savedAt ? `Dernière sauvegarde : ${formatDate(savedAt)}.` : 'Aucune sauvegarde pour le moment.'}
         {remindAt > 0 && savedAt > 0 && ' Vos recettes ont changé depuis.'}

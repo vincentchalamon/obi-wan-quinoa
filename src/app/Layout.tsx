@@ -21,8 +21,7 @@ export function Layout() {
         <Outlet />
       </div>
       <div className="sticky bottom-0 z-10 print:hidden">
-        {/* Côte à côte : empilés, ils cacheraient les croix des courses. */}
-        <div className="absolute right-4 bottom-full mb-4 flex gap-3">
+        <div className="absolute right-4 bottom-full mb-4 flex flex-col gap-3">
           {(onList || cookable || onShopping) && <BackToTop screens={onShopping ? 1 : 2} />}
           {onList && <ImportButton floating />}
           {onShopping && <AddArticle />}

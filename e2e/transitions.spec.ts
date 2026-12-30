@@ -51,7 +51,7 @@ test('un import avance, puis recule ou laisse la place à la fiche', async ({ pa
 
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   await button(page, 'Modifier').click()
   await expect(heading(page)).toHaveText('Modifier la recette')
   await button(page, 'Fermer').click()

@@ -124,7 +124,8 @@ async function checkAccessibility(page: Page) {
 test('la première fois, elle demande un téléchargement', async ({ page }) => {
   await start(page, { isReady: false })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Dans mon frigo' }).last().click()
+  // Sur la liste seulement, pas dans le menu.
+  await page.getByRole('link', { name: 'Dans mon frigo', includeHidden: true }).click()
   await expect(title(page)).toHaveText('Dans mon frigo')
   await expect(button(page, 'Prendre une photo')).toBeHidden()
   await checkAccessibility(page)

@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 })
 
 test("modifier garde le favori, l'adresse et le minuteur", async ({ page }) => {

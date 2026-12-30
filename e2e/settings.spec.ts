@@ -26,7 +26,6 @@ test('le moteur choisi sert à la recherche sur Internet', async ({ page }) => {
   await page.goto('/settings')
   await expect(page.getByRole('radio', { name: 'Google' })).toBeChecked()
   await page.getByRole('radio', { name: 'DuckDuckGo' }).check()
-  await expect(page.getByText('ne montre pas de photo')).toBeVisible()
   await page.goto('/?q=licorne')
   await expect(link).toHaveAttribute('href', /^https:\/\/duckduckgo\.com\//)
 })

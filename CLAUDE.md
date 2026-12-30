@@ -7,7 +7,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Recettes et photos embarquées : tout fonctionne sans connexion, sauf l'import par un lien et la recherche sur Internet.
 - Liste : défilement infini, retour en haut, recherche, filtres (recommandées, type, régime, allergènes à éviter, saison, durée, calories).
 - Recherche dictée, dans l'APK seulement : sur iPhone, la dictée d'une page installée échoue, et le clavier a déjà son micro.
-- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF.
+- Recette : toutes ses informations, dont sa durée et ses allergènes, adaptation aux portions, retour en haut, PDF. Chaque information a son picto.
 - Mode cuisine : une étape à la fois avec ses quantités, liste des étapes, écran allumé.
 - Minuteurs simultanés, sonores et visuels, visibles dans toute l'application.
 - Recettes en cours, visibles dans toute l'application : on y revient, ou on passe de l'une à l'autre, d'un seul geste.
@@ -18,7 +18,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
 - Dictée d'une recette, dans l'APK seulement, sur Android 14 et plus avec le français installé : la voix ne quitte pas le téléphone. C'est la réponse à l'écriture à la main.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
-- "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible. Sa page demande l'accord avant de télécharger 76 Mo.
+- "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible, parmi les filtres de la liste, pas dans le menu. Sa page dit ce que sont les 76 Mo à télécharger, et demande l'accord.
 - Sauvegarde dans un fichier, faite et relue depuis les réglages, sans compte.
 - Exclu : administration, traduction, publication sur les stores, application iOS.
 
@@ -110,12 +110,12 @@ Liste de courses :
 Recettes importées :
 
 - L'écran s'appelle "Ajouter une recette" : on y colle un lien, on prend une photo, on choisit un fichier, ou on dicte. Le champ du lien a l'aspect de la recherche, sa validation dedans, à droite. Dessous, trois boutons ronds côte à côte, sans texte ni aide : les mêmes sur un écran d'échec. Ce qui vient d'un site, d'un PDF ou d'une photo "s'importe".
-- Une recette importée se comporte comme les autres, avec "Ma recette" et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
+- Une recette importée se comporte comme les autres, avec "Mes recettes" sur sa photo et un lien vers sa source. Le filtre "Mes recettes" n'apparaît qu'à partir de la première.
 - La photo d'une recette ajoutée se prend, se choisit ou se retire en la relisant ou en la modifiant. Réduite comme les autres.
 - Elle se modifie et se supprime, contrairement à celles du catalogue. Des modifications interrompues (minuteur, lien partagé, application fermée) attendent leur retour. Modifiée pendant qu'on la cuisine, la progression et les minuteurs suivent leur étape. Supprimée, elle ne laisse que ses articles dans la liste de courses.
 - Rien n'est enregistré sans accord. Un lien donne un texte exact : la fiche s'affiche d'abord. Un PDF peut perdre une ligne, une photo se tromper d'un mot : la relecture s'affiche d'abord, avec les lignes laissées de côté, qui se remettent d'un geste. Corriger une ligne montre l'extrait de la photo. Un seul import à la fois. Il survit à la fermeture de l'application.
 - Fiche à importer, correction et modification : la croix est en bas, juste à gauche des autres boutons, sous le pouce sur téléphone. Rien en haut.
-- La croix et le retour abandonnent l'import, sans confirmation ni annulation : le relancer est rapide. Un lien partagé remplace l'import en attente.
+- La croix et le retour abandonnent l'import. Un PDF ou une photo demandent un accord : les relire prend du temps. Un lien, non : le relancer est rapide. Un lien partagé remplace l'import en attente.
 - Une étape coupée en deux se rejoint depuis son propre panneau : "Joindre à l'étape 3", sous le texte. Le texte réuni s'affiche avant de valider, le curseur à la jonction. Rien de plus dans la liste.
 - Un ingrédient se corrige en texte libre. Un produit que `allergens.ts` ne connaît pas bloque une saisie, jusqu'à ce que l'utilisateur dise ce qu'il contient. Lu dans une page, il ne bloque pas : la fiche dit "À vérifier", n'annonce aucun régime, et la recette sort des filtres d'allergènes et de régime.
 - Rien n'est inventé : durée et calories absentes restent absentes, et sortent la recette de ces filtres.
@@ -133,13 +133,13 @@ Recette dictée :
 - Rien n'est effacé en silence : ce qui n'est pas compris va dans "Lignes laissées de côté", ouvertes après une dictée. Une négation ne perd jamais son "ne pas".
 - Une règle de lecture vaut pour toutes les recettes, pas pour un mot mal entendu une fois : sinon, elle abîme les autres.
 - La voix n'est jamais enregistrée, et ne se réécoute pas : personne n'aime s'entendre.
-- Abandonner demande un accord, contrairement aux autres imports : redire une recette prend des minutes. Pour la même raison, elle est gardée à chaque phrase, et un lien partagé ne la remplace pas.
+- Abandonner demande un accord : redire une recette prend des minutes. Pour la même raison, elle est gardée à chaque phrase, et un lien partagé ne la remplace pas.
 - Fiabilité de chaque façon d'ajouter une recette : dans le `README.md`. Palier 85 %, objectif 95 %. Se mesure sur des recettes que l'analyse n'a jamais vues : une fois corrigée d'après ses erreurs, une recette ne prouve plus rien.
 
 Sauvegarde :
 
 - Un zip daté : recettes importées et leurs photos, réponses sur les produits inconnus de ces recettes, favoris, unités, thème et moteur de recherche. Rien d'autre : ni courses, ni recettes en cours, ni minuteurs, ni "Dans mon frigo".
-- L'utilisateur choisit où le mettre. L'application rappelle qu'une copie sur l'appareil disparaît avec lui. Pas de mot de passe : oublié, il rendrait la copie inutile.
+- L'utilisateur choisit où le mettre. Pas de mot de passe : oublié, il rendrait la copie inutile.
 - Restaurer ajoute ce qui manque, sans rien remplacer ni effacer. Un résumé s'affiche d'abord. Ensuite, on reste sur les réglages : un encadré, qu'un halo entoure une fois, dit ce qui est revenu et mène à "Mes recettes".
 - Une recette est déjà là si elle a le même identifiant, le même lien, ou le même titre et les mêmes ingrédients. Même titre seulement : les deux sont gardées, et le résumé le dit. Un doublon se voit, une recette écartée à tort non.
 - Les réglages ne changent que s'ils ont encore leur valeur d'origine.
@@ -230,6 +230,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - Tailles de texte en `rem` : l'application doit rester utilisable à 200 %. Le zoom en pinçant est bloqué (`touch-action`), la taille de police du téléphone ou du navigateur est donc le seul moyen d'agrandir.
 - Cibles tactiles d'au moins 44 px. Jamais une information portée par la couleur seule.
 - La recette imprimée (PDF) est la fiche elle-même, avec des variantes `print:` : toujours en clair, peu d'encre, deux pages au plus. Un nouvel élément de la fiche qui ne sert qu'à l'écran porte `print:hidden`.
+- Le retour en haut est au-dessus du bouton d'ajout, jamais à côté : le pouce atteint les deux.
 - Un panneau (`Sheet`) se ferme par une croix. Le texte reste sur les boutons qui engagent : "Enregistrer", "Abandonner", "Terminer".
 - Aucun contenu d'un site ou d'un document tiers dans le dépôt, même pour un test : les exemples sont écrits par nous.
 - Pas de `(?<=` ni `(?<!` dans une expression régulière : toute l'application planterait avant iOS 16.4.

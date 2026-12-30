@@ -44,7 +44,7 @@ const wipe = (page: Page) =>
 async function saveRecipe(page: Page) {
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 }
 
 test('tout revient après une réinstallation', async ({ page }) => {

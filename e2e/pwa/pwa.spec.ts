@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, chooseFiles, choosePdf, dialog, photograph, print, title } from '../importing'
+import { abandon, button, chooseFiles, choosePdf, dialog, photograph, print, title } from '../importing'
 import { openMenu } from '../navigation'
 
 /** L'application web installable, sur le même sous-chemin que GitHub Pages. */
@@ -54,7 +54,7 @@ test("l'import passe par un PDF, même sans connexion, et jamais par un lien", a
   await choosePdf(page, pdf)
   await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin')
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 })
 
 test('une première photo garde de quoi lire les suivantes sans connexion', async ({ page, context }) => {
@@ -72,7 +72,7 @@ test('une première photo garde de quoi lire les suivantes sans connexion', asyn
     await context.setOffline(isOffline)
     await chooseFiles(page, [photo])
     await expect(page.getByLabel('Titre')).toHaveValue('Crêpes au sarrasin', { timeout: 30_000 })
-    await button(page, "Abandonner l'import").click()
+    await abandon(page)
     await expect(title(page)).toHaveText('On cuisine quoi ?')
   }
 })

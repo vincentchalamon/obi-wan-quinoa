@@ -149,6 +149,12 @@ export async function refuse(page: Page, name = 'Continuer') {
   await expect(page.locator('dialog')).toHaveCount(0)
 }
 
+/** Abandonne ce qui a été relu, ou dicté. */
+export async function abandon(page: Page, name = "Abandonner l'import") {
+  await button(page, name).click()
+  await dialog(page).getByRole('button', { name: 'Abandonner', exact: true }).click()
+}
+
 /** Colle un lien depuis la liste. */
 export async function paste(page: Page, link = LINK) {
   await button(page, 'Ajouter une recette').click()

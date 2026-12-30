@@ -117,7 +117,7 @@ export function RecipeListPage() {
         </div>
       </section>
       {filtering && <FilterPanel query={query} onApply={change} onClose={() => setFiltering(false)} />}
-      <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-24 md:px-16 lg:gap-10 lg:pt-10">
+      <main className="mx-auto flex max-w-7xl flex-col gap-6.5 px-4 pt-5 pb-40 md:px-16 lg:gap-10 lg:pt-10">
         <PendingImport />
         <BackupReminder />
         {unreadable.use() && (

@@ -1,22 +1,15 @@
 import { type MouseEvent, useRef } from 'react'
 import { NavLink } from 'react-router'
-import { engine } from '../fridge/engine'
 import { CartIcon } from '../shopping/CartIcon'
 import { describeCount, ShoppingCount, useShoppingCount } from '../shopping/ShoppingCount'
 import { scrollToTop } from './BackToTop'
 
 const LINKS = [
   { to: '/', label: 'Recettes' },
-  { to: '/fridge', label: 'Dans mon frigo' },
   { to: '/favorites', label: 'Favoris' },
   { to: '/shopping', label: 'Courses' },
   { to: '/settings', label: 'Réglages' },
 ]
-
-function useLinks() {
-  const { isAvailable } = engine.use()
-  return LINKS.filter(({ to }) => isAvailable || to !== '/fridge')
-}
 
 /** Toucher "Recettes" sur la liste remonte en haut, sans perdre les filtres. */
 function onNavigate(event: MouseEvent<HTMLAnchorElement>) {
@@ -82,7 +75,7 @@ export function MenuButton({ className = '-ml-2.5' }: { className?: string }) {
           aria-label="Navigation principale"
           className="flex min-h-0 flex-col overflow-y-auto py-2 pl-(--safe-left) [&>:last-child]:mt-2 [&>:last-child]:border-line [&>:last-child]:border-t"
         >
-          {useLinks().map(({ to, label }) => (
+          {LINKS.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
@@ -141,7 +134,7 @@ export function TopNav() {
       aria-label="Navigation principale"
       className="hidden gap-5 whitespace-nowrap font-semibold text-[1.0625rem] md:flex lg:gap-7"
     >
-      {useLinks().map(({ to, label }) => (
+      {LINKS.map(({ to, label }) => (
         <NavLink
           key={to}
           to={to}

@@ -4,14 +4,13 @@ import { run, saveMine } from '../api/mine'
 import { mine } from '../api/recipes'
 import { createValue } from '../app/store'
 import { createId, type Draft, type ReadingFailure, toMyRecipe } from './draft'
-import { describeSite, findLink } from './link'
+import { findLink } from './link'
 import { type Failure, readLink } from './page'
 import type { Found } from './web'
 
 /** Un seul import à la fois. */
 export type Import =
-  /** `from` : le site, le nom du fichier, ou le nombre de photos. */
-  | { status: 'READING'; from: string }
+  | { status: 'READING' }
   | { status: 'FAILED'; reason: Failure; link: string }
   | { status: 'NO_LINK' }
   | { status: 'UNREAD'; reason: ReadingFailure }
@@ -51,7 +50,7 @@ function keepDraft() {
 export async function importLink(link: string) {
   const known = findKnown(link)
   if (known) return importing.set(known)
-  const reading: Import = { status: 'READING', from: describeSite(link) }
+  const reading: Import = { status: 'READING' }
   importing.set(reading)
   const result = await readLink(link)
   // Annulé, ou remplacé par un autre lien.
@@ -64,7 +63,7 @@ export async function importLink(link: string) {
 export async function importFound({ draft, photo }: Found) {
   const known = findKnown(draft.source)
   if (known) return importing.set(known)
-  const reading: Import = { status: 'READING', from: describeSite(draft.source ?? '') }
+  const reading: Import = { status: 'READING' }
   importing.set(reading)
   const ready: Import = { status: 'READY', draft: { ...draft, photo: await photo } }
   if (importing.get() === reading) importing.set(ready)
@@ -74,8 +73,7 @@ export async function importFound({ draft, photo }: Found) {
 export async function importFiles(files: File[]) {
   const pdf = files.find(({ type, name }) => type === 'application/pdf' || /\.pdf$/i.test(name))
   if (pdf && files.length > 1) return importing.set({ status: 'UNREAD', reason: 'MIXED' })
-  const from = pdf?.name ?? (files.length > 1 ? `${files.length} photos` : 'Votre photo')
-  const reading: Import = { status: 'READING', from }
+  const reading: Import = { status: 'READING' }
   importing.set(reading)
   const reader = new AbortController()
   const stop = importing.subscribe(() => importing.get() !== reading && reader.abort())
@@ -132,7 +130,7 @@ export function closeImport() {
   importing.set(undefined)
 }
 
-/** Quitter l'import par la croix ou le retour l'abandonne, sans rien demander. Un minuteur qui sonne, non. */
+/** Quitter l'import par la croix ou le retour l'abandonne. Un minuteur qui sonne, non. */
 export function useGiveUp() {
   const { pathname } = useLocation()
   const action = useNavigationType()
