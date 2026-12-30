@@ -181,7 +181,15 @@ export function RecipeView({ recipe, top, actions }: ViewProps) {
             <h2 className="mt-3 print:mt-1 font-extrabold font-title text-[2.125rem] leading-none">
               Conseils
             </h2>
-            <p className="whitespace-pre-line text-lg print:break-inside-avoid">{formatText(tips, units)}</p>
+            {/* Sur papier, l'écart sépare les paragraphes : c'est ce qui les distingue à l'import du PDF. */}
+            <div className="flex flex-col gap-1 text-lg print:block print:space-y-2">
+              {tips.split('\n').map((tip, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: les conseils ne changent pas d'ordre
+                <p key={index} className="print:break-inside-avoid">
+                  {formatText(tip, units)}
+                </p>
+              ))}
+            </div>
           </>
         )}
         <div className="flex break-inside-avoid break-before-avoid justify-between gap-4">

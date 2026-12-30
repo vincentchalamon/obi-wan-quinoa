@@ -19,7 +19,7 @@ export type Fragment = {
   measured?: number
 }
 
-/** `ignored` : lu, mais laissé de côté. Une publicité, le titre d'une partie, des conseils. */
+/** `ignored` : lu, mais laissé de côté. Une publicité, le titre d'une partie, les conseils d'une photo. */
 export type Layout = {
   title: string
   /** La ligne sous le titre : "Dessert, végétarien" sur nos fiches. */
@@ -29,6 +29,8 @@ export type Layout = {
   calories?: number
   ingredients: string[]
   steps: string[]
+  /** Un paragraphe par ligne. */
+  tips?: string
   ignored: string[]
   /** Photo lue en partie seulement : à compléter. */
   isPartial?: boolean
@@ -64,6 +66,7 @@ const INLINE =
   /^((?:les )?ingr[ée]dients(?: pour [^:]{1,25})?|(?:la )?(?:pr[ée]paration|r[ée]alisation|recette)(?= ?[:.] ?\p{L})) ?[:.] ?(?=.{12})/iu
 const END =
   /^(notes?|(le)?trucs?|bonasavoir|suggestions?|lesaviezvous|leplus|pourvarier|(le|les|nos)?(conseils?|astuces?)|[vt]ariantes?$|materiel|ustensiles?|commentaires?|donnees?nutri|valeurs?nutri|informationsnutri|questionsfreq|leresumedesavis|vousaimerez|vousallezaimer|donneznousvotreavis|creditphoto|photo:|source|partager|pourservir[-–—])/
+const TIPS = /^(?:le|les|nos|vos)?(?:conseils?|astuces?)$/
 const BULLET = /^(?:[•·▪◦‣∙●] ?|\.(?=\d))/
 /** "Recette de financiers :" */
 const NAMED = /^recette (?!.*[.!?])\p{L}.{0,40}$/iu
@@ -125,12 +128,17 @@ export function readLayout(fragments: Fragment[], name = ''): Layout[] {
       const products = ingredients.filter((text) => !isPart(text))
       const isPartial = products.filter(isUnderstood).length < products.length * READABLE
       if (isPartial && !reading.from.isWhole) return []
+      const tips = findTips(own, reading.to)
       return {
         ...readTitle(own, reading.from, name),
         ...readFacts(own, reading),
         ingredients,
         steps,
-        ignored: findIgnored(own, reading),
+        tips: readParagraphs(tips) || undefined,
+        ignored: findIgnored(
+          own.filter((line) => !tips.includes(line)),
+          reading,
+        ),
         isPartial: isPartial || undefined,
       }
     })
@@ -532,7 +540,29 @@ function read(list: Line[], text: Line[], from: Line): Reading | undefined {
   }
 }
 
-/** Entre le premier ingrédient et la dernière étape, et ce qui suit de près : les conseils. */
+/** Sous le titre "Conseils", après les étapes. Un texte d'une autre taille n'en fait plus partie. */
+function findTips(lines: Line[], to: Line): Line[] {
+  const index = lines.findIndex(
+    (line) => !line.isWhole && isBefore(to, line) && TIPS.test(squeeze(line.text)),
+  )
+  const [title, first] = lines.slice(index)
+  if (index < 0 || !title || !first) return []
+  const under = until(lines.slice(index + 1), title, first.height)
+  const end = under.findIndex((line) => !isSameSize(line, first))
+  return end < 0 ? under : under.slice(0, end)
+}
+
+function readParagraphs(lines: Line[]): string {
+  return lines
+    .map(({ text, page, y }, index) => {
+      const last = lines[index - 1]
+      if (!last) return text
+      return (last.page !== page || y - last.y > last.height * 1.75 ? '\n' : ' ') + text
+    })
+    .join('')
+}
+
+/** Entre le premier ingrédient et la dernière étape, et ce qui suit de près. */
 function findIgnored(lines: Line[], { from, to, used }: Reading): string[] {
   const kept = new Set(used.map(({ order }) => order))
   const inside = lines.filter((line) => isBefore(from, line) && !isBefore(to, line) && !kept.has(line.order))

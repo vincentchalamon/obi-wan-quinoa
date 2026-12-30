@@ -21,14 +21,21 @@ test("rien n'est inventé, sauf quatre portions", () => {
 })
 
 test('ouvrir puis enregistrer sans rien changer ne change rien', () => {
-  for (const { id, title, type, servings, calories, duration, ingredients, steps } of recipes) {
-    const recipe = { id, title, type, servings, calories, duration, ingredients, steps }
+  for (const { id, title, type, servings, calories, duration, ingredients, steps, tips } of recipes) {
+    const recipe = { id, title, type, servings, calories, duration, ingredients, steps, tips }
     const saved = toMyRecipe(toDraft(recipe), id)
     expect({ ...saved, steps: saved.steps.map(({ text }) => text) }, id).toEqual({
       ...recipe,
       steps: steps.map(({ text }) => text),
     })
   }
+})
+
+test('les conseils : un paragraphe par ligne, ou rien', () => {
+  expect(toMyRecipe({ ...draft, tips: ' Servir  tiède.\n\nSe congèle.\n' }, 'x-1').tips).toBe(
+    'Servir tiède.\nSe congèle.',
+  )
+  expect(toMyRecipe({ ...draft, tips: ' \n' }, 'x-1').tips).toBeUndefined()
 })
 
 test("ce qui empêche d'enregistrer, dans l'ordre de l'écran", () => {

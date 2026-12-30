@@ -56,6 +56,11 @@ test('un document devient un brouillon', () => {
       at(180, 'Préparation', 16),
       at(210, 'Verser les 200 g farine. (1min 30s)'),
       at(260, 'Un conseil de cuisson.'),
+      at(300, 'Conseils', 16),
+      at(330, 'Baisser le four à 325 °F si le'),
+      at(346, 'dessus dore trop vite.'),
+      at(370, 'Se garde trois jours.'),
+      at(394, 'Un site de recettes', 7),
     ],
     'Recette de Gâteau au yaourt - Exemple.fr - Desserts',
   )
@@ -71,6 +76,7 @@ test('un document devient un brouillon', () => {
       { text: 'poivre, pour la pâte', exact: true },
     ],
     steps: [{ text: 'Verser la farine (1 min 30).' }, { text: 'Un conseil de cuisson.' }],
-    ignored: [],
+    tips: 'Baisser le four à 160 °C si le dessus dore trop vite.\nSe garde trois jours.',
+    ignored: ['Un site de recettes'],
   })
 })

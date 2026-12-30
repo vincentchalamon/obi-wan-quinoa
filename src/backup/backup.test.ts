@@ -54,6 +54,16 @@ describe('fichier', () => {
     expect(await first?.photo?.bytes()).toEqual(await PHOTO.bytes())
   })
 
+  test("relit une sauvegarde d'avant les conseils", async () => {
+    const file = await rewrite((content) => Object.assign(content, { format: 1 }))
+    expect(await readBackup(file)).toEqual(backup())
+  })
+
+  test('garde les conseils', async () => {
+    const saved = backup({ recipes: [recipe({ tips: 'Servir tiède.\nSe congèle.' })] })
+    expect(await readBackup(await writeBackup(saved))).toEqual(saved)
+  })
+
   test('ne garde que les réponses utiles à ses recettes', async () => {
     const file = await writeBackup(backup({ answers: { kimchi: ['FISH'], mirin: [] } }))
     expect(await readBackup(file)).toMatchObject({ answers: { kimchi: ['FISH'] } })
@@ -84,7 +94,7 @@ describe('fichier refusé en entier', () => {
   })
 
   test("d'une version suivante", async () => {
-    const file = await rewrite((content) => Object.assign(content, { format: 2 }))
+    const file = await rewrite((content) => Object.assign(content, { format: 3 }))
     expect(await readBackup(file)).toEqual({ failure: 'TOO_RECENT' })
   })
 
@@ -103,6 +113,7 @@ describe('fichier refusé en entier', () => {
     ['title', ''],
     ['ingredients', [{ name: 'sel', quantity: { value: 1, unit: 'KILO' } }]],
     ['steps', [{}]],
+    ['tips', ['Servir tiède.']],
     ['photo', 'photos/absente.webp'],
     ['photo', 'sauvegarde.json'],
   ])('%s : %j', async (field, value) => {
