@@ -52,7 +52,7 @@ test('une page de livre se relit à côté de sa photo', async ({ page }) => {
 
   await button(page, 'Enregistrer').click()
   await expect(title(page)).toHaveText('Sablés au sésame')
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 })
 
 test('une page photographiée couchée est redressée', async ({ page }) => {

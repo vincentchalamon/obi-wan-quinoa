@@ -61,7 +61,7 @@ export function ShoppingPage() {
               .map(({ name }) => name)
               .join(', ')}`}
       </p>
-      <main className="mx-auto max-w-7xl px-4 pt-5 pb-24 md:px-16 lg:pt-10">
+      <main className="mx-auto max-w-7xl px-4 pt-5 pb-40 md:px-16 lg:pt-10">
         {items.length === 0 ? (
           <div className="flex flex-col items-start gap-5 text-lg">
             <p>

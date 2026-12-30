@@ -19,7 +19,7 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
       to={to}
       viewTransition
       onClick={useBack()}
-      className="flex min-h-11 min-w-0 items-center self-start font-semibold hover:underline"
+      className="flex min-h-11 w-fit max-w-full items-center font-semibold hover:underline"
     >
       <span aria-hidden="true">←&nbsp;</span>
       <span className="truncate">{children}</span>

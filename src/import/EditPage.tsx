@@ -113,7 +113,7 @@ export function EditPage() {
         <button
           type="button"
           onClick={() => setDeleting(true)}
-          className="min-h-12 rounded-full border-[1.5px] border-danger px-5 font-semibold text-danger"
+          className="min-h-13 w-full rounded-full bg-danger px-5 py-2 font-bold text-[1.0625rem] text-ground md:max-w-80"
         >
           Supprimer la recette
         </button>

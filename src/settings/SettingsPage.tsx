@@ -17,17 +17,9 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Sombre' },
 ]
 
-const ENGINES: { value: Engine; label: string; hint: string }[] = [
-  {
-    value: 'google',
-    label: 'Google',
-    hint: 'Montre la photo, la note et la durée des recettes. Demande une fois votre choix sur les cookies.',
-  },
-  {
-    value: 'duckduckgo',
-    label: 'DuckDuckGo',
-    hint: 'Ne demande rien sur les cookies, mais ne montre pas de photo.',
-  },
+const ENGINES: { value: Engine; label: string }[] = [
+  { value: 'google', label: 'Google' },
+  { value: 'duckduckgo', label: 'DuckDuckGo' },
 ]
 
 const REPOSITORY = 'https://github.com/vincentchalamon/obi-wan-quinoa'
@@ -65,9 +57,6 @@ export function SettingsPage() {
               value={engine}
               onChange={(value) => settings.set({ engine: value })}
             />
-            <p aria-live="polite" className="text-[0.9375rem] text-muted">
-              {ENGINES.find(({ value }) => value === engine)?.hint}
-            </p>
           </Group>
           <Group title="Thème">
             <Segmented
@@ -96,7 +85,7 @@ export function SettingsPage() {
               <p>Dans Safari, touchez Partager, puis "Sur l'écran d'accueil".</p>
             </Install>
           )}
-          <div className="text-[0.9375rem] text-muted">
+          <div className="border-line border-t pt-5 text-muted text-sm">
             <p>Version {import.meta.env.VITE_VERSION ?? 'de développement'}</p>
             <ul>
               {LICENSES.map(({ label, href }) => (

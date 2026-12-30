@@ -68,7 +68,7 @@ test('une recette trouvée sur Internet : importée, abandonnée, enregistrée',
   await visit(page)
   await take(page).click()
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   expect(await calls(page, 'close')).toHaveLength(2)
   await page.goBack()
   await expect(page).toHaveURL('/?q=introuvable')

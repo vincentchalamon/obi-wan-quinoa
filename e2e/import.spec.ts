@@ -34,7 +34,7 @@ test('un lien collé donne une fiche, enregistrée puis gardée', async ({ page 
 
   await button(page, 'Enregistrer').click()
   await expect(page).toHaveURL(/\/recipes\/aubergines-laquees-\d+$/)
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   await expect(page.getByRole('link', { name: 'exemple.fr' })).toHaveAttribute('href', LINK)
 
   await page.reload()
@@ -50,7 +50,7 @@ test('un lien collé donne une fiche, enregistrée puis gardée', async ({ page 
 test("après l'enregistrement, le retour mène à la liste", async ({ page }) => {
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   await page.goBack()
   await expect(page).toHaveURL('/')
   await expect(title(page)).toHaveText('On cuisine quoi ?')
@@ -100,7 +100,7 @@ test('un lien déjà importé mène à sa recette', async ({ page }) => {
   await paste(page, `${LINK}?utm_source=ami#avis`)
   await expect(title(page)).toHaveText('Vous avez déjà cette recette')
   await page.getByRole('link', { name: 'Voir la recette' }).click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 })
 
 test('page en ISO-8859-1, derrière une redirection vers HTTP', async ({ page }) => {
@@ -339,7 +339,7 @@ const countDrafts = (page: Page) =>
       }),
   )
 
-test("l'abandon ne demande rien, par la croix comme par le retour", async ({ page }) => {
+test('abandonner un lien ne demande rien, par la croix comme par le retour', async ({ page }) => {
   for (const leave of [() => button(page, "Abandonner l'import").click(), () => page.goBack()]) {
     await importRecipe(page)
     await leave()
@@ -364,14 +364,14 @@ test('un import interrompu se reprend, avec ses corrections', async ({ page }) =
   await button(page, 'Ajouter une recette').click()
   await expect(title(page)).toHaveText('Aubergines du dimanche')
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
 })
 
 test("un produit inconnu sort la recette des filtres, jusqu'à la réponse", async ({ page }) => {
   const card = page.getByRole('link', { name: /Aubergines laquées/ })
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   const recipe = page.url()
   await page.goto('/?mine=true&without=GLUTEN')
   await expect(page.getByText('Aucune recette ne correspond')).toBeVisible()
@@ -425,7 +425,7 @@ test('une quantité écrite dans une étape ne suit pas les portions, et la fich
 test('une recette abîmée est ignorée, sans cacher les autres', async ({ page }) => {
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   await page.evaluate(
     () =>
       new Promise((resolve) => {
@@ -505,7 +505,7 @@ async function visit(page: Page, check: (screen: string) => Promise<void>) {
   await check('étape à joindre')
   await button(page, 'Fermer').click()
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   await check('enregistrée')
 }
 

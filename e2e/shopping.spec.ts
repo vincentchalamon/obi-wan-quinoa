@@ -79,16 +79,19 @@ test('cocher ne déplace rien, puis la prochaine visite ne montre que le reste',
   await expect(article(page, 'lait')).toBeChecked()
 })
 
-test('une longue liste a un retour en haut, à côté du "+"', async ({ page }) => {
+test('une longue liste a un retour en haut, au-dessus du "+"', async ({ page }) => {
   await page.setViewportSize({ width: page.viewportSize()?.width ?? 0, height: 400 })
   await addBoth(page)
   const up = button(page, 'Revenir en haut')
   await expect(up).toBeHidden()
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await expect(up).toBeVisible()
-  const [left, right] = [await up.boundingBox(), await button(page, 'Ajouter des articles').boundingBox()]
-  expect(left?.y).toBe(right?.y)
-  expect((left?.x ?? 0) + (left?.width ?? 0)).toBeLessThan(right?.x ?? 0)
+  const [top, plus] = [await up.boundingBox(), await button(page, 'Ajouter des articles').boundingBox()]
+  expect(top?.x).toBe(plus?.x)
+  expect((top?.y ?? 0) + (top?.height ?? 0)).toBeLessThan(plus?.y ?? 0)
+  // En bas de la liste, ils ne cachent rien.
+  const last = await button(page, 'Vider la liste').boundingBox()
+  expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThan(top?.y ?? 0)
   await up.click()
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 })

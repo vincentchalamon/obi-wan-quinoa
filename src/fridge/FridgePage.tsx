@@ -96,10 +96,11 @@ function Download() {
     <div className="flex max-w-xl flex-col items-start gap-4">
       <p>Prenez vos produits en photo : l'application les reconnaît, et propose des recettes.</p>
       <p>
-        Pour cela, elle doit d'abord télécharger {megabytes}&nbsp;Mo. Une seule fois, de préférence en{' '}
-        <span className="whitespace-nowrap">Wi-Fi</span>. Ensuite, tout se passe sur le téléphone&nbsp;: vos
-        photos n'en sortent pas.
+        Pour cela, il lui faut deux outils de reconnaissance d'images : l'un repère les produits sur la photo,
+        l'autre trouve leur nom. Trop lourds pour être livrés avec l'application, ils se téléchargent une
+        seule fois ({megabytes}&nbsp;Mo), de préférence en <span className="whitespace-nowrap">Wi-Fi</span>.
       </p>
+      <p>Ensuite, tout se passe sur le téléphone : vos photos n'en sortent pas.</p>
       {state && (
         <p role="alert" className={state.failure === 'STOPPED' ? '' : 'font-bold text-danger'}>
           {FAILURES[state.failure]}

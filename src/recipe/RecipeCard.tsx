@@ -65,5 +65,5 @@ export function RecipeCard({ recipe, featured = false, foods = [] }: Props) {
 }
 
 export function MineBadge() {
-  return <span className="rounded-full bg-sun px-3 py-1 font-bold text-ink text-sm">Ma recette</span>
+  return <span className="rounded-full bg-sun px-3 py-1 font-bold text-ink text-sm">Mes recettes</span>
 }

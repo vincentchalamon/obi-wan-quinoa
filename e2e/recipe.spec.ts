@@ -25,6 +25,15 @@ test('la fiche affiche toute la recette', async ({ page }) => {
   await expect(ingredient(page, 'Enfourner')).toContainText('1 h 15')
 })
 
+test('le retour ne se touche que sur son texte et sa flèche', async ({ page }) => {
+  await page.goto('/recipes/crepes')
+  const link = await page.getByRole('link', { name: 'Toutes les recettes' }).boundingBox()
+  await page.mouse.click((link?.x ?? 0) + (link?.width ?? 0) + 20, (link?.y ?? 0) + 20)
+  await expect(page).toHaveURL('/recipes/crepes')
+  await page.getByRole('link', { name: 'Toutes les recettes' }).click()
+  await expect(page).toHaveURL('/')
+})
+
 test('le repos final est à part, avec le total', async ({ page }) => {
   await page.goto('/recipes/gaspacho')
   await expect(page.getByText('Durée : 25 min + 2 h de repos = 2 h 25')).toBeVisible()

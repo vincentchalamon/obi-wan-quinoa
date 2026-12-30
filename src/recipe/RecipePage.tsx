@@ -24,6 +24,7 @@ import { mentionsQuantity } from '../import/steps'
 import { settings } from '../settings/settings'
 import { AddToShopping } from '../shopping/AddToShopping'
 import { describeDuration, formatDuration, parseDuration } from './duration'
+import { Fact } from './Fact'
 import { describeAllergens, describeDiets, TYPE_LABELS } from './labels'
 import { PhotoCredit } from './PhotoCredit'
 import { formatQuantity, formatTemperature, formatText, scale, splitDurations } from './quantity'
@@ -134,25 +135,27 @@ export function RecipeView({ recipe, top, actions }: ViewProps) {
               <MineBadge />
             </p>
           )}
-          <ul className="text-brand-muted text-lg leading-snug print:text-text">
+          <ul className="flex flex-col gap-1 text-brand-muted text-lg leading-snug print:block print:text-text">
             {/* À l'écran, les portions sont au-dessus des ingrédients. */}
             <li className="hidden print:list-item">{formatServings(servings)}</li>
-            {duration && <li>Durée : {duration}</li>}
-            {calories && <li>{calories} kcal par portion</li>}
-            <li>{describeAllergens(recipe)}</li>
+            {duration && <Fact icon="duration">Durée : {duration}</Fact>}
+            {calories && <Fact icon="calories">{calories} kcal par portion</Fact>}
+            <Fact icon="allergens">{describeAllergens(recipe)}</Fact>
             {recipe.mine && recipe.mine.unknown.length > 0 && (
-              <li className="flex flex-wrap items-center gap-x-3">
-                À vérifier :
-                {recipe.mine.unknown.map((product) => (
-                  <UnknownProduct key={product} product={product} />
-                ))}
-              </li>
+              <Fact icon="unknown">
+                <span className="flex flex-wrap items-center gap-x-3">
+                  À vérifier :
+                  {recipe.mine.unknown.map((product) => (
+                    <UnknownProduct key={product} product={product} />
+                  ))}
+                </span>
+              </Fact>
             )}
-            {cookware && <li>Contenant : {cookware}</li>}
-            {ovenTemperature && <li>Four : {formatTemperature(ovenTemperature, units)}</li>}
+            {cookware && <Fact icon="cookware">Contenant : {cookware}</Fact>}
+            {ovenTemperature && <Fact icon="oven">Four : {formatTemperature(ovenTemperature, units)}</Fact>}
           </ul>
           {recipe.mine && (
-            <p className="text-[0.9375rem] text-brand-muted print:text-text">
+            <p className="text-brand-muted text-sm print:text-text">
               Allergènes et régimes sont déduits des ingrédients : vérifiez les étiquettes.
             </p>
           )}

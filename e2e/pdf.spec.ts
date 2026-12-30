@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { button, choosePdf, importRecipe, install, print, title } from './importing'
+import { abandon, button, choosePdf, dialog, importRecipe, install, print, refuse, title } from './importing'
 
 test.beforeEach(async ({ page }) => {
   await install(page)
@@ -43,13 +43,13 @@ const readStored = (page: Page) =>
 test("une recette importée, imprimée puis choisie, revient à l'identique", async ({ page }) => {
   await importRecipe(page)
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   const pdf = await page.pdf({ format: 'A4' })
   await page.goto('/')
   await choosePdf(page, pdf)
   await expect(title(page)).toHaveText('Relire la recette')
   await button(page, 'Enregistrer').click()
-  await expect(page.getByText('Ma recette')).toBeVisible()
+  await expect(page.getByText('Mes recettes')).toBeVisible()
   const [first, second, ...others] = await readStored(page)
   expect(others).toEqual([])
   expect(second).toEqual(first)
@@ -87,8 +87,23 @@ test("un document de deux recettes demande laquelle, et l'abandon ramène à la 
   await button(page, /Galettes au miel/).click()
   await expect(page.getByLabel('Titre')).toHaveValue('Galettes au miel')
   await expect(button(page, /miel/)).toBeVisible()
-  await button(page, "Abandonner l'import").click()
+  await abandon(page)
   await expect(page).toHaveURL('/')
+})
+
+test('abandonner un document demande un accord, par la croix comme par le retour', async ({ page }) => {
+  await choosePdf(page, await print(page, CREPES))
+  await page.getByLabel('Titre').fill('Galettes')
+  for (const leave of [() => button(page, "Abandonner l'import").click(), () => page.goBack()]) {
+    await leave()
+    await expect(dialog(page)).toContainText("Abandonner l'import ?")
+    await refuse(page)
+    await expect(page.getByLabel('Titre')).toHaveValue('Galettes')
+  }
+  await abandon(page)
+  await expect(page).toHaveURL('/')
+  await expect(title(page)).toHaveText('On cuisine quoi ?')
+  await expect(page.getByText('Import à terminer')).toHaveCount(0)
 })
 
 const DRAWING = '<svg width="300" height="300"><circle cx="150" cy="150" r="99" /></svg>'
