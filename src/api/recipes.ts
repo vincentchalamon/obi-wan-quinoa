@@ -38,15 +38,24 @@ export function findRecipe(id: string): Recipe | undefined {
   return allRecipes().find((recipe) => recipe.id === id)
 }
 
+export function matchesText({ title, cookware, ingredients }: Recipe, search: string): boolean {
+  const searched = normalize([title, cookware, ...ingredients.map(({ name }) => name)].join('\n'))
+  const words = searched.split(/[^a-z0-9]+/)
+  return (
+    normalize(search)
+      .split(/\s+/)
+      // Le singulier doit être un mot entier : "pois" ne trouve pas "poivron".
+      .every(
+        (word) => searched.includes(word) || (word.length > 1 && words.includes(word.replace(/[sx]$/, ''))),
+      )
+  )
+}
+
 export function matches(recipe: Recipe, query: RecipeQuery): boolean {
   const { foods, recommended, types, diets, excludedAllergens, seasons, restExcluded } = query
   const { calories = Number.POSITIVE_INFINITY } = recipe
   const { maxDuration, maxCalories } = query
   const duration = totalDuration(restExcluded ? { duration: recipe.duration } : recipe)
-  const searched = normalize(
-    [recipe.title, recipe.cookware, ...recipe.ingredients.map(({ name }) => name)].join('\n'),
-  )
-  const words = searched.split(/[^a-z0-9]+/)
   return (
     (!recommended || recipe.recommended) &&
     (!query.mine || !!recipe.mine) &&
@@ -59,12 +68,7 @@ export function matches(recipe: Recipe, query: RecipeQuery): boolean {
     (maxDuration === undefined || duration <= maxDuration * 60) &&
     (maxCalories === undefined || calories <= maxCalories) &&
     (foods.length === 0 || findUsed(recipe, foods).length > 0) &&
-    normalize(query.search)
-      .split(/\s+/)
-      // Le singulier doit être un mot entier : "pois" ne trouve pas "poivron".
-      .every(
-        (word) => searched.includes(word) || (word.length > 1 && words.includes(word.replace(/[sx]$/, ''))),
-      )
+    matchesText(recipe, query.search)
   )
 }
 

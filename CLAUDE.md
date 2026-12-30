@@ -37,7 +37,8 @@ Filtres :
 Recherche dictée :
 
 - Un appui sur le micro, puis on parle : les mots s'écrivent, la liste suit, l'écoute s'arrête au silence. Pas d'appui maintenu : la demande d'autorisation d'Android le couperait.
-- Une phrase entière marche : `spoken.ts` retire les mots inutiles, et le champ montre ce qui est cherché.
+- Une phrase entière marche : `spoken.ts` retire les mots inutiles, et le champ montre ce qui est cherché. Si rien n'est trouvé, seuls restent les mots des recettes, même mal entendus ("kugal" pour "kugel"). Aucun mot connu : la phrase reste, et Internet est proposé.
+- Sa fiabilité est dans le `README.md`. Palier 85 %, objectif 95 %. Se mesure sur des phrases que `spoken.ts` n'a jamais vues : une fois corrigé d'après ses erreurs, une phrase ne prouve plus rien.
 - Hors connexion de préférence. Sans le français sur le téléphone, son service vocal passe par Internet.
 - Sans service vocal, pas de micro. Un échec dit quoi faire, et rend la recherche d'avant.
 

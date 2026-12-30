@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { allRecipes } from '../api/recipes'
 import { toSearch } from './spoken'
 import { canListen, type Heard, listen, stopListening } from './voice'
 
@@ -40,14 +41,14 @@ export function SearchField({ value, onSearch, hasMenu }: Props) {
   const onHeard = useEffectEvent((heard: Heard) => {
     if (!input.current) return
     if (heard.type === 'partial') {
-      const text = toSearch(heard.text)
+      const text = toSearch(heard.text, allRecipes())
       input.current.value = text
       search(text, 250)
       return
     }
     setListening(false)
     if (heard.type === 'final' && heard.text) {
-      const text = toSearch(heard.text)
+      const text = toSearch(heard.text, allRecipes())
       input.current.value = text
       search(text, 0)
       return
