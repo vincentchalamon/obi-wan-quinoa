@@ -44,6 +44,8 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
     const webCalls: { method: string; options: object }[] = []
     // Fichiers écrits, en base64. `backupAnswer` : ce que fait l'utilisateur, ou le téléphone.
     const files: string[] = []
+    // Raccourcis de l'icône. `picked` : ce que l'utilisateur photographie ou choisit.
+    const shortcutCalls: { method: string; options: object }[] = []
     // `finishDictation` : la fin de l'écoute, à la demande de la page ou du téléphone.
     let finishDictation: ((failure?: string) => void) | undefined
     Object.assign(window, {
@@ -51,6 +53,8 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
       alarms,
       sites,
       webCalls,
+      shortcutCalls,
+      picked: [],
       files,
       backupAnswer: 'SAVE',
       // Des pages déjà lues avant celle affichée.
@@ -70,6 +74,7 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
             methods: [...promise('isAvailable', 'start', 'stop', 'cancel'), ...events],
           },
           { name: 'BackupFile', methods: promise('create', 'write', 'close', 'abort') },
+          { name: 'Shortcuts', methods: [...promise('publish', 'pick'), ...events] },
           { name: 'App', methods: [...promise('minimizeApp'), ...events] },
           { name: 'SystemBars', methods: promise('setStyle') },
           {
@@ -95,6 +100,10 @@ export async function install(page: Page, sites: Record<string, Site> = {}) {
             if (method === 'write') files.push(files.pop() + options.data)
             if (method === 'abort') files.pop()
             return { isChosen: answer !== 'CANCEL' }
+          }
+          if (plugin === 'Shortcuts') {
+            shortcutCalls.push({ method, options })
+            return { files: Reflect.get(window, 'picked') }
           }
           if (plugin === 'Dictation') {
             if (method === 'isAvailable') return { available: true }

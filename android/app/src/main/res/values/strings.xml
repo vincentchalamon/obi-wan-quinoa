@@ -5,4 +5,8 @@
     <string name="package_name">io.github.vincentchalamon.obiwanquinoa</string>
     <string name="custom_url_scheme">io.github.vincentchalamon.obiwanquinoa</string>
     <string name="timer_channel">Minuteurs</string>
+    <string name="shortcut_shopping">Courses</string>
+    <string name="shortcut_photo">Nouvelle recette : photo</string>
+    <string name="shortcut_file">Nouvelle recette : fichier</string>
+    <string name="shortcut_dictation">Nouvelle recette : dictée</string>
 </resources>

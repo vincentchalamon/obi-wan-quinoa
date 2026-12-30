@@ -17,6 +17,7 @@ Application de recettes végétariennes : un APK Android et une PWA, avec le mê
 - Import d'une recette par un PDF, partout : une page web imprimée, ou la fiche d'une recette de l'application.
 - Import d'une recette par la photo d'une page imprimée, partout, lue sur l'appareil. L'écriture à la main est refusée : même Google Lens s'y trompe.
 - Dictée d'une recette, dans l'APK seulement, sur Android 14 et plus avec le français installé : la voix ne quitte pas le téléphone. C'est la réponse à l'écriture à la main.
+- Raccourcis de l'icône, dans l'APK seulement : les courses, et une nouvelle recette par photo, fichier ou dictée. Un import en attente passe d'abord.
 - Recherche sur Internet, seulement quand une recherche ne trouve rien dans l'application. Dans l'APK, les pages s'ouvrent dans l'application et s'importent d'un geste. Ailleurs, dans le navigateur.
 - "Dans mon frigo", dans l'APK seulement : des photos de ses produits, puis les recettes qui les utilisent. Toujours visible sur un téléphone compatible, parmi les filtres de la liste, pas dans le menu. Sa page dit ce que sont les 76 Mo à télécharger, et demande l'accord.
 - Sauvegarde dans un fichier, faite et relue depuis les réglages, sans compte.
@@ -194,7 +195,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 ## Android
 
 - `android/` est versionné : manifeste, icône et version sont personnalisés. Les fichiers copiés par `cap sync` sont ignorés.
-- Le code qui appelle Android passe par `src/app/native.ts`, `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`), `src/import/dictation.ts` (`DictationPlugin.java`), `src/fridge/engine.ts` (`FridgePlugin.java`) et `src/backup/file.ts` (`BackupPlugin.java`).
+- Le code qui appelle Android passe par `src/app/native.ts`, `src/app/shortcuts.ts` (`ShortcutsPlugin.java`), `src/cooking/notifications.ts`, `src/import/share.ts`, `src/import/page.ts`, `src/import/web.ts`, `src/recipe/voice.ts` (`VoicePlugin.java`), `src/import/dictation.ts` (`DictationPlugin.java`), `src/fridge/engine.ts` (`FridgePlugin.java`) et `src/backup/file.ts` (`BackupPlugin.java`).
 - Le PDF vient de l'aperçu avant impression d'Android (`PrintPlugin.java`) : `window.print()` ne fait rien dans la WebView.
 - Le menu "Partager" d'un navigateur passe par `SharePlugin.java`, la lecture d'une page par `CapacitorHttp`.
 - La fenêtre web est une seconde WebView (`WebPagePlugin.java`), posée sur la première : un site n'a aucun accès à l'application.
@@ -203,6 +204,7 @@ Un fichier par recette dans `recipes/` : `<identifiant>.json` et sa photo `<iden
 - La dictée d'une recette écoute le micro elle-même et passe le son au service vocal (`EXTRA_AUDIO_SOURCE`) : au micro, il s'arrêterait au premier silence.
 - "Dans mon frigo" : modèles, données et réglages sont dans `src/fridge/README.md`. `Vision.java` décrit ce qu'il voit, `decide.ts` répond : c'est là que tout se règle et se teste.
 - `onnxruntime-android` reste en 1.28, exception à "toujours la dernière version" : ensuite, il envoie des mesures à Microsoft.
+- Les raccourcis de l'icône sont posés par l'application, pas dans le manifeste : tous les téléphones ne savent pas dicter, et Android relancerait une application déjà ouverte.
 - L'appareil photo est celui du téléphone (`capture` sur le champ de fichier, `<queries>` dans le manifeste) : aucune permission.
 - Android fige un canal à sa création : pour changer le son, changer aussi le nom du canal.
 - Limite acceptée : si le téléphone redémarre, un minuteur ne sonne qu'une fois l'application rouverte.
