@@ -39,7 +39,7 @@ export function DraftEditor(props: Props) {
   const { answers } = products.use()
   const page = useRef<HTMLElement>(null)
   const [editing, setEditing] = useState<{ list: 'ingredients' | 'steps'; index: number }>()
-  const { title, type, servings, minutes, calories, ingredients, steps } = draft
+  const { title, type, servings, minutes, calories, ingredients, steps, tips } = draft
   const problem = findProblem(draft, answers)
 
   const [photoStatus, setPhotoStatus] = useState<PhotoStatus>('READY')
@@ -194,6 +194,18 @@ export function DraftEditor(props: Props) {
           >
             Ajouter une étape
           </AddButton>
+        </section>
+        <section className="mx-auto max-w-3xl px-4 pb-7">
+          <h2 id="tips" className={TITLE}>
+            Conseils
+          </h2>
+          <textarea
+            aria-labelledby="tips"
+            value={tips ?? ''}
+            onChange={(event) => onChange({ tips: event.target.value || undefined })}
+            placeholder="Conservation, variante, accompagnement..."
+            className="field-sizing-content min-h-26 w-full resize-none rounded-2xl border-[1.5px] border-control bg-field px-4 py-3 text-lg placeholder:text-muted placeholder:opacity-100"
+          />
         </section>
         {draft.ignored && <Ignored draft={draft} onChange={onChange} />}
         {children && <div className="mx-auto max-w-3xl px-4 pt-3">{children}</div>}

@@ -18,7 +18,7 @@ const CREPES = `
     <li>Laisser reposer la pâte. (1h)</li>
     <li>Cuire chaque crêpe 2 min par face.</li>
   </ol>
-  <h2>Conseils</h2>
+  <h2>Bon à savoir</h2>
   <p>Beurrer la poêle avant chaque crêpe.</p>`
 
 /** Ce que l'appareil garde, sauf ce qui change à chaque import. */
@@ -42,8 +42,12 @@ const readStored = (page: Page) =>
 
 test("une recette importée, imprimée puis choisie, revient à l'identique", async ({ page }) => {
   await importRecipe(page)
+  await button(page, 'Corriger').click()
+  const long = "Le lendemain, elles se réchauffent dix minutes à 160 °C, sous une feuille d'aluminium,"
+  await page.getByLabel('Conseils').fill(`${long} ${long.toLowerCase()} et au four.\nSe congèlent bien.`)
   await button(page, 'Enregistrer').click()
   await expect(page.getByText('Mes recettes')).toBeVisible()
+  await expect(page.getByText('Se congèlent bien.')).toBeVisible()
   const pdf = await page.pdf({ format: 'A4' })
   await page.goto('/')
   await choosePdf(page, pdf)

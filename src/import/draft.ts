@@ -6,7 +6,7 @@ import type { Heard } from './heard'
 import { parseIngredient, writeIngredient } from './ingredient'
 import { findError, splitLine } from './line'
 import type { Excerpt } from './scan'
-import { readStep } from './steps'
+import { readStep, tidyText } from './steps'
 
 /** Recette lue, pas encore enregistrée. Les textes restent libres jusqu'à l'enregistrement. */
 export type Draft = {
@@ -18,6 +18,7 @@ export type Draft = {
   calories?: number
   ingredients: DraftLine[]
   steps: DraftStep[]
+  tips?: string
   source?: string
   photo?: Blob
   /** Document ou dictée : ce que la lecture n'a pas su ranger. */
@@ -55,7 +56,7 @@ export type DraftLine = {
 export const DEFAULT_SERVINGS = 4
 
 export function toMyRecipe(draft: Draft, id: string): MyRecipe {
-  const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, source, photo } = draft
+  const { title, type, servings = DEFAULT_SERVINGS, minutes, calories, tips, source, photo } = draft
   return {
     id,
     title: title.trim(),
@@ -65,10 +66,14 @@ export function toMyRecipe(draft: Draft, id: string): MyRecipe {
     duration: minutes ? toIso(minutes * 60) : undefined,
     ingredients: draft.ingredients.flatMap(({ text }) => splitLine(text).map(parseIngredient)),
     steps: draft.steps.filter(({ text }) => text.trim()).map(({ text }) => readStep(text)),
+    tips: tips && tidyTips(tips),
     source,
     photo,
   }
 }
+
+/** Un paragraphe par ligne, sans ligne vide. */
+const tidyTips = (tips: string) => tips.split('\n').map(tidyText).filter(Boolean).join('\n') || undefined
 
 /** L'inverse de `toMyRecipe`. Les textes ont déjà été acceptés : aucun ne bloque tant qu'il ne change pas. */
 export function toDraft({ duration, ingredients, steps, ...recipe }: MyRecipe): Draft {

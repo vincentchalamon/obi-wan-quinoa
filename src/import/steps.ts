@@ -100,11 +100,8 @@ export function joinSteps(before: string, after: string): string {
 
 /** Ponctuation simple, températures en "180 °C", sans numéro d'étape. */
 export function tidy(line: string): string {
-  const text = tidyEnd(tidyText(line))
+  const text = toCelsius(tidyEnd(tidyText(line)))
     .replace(/^(?:étape|etape) ?\d+ ?[:.)–-]* ?|^\d+ ?[.)] ?(?=\p{L})|^\d{1,2}[.)] (?=\d)/iu, '')
-    .replace(/(\d{2,3}) ?(?:[°º] ?F|degrés? fahrenheit)(?!\p{L})/giu, (_, value) => {
-      return `${Math.round((Number(value) - 32) / 18) * 10} °C`
-    })
     .replace(/(\d{2,3}) ?(?:[°º] ?C?|degrés?(?: celsius)?)(?!\p{L})/giu, '$1 °C')
     .replace(/ ?\((?:th(?:erm)?\.?|thermostat) ?\d[^)]*\)/giu, '')
     .replace(
@@ -119,6 +116,12 @@ export function tidy(line: string): string {
   const sentence = text.charAt(0).toUpperCase() + text.slice(1).replace(/,\.?$/, '')
   return /[.!?:]$/.test(sentence) || !sentence ? sentence : `${sentence}.`
 }
+
+export const toCelsius = (text: string) =>
+  text.replace(
+    /(\d{2,3}) ?(?:[°º] ?F|degrés? fahrenheit)(?!\p{L})/giu,
+    (_, value) => `${Math.round((Number(value) - 32) / 18) * 10} °C`,
+  )
 
 /** La durée finale ne se répète pas si le texte la donne déjà. */
 function tidyEnd(text: string): string {

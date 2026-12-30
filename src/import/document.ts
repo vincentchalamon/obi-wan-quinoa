@@ -2,7 +2,7 @@ import { normalize, recipes } from '../api/recipes'
 import type { Draft } from './draft'
 import { isElided, parseIngredient } from './ingredient'
 import { type Fragment, readLayout } from './layout'
-import { splitSteps } from './steps'
+import { splitSteps, toCelsius } from './steps'
 import { readIngredients, tidyTitle } from './structured'
 import { guessType, readType } from './type'
 
@@ -15,7 +15,7 @@ const RECIPE_OF = /^recette (?:des? |d')?/i
 export function readDocument(fragments: Fragment[], name = ''): Draft[] {
   // "Recette de Gratin - Un site - Un groupe"
   const [clean = ''] = name.replace(RECIPE_OF, '').split(/ [-|_] /)
-  return readLayout(fragments, clean).map(({ title, subtitle, ingredients, steps, ...others }) => ({
+  return readLayout(fragments, clean).map(({ title, subtitle, ingredients, steps, tips, ...others }) => ({
     ...others,
     title: tidyTitle(title.replace(RECIPE_OF, '').replace(/ ?:$/, '')).replace(/^\p{Ll}/u, (letter) =>
       letter.toUpperCase(),
@@ -23,6 +23,7 @@ export function readDocument(fragments: Fragment[], name = ''): Draft[] {
     type: readType(normalize(subtitle).slice(0, 40)) ?? guessType(title, ingredients),
     ingredients: readIngredients(ingredients),
     steps: splitSteps(steps.map((step) => dropQuantities(step, ingredients))).map((text) => ({ text })),
+    tips: tips && toCelsius(tips),
   }))
 }
 
