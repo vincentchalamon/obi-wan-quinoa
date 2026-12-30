@@ -70,6 +70,28 @@ test("un import qui attend passe d'abord", async ({ page }) => {
   expect((await listCalls(page)).map(({ method }: { method: string }) => method)).not.toContain('pick')
 })
 
+test('un PDF de deux recettes attend son choix, un échec se remplace', async ({ page }) => {
+  const recipe = (name: string) => `<h1>${name}</h1><h2>Ingrédients</h2>
+    <ul><li>250 g de farine</li><li>3 œufs</li><li>50 cl de lait</li></ul>
+    <h2>Préparation</h2><p>Mélanger, puis cuire 2 min par face.</p>`
+  const both = `${recipe('Crêpes')}<div style="break-before: page">${recipe('Gaufres')}</div>`
+  await willPick(page, '/absent.pdf')
+  await page.route('**/absent.pdf', (route) => route.fulfill({ status: 404 }))
+  await launch(page, 'FILE')
+  await expect(title(page)).toHaveText('La lecture a échoué')
+  await willPick(page, `data:application/pdf;base64,${(await print(page, both)).toString('base64')}`)
+  await launch(page, 'FILE')
+  await expect(title(page)).toHaveText('Quelle recette ajouter ?')
+
+  const picks = async () =>
+    (await listCalls(page)).filter(({ method }: { method: string }) => method === 'pick').length
+  const before = await picks()
+  await launch(page, 'PHOTO')
+  await launch(page, 'DICTATION')
+  await expect(title(page)).toHaveText('Quelle recette ajouter ?')
+  expect(await picks()).toBe(before)
+})
+
 test('la dictée démarre, et un second raccourci ne la coupe pas', async ({ page }) => {
   await launch(page, 'DICTATION')
   await expect(page.getByText("J'écoute")).toBeVisible()

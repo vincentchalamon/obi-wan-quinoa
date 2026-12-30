@@ -60,7 +60,9 @@ Promise.all([loadMine(), loadDraft(), setUpFridge()]).then(() => {
     }
     if (shortcut === 'SHOPPING') return open('/shopping')
     // Un seul import à la fois : celui qui attend passe d'abord. Une dictée en cours continue.
-    if (importing.get()?.status === 'READY')
+    // Après un échec, rien n'est à perdre : le nouvel import le remplace.
+    const status = importing.get()?.status
+    if (status === 'READY' || status === 'SEVERAL' || status === 'READING')
       return router.state.location.pathname !== '/dictate' && open('/import')
     if (shortcut === 'DICTATION') return open('/dictate')
     try {
