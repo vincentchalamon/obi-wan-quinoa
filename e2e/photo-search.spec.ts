@@ -137,6 +137,15 @@ test('site occupé, puis aucune photo, puis une autre recherche', async ({ page 
   expect(searches.at(-1)).toBe('aubergines filetype:bitmap')
 })
 
+test('un site muet finit par se dire', async ({ page }) => {
+  await page.route('https://commons.wikimedia.org/**', () => {})
+  await page.clock.install()
+  await button(page, SEARCH).click()
+  await expect(dialog(page).getByText('Recherche...')).toBeVisible()
+  await page.clock.runFor(11_000)
+  await expect(dialog(page).getByRole('alert')).toContainText('Pas de réponse')
+})
+
 test('les boutons de la photo tiennent sur une ligne', async ({ page }) => {
   await expect(button(page, 'Retirer la photo')).toBeVisible()
   const tops = await photo(page)

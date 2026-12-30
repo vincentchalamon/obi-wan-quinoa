@@ -43,7 +43,7 @@ export async function searchPhotos(search: string, signal: AbortSignal): Promise
     iiurlwidth: String(PREVIEW_WIDTH),
   })
   const response = await fetch(`https://commons.wikimedia.org/w/api.php?${query}`, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT)]),
+    signal: withTimeout(signal),
   })
   const { error, query: found } = await response.json()
   // Une erreur arrive avec le statut 200.
@@ -83,7 +83,15 @@ function readText(html = ''): string | undefined {
 }
 
 export async function downloadPhoto({ url }: FoundPhoto, signal: AbortSignal): Promise<Blob> {
-  const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT)]) })
+  const response = await fetch(url, { signal: withTimeout(signal) })
   if (!response.ok) throw new Error(`Photo refusée : ${response.status}`)
   return response.blob()
+}
+
+/** `AbortSignal.any` manque avant iOS 17.4. */
+function withTimeout(signal: AbortSignal): AbortSignal {
+  const request = new AbortController()
+  setTimeout(() => request.abort(), TIMEOUT)
+  signal.addEventListener('abort', () => request.abort())
+  return request.signal
 }
