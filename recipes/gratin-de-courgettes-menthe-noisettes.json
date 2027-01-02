@@ -1,0 +1,115 @@
+{
+  "title": "Gratin de courgettes, menthe et noisettes",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "NUTS"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 800,
+  "duration": "PT1H",
+  "cookingDuration": "PT40M",
+  "cookware": "plat à gratin et deux casseroles",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "riz sauvage",
+      "quantity": {
+        "value": 320,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "courgettes",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "noisettes",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "menthe",
+      "precision": "fraîche, hachée",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "crème fraîche",
+      "quantity": {
+        "value": 400,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "parmesan",
+      "precision": "végétarien, râpé",
+      "quantity": {
+        "value": 45,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "huile d'olive"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Rincer le riz à l'eau froide."
+    },
+    {
+      "text": "Cuire le riz dans une grande quantité d'eau bouillante salée, jusqu'à ce qu'il soit tendre, puis l'égoutter et le garder au chaud.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Pendant ce temps, préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Laver les courgettes et les couper en fines rondelles, à la mandoline ou au robot."
+    },
+    {
+      "text": "Réduire la moitié des noisettes en poudre et hacher grossièrement le reste."
+    },
+    {
+      "text": "Laver et hacher la menthe."
+    },
+    {
+      "text": "Plonger les courgettes dans de l'eau bouillante salée : elles doivent rester croquantes. Les égoutter aussitôt.",
+      "duration": "PT3M"
+    },
+    {
+      "text": "Mélanger la crème, la poudre de noisettes et la menthe, puis saler et poivrer."
+    },
+    {
+      "text": "Frotter le plat avec un peu d'huile d'olive."
+    },
+    {
+      "text": "Y alterner des couches de courgettes, un peu de crème et quelques noisettes hachées. Le plat ne doit pas baigner dans la crème."
+    },
+    {
+      "text": "Couvrir d'une fine couche de parmesan et enfourner à 180 °C.",
+      "duration": "PT25M"
+    },
+    {
+      "text": "Servir avec le riz sauvage."
+    }
+  ],
+  "photo": {
+    "author": "Karen and Brad Emerson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Summer_squash_gratin_(4752861118).jpg"
+  }
+}

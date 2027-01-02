@@ -1,0 +1,140 @@
+{
+  "title": "Ramen aux œufs mollets marinés",
+  "type": "MAIN_COURSE",
+  "diets": ["LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "EGG", "SOY", "CELERY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 550,
+  "duration": "PT25H45M",
+  "cookingDuration": "PT1H5M",
+  "pauseDuration": "PT24H",
+  "cookware": "casserole et rouleau à pâtisserie",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "œufs"
+    },
+    {
+      "name": "sauce soja",
+      "precision": "pour la marinade",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "saké",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "mirin",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour les nouilles",
+      "quantity": {
+        "value": 45,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "bicarbonate de soude",
+      "quantity": {
+        "value": 1,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "precision": "à pain",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "precision": "à gâteau",
+      "quantity": {
+        "value": 20,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "fécule de maïs"
+    },
+    {
+      "name": "bouillon de poulet"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "La veille, cuire les œufs dans de l'eau bouillante : le jaune reste coulant. Les refroidir et les écaler.",
+      "duration": "PT6M"
+    },
+    {
+      "text": "Mélanger la sauce soja, le saké, le mirin et le sucre, puis y laisser mariner les œufs au réfrigérateur.",
+      "duration": "PT24H"
+    },
+    {
+      "text": "Le lendemain, mélanger l'eau pour les nouilles, une pincée de sel et le bicarbonate."
+    },
+    {
+      "text": "Verser ce mélange sur la farine à pain et la farine à gâteau, et former rapidement une pâte."
+    },
+    {
+      "text": "Envelopper la pâte dans du film alimentaire et la laisser reposer.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Mettre la pâte dans un sac en plastique et l'étaler au rouleau, de façon régulière."
+    },
+    {
+      "text": "Laisser reposer la pâte étalée.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Pendant ce temps, faire mijoter le bouillon de poulet, puis saler et poivrer.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Saupoudrer la pâte de fécule de maïs et l'étaler sur 3 mm d'épaisseur."
+    },
+    {
+      "text": "Plier la pâte en trois et la couper en fines lanières."
+    },
+    {
+      "text": "Cuire les nouilles dans de l'eau bouillante, jusqu'à ce qu'elles soient tendres, puis les égoutter."
+    },
+    {
+      "text": "Les servir dans le bouillon, avec les œufs marinés coupés en deux."
+    }
+  ],
+  "tips": "Garnitures au choix : chashu, feuilles d'algue nori, oignons verts, menma, naruto.\nPour relever le bouillon : huile de piment, miso ou sauce soja.",
+  "photo": {
+    "author": "0Zephiron0",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Free-photo-of-a-bowl-of-ramen-with-eggs-and-meat.jpg"
+  }
+}

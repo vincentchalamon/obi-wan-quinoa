@@ -1,0 +1,156 @@
+{
+  "title": "Parmentier de poireaux au tofu fumé",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "SOY"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 510,
+  "duration": "PT1H40M",
+  "cookingDuration": "PT1H",
+  "cookware": "plat à gratin, casserole et sauteuse",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pommes de terre",
+      "quantity": {
+        "value": 600,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait d'avoine",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 20,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "muscade",
+      "precision": "râpée, facultatif",
+      "quantity": {
+        "value": 2,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "poireaux",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "cumin",
+      "precision": "en grains",
+      "quantity": {
+        "value": 6,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 1,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "tofu fumé",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "chapelure",
+      "quantity": {
+        "value": 8,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "laitue",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "huile d'olive"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Éplucher les pommes de terre et les couper en gros cubes."
+    },
+    {
+      "text": "Les couvrir d'eau froide salée, porter à ébullition et cuire jusqu'à ce qu'elles soient tendres."
+    },
+    {
+      "text": "Pendant ce temps, retirer les racines et le vert abîmé des poireaux, les fendre dans la longueur, les couper en petits tronçons et bien les rincer."
+    },
+    {
+      "text": "Éplucher l'oignon et l'émincer finement."
+    },
+    {
+      "text": "Dans une sauteuse, faire revenir l'oignon, les poireaux et le cumin dans un bon filet d'huile d'olive avec une pincée de sel, en remuant souvent, jusqu'à ce qu'ils colorent.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Ajouter l'ail écrasé, cuire encore quelques minutes et rectifier l'assaisonnement."
+    },
+    {
+      "text": "Écraser les pommes de terre avec le lait d'avoine, le beurre et la muscade, puis saler et poivrer."
+    },
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Hacher grossièrement le tofu fumé, au robot ou au couteau."
+    },
+    {
+      "text": "Étaler dans le plat le tofu fumé, puis les poireaux, puis la purée de pommes de terre."
+    },
+    {
+      "text": "Enfourner à 180 °C.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, faire dorer la chapelure quelques minutes à la poêle dans un filet d'huile d'olive, avec un peu de sel, en remuant."
+    },
+    {
+      "text": "Laver et essorer la laitue."
+    },
+    {
+      "text": "Parsemer le parmentier de chapelure et servir aussitôt avec la laitue."
+    }
+  ],
+  "tips": "Se présente aussi en ramequins individuels.",
+  "photo": {
+    "author": "RuinDig/Yuki Uchida",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shepherds-pie---2023-11-02.jpg"
+  }
+}

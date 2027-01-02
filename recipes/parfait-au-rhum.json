@@ -1,0 +1,69 @@
+{
+  "title": "Parfait au rhum",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 6,
+  "calories": 250,
+  "duration": "PT15M",
+  "restDuration": "PT4H",
+  "cookware": "moule à cake",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "jaunes d'œufs",
+      "precision": "extra-frais",
+      "quantity": {
+        "value": 6,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "rhum brun",
+      "quantity": {
+        "value": 5,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "entière, bien froide",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Fouetter les jaunes d'œufs et le sucre, jusqu'à ce que le mélange soit épais et clair."
+    },
+    {
+      "text": "Ajouter le rhum."
+    },
+    {
+      "text": "Fouetter la crème liquide et l'incorporer délicatement."
+    },
+    {
+      "text": "Verser dans un moule."
+    },
+    {
+      "text": "Faire prendre au congélateur.",
+      "duration": "PT4H"
+    }
+  ],
+  "tips": "Se marie bien avec des cerises chaudes ou des framboises.\nOn peut y ajouter des pépites de nougatine ou de chocolat.",
+  "photo": {
+    "author": "Jun Seita",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Semifreddo_all%27ananas_e_cocco_con_fragole.jpg"
+  }
+}

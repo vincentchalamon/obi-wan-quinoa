@@ -1,0 +1,115 @@
+{
+  "title": "Shakshuka verte aux poireaux et épinards",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "SESAME"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 600,
+  "duration": "PT45M",
+  "cookingDuration": "PT30M",
+  "cookware": "grande poêle et casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "boulgour",
+      "quantity": {
+        "value": 320,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "poireaux",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "épinards",
+      "precision": "frais",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre"
+    },
+    {
+      "name": "huile d'olive"
+    },
+    {
+      "name": "cumin",
+      "precision": "en poudre",
+      "quantity": {
+        "value": 2,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "zaatar",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "feta",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Cuire le boulgour à feu doux dans de l'eau bouillante salée, puis l'égoutter et le garder au chaud.",
+      "duration": "PT12M"
+    },
+    {
+      "text": "Pendant ce temps, laver les blancs de poireaux et les émincer finement."
+    },
+    {
+      "text": "Rincer les épinards et les équeuter."
+    },
+    {
+      "text": "Faire revenir les poireaux dans une grande poêle, avec un bon morceau de beurre et un filet d'huile d'olive, en remuant, jusqu'à ce qu'ils soient tendres et légèrement colorés.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Ajouter le cumin et le zaatar, et cuire à feu doux jusqu'à ce que tout le liquide soit évaporé."
+    },
+    {
+      "text": "Ajouter les épinards, en plusieurs fois si besoin, et les laisser tomber. Saler et poivrer."
+    },
+    {
+      "text": "Creuser des puits dans les légumes et y casser les œufs."
+    },
+    {
+      "text": "Parsemer de feta et laisser mijoter à feu doux, jusqu'à ce que les œufs soient cuits à son goût."
+    },
+    {
+      "text": "Servir avec le boulgour."
+    }
+  ],
+  "tips": "Le zaatar est un mélange de thym, de sésame et de sumac.",
+  "photo": {
+    "author": "HaJunkiyada",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Green_Shakshuka.jpg"
+  }
+}

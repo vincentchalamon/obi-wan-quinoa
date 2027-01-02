@@ -1,0 +1,117 @@
+{
+  "title": "Poêlée de poireaux au tofu fumé",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN", "VEGAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "NUTS", "SOY"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 850,
+  "duration": "PT30M",
+  "cookingDuration": "PT15M",
+  "cookware": "sauteuse et casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "riz basmati",
+      "quantity": {
+        "value": 320,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "poireaux",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 2,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "sauce soja",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "tofu fumé",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "noix de cajou",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "crème d'avoine",
+      "quantity": {
+        "value": 400,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "persil",
+      "precision": "ciselé",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "huile d'olive"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Rincer le riz à l'eau froide."
+    },
+    {
+      "text": "Cuire le riz à feu moyen dans une grande quantité d'eau bouillante salée, jusqu'à ce qu'il soit tendre.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Pendant ce temps, fendre les poireaux dans la longueur en gardant le début du vert, puis les couper en fines demi-rondelles."
+    },
+    {
+      "text": "Faire fondre les poireaux dans une sauteuse, avec un bon filet d'huile d'olive, une pincée de sel et l'ail écrasé."
+    },
+    {
+      "text": "Égoutter le riz, le remettre dans la casserole et glisser un papier absorbant sous le couvercle."
+    },
+    {
+      "text": "Couper le tofu fumé en dés."
+    },
+    {
+      "text": "Quand les poireaux sont bien tendres, ajouter la sauce soja, le tofu fumé, les noix de cajou et la crème d'avoine."
+    },
+    {
+      "text": "Laisser mijoter quelques minutes, poivrer et rectifier l'assaisonnement."
+    },
+    {
+      "text": "Servir avec le riz et parsemer de persil."
+    }
+  ],
+  "tips": "Le reste du vert des poireaux fait une bonne soupe.",
+  "photo": {
+    "author": "Tony Webster",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cooking_Tofu_(17073564921).jpg"
+  }
+}

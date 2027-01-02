@@ -1,0 +1,59 @@
+{
+  "title": "Mousse au chocolat",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE", "LACTOSE_FREE"],
+  "allergens": ["EGG", "SOY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 290,
+  "duration": "PT15M",
+  "cookingDuration": "PT5M",
+  "cookingEstimated": true,
+  "restDuration": "PT6H",
+  "cookware": "saladier",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "chocolat noir",
+      "precision": "pâtissier",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "blancs d'œufs",
+      "precision": "extra-frais",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Casser le chocolat en morceaux et le faire fondre au bain-marie avec l'eau."
+    },
+    {
+      "text": "Monter les blancs d'œufs en neige."
+    },
+    {
+      "text": "Les incorporer délicatement au chocolat fondu."
+    },
+    {
+      "text": "Répartir dans des coupes et placer au réfrigérateur, si possible toute la nuit."
+    }
+  ],
+  "photo": {
+    "author": "jules / stonesoup",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_mousse_-_stonesoup.jpg"
+  }
+}

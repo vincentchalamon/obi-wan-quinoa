@@ -1,0 +1,103 @@
+{
+  "title": "Porc au caramel",
+  "type": "MAIN_COURSE",
+  "diets": ["GLUTEN_FREE", "LACTOSE_FREE"],
+  "allergens": ["FISH"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 690,
+  "duration": "PT40M",
+  "cookingDuration": "PT30M",
+  "cookware": "poêle et casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "oignons",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "échalotes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 3,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "viande de porc",
+      "quantity": {
+        "value": 600,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "huile neutre"
+    },
+    {
+      "name": "caramel liquide",
+      "quantity": {
+        "value": 1,
+        "unit": "JAR"
+      }
+    },
+    {
+      "name": "nuoc-mam",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "eau",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "riz basmati"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Hacher les oignons, les échalotes et l'ail."
+    },
+    {
+      "text": "Couper la viande de porc en petits morceaux."
+    },
+    {
+      "text": "Faire revenir la viande dans un peu d'huile, à la poêle, puis ajouter les oignons, les échalotes et l'ail."
+    },
+    {
+      "text": "Quand le tout est revenu, ajouter le caramel et le nuoc-mam, et laisser cuire à feu doux.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Pendant ce temps, cuire le riz."
+    },
+    {
+      "text": "Goûter et ajuster le nuoc-mam."
+    },
+    {
+      "text": "Verser l'eau et faire réduire.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Servir avec le riz."
+    }
+  ],
+  "photo": {
+    "author": "毒島みるく",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stewed_pork_bowl_of_Sukiya.jpg"
+  }
+}

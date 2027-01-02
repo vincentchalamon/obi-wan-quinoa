@@ -1,0 +1,154 @@
+{
+  "title": "Feuilletés au chèvre et pommes caramélisées",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS", "SULPHITES"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 1050,
+  "duration": "PT1H",
+  "cookingDuration": "PT30M",
+  "cookware": "poêle et plaque de cuisson",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "oignons",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pommes",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "pâte feuilletée",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "fromage de chèvre",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "œuf",
+      "precision": "pour la dorure",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "laitue",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "cerneaux de noix",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "miel",
+      "quantity": {
+        "value": 4,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "vinaigre de cidre",
+      "precision": "ou balsamique",
+      "quantity": {
+        "value": 4,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 4,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 200 °C."
+    },
+    {
+      "text": "Émincer les oignons en demi-rondelles et couper les pommes épluchées en cubes."
+    },
+    {
+      "text": "Faire fondre le beurre dans une petite poêle, puis y faire revenir les oignons et les pommes.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Saler, saupoudrer de sucre et laisser caraméliser à feu doux.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Partager la pâte feuilletée en un morceau par personne et les poser sur une plaque couverte de papier cuisson."
+    },
+    {
+      "text": "Étaler les oignons et les pommes sur une moitié de chaque morceau de pâte, puis émietter le fromage de chèvre dessus."
+    },
+    {
+      "text": "Replier la pâte et souder les bords avec un peu d'eau, en appuyant avec les dents d'une fourchette."
+    },
+    {
+      "text": "Battre l'œuf et en badigeonner les feuilletés au pinceau."
+    },
+    {
+      "text": "Enfourner à 200 °C, jusqu'à ce que les feuilletés soient dorés.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, laver la laitue et concasser les cerneaux de noix."
+    },
+    {
+      "text": "Fouetter le miel, le vinaigre et l'huile d'olive, puis saler et poivrer."
+    },
+    {
+      "text": "Servir les feuilletés avec la laitue, les noix et la vinaigrette."
+    }
+  ],
+  "photo": {
+    "author": "Thomon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Feuillet%C3%A9s_au_ch%C3%A8vre.jpg"
+  }
+}

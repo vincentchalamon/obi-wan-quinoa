@@ -1,0 +1,180 @@
+{
+  "title": "Champignons bourguignon et purée de céleri",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "CELERY", "SULPHITES"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 350,
+  "duration": "PT1H10M",
+  "cookingDuration": "PT40M",
+  "cookware": "cocotte et casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "champignons",
+      "precision": "séchés",
+      "quantity": {
+        "value": 10,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour les champignons séchés",
+      "quantity": {
+        "value": 350,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "champignons de Paris",
+      "precision": "frais",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 4,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "carottes",
+      "quantity": {
+        "value": 240,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "concentré de tomates",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "bouillon de légumes",
+      "precision": "en poudre",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "vin rouge",
+      "quantity": {
+        "value": 190,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "bouquet garni",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "pommes de terre",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "céleri-rave",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre"
+    },
+    {
+      "name": "lait"
+    },
+    {
+      "name": "persil",
+      "precision": "plat",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "huile d'olive"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Porter l'eau à ébullition et y faire tremper les champignons séchés."
+    },
+    {
+      "text": "Brosser les champignons de Paris, puis les émincer."
+    },
+    {
+      "text": "Émincer l'ail et l'oignon, et couper les carottes en petits dés."
+    },
+    {
+      "text": "Dans une cocotte, faire revenir l'oignon dans un filet d'huile d'olive avec une pincée de sel, jusqu'à ce qu'il caramélise légèrement."
+    },
+    {
+      "text": "Ajouter l'ail et poursuivre la cuisson 2 à 3 min.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Ajouter les champignons de Paris et les carottes, et bien les laisser caraméliser."
+    },
+    {
+      "text": "Égoutter les champignons séchés en gardant leur jus, puis les hacher grossièrement."
+    },
+    {
+      "text": "Verser dans la cocotte le concentré de tomates, le vin rouge, le jus des champignons séchés, le bouquet garni et le bouillon."
+    },
+    {
+      "text": "Saler légèrement, poivrer et ajouter les champignons séchés."
+    },
+    {
+      "text": "Couvrir et laisser mijoter à feu doux.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, éplucher les pommes de terre et le céleri-rave, puis les couper en gros cubes."
+    },
+    {
+      "text": "Les couvrir d'eau froide salée, porter à ébullition et cuire jusqu'à ce que tout soit tendre."
+    },
+    {
+      "text": "Égoutter, puis écraser le tout au presse-purée, ou au moulin pour une purée plus fine."
+    },
+    {
+      "text": "Ajouter une belle noix de beurre et un peu de lait chaud, puis rectifier l'assaisonnement."
+    },
+    {
+      "text": "Retirer le bouquet garni, parsemer de persil haché et servir avec la purée."
+    }
+  ],
+  "photo": {
+    "author": "PeterFisk",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mushrooms_and_carrots.jpg"
+  }
+}

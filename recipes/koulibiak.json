@@ -1,0 +1,245 @@
+{
+  "title": "Koulibiak",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "allergens": ["GLUTEN", "MILK", "EGG", "FISH"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 12,
+  "calories": 520,
+  "duration": "PT3H",
+  "cookingDuration": "PT1H25M",
+  "cookware": "plaque de cuisson et plat à four",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "lait",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 1,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "levure de boulanger",
+      "precision": "fraîche",
+      "quantity": {
+        "value": 42,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine",
+      "quantity": {
+        "value": 700,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œuf",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "riz",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour le riz",
+      "quantity": {
+        "value": 500,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour le riz",
+      "quantity": {
+        "value": 60,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "filet de brochet",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "pain",
+      "precision": "petit, rassis",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "lait",
+      "precision": "pour la farce",
+      "quantity": {
+        "value": 200,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "oignon",
+      "precision": "petit",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "œufs",
+      "precision": "pour la farce",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "persil",
+      "quantity": {
+        "value": 1,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "filet de saumon",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œuf",
+      "precision": "pour la dorure, le jaune",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour la plaque"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre",
+      "precision": "blanc"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Tiédir le lait pour la pâte avec le sucre, puis y délayer la levure de boulanger émiettée."
+    },
+    {
+      "text": "Dans un saladier, mélanger la farine, le beurre pour la pâte en copeaux, l'œuf pour la pâte et du sel."
+    },
+    {
+      "text": "Verser le lait à la levure et pétrir, jusqu'à obtenir une pâte ferme."
+    },
+    {
+      "text": "Couvrir la pâte d'un linge et la laisser lever 1 h 30 min à 2 h dans un endroit tiède.",
+      "duration": "PT1H30M"
+    },
+    {
+      "text": "Pendant ce temps, porter à ébullition l'eau pour le riz et la saler."
+    },
+    {
+      "text": "Ajouter le riz et un tiers du beurre pour le riz, couvrir et cuire à feu doux.",
+      "duration": "PT25M"
+    },
+    {
+      "text": "Préchauffer le four à 200 °C."
+    },
+    {
+      "text": "Étaler le riz dans un plat graissé, répartir dessus le reste de beurre pour le riz en copeaux et faire dorer à 200 °C, à mi-hauteur. Laisser le four allumé.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Retirer les arêtes du brochet et couper sa chair en dés."
+    },
+    {
+      "text": "Mélanger le brochet avec la crème et le placer au congélateur.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Faire ramollir le pain dans le lait pour la farce. Hacher l'oignon et le persil."
+    },
+    {
+      "text": "Casser les œufs pour la farce, en mettant les blancs à part."
+    },
+    {
+      "text": "Réduire le brochet en purée, puis y mélanger l'oignon, le pain ramolli, les jaunes et le persil. Saler et poivrer."
+    },
+    {
+      "text": "Monter les blancs en neige ferme, les incorporer à la farce et la garder au réfrigérateur."
+    },
+    {
+      "text": "Couper le saumon en dés."
+    },
+    {
+      "text": "Étaler la pâte levée en un rectangle de 40 cm de long et 30 cm de large."
+    },
+    {
+      "text": "Sur une moitié du rectangle, étaler la moitié du riz, puis la moitié de la farce. Parsemer de dés de saumon, puis couvrir du reste de farce et du reste de riz."
+    },
+    {
+      "text": "Rabattre l'autre moitié de pâte, souder les bords et couper ce qui dépasse."
+    },
+    {
+      "text": "Étaler les chutes de pâte et y découper des motifs à l'emporte-pièce."
+    },
+    {
+      "text": "Percer deux cheminées sur le dessus. Battre le jaune de l'œuf pour la dorure avec un peu d'eau froide, badigeonner, poser les motifs et les badigeonner aussi."
+    },
+    {
+      "text": "Étaler du beurre sur la plaque et y poser le koulibiak."
+    },
+    {
+      "text": "Enfourner à 200 °C, à mi-hauteur.",
+      "duration": "PT40M"
+    },
+    {
+      "text": "Laisser tiédir, puis couper en tranches de 2 à 3 cm."
+    }
+  ],
+  "photo": {
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koulibiak_au_saumon.jpg"
+  }
+}

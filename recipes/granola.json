@@ -1,0 +1,101 @@
+{
+  "title": "Granola maison",
+  "type": "BREAKFAST",
+  "diets": ["VEGETARIAN", "LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "NUTS"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 20,
+  "calories": 255,
+  "duration": "PT1H55M",
+  "cookingDuration": "PT1H40M",
+  "restDuration": "PT1H",
+  "cookware": "plaque de cuisson",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "amandes",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "noisettes",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "flocons d'avoine",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "graines de courge",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "jus de pomme",
+      "quantity": {
+        "value": 150,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 150,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "miel",
+      "precision": "d'acacia, ou sirop d'agave",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "La veille, mettre les amandes et les noisettes à tremper dans de l'eau froide."
+    },
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Égoutter les amandes et les noisettes."
+    },
+    {
+      "text": "Dans un grand plat, les mélanger avec les flocons d'avoine, les graines de courge, le jus de pomme, l'huile d'olive et le miel, jusqu'à ce que tout le liquide soit absorbé. Le mélange doit être collant."
+    },
+    {
+      "text": "L'étaler sur la plaque du four."
+    },
+    {
+      "text": "Enfourner à 180 °C.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Baisser le four à 95 °C et poursuivre la cuisson.",
+      "duration": "PT1H30M"
+    },
+    {
+      "text": "Éteindre le four et y laisser refroidir le granola."
+    }
+  ],
+  "tips": "Donne environ 1 kg.\nLes flocons d'avoine se remplacent par des flocons de quinoa, d'épeautre ou de riz.\nVariantes : cannelle, noix de coco râpée, noix, noix de cajou. Pour les enfants, pépites de chocolat ou raisins secs, après cuisson.\nÀ servir avec un yaourt ou un lait végétal, et un fruit de saison.",
+  "photo": {
+    "author": "Bajinra",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Granola_Honey_and_Vanilla.jpg"
+  }
+}
