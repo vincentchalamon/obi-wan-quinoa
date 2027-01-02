@@ -1,0 +1,231 @@
+{
+  "title": "Fraisier",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 6,
+  "calories": 630,
+  "duration": "PT2H",
+  "cookingDuration": "PT1H",
+  "restDuration": "PT2H",
+  "cookware": "moule à charnière",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "œufs",
+      "precision": "pour la génoise",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour la génoise",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine",
+      "precision": "pour la génoise",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 1,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 250,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "œufs",
+      "precision": "pour la crème mousseline, les jaunes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour la crème mousseline",
+      "quantity": {
+        "value": 125,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre vanillé",
+      "precision": "pour la crème mousseline",
+      "quantity": {
+        "value": 0.5,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "farine",
+      "precision": "pour la crème mousseline",
+      "quantity": {
+        "value": 35,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "en petits morceaux",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre vanillé",
+      "precision": "pour le sirop",
+      "quantity": {
+        "value": 0.5,
+        "unit": "SACHET"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour le sirop",
+      "quantity": {
+        "value": 20,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour le sirop",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "fraises",
+      "precision": "pour le montage",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "fraises",
+      "precision": "pour le nappage",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour le nappage",
+      "quantity": {
+        "value": 100,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour le nappage",
+      "quantity": {
+        "value": 5,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "agar-agar",
+      "quantity": {
+        "value": 2,
+        "unit": "GRAM"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Casser les œufs pour la génoise, en mettant les blancs à part."
+    },
+    {
+      "text": "Fouetter les jaunes et le sucre pour la génoise, jusqu'à ce que le mélange blanchisse."
+    },
+    {
+      "text": "Y tamiser la farine pour la génoise et la levure, puis mélanger."
+    },
+    {
+      "text": "Monter les blancs en neige et les incorporer délicatement à la génoise."
+    },
+    {
+      "text": "Verser la moitié de la pâte dans le moule garni de papier cuisson et enfourner 20 à 25 min à 180 °C.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Réserver cette première génoise, puis cuire de la même façon le reste de la pâte.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, fouetter les jaunes des œufs et le sucre pour la crème mousseline, jusqu'à ce que le mélange blanchisse, puis ajouter la farine."
+    },
+    {
+      "text": "Faire bouillir le lait avec le sucre vanillé pour la crème mousseline, le verser dessus en mélangeant, puis remettre le tout dans la casserole."
+    },
+    {
+      "text": "Faire épaissir la crème quelques minutes à feu vif, sans cesser de remuer."
+    },
+    {
+      "text": "Hors du feu, ajouter le beurre, puis laisser refroidir."
+    },
+    {
+      "text": "Pour le sirop, chauffer l'eau et le sucre, jusqu'à ce qu'il soit fondu."
+    },
+    {
+      "text": "Hors du feu, ajouter le sucre vanillé au sirop."
+    },
+    {
+      "text": "Laisser une génoise dans le moule, l'imbiber de la moitié du sirop et la couvrir d'une fine couche de crème."
+    },
+    {
+      "text": "Couper en deux les fraises pour le montage et les serrer debout contre le bord du moule, sans laisser d'espace."
+    },
+    {
+      "text": "Remplir le centre du montage de fraises, en gardant les plus belles pour le décor, puis verser la crème en en réservant un peu."
+    },
+    {
+      "text": "Poser la seconde génoise en appuyant, l'imbiber du reste de sirop et la couvrir du reste de crème."
+    },
+    {
+      "text": "Pour le nappage, mixer les fraises, puis ajouter l'eau, le sucre et l'agar-agar."
+    },
+    {
+      "text": "Porter le nappage à ébullition en remuant et laisser bouillir.",
+      "duration": "PT1M"
+    },
+    {
+      "text": "Laisser tiédir le nappage sans attendre qu'il prenne, le verser sur le fraisier et décorer avec les fruits gardés."
+    },
+    {
+      "text": "Placer au réfrigérateur avant de démouler."
+    }
+  ],
+  "photo": {
+    "author": "SUBARUsti2020hk",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fraisier_hk_jp.jpg"
+  }
+}

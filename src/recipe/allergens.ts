@@ -17,7 +17,7 @@ const CONTENT_WORDS: Record<Content, string> = {
     sablé, cookie, crêpe, galette, gaufre, gaufrette, petit-beurre, pain d'épices, génoise, madeleine, pâte,
     nouille, vermicelle, coquillette, linguine, penne, fusilli, farfalle, macaroni, spaghetti, spaghettoni, tagliatelle, fettuccine,
     pappardelle, rigatoni, conchiglie, orzo, fregola, udon, soba, ramen, lasagne, cannelloni, gnocchi, ravioli, raviole,
-    tortellini, quenelle, brick, filo, kadaïf, levure, bière, sauce soja, tamari, teriyaki,
+    tortellini, quenelle, brick, filo, kadaïf, gyoza, levure, bière, sauce soja, tamari, teriyaki,
     hoisin, gochujang, oignon frit, sauce huître, sauce d'huître, sauce aux huîtres, worcestershire, bouillon, kub, cube de volaille, cube de bœuf, cube de légumes, fond de veau,
     fond de volaille, fond brun, fumet, viandox, maggi, béchamel, sauce mornay, surimi, tarama,
     pomme dauphine, pomme duchesse, allumette végétale, simili carné`,
@@ -91,7 +91,7 @@ const PLAIN_WORDS = `eau, glaçon, sel, poivre, sucre, cassonade, vergeoise, mus
   mandarine, citron, lime, combava, yuzu, pamplemousse, pomelo, bergamote, kumquat, zeste, marron, châtaigne, compote,
   confiture, gelée, coulis, fleur d'oranger, eau de rose, bicarbonate, tartre, agar-agar, agar, pectine, gomme de guar,
   gomme xanthane, psyllium, colorant, rhum, cognac, armagnac, calvados, kirsch, cointreau, grand marnier, curaçao, vodka,
-  gin, whisky, tequila, triple sec, limoncello, pastis, limonade, tonic, ginger ale, malibu, sorbet, frite`
+  gin, whisky, tequila, triple sec, limoncello, grappa, saké, mirin, pastis, limonade, tonic, ginger ale, malibu, sorbet, frite`
 
 /**
  * Le premier mot trompe : "lait de coco", "farine de riz", "noix de muscade". La suite compte : "lait de soja" contient

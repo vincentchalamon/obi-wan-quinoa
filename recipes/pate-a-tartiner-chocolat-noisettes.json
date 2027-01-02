@@ -1,0 +1,110 @@
+{
+  "title": "Pâte à tartiner chocolat et noisettes",
+  "type": "BREAKFAST",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "NUTS", "SOY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 30,
+  "calories": 120,
+  "duration": "PT50M",
+  "cookingDuration": "PT25M",
+  "cookware": "mixeur et plaque de cuisson",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "noisettes",
+      "precision": "entières décortiquées, pour le praliné",
+      "quantity": {
+        "value": 60,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "noisettes",
+      "precision": "entières décortiquées, pour la pâte",
+      "quantity": {
+        "value": 210,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre en poudre",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre glace",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "chocolat noir",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait en poudre",
+      "quantity": {
+        "value": 25,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "fleur de sel",
+      "quantity": {
+        "value": 1,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "huile neutre",
+      "quantity": {
+        "value": 5,
+        "unit": "MILLILITER"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Étaler toutes les noisettes sur une plaque et les torréfier à 180 °C.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Les frotter dans un torchon pour retirer la peau."
+    },
+    {
+      "text": "Faire un caramel à sec avec le sucre en poudre, puis le verser sur du papier cuisson et le laisser durcir."
+    },
+    {
+      "text": "Casser le caramel en morceaux et le mixer avec les noisettes pour le praliné, jusqu'à ce que le mélange soit homogène. Réserver."
+    },
+    {
+      "text": "Mixer les noisettes pour la pâte avec le sucre glace."
+    },
+    {
+      "text": "Faire fondre le chocolat et l'ajouter."
+    },
+    {
+      "text": "Ajouter le praliné, le lait en poudre, la fleur de sel et l'huile."
+    },
+    {
+      "text": "Mixer encore, puis verser dans des pots."
+    }
+  ],
+  "tips": "Donne environ 700 g, soit deux pots.",
+  "photo": {
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_spread_sits_in_a_jar_with_a_spoon_on_a_wooden_table_during_breakfast_time.jpg"
+  }
+}

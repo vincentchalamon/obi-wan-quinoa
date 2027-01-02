@@ -1,0 +1,161 @@
+{
+  "title": "Ramen aux œufs mollets marinés",
+  "type": "MAIN_COURSE",
+  "diets": ["LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "EGG", "SOY", "CELERY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 1,
+  "calories": 620,
+  "duration": "PT25H45M",
+  "cookingDuration": "PT1H5M",
+  "pauseDuration": "PT24H",
+  "cookware": "casserole et rouleau à pâtisserie",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "œufs"
+    },
+    {
+      "name": "sauce soja",
+      "precision": "pour la marinade",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "saké",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "mirin",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour les nouilles",
+      "quantity": {
+        "value": 45,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "bicarbonate de soude",
+      "quantity": {
+        "value": 1,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "precision": "à pain",
+      "quantity": {
+        "value": 80,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine de blé",
+      "precision": "à gâteau",
+      "quantity": {
+        "value": 20,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "fécule de maïs"
+    },
+    {
+      "name": "bouillon de poulet"
+    },
+    {
+      "name": "oignons verts"
+    },
+    {
+      "name": "pousses de bambou",
+      "precision": "menma"
+    },
+    {
+      "name": "porc",
+      "precision": "chashu, déjà cuit",
+      "quantity": {
+        "value": 3,
+        "unit": "SLICE"
+      }
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "La veille, cuire les œufs dans de l'eau bouillante : le jaune reste coulant. Les refroidir et les écaler.",
+      "duration": "PT6M"
+    },
+    {
+      "text": "Mélanger la sauce soja, le saké, le mirin et le sucre, puis y laisser mariner les œufs au réfrigérateur.",
+      "duration": "PT24H"
+    },
+    {
+      "text": "Le lendemain, mélanger l'eau pour les nouilles, une pincée de sel et le bicarbonate."
+    },
+    {
+      "text": "Verser ce mélange sur la farine à pain et la farine à gâteau, pétrir rapidement et former une boule."
+    },
+    {
+      "text": "Envelopper la pâte dans du film alimentaire et la laisser reposer.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Étaler la pâte au rouleau et la replier, environ huit fois, jusqu'à ce qu'elle soit lisse."
+    },
+    {
+      "text": "La mettre dans un sac en plastique, chasser l'air et l'aplatir au rouleau, de façon régulière."
+    },
+    {
+      "text": "Laisser reposer la pâte étalée.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Pendant ce temps, faire mijoter le bouillon de poulet, puis saler et poivrer.",
+      "duration": "PT1H"
+    },
+    {
+      "text": "Saupoudrer la pâte de fécule de maïs et l'étaler sur 3 mm d'épaisseur."
+    },
+    {
+      "text": "Plier la pâte en trois et la couper en fines lanières, d'environ 2 mm de large."
+    },
+    {
+      "text": "Couper les oignons verts et les pousses de bambou en biais, trancher le porc et couper les œufs marinés en deux."
+    },
+    {
+      "text": "Cuire les nouilles dans de l'eau bouillante, jusqu'à ce qu'elles soient tendres, puis les égoutter en les secouant bien : trop d'eau gâche leur texture."
+    },
+    {
+      "text": "Verser le bouillon dans un bol, ajouter les nouilles, puis les œufs, le porc, les oignons verts et les pousses de bambou."
+    }
+  ],
+  "tips": "Autres garnitures : feuilles d'algue nori, naruto.\nPour relever le bouillon : huile de piment, miso ou sauce soja.\nPour aller plus vite, laisser reposer la pâte étalée 20 min au lieu d'une heure.",
+  "photo": {
+    "author": "0Zephiron0",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Free-photo-of-a-bowl-of-ramen-with-eggs-and-meat.jpg"
+  }
+}

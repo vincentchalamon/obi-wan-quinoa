@@ -1,0 +1,120 @@
+{
+  "title": "Soufflé au fromage",
+  "type": "MAIN_COURSE",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 440,
+  "duration": "PT1H",
+  "cookingDuration": "PT30M",
+  "cookware": "moule à soufflé",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "emmental",
+      "precision": "râpé",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œufs",
+      "precision": "moyens, à température ambiante",
+      "quantity": {
+        "value": 5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour le moule"
+    },
+    {
+      "name": "farine",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 50,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "farine",
+      "precision": "pour le moule"
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 400,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "muscade"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Faire fondre le beurre pour la pâte à feu moyen, jusqu'à ce qu'il mousse."
+    },
+    {
+      "text": "Ajouter la farine pour la pâte et fouetter à la main, jusqu'à ce que le mélange se décolle des parois."
+    },
+    {
+      "text": "Verser le lait petit à petit, en fouettant : la texture doit être crémeuse et un peu épaisse."
+    },
+    {
+      "text": "Ajouter la muscade, saler et poivrer, puis laisser tiédir hors du feu."
+    },
+    {
+      "text": "Séparer les blancs des jaunes d'œufs."
+    },
+    {
+      "text": "Monter les blancs en neige, sans trop les serrer : une mousse qui se tient suffit."
+    },
+    {
+      "text": "Quand la pâte est assez tiède pour ne pas cuire les jaunes, les incorporer un par un."
+    },
+    {
+      "text": "Ajouter l'emmental, en en gardant un peu pour le moule."
+    },
+    {
+      "text": "Incorporer délicatement les blancs en neige, sans les casser."
+    },
+    {
+      "text": "Graisser le moule avec le beurre, puis le saupoudrer de farine et du reste d'emmental."
+    },
+    {
+      "text": "Y verser la préparation et enfourner à 180 °C.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Servir dès la sortie du four."
+    }
+  ],
+  "tips": "Avec de gros œufs, prendre 60 g de farine.\nLe gruyère et le comté conviennent aussi. Pour une recette végétarienne, les choisir à présure végétale.",
+  "photo": {
+    "author": "Pierre-alain dorange",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9.JPG"
+  }
+}

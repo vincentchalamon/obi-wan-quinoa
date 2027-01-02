@@ -1,0 +1,108 @@
+{
+  "title": "Mousse aux fraises",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK"],
+  "seasons": ["SPRING", "SUMMER"],
+  "servings": 4,
+  "calories": 440,
+  "duration": "PT30M",
+  "restDuration": "PT4H",
+  "cookware": "moule à savarin",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "fraises",
+      "precision": "pour la purée",
+      "quantity": {
+        "value": 500,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "fraises",
+      "precision": "pour le décor",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 6,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "agar-agar",
+      "quantity": {
+        "value": 4,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "liqueur d'orange",
+      "precision": "ou sirop de fraise",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "jus de citron",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "entière, bien froide",
+      "quantity": {
+        "value": 400,
+        "unit": "MILLILITER"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Laver et équeuter les fraises, puis mixer celles pour la purée avec le sucre."
+    },
+    {
+      "text": "Fouetter la crème liquide, en garder un peu au frais pour le décor."
+    },
+    {
+      "text": "Verser la moitié de la purée de fraises dans une casserole, avec la liqueur d'orange, le jus de citron et l'agar-agar, et mélanger à froid."
+    },
+    {
+      "text": "Porter à ébullition en remuant et laisser bouillir.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Hors du feu, ajouter aussitôt le reste de purée, à température ambiante, en fouettant."
+    },
+    {
+      "text": "Dès que la purée est tiède, et avant qu'elle prenne, incorporer la crème fouettée en trois fois."
+    },
+    {
+      "text": "Verser dans le moule sans attendre."
+    },
+    {
+      "text": "Faire prendre au réfrigérateur.",
+      "duration": "PT4H"
+    },
+    {
+      "text": "Tremper le moule quelques secondes dans de l'eau chaude, puis le retourner sur un plat."
+    },
+    {
+      "text": "Décorer avec la crème et les fraises gardées pour le décor."
+    }
+  ],
+  "tips": "L'agar-agar doit bouillir pour prendre, et commence à figer en dessous de 40 °C : la purée doit rester tiède quand on ajoute la crème.\nPour une mousse plus souple, à servir à la cuillère, diviser l'agar-agar par deux.\nLes fraises se remplacent par des framboises ou des mûres, avec une liqueur assortie.",
+  "photo": {
+    "author": "P.Lechien",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fraises_mascarpone.JPG"
+  }
+}

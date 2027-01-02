@@ -1,0 +1,104 @@
+{
+  "title": "Gyozas au porc",
+  "type": "STARTER",
+  "diets": ["LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY", "SULPHITES", "MOLLUSCS"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 2,
+  "calories": 450,
+  "duration": "PT45M",
+  "cookingDuration": "PT15M",
+  "cookware": "poêle avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "porc haché"
+    },
+    {
+      "name": "chou chinois"
+    },
+    {
+      "name": "ciboulette"
+    },
+    {
+      "name": "ail",
+      "precision": "râpé"
+    },
+    {
+      "name": "gingembre",
+      "precision": "râpé"
+    },
+    {
+      "name": "sauce soja",
+      "precision": "pour la farce",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sauce aux huîtres",
+      "quantity": {
+        "value": 2,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "feuilles à gyozas"
+    },
+    {
+      "name": "huile neutre"
+    },
+    {
+      "name": "sauce soja",
+      "precision": "pour tremper"
+    },
+    {
+      "name": "vinaigre",
+      "precision": "de riz"
+    },
+    {
+      "name": "sauce sriracha",
+      "precision": "ou autre sauce chili"
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Hacher finement le chou chinois et la ciboulette, et râper un peu d'ail et de gingembre."
+    },
+    {
+      "text": "Les mélanger au porc haché avec la sauce soja pour la farce, la sauce aux huîtres, une pincée de sel et du poivre."
+    },
+    {
+      "text": "Poser une cuillerée de farce au centre de chaque feuille à gyozas."
+    },
+    {
+      "text": "Mouiller le bord des feuilles, les replier et les souder en plissant."
+    },
+    {
+      "text": "Chauffer un peu d'huile à feu moyen-vif dans une poêle, y poser les gyozas sur leur côté plat et les dorer 2 à 3 min.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Verser de l'eau froide jusqu'au tiers ou à la moitié de la hauteur des gyozas, couvrir aussitôt et cuire à la vapeur 5 à 7 min.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Découvrir pour laisser l'eau s'évaporer, puis faire dorer encore un peu, pour qu'ils soient croustillants."
+    },
+    {
+      "text": "Pour tremper les gyozas, mélanger la sauce soja, le vinaigre et la sauce sriracha."
+    }
+  ],
+  "photo": {
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyoza_japonais.jpg"
+  }
+}

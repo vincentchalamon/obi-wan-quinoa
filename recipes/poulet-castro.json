@@ -1,0 +1,122 @@
+{
+  "title": "Poulet Castro",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "allergens": ["GLUTEN", "MILK", "CELERY"],
+  "seasons": ["SUMMER"],
+  "servings": 4,
+  "calories": 280,
+  "duration": "PT45M",
+  "cookingDuration": "PT30M",
+  "cookware": "sauteuse et cuit-vapeur",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "cuisses de poulet",
+      "precision": "ou quatre escalopes",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "poivrons rouges",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "oignons blancs",
+      "quantity": {
+        "value": 8,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "ail",
+      "quantity": {
+        "value": 3,
+        "unit": "CLOVE"
+      }
+    },
+    {
+      "name": "coriandre",
+      "precision": "fraîche",
+      "quantity": {
+        "value": 3,
+        "unit": "SPRIG"
+      }
+    },
+    {
+      "name": "huile neutre"
+    },
+    {
+      "name": "paprika",
+      "quantity": {
+        "value": 2,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "bouillon de poule",
+      "precision": "en cube",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "un peu, pour le bouillon"
+    },
+    {
+      "name": "crème fraîche",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Cuire les cuisses de poulet à la vapeur : elles se découpent plus facilement.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Pendant ce temps, couper les poivrons en petits dés et les oignons en quatre, hacher l'ail et ciseler la coriandre."
+    },
+    {
+      "text": "Les faire revenir à la sauteuse dans un peu d'huile, avec du sel et du poivre, jusqu'à ce que les poivrons soient tendres."
+    },
+    {
+      "text": "Découper le poulet en petits morceaux."
+    },
+    {
+      "text": "Ajouter le poulet et le paprika, et faire revenir à feu vif.",
+      "duration": "PT10M"
+    },
+    {
+      "text": "Délayer le bouillon de poule dans l'eau, le verser et faire réduire quelques minutes."
+    },
+    {
+      "text": "Ajouter la crème fraîche et laisser frémir 2 à 3 min.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Rectifier l'assaisonnement et servir aussitôt."
+    }
+  ],
+  "tips": "À servir avec du riz parfumé.\nLes cuisses ont plus de goût que les escalopes, qui se passent de la cuisson à la vapeur.",
+  "photo": {
+    "author": "Mom the Barbarian",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Paprikas.jpg"
+  }
+}

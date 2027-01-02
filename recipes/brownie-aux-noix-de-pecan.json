@@ -1,0 +1,91 @@
+{
+  "title": "Brownie aux noix de pécan",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG", "NUTS", "SOY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 16,
+  "calories": 460,
+  "duration": "PT40M",
+  "cookingDuration": "PT20M",
+  "restDuration": "PT1H",
+  "cookware": "grand moule rectangulaire",
+  "ovenTemperature": 165,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "chocolat noir",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "quantity": {
+        "value": 200,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 8,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "farine",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "noix de pécan",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 165 °C."
+    },
+    {
+      "text": "Graisser le moule et le garnir de papier cuisson."
+    },
+    {
+      "text": "Faire fondre le chocolat et le beurre au bain-marie."
+    },
+    {
+      "text": "Hors du feu, ajouter le sucre et mélanger au fouet."
+    },
+    {
+      "text": "Battre légèrement les œufs et les incorporer."
+    },
+    {
+      "text": "Ajouter la farine et les noix de pécan."
+    },
+    {
+      "text": "Verser dans le moule et enfourner à 165 °C pendant 15 à 20 min.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Laisser refroidir avant de couper."
+    }
+  ],
+  "photo": {
+    "author": "Janet Hudson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Forest_brownies_topped_with_pecans.jpg"
+  }
+}

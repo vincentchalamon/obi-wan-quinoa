@@ -1,0 +1,128 @@
+{
+  "title": "Charlotte aux framboises",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
+  "seasons": ["SUMMER"],
+  "servings": 6,
+  "calories": 820,
+  "duration": "PT50M",
+  "cookingDuration": "PT15M",
+  "restDuration": "PT12H",
+  "cookware": "moule carré de 16 cm avec couvercle",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "sucre",
+      "precision": "pour le sirop",
+      "quantity": {
+        "value": 130,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour le sirop",
+      "quantity": {
+        "value": 350,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "eau-de-vie de framboise",
+      "quantity": {
+        "value": 50,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "entière, bien froide",
+      "quantity": {
+        "value": 500,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "framboises",
+      "precision": "pour le coulis",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour le coulis",
+      "quantity": {
+        "value": 20,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "citron",
+      "precision": "le jus",
+      "quantity": {
+        "value": 0.5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "framboises",
+      "precision": "pour la garniture",
+      "quantity": {
+        "value": 400,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "biscuits à la cuillère",
+      "quantity": {
+        "value": 600,
+        "unit": "GRAM"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Porter à ébullition l'eau et le sucre pour le sirop, et laisser bouillir.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Hors du feu, ajouter l'eau-de-vie de framboise au sirop et laisser tiédir."
+    },
+    {
+      "text": "Mixer les framboises pour le coulis avec le sucre et le jus de citron, puis filtrer pour retirer les pépins."
+    },
+    {
+      "text": "Monter la crème en chantilly ferme."
+    },
+    {
+      "text": "Tremper les biscuits à la cuillère dans le sirop refroidi : ils doivent être moelleux, sans se briser."
+    },
+    {
+      "text": "En tapisser le fond et les bords du moule."
+    },
+    {
+      "text": "Étaler une couche de chantilly, une couche de framboises pour la garniture, une autre couche de chantilly, puis une couche de biscuits."
+    },
+    {
+      "text": "Recommencer une fois, jusqu'à dépasser un peu du moule, en gardant de la chantilly et un peu de la garniture pour le décor."
+    },
+    {
+      "text": "Presser, fermer avec le couvercle et placer au réfrigérateur."
+    },
+    {
+      "text": "Démouler sur un plat et décorer avec la chantilly, à la poche à douille, et les fruits gardés."
+    },
+    {
+      "text": "Servir avec le coulis."
+    }
+  ],
+  "tips": "À préparer la veille : les biscuits, le sirop, la crème et les fruits ont le temps de se mélanger.\nLe sirop peut se parfumer avec un autre alcool.\nUne boîte en plastique haute, avec son couvercle, fait un bon moule.",
+  "photo": {
+    "author": "Ronald van der Graaf",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Charlotte_aux_framboises_-_Flickr_-_Ronald_van_der_Graaf.jpg"
+  }
+}

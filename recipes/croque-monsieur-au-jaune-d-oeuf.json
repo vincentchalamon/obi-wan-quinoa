@@ -1,0 +1,82 @@
+{
+  "title": "Croque-monsieur au jaune d'œuf",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 445,
+  "duration": "PT15M",
+  "cookware": "appareil à croque-monsieur",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pain de mie",
+      "quantity": {
+        "value": 8,
+        "unit": "SLICE"
+      }
+    },
+    {
+      "name": "beurre"
+    },
+    {
+      "name": "gruyère",
+      "precision": "râpé"
+    },
+    {
+      "name": "jaunes d'œufs",
+      "precision": "extra-frais",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "jambon blanc",
+      "quantity": {
+        "value": 4,
+        "unit": "SLICE"
+      }
+    },
+    {
+      "name": "crème fraîche",
+      "quantity": {
+        "value": 4,
+        "unit": "TEASPOON"
+      }
+    },
+    {
+      "name": "poivre"
+    },
+    {
+      "name": "origan"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Étaler du beurre sur une face de chaque tranche de pain de mie : ce sera l'extérieur."
+    },
+    {
+      "text": "Retourner la moitié des tranches et y déposer le gruyère en couronne, avec un petit puits au milieu."
+    },
+    {
+      "text": "Déposer un jaune d'œuf dans chaque puits."
+    },
+    {
+      "text": "Recouvrir de jambon, puis d'un peu de crème fraîche, de poivre et d'origan."
+    },
+    {
+      "text": "Fermer avec le reste du pain de mie, face beurrée vers l'extérieur."
+    },
+    {
+      "text": "Cuire dans l'appareil à croque-monsieur chaud.",
+      "duration": "PT2M"
+    }
+  ],
+  "photo": {
+    "author": "Daderot",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_sandwich_-_Kanazawa,_Japan_-_DSC00123.jpg"
+  }
+}

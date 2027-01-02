@@ -4,7 +4,7 @@ import { expect, type Page } from '@playwright/test'
 /** L'import n'existe que dans l'APK : un faux pont Capacitor répond à la place des sites et du menu "Partager". */
 
 export const LINK = 'https://exemple.fr/aubergines'
-/** Le mirin est inconnu de la table des allergènes. */
+/** Le shaoxing est inconnu de la table des allergènes. */
 export const RECIPE = {
   '@type': 'Recipe',
   name: 'Aubergines laquées',
@@ -14,10 +14,10 @@ export const RECIPE = {
   cookTime: 'PT25M',
   nutrition: { calories: '410 kcal' },
   image: 'https://exemple.fr/aubergines.webp',
-  recipeIngredient: ['3 aubergines', '10 cl de mirin', '60 g de beurre', '2 cuillères à soupe de sésame'],
+  recipeIngredient: ['3 aubergines', '10 cl de shaoxing', '60 g de beurre', '2 cuillères à soupe de sésame'],
   recipeInstructions: [
     { text: 'Préchauffer le four à 180°C' },
-    { text: 'Fondre 60 g de beurre avec le mirin.' },
+    { text: 'Fondre 60 g de beurre avec le shaoxing.' },
     { text: 'Badigeonner les aubergines, parsemer de sésame et cuire 25 min.' },
   ],
 }

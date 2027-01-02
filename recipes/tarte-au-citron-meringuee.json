@@ -1,0 +1,171 @@
+{
+  "title": "Tarte au citron meringuée",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN"],
+  "allergens": ["GLUTEN", "MILK", "EGG"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 8,
+  "calories": 445,
+  "duration": "PT1H15M",
+  "cookingDuration": "PT40M",
+  "restDuration": "PT1H",
+  "cookware": "moule à tarte de 25 cm",
+  "ovenTemperature": 180,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "farine",
+      "quantity": {
+        "value": 250,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "froid, en morceaux",
+      "quantity": {
+        "value": 125,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 70,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "jaunes d'œufs",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "eau",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 50,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 2,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "citrons",
+      "precision": "non traités, de taille moyenne",
+      "quantity": {
+        "value": 4,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour la crème au citron",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "maïzena",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "œufs",
+      "quantity": {
+        "value": 3,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "blancs d'œufs",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour la meringue",
+      "quantity": {
+        "value": 100,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "levure chimique",
+      "quantity": {
+        "value": 0.5,
+        "unit": "TEASPOON"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Préchauffer le four à 180 °C."
+    },
+    {
+      "text": "Fouetter les jaunes d'œufs et le sucre pour la pâte jusqu'à ce qu'ils blanchissent, puis détendre avec l'eau."
+    },
+    {
+      "text": "Sabler rapidement la farine, une pincée de sel et le beurre du bout des doigts."
+    },
+    {
+      "text": "Verser le mélange liquide au milieu et l'incorporer au couteau, sans trop travailler la pâte."
+    },
+    {
+      "text": "Former une boule avec les paumes et l'écraser une ou deux fois pour la rendre homogène."
+    },
+    {
+      "text": "Foncer le moule avec la pâte, la couvrir de papier cuisson et de haricots secs."
+    },
+    {
+      "text": "Précuire le fond de tarte 20 à 25 min à 180 °C.",
+      "duration": "PT20M"
+    },
+    {
+      "text": "Pendant ce temps, laver les citrons, prélever le zeste de la moitié, puis les presser tous."
+    },
+    {
+      "text": "Dans une casserole, mélanger le zeste, le jus des citrons, le sucre pour la crème et la maïzena, et faire chauffer à feu doux."
+    },
+    {
+      "text": "Battre les œufs entiers à part, puis les verser dans la casserole en remuant."
+    },
+    {
+      "text": "Monter le feu et fouetter sans arrêt, jusqu'à ce que la crème épaississe : elle brûle vite."
+    },
+    {
+      "text": "Hors du feu, verser la crème sur le fond de tarte."
+    },
+    {
+      "text": "Baisser le four à 150 °C."
+    },
+    {
+      "text": "Monter les blancs d'œufs en neige avec une pincée de sel. Quand ils commencent à être fermes, ajouter le sucre pour la meringue, puis la levure, et fouetter encore."
+    },
+    {
+      "text": "Étaler la meringue sur la tarte."
+    },
+    {
+      "text": "Enfourner à 150 °C, jusqu'à ce que la meringue dore.",
+      "duration": "PT10M"
+    }
+  ],
+  "photo": {
+    "author": "claralieu",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bread_Fairy_-_Lemon_Meringue_Pie_22.jpg"
+  }
+}

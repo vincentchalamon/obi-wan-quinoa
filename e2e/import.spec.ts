@@ -387,7 +387,7 @@ test("un produit inconnu sort la recette des filtres, jusqu'à la réponse", asy
   await expect(page.getByText('Aucune recette ne correspond')).toBeVisible()
 
   await page.goto(recipe)
-  await button(page, 'mirin').click()
+  await button(page, 'shaoxing').click()
   await expect(button(page, 'Valider')).toHaveAttribute('aria-disabled', 'true')
   await page.getByRole('checkbox', { name: 'Rien de tout cela' }).check()
   await button(page, 'Valider').click()
@@ -491,7 +491,7 @@ async function visit(page: Page, check: (screen: string) => Promise<void>) {
   await button(page, 'Fermer').click()
   await importRecipe(page)
   await check('fiche')
-  await button(page, 'mirin').click()
+  await button(page, 'shaoxing').click()
   await check('question')
   await button(page, 'Fermer').click()
   await button(page, 'Corriger').click()

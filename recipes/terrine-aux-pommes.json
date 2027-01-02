@@ -1,0 +1,159 @@
+{
+  "title": "Terrine aux pommes",
+  "type": "DESSERT",
+  "diets": ["VEGETARIAN", "GLUTEN_FREE"],
+  "allergens": ["MILK", "EGG", "SULPHITES"],
+  "seasons": ["AUTUMN", "WINTER"],
+  "servings": 10,
+  "calories": 230,
+  "duration": "PT45M",
+  "cookingDuration": "PT25M",
+  "restDuration": "PT4H",
+  "cookware": "moule carré de 1,5 litre",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "pommes",
+      "precision": "acides",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "vin blanc sec",
+      "precision": "ou jus de pomme",
+      "quantity": {
+        "value": 125,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "rhum",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "jus de citron",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour les pommes",
+      "quantity": {
+        "value": 10,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 600,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "gousse de vanille",
+      "precision": "les graines",
+      "quantity": {
+        "value": 0.5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "agar-agar",
+      "quantity": {
+        "value": 3,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "sel",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "jaunes d'œufs",
+      "quantity": {
+        "value": 5,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sucre",
+      "precision": "pour les jaunes d'œufs",
+      "quantity": {
+        "value": 120,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "entière, bien froide",
+      "quantity": {
+        "value": 250,
+        "unit": "MILLILITER"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "text": "Peler les pommes et les couper en petits dés."
+    },
+    {
+      "text": "Dans une casserole, verser le vin blanc, le rhum, le jus de citron et le sucre pour les pommes. Ajouter les pommes et les cuire à feu moyen en remuant, jusqu'à ce qu'elles soient fondantes, puis les laisser tiédir."
+    },
+    {
+      "text": "Fouetter la crème liquide et la garder au frais."
+    },
+    {
+      "text": "Préparer un bain-marie très chaud."
+    },
+    {
+      "text": "Fouetter les jaunes d'œufs et leur sucre dans une jatte qui résiste à la chaleur, jusqu'à ce que le mélange soit mousseux."
+    },
+    {
+      "text": "Verser le lait froid dans une casserole, avec les graines de vanille, le sel et l'agar-agar, et fouetter."
+    },
+    {
+      "text": "Porter le lait à ébullition en remuant et laisser bouillir.",
+      "duration": "PT2M"
+    },
+    {
+      "text": "Le verser doucement sur les jaunes, en fouettant."
+    },
+    {
+      "text": "Poser la jatte dans le bain-marie et remuer jusqu'à ce que la préparation épaississe."
+    },
+    {
+      "text": "Retirer du feu et continuer à remuer.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Incorporer les pommes tièdes."
+    },
+    {
+      "text": "Dès que la préparation est tiède, et avant qu'elle prenne, incorporer la crème fouettée."
+    },
+    {
+      "text": "Verser dans le moule sans attendre et lisser."
+    },
+    {
+      "text": "Faire prendre au réfrigérateur.",
+      "duration": "PT4H"
+    }
+  ],
+  "tips": "À servir avec un coulis de framboises ou de mûres.\nL'agar-agar doit bouillir pour prendre, et commence à figer en dessous de 40 °C : des pommes ou un lait trop froids feraient des grumeaux.",
+  "photo": {
+    "author": "SKopp",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Berliner_Luft.jpg"
+  }
+}

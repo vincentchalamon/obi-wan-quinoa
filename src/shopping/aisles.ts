@@ -35,13 +35,16 @@ const RULES: [Aisle, RegExp][] = [
   ],
   [
     'SWEET',
-    /^(farine|fecule|maizena|sucre|cassonade|vergeoise|levure|bicarbonate|agar|gelatine|extrait|gousses? de vanille|vanille|cannelle|batons? de cannelle)\b/,
+    /^(farine|fecule|maizena|caramel|lait en poudre|sucre|cassonade|vergeoise|levure|bicarbonate|agar|gelatine|extrait|gousses? de vanille|vanille|cannelle|batons? de cannelle)\b/,
   ],
   ['FROZEN', /\b(surgelee?s?|edamames?|petits pois|glaces?|sorbets?)\b/],
-  ['FRESH', /\b(pates? (brisee|sablee|feuilletee|a pizza|filo)|brick|filo|allumettes vegetales)\b/],
+  [
+    'FRESH',
+    /\b(pates? (brisee|sablee|feuilletee|a pizza|filo)|brick|filo|feuilles a gyozas?|allumettes vegetales)\b/,
+  ],
   [
     'DRINKS',
-    /\b(vin|champagne|cremant|porto|madere|marsala|cidre|bieres?|calvados|rhum|cognac|armagnac|kirsch|amaretto|jus d'|limonade|soda|eau (gazeuse|petillante|minerale)|sirop de)\b/,
+    /\b(vin|champagne|cremant|porto|madere|marsala|cidre|bieres?|calvados|rhum|cognac|armagnac|kirsch|amaretto|grappa|liqueur|eau-de-vie|sake|mirin|jus d'|jus de pommes?|limonade|soda|eau (gazeuse|petillante|minerale)|sirop de)\b/,
   ],
   ['BAKERY', /\b(pains?|baguettes?|brioches?|croissants?|toasts?)\b/],
   [
@@ -50,11 +53,11 @@ const RULES: [Aisle, RegExp][] = [
   ],
   [
     'SAVORY',
-    /\b(coco|cacahuetes?|noix|cajou|pistaches?|pignons?|graines?|sesame|tahini|gomasio|zaatar|miso|gochujang|nuoc[- ]mam|harissa|tabasco|mayonnaise|ketchup|cornichons?|capres?|olives?|marrons?|chataignes?|(raisins?|abricots?|fruits?) secs?|pruneaux?|dattes?|biscottes?|croutons?|chapelure|riz|pates?|nouilles?|vermicelles?|coquillettes?|linguines?|pennes?|spaghettis?|macaronis?|fusillis?|farfalles?|cannellonis?|tagliatelles?|lasagnes?|gnocchis?|semoule|couscous|boulgour|quinoa|orge|avoine|lentilles?|pois (chiches?|casses)|haricots? (rouges?|blancs?|noirs?)|mais|(emince|proteine)s? de soja|sauce|tomates? (concassee|sechee|pelee)s?|puree de (tomates?|citrouille)|ananas en tranches)\b/,
+    /\b(coco|cacahuetes?|noix|cajou|pistaches?|pignons?|graines?|sesame|tahini|gomasio|zaatar|miso|gochujang|nuoc[- ]mam|harissa|tabasco|mayonnaise|ketchup|cornichons?|capres?|olives?|marrons?|chataignes?|(raisins?|abricots?|fruits?) secs?|pruneaux?|dattes?|biscottes?|croutons?|chapelure|riz|pates?|nouilles?|vermicelles?|coquillettes?|linguines?|pennes?|spaghettis?|macaronis?|fusillis?|farfalles?|cannellonis?|tagliatelles?|lasagnes?|gnocchis?|semoule|couscous|boulgour|quinoa|orge|avoine|lentilles?|pois (chiches?|casses)|haricots? (rouges?|blancs?|noirs?)|mais|(emince|proteine)s? de soja|sauce|tomates? (concassee|sechee|pelee)s?|(puree|concentre) de (tomates?|citrouille)|ananas en tranches)\b/,
   ],
   [
     'MEAT',
-    /\b(jambon|lardons?|bacon|poitrine|guanciale|chorizo|saucisses?|merguez|chair a saucisse|viande|boeuf|veau|porc|agneau|steaks?|rosbif|poulet|poule|chapon|pintade|dinde|canard|canette|foie|volaille|saumon|thon|truite|cabillaud|merlu|colin|lieu|daurade|anchois|poissons?|crevettes?|langoustines?|moules|saint-jacques|encornets?|calamars?)\b/,
+    /\b(jambon|lardons?|bacon|poitrine|guanciale|chorizo|saucisses?|merguez|chair a saucisse|viande|boeuf|veau|porc|agneau|steaks?|rosbif|poulet|poule|chapon|pintade|dinde|canard|canette|foie|volaille|saumon|brochet|thon|truite|cabillaud|merlu|colin|lieu|daurade|anchois|poissons?|crevettes?|langoustines?|moules|saint-jacques|encornets?|calamars?)\b/,
   ],
   [
     'FRESH',

@@ -1,0 +1,83 @@
+{
+  "title": "Poulet à la japonaise",
+  "type": "MAIN_COURSE",
+  "diets": ["LACTOSE_FREE"],
+  "allergens": ["GLUTEN", "SOY"],
+  "seasons": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+  "servings": 4,
+  "calories": 390,
+  "duration": "PT3H40M",
+  "cookingDuration": "PT20M",
+  "cookingEstimated": true,
+  "pauseDuration": "PT3H",
+  "cookware": "poêle et casserole",
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "escalopes de dinde",
+      "precision": "ou de poulet",
+      "quantity": {
+        "value": 2,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "sauce teriyaki",
+      "precision": "ou sauce soja",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "farine",
+      "quantity": {
+        "value": 3,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "poivre"
+    },
+    {
+      "name": "riz basmati",
+      "precision": "ou thaï"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Couper les escalopes de dinde en fines lamelles et les mettre dans une terrine."
+    },
+    {
+      "text": "Les arroser de sauce teriyaki, ajouter la moitié de l'huile d'olive et une partie de la farine, puis poivrer."
+    },
+    {
+      "text": "Laisser mariner au réfrigérateur.",
+      "duration": "PT3H"
+    },
+    {
+      "text": "Cuire le riz."
+    },
+    {
+      "text": "Rouler les lamelles de viande dans le reste de farine."
+    },
+    {
+      "text": "Chauffer le reste d'huile d'olive dans une poêle, puis y cuire la viande, jusqu'à ce qu'elle soit bien dorée."
+    },
+    {
+      "text": "Égoutter le riz et le servir dans un bol, avec la viande dans une petite assiette."
+    }
+  ],
+  "photo": {
+    "author": "AlbertCahalan",
+    "license": "Domaine public",
+    "source": "https://commons.wikimedia.org/wiki/File:TeriyakiChickenWithRice.jpg"
+  }
+}

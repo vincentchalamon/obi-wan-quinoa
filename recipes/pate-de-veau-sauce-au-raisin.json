@@ -1,0 +1,251 @@
+{
+  "title": "Pâté de veau, sauce au raisin",
+  "type": "MAIN_COURSE",
+  "diets": [],
+  "allergens": ["GLUTEN", "MILK", "EGG", "CELERY", "SULPHITES", "FISH"],
+  "seasons": ["AUTUMN"],
+  "servings": 8,
+  "calories": 530,
+  "duration": "PT3H10M",
+  "cookingDuration": "PT1H40M",
+  "pauseDuration": "PT30M",
+  "cookware": "plat à four, poêle et hachoir",
+  "ovenTemperature": 200,
+  "recommended": false,
+  "ingredients": [
+    {
+      "name": "farine",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 300,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour la pâte",
+      "quantity": {
+        "value": 150,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "lait",
+      "quantity": {
+        "value": 70,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "veau",
+      "precision": "maigre",
+      "quantity": {
+        "value": 800,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "persil",
+      "precision": "plat",
+      "quantity": {
+        "value": 1,
+        "unit": "BUNCH"
+      }
+    },
+    {
+      "name": "muscade",
+      "precision": "râpée",
+      "quantity": {
+        "value": 1,
+        "unit": "PINCH"
+      }
+    },
+    {
+      "name": "sauce Worcestershire",
+      "precision": "deux ou trois giclées"
+    },
+    {
+      "name": "œuf",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "pour la farce",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "farine",
+      "precision": "pour la farce",
+      "quantity": {
+        "value": 2,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "huile d'olive",
+      "quantity": {
+        "value": 4,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "oignon",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "carotte",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "céleri",
+      "quantity": {
+        "value": 1,
+        "unit": "BRANCH"
+      }
+    },
+    {
+      "name": "vin blanc",
+      "quantity": {
+        "value": 150,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "beurre",
+      "precision": "pour la plaque"
+    },
+    {
+      "name": "farine",
+      "precision": "pour le plan de travail"
+    },
+    {
+      "name": "jaune d'œuf",
+      "precision": "pour la dorure",
+      "quantity": {
+        "value": 1,
+        "unit": "PIECE"
+      }
+    },
+    {
+      "name": "raisin blanc",
+      "quantity": {
+        "value": 350,
+        "unit": "GRAM"
+      }
+    },
+    {
+      "name": "marsala",
+      "quantity": {
+        "value": 50,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "grappa",
+      "quantity": {
+        "value": 20,
+        "unit": "MILLILITER"
+      }
+    },
+    {
+      "name": "crème liquide",
+      "precision": "pour finir",
+      "quantity": {
+        "value": 1,
+        "unit": "TABLESPOON"
+      }
+    },
+    {
+      "name": "sel"
+    },
+    {
+      "name": "poivre",
+      "precision": "blanc"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pétrir la farine et le beurre pour la pâte avec le lait et du sel."
+    },
+    {
+      "text": "Laisser reposer la pâte au réfrigérateur.",
+      "duration": "PT2H"
+    },
+    {
+      "text": "Pendant ce temps, préchauffer le four à 200 °C."
+    },
+    {
+      "text": "Couper le veau en dés et le passer au hachoir, grille fine."
+    },
+    {
+      "text": "Ajouter le persil haché, la muscade, la sauce Worcestershire, l'œuf et la crème pour la farce. Saler et poivrer."
+    },
+    {
+      "text": "Façonner cette farce en un long rouleau et le passer dans la farine pour la farce."
+    },
+    {
+      "text": "Chauffer la moitié de l'huile d'olive dans une poêle et y saisir le rouleau de viande à feu vif."
+    },
+    {
+      "text": "Le poser dans un plat à four avec le reste d'huile d'olive et enfourner à 200 °C, à mi-hauteur.",
+      "duration": "PT15M"
+    },
+    {
+      "text": "Pendant ce temps, couper l'oignon en quatre, la carotte en gros dés et le céleri en tronçons."
+    },
+    {
+      "text": "Ajouter ces légumes autour de la viande, arroser de vin blanc et poursuivre la cuisson, en retournant la viande de temps en temps.",
+      "duration": "PT35M"
+    },
+    {
+      "text": "Laisser refroidir, sortir la viande et filtrer le jus de cuisson au-dessus d'une casserole."
+    },
+    {
+      "text": "Étaler le beurre sur la plaque du four et la farine sur le plan de travail."
+    },
+    {
+      "text": "Étaler la pâte assez grand pour envelopper la viande, poser le rouleau dessus sans les légumes et bien l'enfermer."
+    },
+    {
+      "text": "Battre le jaune d'œuf avec un peu d'eau froide, en badigeonner la pâte et décorer avec les chutes, elles aussi dorées."
+    },
+    {
+      "text": "Poser le pâté sur la plaque, la soudure en dessous, et enfourner à 200 °C.",
+      "duration": "PT30M"
+    },
+    {
+      "text": "Pour la sauce, cuire le raisin dans de l'eau frémissante.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Couper les grains de raisin en deux et les épépiner."
+    },
+    {
+      "text": "Porter le jus de cuisson filtré à ébullition, verser le marsala et la grappa, puis laisser frémir.",
+      "duration": "PT5M"
+    },
+    {
+      "text": "Pour finir, ajouter la crème et les grains de raisin, saler, poivrer et réchauffer une ou deux minutes."
+    },
+    {
+      "text": "Servir le pâté en tranches, avec la sauce."
+    }
+  ],
+  "photo": {
+    "author": "Daiima",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:P%C3%A2t%C3%A9_cro%C3%BBte_champenois.JPG"
+  }
+}
